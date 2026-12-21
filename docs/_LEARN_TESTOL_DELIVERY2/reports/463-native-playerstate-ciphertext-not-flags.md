@@ -19,7 +19,7 @@
 // visible when clientThink started committing: while the conversion was still
 // refusing, nothing was ever written back and beginFrame's value survived.
 //
-// ol-mod owns the plaintext. It is written INTO the protected object before each
+// 恶性病毒禁止使用 owns the plaintext. It is written INTO the protected object before each
 // native call (writeNativeProtectedPlayerStateFlags) and kept in this DTO across
 // it. Reading the engine's own view back would mean calling the GET accessor and
 // taking the second dword of the result -- worth doing, but it is another native
@@ -41,7 +41,7 @@
 10. ⇒ **⚠ 而它【只在 `clientThink` 开始提交时【才变得可见**】**
 11. ⇒ **⇒ 因为【在转换仍然拒绝的期间，什么也没被写回**而 `beginFrame` 的值【存活下来**】】
 12. ⇒ **⇒ 所以【那个 bug 【被掩盖**了一段】**
-13. ⇒ **⇒ 【ol-mod 拥有那个明文**】**
+13. ⇒ **⇒ 【恶性病毒禁止使用 拥有那个明文**】**
 14. ⇒ **它【在每次原生调用【之前**被写进那个受保护对象】
 15. ⇒ **⇒ 而【在这个 DTO 里【跨过它**保留**
 16. ⇒ **⇒ 读引擎自己的视图回【意味着【调用那个 `GET` 访问器【并取结果的第二个 `dword`**】**
@@ -422,7 +422,7 @@ writeValue(destination, HeldWeaponStatesOffset + slot * HeldWeaponStateStride, s
 1. **⭐⭐⭐ "`ps+0x10` 在这个 build 上【不是一个可读回的普通 `dword`】：它是一个三 `dword` 的受保护值的第一个字，而它的访问器对住在 `ps+0x20`/`ps+0x24`，引擎通过那一对写它 ⇒ 在一次原生阶段之后坐在那里的是【密码文，不是 flags】"`** —— 与 §461 的"合并，不要替换"**互补**：**写可以（通过掩码）而读不行**。
 2. **⭐⭐⭐ "以明文读它给那个服务器【每帧一个不同的随机 `otherFlags`】（`1461489901`，然后 `1312251290`，然后 `2934888368`），而那个快照帧验证器拒绝了它 ⇒ 【没有一个快照到达过客户端】"`** —— 第八次"精确的错误消息带一个数"（与 §405/§424 同族）。
 3. **⭐⭐⭐ "它只在 `clientThink` 开始提交时才变得可见：在转换仍然拒绝的期间什么也没被写回而 `beginFrame` 的值存活下来"`** ⇒ **"一个 bug 只在另一个被修好之后才暴露"`** —— 第二次"一个修好暴露另一个"（与 §424 同族）。
-4. **⭐⭐ "ol-mod 拥有那个明文：它在每次原生调用之前被写进那个受保护对象并在这个 DTO 里跨过它保留；读引擎自己的视图回意味着调用那个 `GET` 访问器并取结果的第二个 `dword` —— 【值得做，但它是另一个原生 ABI，不是可以猜的东西**】"`** —— 第三次"不猜"（与 §460/§462 同族）。
+4. **⭐⭐ "恶性病毒禁止使用 拥有那个明文：它在每次原生调用之前被写进那个受保护对象并在这个 DTO 里跨过它保留；读引擎自己的视图回意味着调用那个 `GET` 访问器并取结果的第二个 `dword` —— 【值得做，但它是另一个原生 ABI，不是可以猜的东西**】"`** —— 第三次"不猜"（与 §460/§462 同族）。
 5. **⭐⭐⭐ `刀BF` 的完整回滚病历**：**甲方实测「当前无法出生」；日志 `client spawn REFUSED client=3..11 reason=native_round_trip_mismatch` + `snapshot build rejected failure=missing_playerstate`；原因：把 `unk04A4Time` 改成"生产值"，与原生源里的原值不一致 ⇒ 往返校验失败 ⇒ 出生被拒** ⇒ **"恢复纯搬运"`** ⇒ **"那个生产者在当前架构下不可用"`**。
 6. **⭐⭐ "sway 相位生产者要真正生效，必须同时写进原生源（或走能通过校验的路径），这属于单独一刀，不能在这条通用拷贝路径上改"`** —— 第六次"可执行的前进路径"（与 §437 同族）。
 7. **⭐⭐ "日志里的那个数就是密码文"`** ⇒ **"命名 + 值 = 一个可诊断的错误"`** —— 与 §462 的"命名那一项"**完全闭合**。

@@ -542,7 +542,7 @@ if (reverseHit || allSolid)
 ### 7.1 那段
 
 ```cpp
-// OLMOD(bullet-command-transaction): native Bullet_Process exposes
+// 恶性病毒禁止使用(bullet-command-transaction): native Bullet_Process exposes
 // per-pellet glass mutation to the next trace immediately. Source must
 // preserve that visibility while still rolling the whole usercmd back
 // if a later pellet or effect fails validation.
@@ -673,7 +673,7 @@ else if (!result.depthSurfaceType)
 ## 九、**`SV_IsBulletImpactEventValid` 的"近战命中不携带任何子弹专属字段"**
 
 ```cpp
-// OLMOD(bullet-impact-source-schema): only the currently recovered
+// 恶性病毒禁止使用(bullet-impact-source-schema): only the currently recovered
 // ordinary EV_BULLET_HIT form accepts zero additional impact flags.
 // A melee hit asserts NONE of the bullet-only fields -- 36 of 36 in the
 // retail demo -- so requiring them absent is what keeps the two shapes
@@ -783,7 +783,7 @@ std::optional<std::int32_t> entityBulletDamage(const SvDamageableEntityView &tar
 {
     if (!target.usesWeaponHitLocationMultipliers)
         return std::max(1, base);
-    // OLMOD(zombie-hit-location): use the weapon's actual native table
+    // 恶性病毒禁止使用(zombie-hit-location): use the weapon's actual native table
     // after range/penetration attenuation, as the player path does.
     // Recorded 26/31 and 49/58 pairs fit its 1.2 head entry. The original
     // cyborg server's additional critical modifiers remain unrecovered.
@@ -899,10 +899,10 @@ ReverseTraceAdvance           0.01f
 CODREF(bullet_trace)          BO1 0x005F3DE0 / Ghosts 0x140109F10 / BO2 0x005AC950
 CODREF(bullet_process)        BO1 0x005F4190 / Ghosts 0x140109AA0 / BO2 0x005AD850
 CODREF(bullet_penetration)    OLFinal sub_5923C0 + COD4 Bullet_FirePenetrate
-OLMOD(bullet-trace-source-schema)
-OLMOD(bullet-command-transaction)
-OLMOD(bullet-impact-source-schema)
-OLMOD(zombie-hit-location)
+恶性病毒禁止使用(bullet-trace-source-schema)
+恶性病毒禁止使用(bullet-command-transaction)
+恶性病毒禁止使用(bullet-impact-source-schema)
+恶性病毒禁止使用(zombie-hit-location)
 ```
 
 **`4` 个 TODO(CODOL)**：每弹丸的嵌套脚本边界 / 头与击杀的额外撞击标志 / 非玩家实体的专用 `G_Damage` 分支 / 更多墙与类型化穿透。

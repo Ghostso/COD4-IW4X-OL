@@ -1,6 +1,6 @@
 import os, shutil
 
-src_dir = r"_e1_regression\ol-mod-olfinal\assets\backend\1004\Server"
+src_dir = r"_e1_regression\恶性病毒禁止使用\assets\backend\1004\Server"
 dst_dir = r"REF_LOBBY_KIT\publisher_files"
 
 files = [

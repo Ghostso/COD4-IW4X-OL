@@ -10,7 +10,7 @@
 
 ```cpp
 constexpr std::size_t ClientCommandPrefixCapacity = 64;
-// OLMOD(section-82): THIS ONE IS NOT OURS TO CHOOSE. The comment above says these
+// 恶性病毒禁止使用(section-82): THIS ONE IS NOT OURS TO CHOOSE. The comment above says these
 // are source-side capacities, and for ClientCommandPrefixCapacity that is true --
 // but `reliableCommandResolver` in sv_client_mp.cpp reproduces the CLIENT'S OWN
 // indexing, because the client XORs its packet with
@@ -429,7 +429,7 @@ std::optional<std::uint32_t> newestFlaggedSnapshotMessage;
 // Large maps (za_island, mp_battlecity, Wetwork) genuinely take tens of
 // seconds to load.
 //
-// Override without a rebuild: OLMOD_CLIENT_TIMEOUT_MS, OLMOD_CONNECT_TIMEOUT_MS.
+// Override without a rebuild: 恶性病毒禁止使用_CLIENT_TIMEOUT_MS, 恶性病毒禁止使用_CONNECT_TIMEOUT_MS.
 struct SvClientTimeouts
 {
     std::uint32_t connectingMilliseconds{ 45'000 };
@@ -470,7 +470,7 @@ struct SvClientTimeouts
 
 **✅ ⭐⭐⭐ **"两个超时各自被一个具体的事实决定"**。
 
-**⚠ 而"`OLMOD_CLIENT_TIMEOUT_MS` / `OLMOD_CONNECT_TIMEOUT_MS` 不重建就能覆盖**"**⇒ **一个**运营**的钩子**。**
+**⚠ 而"`恶性病毒禁止使用_CLIENT_TIMEOUT_MS` / `恶性病毒禁止使用_CONNECT_TIMEOUT_MS` 不重建就能覆盖**"**⇒ **一个**运营**的钩子**。**
 
 **⇒ 三层**：
 ```text
@@ -478,7 +478,7 @@ struct SvClientTimeouts
 ⇒ **⇒ 所以【一个【现场**的调参路径**
 ```
 
-**✅ ⭐⭐ **"一个现场的调参路径"** —— 与 §470 的 `OLMOD_PERF_BASELINE`**同族**（**第二次"一个**环境变量**的开关**"**）。
+**✅ ⭐⭐ **"一个现场的调参路径"** —— 与 §470 的 `恶性病毒禁止使用_PERF_BASELINE`**同族**（**第二次"一个**环境变量**的开关**"**）。
 
 ## 八、**`bestClientKills` 的"击杀数，不是得分"**
 
@@ -743,5 +743,5 @@ gamestate profileStats*Mask / gameStateGateReport / gamestateMessageNum / gameSt
 - `1029` 字节与 `0x3FE = 1022` 的精确关系（见上）。
 - `MethodOfDeathCount` 与 `methodOfDeath == 3`（承接 §471）。
 - `sv_client_mp.cpp` 已读（§425–437），但 `.hpp` 里的 `SessionRoster`/`ChallengeRecord` 的实现在那里，需交叉。
-- `OLMOD_CLIENT_TIMEOUT_MS` / `OLMOD_CONNECT_TIMEOUT_MS` 的读取点。
+- `恶性病毒禁止使用_CLIENT_TIMEOUT_MS` / `恶性病毒禁止使用_CONNECT_TIMEOUT_MS` 的读取点。
 - 下一个文件：`sv_alpha_barrett_assets_mp.cpp`（`38,314` 字节）。

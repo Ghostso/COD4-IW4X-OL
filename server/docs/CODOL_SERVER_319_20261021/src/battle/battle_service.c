@@ -14,12 +14,47 @@
 /* 眼睛高度: playerstate.origin 是眼位, 脚底 + 60 = 眼位 (快照 index 38 同值) */
 #define CODOL_EYE_HEIGHT 60.0f
 
-/* ★ 2026-11-07: 下行帧的 serverId。
- *   netchan 明文布局(实机 RX_BODY 证实)是
- *     [0..3] 序号 | [4] serverId | [5..8] messageAck | [9..12] reliableAck | [13..] body
- *   掩码 = (messageAck ^ 1 ^ serverId) & 0xFF, 从偏移 13 起。
- *   客户端会在自己的上行帧 [4] 里带它的 serverId, 这里抄回来原样回填,
- *   避免客户端因 serverId 不一致而整条丢弃。 */
+/* ★★★ 2026-11-08 定案: netchan 前缀**上下行不对称**, 之前的 13 字节模型是错的。
+ *
+ *  下行(server -> client): 8 字节前缀 [longA:4][longB:4] + body
+ *     证据: 客户端帧读取器 0x5C2260 在 0x5C23C9 把 readpos 归零, 随后两次
+ *           call 0x66EE10 各吃 4 字节, 0x5C241C 读出 readpos=8;
+ *           实机探针 "★派发器最长消息 len=288 段1 len=296 读位置=8"
+ *           (296 = 我们当时的 13 字节头 + 283 字节 gamestate)。
+ *     分流: 首 dword == 0xFFFFFFFF 走 OOB 文本(0x5C22BD cmp dword [ecx],-1
+ *           -> 0x5C22ED -> 0x5C1EE0), 该路径**不消费**任何前缀。
+ *
+ *  上行(client -> server): **0 字节前缀**, 整条明文就是 usercmd。
+ *     证据: 用冻结参考实现离线解真实抓包(REF_LOBBY_KIT\battle_srv.log,
+ *           transport key 22d0fa68…), 14 字节明文 =
+ *             01 00 00 00 | 00 00 00 00 | 00 00 00 00 | 00 | 02
+ *           head 逐帧 1,2,3…(24 帧连续), 位于 [0..3];
+ *           codol_types.h:129 已写明 "head u32 LE = 序号(29位)|标志"。
+ *     复现: BATTLE_NETCHAN8_20261108\verify_netchan8.py (exit 0 = PASS)。
+ *
+ *  掩码: 客户端 0x470A60 在密钥表为空时把 body 就地异或一个常量
+ *        seed = (longA 低字节) ^ [client+0x138]; 该层的密钥表由 type-1/type-2
+ *        消息安装(cl+0x80154), 真实抓包里从未安装过, 且解出的明文是干净的
+ *        ⇒ 实机掩码 = 0。这里默认 0, 需要做 A/B 时置 CODOL_NC_MASK=1。 */
+#define CODOL_NC_PREFIX     8    /* 下行前缀长度 */
+#define CODOL_NC_RX_PREFIX  0    /* 上行前缀长度 */
+
+static int g_nc_mask_on = -1;
+static unsigned g_nc_mask138 = 0;
+
+static uint8_t codol_nc_mask(uint32_t longA)
+{
+    if (g_nc_mask_on < 0) {
+        const char *e1 = getenv("CODOL_NC_MASK");
+        const char *e2 = getenv("CODOL_MASK138");
+        g_nc_mask_on  = (e1 && e1[0] == '1') ? 1 : 0;
+        g_nc_mask138  = (e2 && e2[0]) ? (unsigned)strtoul(e2, NULL, 0) : 0u;
+    }
+    if (!g_nc_mask_on) return 0;
+    return (uint8_t)(((longA & 0xFFu) ^ g_nc_mask138) & 0xFFu);
+}
+
+/* 仅为兼容旧代码保留: 下行帧里不再有 serverId 字段 */
 static uint8_t g_peer_serverid = 0;
 
 /* gamestate 里 mapName/gameType 之后那个 u32 = configStringChecksum
@@ -349,16 +384,14 @@ static int send_gamestate(codol_battle_service_t *svc, codol_battle_assoc_t *a)
 
 send_now:
     seq = svc->netchan_seq++;
-    /* ★★ 2026-11-07: 同 send_snapshot —— 补齐 13 字节 netchan 头, 掩码从 13 起。 */
-    total = 13 + (int)n;
+    /* ★★★ 2026-11-08: 8 字节前缀 [longA][longB], 见文件头说明。 */
+    total = CODOL_NC_PREFIX + (int)n;
     payload[0] = (uint8_t)seq; payload[1] = (uint8_t)(seq >> 8);
     payload[2] = (uint8_t)(seq >> 16); payload[3] = (uint8_t)(seq >> 24);
-    payload[4] = g_peer_serverid;
-    payload[5] = payload[6] = payload[7] = payload[8] = 0;
-    payload[9] = payload[10] = payload[11] = payload[12] = 0;
-    memcpy(payload + 13, state, n);
-    mask = (uint8_t)((0u ^ 1u ^ (unsigned)g_peer_serverid) & 0xFF);
-    for (i = 13; i < total; i++) payload[i] ^= mask;
+    payload[4] = payload[5] = payload[6] = payload[7] = 0;   /* longB */
+    memcpy(payload + CODOL_NC_PREFIX, state, n);
+    mask = codol_nc_mask(seq);
+    for (i = CODOL_NC_PREFIX; i < total; i++) payload[i] ^= mask;
 
     svc->gamestate_attempts++;
     if (send_frame(svc, a, payload, total) < 0) return -1;
@@ -501,21 +534,16 @@ static int send_snapshot(codol_battle_service_t *svc, codol_battle_assoc_t *a,
     svc->snap_from = svc->snap_cur;   /* 本帧成为下一帧基线 */
 
     seq = svc->netchan_seq++;
-    /* ★★ 2026-11-07: 下行帧补齐 13 字节 netchan 头, 掩码改从偏移 13 起。
-     * 依据(实机 RX_BODY, 14B 明文 = 13 头 + 1 体):
-     *   [0..3] u32 序号(29 位)|标志  [4] u8 serverId
-     *   [5..8] u32 messageAck&0x1FFFFFFF  [9..12] u32 reliableAck
-     *   [13..] body, 每字节 ^= mask, mask = (messageAck ^ 1 ^ serverId) & 0xFF
-     * 旧实现只有 4 字节头、掩码从 8 起、掩码用 seq ⇒ 客户端每帧丢弃、ack 恒 0。 */
-    total = 13 + n;
+    /* ★★★ 2026-11-08: 8 字节前缀 [longA][longB], 见文件头说明。
+     *   (旧的 13 字节模型来源于"14B 明文 = 13 头 + 1 体"的误读:
+     *    那 14 字节其实是客户端**上行** usercmd 的全部, 没有头。) */
+    total = CODOL_NC_PREFIX + n;
     payload[0] = (uint8_t)seq; payload[1] = (uint8_t)(seq >> 8);
     payload[2] = (uint8_t)(seq >> 16); payload[3] = (uint8_t)(seq >> 24);
-    payload[4] = g_peer_serverid;
-    payload[5] = payload[6] = payload[7] = payload[8] = 0;   /* messageAck */
-    payload[9] = payload[10] = payload[11] = payload[12] = 0; /* reliableAck */
-    memcpy(payload + 13, snap, (size_t)n);
-    mask = (uint8_t)((0u ^ 1u ^ (unsigned)g_peer_serverid) & 0xFF);
-    for (i = 13; i < total; i++) payload[i] ^= mask;
+    payload[4] = payload[5] = payload[6] = payload[7] = 0;   /* longB */
+    memcpy(payload + CODOL_NC_PREFIX, snap, (size_t)n);
+    mask = codol_nc_mask(seq);
+    for (i = CODOL_NC_PREFIX; i < total; i++) payload[i] ^= mask;
 
     /* ★ 对照实验(2026-10-25): 把前 3 帧快照的**完整线上字节**落盘。
      *   用途: 若客户端仍拒收, 可与离线探针(probe_snapshot_size)的输出逐字节对账,
@@ -740,7 +768,7 @@ static void handle_stats(codol_battle_service_t *svc, codol_battle_assoc_t *a,
     send_oob_text(svc, a, resp);
     if (missing == 0) CODOL_LOG_INFO("[battle] STATS_COMPLETE total=%u", (unsigned)total);
 }
-/* 普通 netchan 帧的解析路径(13 字节头 + XOR 掩码 + usercmd)。
+/* 普通 netchan 帧的解析路径(上行 0 字节前缀 + 可选 XOR 掩码 + usercmd)。
  * FAT 分片重组完成后走的是**同一个函数** —— 重组出来的整条消息与普通帧
  * 布局完全一致(u32 序号 | u8 serverId | u32 messageAck | u32 reliableAck | 体)。 */
 static void handle_netchan_frame(codol_battle_service_t *svc,
@@ -748,12 +776,10 @@ static void handle_netchan_frame(codol_battle_service_t *svc,
 {
     uint32_t head = (uint32_t)plain[0] | ((uint32_t)plain[1] << 8) |
                     ((uint32_t)plain[2] << 16) | ((uint32_t)plain[3] << 24);
-    uint32_t ack = ((uint32_t)plain[5] | ((uint32_t)plain[6] << 8) |
-                    ((uint32_t)plain[7] << 16) | ((uint32_t)plain[8] << 24)) & 0x1FFFFFFFu;
+    uint32_t ack = 0;                /* ★ 上行没有独立 ack 字段 */
     uint8_t body[8192];
-    uint8_t m = (uint8_t)((ack ^ 1 ^ plain[4]) & 0xFF);
-    g_peer_serverid = plain[4];      /* ★ 抄回客户端 serverId, 下行帧原样回填 */
-    int blen = len - 13, i;
+    uint8_t m = codol_nc_mask(head);
+    int blen = len - CODOL_NC_RX_PREFIX, i;
     codol_usercmd_list_t list;
 
     CODOL_LOG_INFO("[battle] RX_CLIENT_GAME_HEADER messageAck=%u bytes=%d head=0x%08X",
@@ -766,7 +792,7 @@ static void handle_netchan_frame(codol_battle_service_t *svc,
                        blen, (int)sizeof(body), head);
         return;
     }
-    for (i = 0; i < blen; i++) body[i] = (uint8_t)(plain[13 + i] ^ m);
+    for (i = 0; i < blen; i++) body[i] = (uint8_t)(plain[CODOL_NC_RX_PREFIX + i] ^ m);
     {   /* 诊断: 原始 body 全量落盘(FAT 重组后的大包正是形态切换/配装类长命令
          *   最可能出现的地方, 不截断才能离线复现)。 */
         static int dbg_body = 0;
@@ -934,8 +960,8 @@ static void handle_plain(codol_battle_service_t *svc, codol_battle_assoc_t *a,
     if (len >= 14) {
         uint32_t head = (uint32_t)plain[0] | ((uint32_t)plain[1] << 8) |
                         ((uint32_t)plain[2] << 16) | ((uint32_t)plain[3] << 24);
-        uint32_t ack = ((uint32_t)plain[5] | ((uint32_t)plain[6] << 8) |
-                        ((uint32_t)plain[7] << 16) | ((uint32_t)plain[8] << 24)) & 0x1FFFFFFFu;
+        /* ★★★ 2026-11-08: 上行帧没有独立 ack 字段(见文件头说明), 恒 0。 */
+        uint32_t ack = 0;
         CODOL_LOG_INFO("[battle] RX_CLIENT_GAME_HEADER messageAck=%u bytes=%d head=0x%08X",
                        ack, len, head);
         svc->last_rx_ms = mono_ms();
@@ -974,12 +1000,11 @@ static void handle_plain(codol_battle_service_t *svc, codol_battle_assoc_t *a,
 
         /* ---- 普通帧: World 层解析 usercmd 并推进玩家(内部移动模型) ---- */
             uint8_t body[2048];
-            uint8_t m = (uint8_t)((ack ^ 1 ^ plain[4]) & 0xFF);
-    g_peer_serverid = plain[4];      /* ★ 抄回客户端 serverId, 下行帧原样回填 */
-            int blen = len - 13, i;
+            uint8_t m = codol_nc_mask(head);
+            int blen = len - CODOL_NC_RX_PREFIX, i;
             codol_usercmd_list_t list;
             if (blen > 0 && blen <= (int)sizeof(body)) {
-                for (i = 0; i < blen; i++) body[i] = (uint8_t)(plain[13 + i] ^ m);
+                for (i = 0; i < blen; i++) body[i] = (uint8_t)(plain[CODOL_NC_RX_PREFIX + i] ^ m);
                 {   /* 诊断: 原始 body 全量落盘(不截断, 见 handle_netchan_frame 同名注释) */
                     static int dbg_body = 0;
                     if (dbg_body < 3000) {

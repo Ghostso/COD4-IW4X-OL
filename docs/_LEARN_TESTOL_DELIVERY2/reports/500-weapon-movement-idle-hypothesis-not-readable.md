@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```cpp
-// OLMOD(scope-idle-quantifier 2026-10-09): WHAT THE NATIVE IDLE/BOB STAGES
+// 恶性病毒禁止使用(scope-idle-quantifier 2026-10-09): WHAT THE NATIVE IDLE/BOB STAGES
 // RETURNED, CARRIED OUT OF THE TRANSACTION SO A DIAGNOSTIC LINE CAN READ IT.
 //
 // `lastIdleFactor` and `weaponIdleTime` are the two inputs of the native idle
@@ -52,7 +52,7 @@
 
 **⇒ 十六层**：
 ```cpp
-// OLMOD(scope-idle-quantifier): *weaponIdleTime sampled AFTER each bound
+// 恶性病毒禁止使用(scope-idle-quantifier): *weaponIdleTime sampled AFTER each bound
 // stage, in call order --
 //   0 damageKick 1 idle 2 viewBob 3 adsBob
 //   4 base 5 sway 6 recoil 7 weaponBob 8 setAngles
@@ -279,7 +279,7 @@ return state.playerState && state.weaponIdleTime && ... &&
 ### 6.1 那段
 
 ```cpp
-// OLMOD(server-weapon-movement-frame): generic builder validation.
+// 恶性病毒禁止使用(server-weapon-movement-frame): generic builder validation.
 // The native adapter adds stricter current guards such as nonzero
 // frame time and unsupported shellshock rejection.
 ```

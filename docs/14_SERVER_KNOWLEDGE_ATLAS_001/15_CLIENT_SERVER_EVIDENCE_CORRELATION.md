@@ -134,7 +134,7 @@
 |---|---|---|---|
 | OLD ↔ C-1113 | VERIFIED（源码） | VERIFIED（字符串表） | 真实互操作 **NOT-OBSERVED**（从未在隔离环境跑通） |
 | 1113 ↔ C-1113 | VERIFIED | VERIFIED | 同上 |
-| OLMOD ↔ C-3333 | [文档声明] | VERIFIED（身份） | 双客户端实测为**文档声明**；`.runtime/natural-match` 本地不存在 |
+| 恶性病毒禁止使用 ↔ C-3333 | [文档声明] | VERIFIED（身份） | 双客户端实测为**文档声明**；`.runtime/natural-match` 本地不存在 |
 | 2697 ↔ C-2697 | VERIFIED（写入） | BLOCKED（读取） | **NOT-OBSERVED** |
 | CSHARP ↔ C-2697 | 自研 | — | **NOT-OBSERVED** |
 

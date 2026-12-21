@@ -108,7 +108,7 @@
 | **构建日志** | `_build_olgs.log`（mtime **2026-10-09 13:49:42**，34,231 B）：含 **87 条 `compiling.release`**、`[92%] linking.release CodolGameServer.Localnet32`、`build ok, spent 44.718s`、`artifact size=6556672`、`artifact sha256=6D493B82…` | **能**证明"C 是这次构建的产物"，并**列出被编译的 TU 清单**；但日志**不含源文件内容哈希** |
 | `_t1_compat.log` | mtime 2026-10-09 17:32:40；`artifact size=6556672`、`sha256=0EABD5F5…` | 说明 13:49 之后源码又变过一次（尺寸相同、哈希不同），与 D 的产物一致 |
 | **目标文件（`.obj`）mtime** | `EngineBindings.cpp.obj` = **2026-10-09 13:49:21**；`sv_snapshot_mp.cpp.obj` = 13:49:21；`Appmain.cpp.obj` = **2026-10-10 12:52:31**；`sv_network_mp.cpp.obj` = 10-10 12:52:26；`FrameHook.cpp.obj` = **10-09 19:43:39**；`win_net.cpp.obj` = **10-09 19:01:49** | **能**证明哪些 TU 在部署构建时被编译、哪些后来被重编 |
-| **部署清单** | `<E>\ol-mod-runtime-manifest.json`：`files=44`；插件条目 `{size:6556672, sha256:6D493B82…, source:"build/bin/release/CodolGameServer.Localnet32", kind:"rebuilt", origin:"xmake target ol_game_server"}` | **能**证明"沙箱里放的就是 6D493B82 这一份，且来源路径是构建产物目录" |
+| **部署清单** | `<E>\恶性病毒禁止使用-runtime-manifest.json`：`files=44`；插件条目 `{size:6556672, sha256:6D493B82…, source:"build/bin/release/CodolGameServer.Localnet32", kind:"rebuilt", origin:"xmake target ol_game_server"}` | **能**证明"沙箱里放的就是 6D493B82 这一份，且来源路径是构建产物目录" |
 | **批准的目标构建** | `<F>\config\codol-target-build.json`（`approvedAt: 2026-10-10`）：client `36997674…B537`，plugin `6556672 / 6D493B82…` | **能**证明"当前批准的目标插件就是部署件"（注意：批准日期 10-10，**晚于**部署件构建日期 10-09） |
 | **可重复构建钩子** | 未发现（无 `/Brepro`、无 `SOURCE_DATE_EPOCH`、无版本戳注入） | — |
 
@@ -123,7 +123,7 @@
                     +- 同一时刻：PE TimeDateStamp = 0x6AC88076
                     +- 落到 build\stage\codol\Ayria\Plugins\CodolGameServer.Localnet32
                     +- 经 overlay 部署到 E:\CODOL_SANDBOX\RUN001\Ayria\Plugins\
-                       （ol-mod-runtime-manifest.json 记录 sha256=6D493B82...）
+                       （恶性病毒禁止使用-runtime-manifest.json 记录 sha256=6D493B82...）
 ```
 
 **判定：V6 = 部署件的来源构建已确定**（`[直读]`，非"时间戳相近"推断：日志**记录的就是该 SHA-256**）。

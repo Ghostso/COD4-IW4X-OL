@@ -9,7 +9,7 @@
 ### 2.1 那段完整因果
 
 ```php
-// OLMOD(delta-yaw-quantifier 2026-10-09): ONE LINE PER CHANGE,
+// 恶性病毒禁止使用(delta-yaw-quantifier 2026-10-09): ONE LINE PER CHANGE,
 // never per frame. Measured 2026-10-09: this branch fires only
 // when the native pmove rewrote delta_angles.yaw (take-off /
 // landing), which in a 640-row window happened zero times --

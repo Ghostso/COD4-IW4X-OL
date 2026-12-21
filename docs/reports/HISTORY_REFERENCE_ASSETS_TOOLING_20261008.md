@@ -41,7 +41,7 @@ evidence (if any) that actually cites it. All mtimes are in the project's 2026 c
 |---|---|---|---|---|---|---|
 | REF-01 | 2026-09-24 PRE | IW4X × CODOL reuse assessment | can IW4X seed the server? | static source review + PE hashes + one isolated -dedicated probe | same IW4 lineage, NOT ABI/protocol compatible; probe exit 0xC0000135 (missing iw4x.dll) | architecture baseline only |
 | REF-02 | 2026-10-01…10-05 11:09 PRE | F: drive third-party kit | real reference implementation | C# lobby/battle server + 大厅 python kit on F:; snapshot copied locally | F: kit exists; local copy 10-01 23:06 | still declared "实际参考实现" post-anchor |
-| REF-03 | 2026-10-07 19:0x POST | ol-mod unlock check | obtain booking source | search E:\handoff2, E:\ root, whole-machine depth-6 | NOT FOUND everywhere; BOOKING_SOURCE = BLOCKED | booking work stopped by instruction |
+| REF-03 | 2026-10-07 19:0x POST | 恶性病毒禁止使用 unlock check | obtain booking source | search E:\handoff2, E:\ root, whole-machine depth-6 | NOT FOUND everywhere; BOOKING_SOURCE = BLOCKED | booking work stopped by instruction |
 | REF-04 | 2026-10-07 19:13 POST | ACE / IW4X honesty status | prevent over-claiming | explicit counters in battle stage report | IW4X 直接引用 = 0; ACE_REMOVAL = NOT_COMPLETE; ACE facade 未使用 | — |
 | ASSET-01 | 2026-09-30 PRE | .ff layer-1 decryption | open fastfiles | offline RSA-2048 + AES-192-CTR | 10/10 main\*.ff solved; RSA key == IW4X ZoneKey; layer 2 open | prerequisite for all asset work |
 | ASSET-02 | 2026-10-05 18:33–18:36 POST | layer-2 static attack | crack common_marketplace_lite.ff layer 2 | _mkt_layer2_probe.py, _mkt_period_probe.py over _cleanout layer1.bin | ALL hypotheses REFUTED; period was small-sample noise | switch to runtime memory route |
@@ -96,19 +96,19 @@ evidence (if any) that actually cites it. All mtimes are in the project's 2026 c
 - **OBSERVATION (post-anchor dependence):**
   - REF_LOBBY_KIT\_ref\CodolLocalLobbyServer.cs (10-01 23:06) and _ref\lsg.log (10-02 22:58) are local copies.
   - REF_LOBBY_KIT\STAGE_REPORT_BATTLE.md:180-184 (10-07 POST): "IW4X 直接引用 = 0 ... 实际参考实现 = 三方 C#
-    (_ref\CodolLocalLobbyServer.cs) + ol-mod (不在本机)"; "不声称'当前 Server 基于 IW4X'".
+    (_ref\CodolLocalLobbyServer.cs) + 恶性病毒禁止使用 (不在本机)"; "不声称'当前 Server 基于 IW4X'".
   - REF_LOBBY_KIT\GOLDEN-LOBBY-001.md:180 (10-07 POST): ACE ABI/stub/mock backups exist at ace_facade\,
     _ace_backup_20261002\ but are "**未使用**".
   - CODOLServer\HANDOFF_20261005_SESSION_1347.md:418-434 (PRE, 10-05 13:47) lists the F: paths as "F: 盘
     （外部，只读参考）" — the citation tying the work to the F: kit.
-- **RESULT:** post-anchor implementation depends on the F: C# reference and on ol-mod (absent); explicitly NOT on IW4X code.
+- **RESULT:** post-anchor implementation depends on the F: C# reference and on 恶性病毒禁止使用 (absent); explicitly NOT on IW4X code.
 - **DISPOSITION:** KEPT (external dependency). **IMPACT:** "server is based on IW4X" is REFUTED by the project itself.
 
-### REF-03 — ol-mod / booking-source unlock check → BLOCKED
+### REF-03 — 恶性病毒禁止使用 / booking-source unlock check → BLOCKED
 
-- **ACTION:** REF_LOBBY_KIT\STAGE_REPORT_BATTLE.md:188-206: E:\handoff2\ol-mod-olfinal.zip NOT FOUND;
+- **ACTION:** REF_LOBBY_KIT\STAGE_REPORT_BATTLE.md:188-206: E:\handoff2\恶性病毒禁止使用.zip NOT FOUND;
   E:\handoff2\ NOT FOUND; whole-machine depth-6 search for Servers.cpp, DedicatedControl.*, sharedRoomClient.*,
-  bookingDispatcher.*, playable_architecture.md, "Understand Project Repository.md", ol-mod*.zip over
+  bookingDispatcher.*, playable_architecture.md, "Understand Project Repository.md", 恶性病毒禁止使用*.zip over
   D:/E:/F:/G:/C:\Users → 0 hits.
 - **RESULT:** BOOKING_SOURCE = BLOCKED; BOOKING_PROTOCOL = UNKNOWN; BATTLE_ENTRY = NOT_OBSERVED; experiments stopped.
 - **EVIDENCE:** REF_LOBBY_KIT\STAGE_REPORT_BATTLE.md:188-219.

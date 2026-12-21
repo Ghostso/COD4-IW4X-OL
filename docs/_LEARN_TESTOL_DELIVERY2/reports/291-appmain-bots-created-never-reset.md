@@ -140,7 +140,7 @@ configured              只有成功才重置
 ## 五、`BotSpawnRequests` 的**三个理由**
 
 ```php
-// SWITCH: OLMOD_BOTS=<n>, read the same way every other OLMOD_* switch in
+// SWITCH: 恶性病毒禁止使用_BOTS=<n>, read the same way every other 恶性病毒禁止使用_* switch in
 // this tree is read -- std::getenv, right here in the frame path. Default
 // 0 = off. Nothing is created until the world is fully configured, because
 // the spawn request has to find the map's own spawn points.
@@ -155,7 +155,7 @@ std::atomic<uint32> BotSpawnRequests{};
 ### 5.1 三层
 
 ```text
-① `OLMOD_BOTS=<n>` 默认 0
+① `恶性病毒禁止使用_BOTS=<n>` 默认 0
 ② 世界完全配置之前【什么都不创建】（因为 spawn 请求要找到地图自己的出生点）
 ③ 手动门：`CODOL_GameServerRequestBots(n)` 提高计数器而下一帧消费
 ```
@@ -312,9 +312,9 @@ totalUs
 
 **⇒ 与"11 个人机"一致** ✓
 
-### 8.3 而 `OLMOD_BOT_CLASS_TIMING=0` 可关
+### 8.3 而 `恶性病毒禁止使用_BOT_CLASS_TIMING=0` 可关
 
-**⇒ 第十一种环境变量解析**（`!(value && value[0] == '0')` 与 §287 的 `OLMOD_DMZ_LOOT_BAND` 相同）。
+**⇒ 第十一种环境变量解析**（`!(value && value[0] == '0')` 与 §287 的 `恶性病毒禁止使用_DMZ_LOOT_BAND` 相同）。
 
 ## 九、**738 个官方 bot 名**
 
@@ -348,7 +348,7 @@ totalUs
 ```php
 // The reference launcher feeds a per-match batch through the GSC dvars
 // scr_codol_botname0..15, i.e. the contract is "the caller supplies the batch".
-// The same contract is honoured here as OLMOD_BOT_NAMES="Name1,Name2,...";
+// The same contract is honoured here as 恶性病毒禁止使用_BOT_NAMES="Name1,Name2,...";
 // unset or empty falls back to the shipped pool, cycled by slot index. No name is
 // invented: the fallback is the client's list and the override is the caller's.
 ```
@@ -358,7 +358,7 @@ totalUs
 ```text
 1. 参考启动器通过 GSC dvar `scr_codol_botname0..15` 每局喂一批
 2. ⇒ 契约是"**调用者提供批次**"
-3. ⇒ `OLMOD_BOT_NAMES="Name1,Name2,..."` 履行同一个契约
+3. ⇒ `恶性病毒禁止使用_BOT_NAMES="Name1,Name2,..."` 履行同一个契约
 4. 未设置 ⇒ 回退到出货池，**按槽索引循环**
 5. ⇒ **没有名字被发明**：回退是客户端的列表，覆盖是调用者的
 ```
@@ -369,7 +369,7 @@ totalUs
 
 **⇒ 所以每局最多 16 个名字**（而实际 11 个 bot）。
 
-## 十、`OLMOD_BOT_NAMES` 的**手写 CSV 解析**
+## 十、`恶性病毒禁止使用_BOT_NAMES` 的**手写 CSV 解析**
 
 ```php
 std::vector<std::string> supplied;
@@ -423,12 +423,12 @@ for (const char *cursor = value;; ++cursor)
 9. **1163 是"武器定义总数"而 §285 的 1163 是"第一个动态武器索引"** —— 同一个数字两种语义。
 10. **738 个官方 bot 名**从活进程读出并逐字节嵌入 `codol_bot_names.hpp`。
 11. **"2697/Antia 名册属于另一代"** —— 代际区分。
-12. **`scr_codol_botname0..15` 的契约是"调用者提供批次"** ⇒ `OLMOD_BOT_NAMES` 履行同一契约。
+12. **`scr_codol_botname0..15` 的契约是"调用者提供批次"** ⇒ `恶性病毒禁止使用_BOT_NAMES` 履行同一契约。
 13. **手写 CSV 解析用 `erase(begin())` 是 O(n²)**，且不去 `\r`。
 
 ## 十二、未闭合点
 
 - `1163` 的两种语义是否有混淆。
-- `OLMOD_BOT_NAMES` 的 `\r` 处理。
+- `恶性病毒禁止使用_BOT_NAMES` 的 `\r` 处理。
 - `resolveWeaponConfigStringIndex` 在 §260 修复后是否还有 0.68-1.42 s。
 - `Appmain.cpp` 4780 行之后未读取。

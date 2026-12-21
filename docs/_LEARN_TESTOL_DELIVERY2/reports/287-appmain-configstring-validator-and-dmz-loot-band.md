@@ -104,7 +104,7 @@ if (!configStringChecksum) { failed(InvalidChecksum); return false; }
 
 ```php
 std::optional<uint32> currentCharacter;
-if (OlMod::processRole() == ProcessRole::Dedicated)
+if (恶性病毒禁止使用::processRole() == ProcessRole::Dedicated)
 {
     const std::lock_guard lock(LoadoutMutex);
     if (PreparedLoadouts && !PreparedLoadouts->members.empty())
@@ -146,7 +146,7 @@ Client      从 currentCharacterIndex()（读 profile）
 // snapshot entry flag that first let it in at all. If those indices carry a type
 // the client does not accept, this is exactly the failure we see.
 //
-// OLMOD_DMZ_LOOT_BAND=0 removes them for a run. Default stays on: retail sends
+// 恶性病毒禁止使用_DMZ_LOOT_BAND=0 removes them for a run. Default stays on: retail sends
 // them, and dmz cannot work without loot eventually.
 ```
 
@@ -162,7 +162,7 @@ Client      从 currentCharacterIndex()（读 profile）
 3. 我们为 dmz 发布 cs 12504..12692，【在那个范围内】
 4. 而客户端【从来没被测试过】不带着它们进入比赛
 5. ⇒ 如果那些索引携带一个客户端不接受的类型，这正是我们看到的失败
-6. ⇒ `OLMOD_DMZ_LOOT_BAND=0` 为一次运行移除它们
+6. ⇒ `恶性病毒禁止使用_DMZ_LOOT_BAND=0` 为一次运行移除它们
 ```
 
 ### 5.3 **这是 §236 那两个哨兵的第三次出现**
@@ -193,13 +193,13 @@ Client      从 currentCharacterIndex()（读 profile）
 
 **⇒ 一个**诚实的不确定性声明** —— 而不是"这不是原因"。**
 
-**⇒ 而 `OLMOD_DMZ_LOOT_BAND=0` 提供一个**单变量实验**。**
+**⇒ 而 `恶性病毒禁止使用_DMZ_LOOT_BAND=0` 提供一个**单变量实验**。**
 
-### 5.7 而 `OLMOD_DMZ_LOOT_BAND` 的**解析**
+### 5.7 而 `恶性病毒禁止使用_DMZ_LOOT_BAND` 的**解析**
 
 ```cpp
 static const bool lootBandEnabled = [] {
-    const char *const value = std::getenv("OLMOD_DMZ_LOOT_BAND");
+    const char *const value = std::getenv("恶性病毒禁止使用_DMZ_LOOT_BAND");
     return !(value && value[0] == '0');
 }();
 ```
@@ -212,7 +212,7 @@ static const bool lootBandEnabled = [] {
 其它任何          ⇒ 开
 ```
 
-**⇒ 与 §276 的 `OLMOD_CLIENT_UI_DVAR_REPAIR`（`!(size == 1 && value[0] == '0')`）**几乎相同**但少了长度检查。**
+**⇒ 与 §276 的 `恶性病毒禁止使用_CLIENT_UI_DVAR_REPAIR`（`!(size == 1 && value[0] == '0')`）**几乎相同**但少了长度检查。**
 
 **⚠ `"0extra"` 会关（因为首字符是 '0'）而 `"1"` 会开。**
 
@@ -426,11 +426,11 @@ gameState.zombieFallbackPistol = resolveBaseWeaponAssetIndex("m9_mp").value_or(0
 
 **⇒ 与 §285 的"1163..1213 是 51 个动态变体"一致** ✓
 
-## 十、`OLMOD_FACTORY_TELEPORTERS` 的三段
+## 十、`恶性病毒禁止使用_FACTORY_TELEPORTERS` 的三段
 
 ```php
 if (gameState.mapName == "zm_factory_sh") {
-    const auto *option = std::getenv("OLMOD_FACTORY_TELEPORTERS");
+    const auto *option = std::getenv("恶性病毒禁止使用_FACTORY_TELEPORTERS");
     const std::array<std::string,3> names{
         "zombie_stopwatchneedle", "zombie_stopwatch", "zombie_stopwatch_glass"};
     if (option && std::string_view(option) == "1" &&
@@ -452,7 +452,7 @@ if (gameState.mapName == "zm_factory_sh") {
 
 ```text
 地图是 zm_factory_sh
-OLMOD_FACTORY_TELEPORTERS == "1"        ← 【精确串比较】
+恶性病毒禁止使用_FACTORY_TELEPORTERS == "1"        ← 【精确串比较】
 三个材质都【存在】                        ⇒ findXAsset(5, ...) 非空
 firstDynamicServerMaterialIndex 有值
 ```
@@ -495,7 +495,7 @@ for (i = *first; i < ServerMaterialConfigStringCount; ++i) {
 11. **`12246` 是我们之前写过的最高索引** —— 与记忆里 `weaponCount` 一致。
 12. **`m9_mp` 的 base 是 646** —— 与 §285 的 `** 646 0 0 ...` 同一 646。
 13. **"绝不复用录制里的伪造索引"** —— 与 §243 同一原则。
-14. **`OLMOD_FACTORY_TELEPORTERS` 用精确串 `== "1"`** —— 第十种解析。
+14. **`恶性病毒禁止使用_FACTORY_TELEPORTERS` 用精确串 `== "1"`** —— 第十种解析。
 
 ## 十二、未闭合点
 

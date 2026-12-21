@@ -5,12 +5,12 @@ injector = os.path.join(game_dir, "Ayria", "Injector32.exe")
 target = os.path.join(game_dir, "codoMP_dedicated_server.exe")
 
 env = os.environ.copy()
-env["OLMOD_PROCESS_ROLE"] = "dedicated"
-env["OLMOD_DEDICATED_CONTROL_PORT"] = "28961"
-env["OLMOD_CLIENT_BRIDGE_PORT"] = "28962"
-env["OLMOD_ROOM_OWNER_PORT"] = "28970"
-env["OLMOD_CONSOLE_LOG"] = "1"
-env["OLMOD_CLAIM_LOBBY"] = "1"
+env["恶性病毒禁止使用_PROCESS_ROLE"] = "dedicated"
+env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = "28961"
+env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = "28962"
+env["恶性病毒禁止使用_ROOM_OWNER_PORT"] = "28970"
+env["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
+env["恶性病毒禁止使用_CLAIM_LOBBY"] = "1"
 
 # Clean old log
 log_path = os.path.join(game_dir, "Ayria", "Logs", "CodolGameServer.log")

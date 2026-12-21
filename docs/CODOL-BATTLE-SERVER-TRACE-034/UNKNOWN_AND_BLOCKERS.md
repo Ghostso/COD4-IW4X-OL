@@ -8,8 +8,8 @@
 ## 1. 首个阻塞（本轮的最高价值结论）
 
 > **`BLK-034-01`：TASK-009 战斗链 RVA 列表不适用于本目标。**
-> 该列表的唯一来源是 ol-mod 客户端探针
-> `_e1_regression\ol-mod-olfinal\references\client_probe\CodolNetchanTrace.py`（第 140–166 行），
+> 该列表的唯一来源是 恶性病毒禁止使用 客户端探针
+> `_e1_regression\恶性病毒禁止使用\references\client_probe\CodolNetchanTrace.py`（第 140–166 行），
 > 其绑定目标是 OLFinal 模块（`out.exe`，`044c396c…`，`SizeOfImage 0x0E5D6000`），
 > **不是**本机目标镜像（`SizeOfImage 0x0E659000`）。
 > 结论基础：在本镜像中把该列表当作 RVA 读取时，48 个常量里**只有 1 个**落在函数序言

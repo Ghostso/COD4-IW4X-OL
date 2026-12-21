@@ -8,7 +8,7 @@
 | **CODOL 客户端(本任务)** | net-buffer 读取器(0x87C110/0x87D5A0)已确认;接收点 BLOCKED | — | **部分** |
 | OLD | 服务器侧 netchan(13B 等) | 需客户端消息布局对照 | NOT READY(缺客户端业务语义) |
 | 2697 | 服务器侧 netchan | 同上 | NOT READY |
-| OL-mod | 待核 | 同上 | NOT READY |
+| 恶性病毒禁止使用 | 待核 | 同上 | NOT READY |
 | CoD4x | netfield/msg 语义(公开) | 可与 0x87A890 sizeinfo 128/256/65536 语义对照 | CANDIDATE(仅原语级) |
 | IW4x | 同上 | 同上 | CANDIDATE(仅原语级) |
 

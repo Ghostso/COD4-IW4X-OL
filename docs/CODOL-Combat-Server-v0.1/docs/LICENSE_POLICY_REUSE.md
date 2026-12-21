@@ -40,14 +40,14 @@
 | `REF_LOBBY_KIT/codol_crypto.py` | AES/HMAC-SHA1 参考 | 同上；本版自实现 |
 | `REF_LOBBY_KIT/codol_crypto.py` 的 `bd_common_addr` / `build_session_record` / `build_mission_session_object` | 权威会话描述符（战斗地址下发通道） | 本仓库自研资产；**本版为其 C# 逐字节移植**（`src/Codol/SessionDescriptor.cs`） |
 | `REF_LOBBY_KIT/battle_server.py` 的会话/快照调度 | `ClientLogic.PumpGameState/PumpSnapshot` | 同上 |
-| `DEV-BOOKING` 静态审计结论（`OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030`、`MVP-PVE-MATCH-ENTRY-009`、`CLIENT-BOOKING-BATTLE-TRIGGER-014`） | 会话描述符的**必要性论证**与"端点来源"结论 | 本仓库自研分析文档，非上游代码 |
+| `DEV-BOOKING` 静态审计结论（`恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030`、`MVP-PVE-MATCH-ENTRY-009`、`CLIENT-BOOKING-BATTLE-TRIGGER-014`） | 会话描述符的**必要性论证**与"端点来源"结论 | 本仓库自研分析文档，非上游代码 |
 
 ### 2.4 本版新移植的会话描述符溯源链（任务 §四.3）
 
 ```
-ol-mod  MatchmakingService.cpp:284-310       commonAddress()            -> 37B bdCommonAddr
-ol-mod  MatchmakingService.cpp:514-558       writeSessionRecordTail()   -> 258B session 记录
-ol-mod  MatchmakingService.cpp:614-629       5 个前置字段
+恶性病毒禁止使用  MatchmakingService.cpp:284-310       commonAddress()            -> 37B bdCommonAddr
+恶性病毒禁止使用  MatchmakingService.cpp:514-558       writeSessionRecordTail()   -> 258B session 记录
+恶性病毒禁止使用  MatchmakingService.cpp:614-629       5 个前置字段
 三方 C# CodolLocalLobbyServer.cs:420-488     BuildMissionSessionObject  -> 268B / 237B 对象
         |
         v  REF_LOBBY_KIT/codol_crypto.py（已冻结参考实现，可本机执行）
@@ -57,9 +57,9 @@ ol-mod  MatchmakingService.cpp:614-629       5 个前置字段
         v  CODOL Combat Server v0.1  src/Codol/SessionDescriptor.cs（C# 逐字节移植，零代码复制）
 ```
 
-★ 注意：ol-mod 与三方 C# 的源码**不在本机**（ol-mod 原始包 `E:\handoff2\ol-mod-olfinal.zip` 已不存在）。
+★ 注意：恶性病毒禁止使用 与三方 C# 的源码**不在本机**（恶性病毒禁止使用 原始包 `E:\handoff2\恶性病毒禁止使用.zip` 已不存在）。
 本版移植的是 **`codol_crypto.py` 里那份已被冻结、可在本机执行的参考实现**，
-而不是直接读 ol-mod 源码。黄金向量的可重复生成见 `tests/gen_session_golden.py`。
+而不是直接读 恶性病毒禁止使用 源码。黄金向量的可重复生成见 `tests/gen_session_golden.py`。
 
 ## 3. AGPL 与 GPL 的区分（任务明确要求不得混淆）
 

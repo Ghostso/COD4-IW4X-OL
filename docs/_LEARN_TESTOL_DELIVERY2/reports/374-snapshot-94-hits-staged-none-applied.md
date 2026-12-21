@@ -387,7 +387,7 @@ const auto reject = [&state](const SvClientThinkFailureStage stage) {
 ## 七、`client-think-phase-census` 的**"每五秒一行"**
 
 ```php
-// OLMOD(client-think-phase-census): a live Factory trace showed that
+// 恶性病毒禁止使用(client-think-phase-census): a live Factory trace showed that
 // the server remains smooth with eight actors present while the player
 // is stationary, but ClientThink time rises sharply as soon as player
 // movement begins.  Keep this aggregate deliberately off the hot log

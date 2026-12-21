@@ -204,7 +204,7 @@ if (!node || node >= nodeCount) { matches = false; break; }
 ### 3.9 **"二义即失败"**
 
 ```cpp
-// OLMOD(script_model_tree_resolution): ambiguity fails closed;
+// 恶性病毒禁止使用(script_model_tree_resolution): ambiguity fails closed;
 // sharing an alias is not permission to pick an arbitrary tree.
 if (result) return nullopt;
 result = wireId;

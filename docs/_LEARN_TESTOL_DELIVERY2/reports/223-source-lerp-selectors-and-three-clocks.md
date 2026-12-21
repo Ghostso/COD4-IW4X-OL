@@ -140,7 +140,7 @@ SV_AreNativeLerpFrameAccessorsValid(
     *nativeLerpFrameGetKey_)               // get key
 ```
 
-**五个参数** —— 而 §154 里记过"这个守卫解码的是 ol-mod 自己写的东西，所以偏移错了它照样通过"。
+**五个参数** —— 而 §154 里记过"这个守卫解码的是 恶性病毒禁止使用 自己写的东西，所以偏移错了它照样通过"。
 
 **所以这一步只能验证"我们写的东西读得回来"，不能验证"引擎在同一位置读"**。
 
@@ -158,7 +158,7 @@ if (!SV_ProjectNativePlayerAnimationToCharacterInfo(nativeEntityStateImage, char
 
 ```cpp
 // CODDIFF(bg_update_player_dobj): gentity_s embeds entityState_s as
-// its first 0x110 bytes, but SvNativeEntityState also carries ol-mod
+// its first 0x110 bytes, but SvNativeEntityState also carries 恶性病毒禁止使用
 // address-ownership metadata. Import only the native image here;
 // animation projection reads opaque animation words and must not treat
 // gentity_s +0x110 (isLinked) as that source-side metadata.

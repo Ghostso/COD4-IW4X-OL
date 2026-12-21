@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```php
-// OLMOD(headless-frame-event-owner): deferredEvents_ is the incoming
+// 恶性病毒禁止使用(headless-frame-event-owner): deferredEvents_ is the incoming
 // begin-frame queue, not an extra tick delay for pre-rotation producers.
 // Ordinary command damage remains in the current synchronous Lua batch.
 // TODO(CODOL): replace this adapter with recovered script notify ownership;

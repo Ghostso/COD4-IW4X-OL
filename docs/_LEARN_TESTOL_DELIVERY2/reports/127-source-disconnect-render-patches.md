@@ -184,7 +184,7 @@ tramp[0] = 0xE8;
 ```
 "So it rejects **ONE configstring by index**. Logging that index **names it outright** --
  far better than guessing which band is at fault. The **dmz loot band** was the obvious
- suspect and has **already been RULED OUT** by running with `OLMOD_DMZ_LOOT_BAND=0`:
+ suspect and has **already been RULED OUT** by running with `恶性病毒禁止使用_DMZ_LOOT_BAND=0`:
  **the kick happened anyway, at 02:50:12**."
 ```
 
@@ -332,7 +332,7 @@ pointers->ContextRecord->Dr6 = 0;                        // ★ 清 Dr6
 ### ★★★ `installDisconnectWitness` 的六个步骤
 
 ```
-① 检查 `OLMOD_DISCONNECT_WITNESS == '1'`（**必须首字符 '1'**）
+① 检查 `恶性病毒禁止使用_DISCONNECT_WITNESS == '1'`（**必须首字符 '1'**）
 ② 已装 ⇒ `AlreadyInstalled`
 ③ PE 校验（DOS/NT 签名 + `ClsStateWriteRva + StolenSize < SizeOfImage`）
 ④ **字节校验**（`std::equal` 10 字节）
@@ -355,7 +355,7 @@ case DisconnectWitnessResult::UnexpectedBytes:
 ### 2.1 ★★★★★ 完整的线程测量（第 3–18 行，逐字）
 
 ```
-// **WHY A SECOND FRAME HOOK.** ol-mod already hooks **Com_Frame** (`FrameHook.cpp`), and
+// **WHY A SECOND FRAME HOOK.** 恶性病毒禁止使用 already hooks **Com_Frame** (`FrameHook.cpp`), and
 // that is **the right place for game-server work**. It is **the WRONG place for a
 // Direct3D call**, and the client says so outright:
 //
@@ -693,7 +693,7 @@ Wine 实测：映射**存在两次**（预发布 pid 窗口 + 发现时再发布
 ### ★★★ 六个 `TclsMappingResult`
 
 ```cpp
-NotRequested    // OLMOD_TCLS_BLOB 未设 -- Windows 保留 SampleLauncher 的路径
+NotRequested    // 恶性病毒禁止使用_TCLS_BLOB 未设 -- Windows 保留 SampleLauncher 的路径
 AlreadyVisible  // 另一个进程已有；我们现在**持有句柄**使它不能消失
 Published       // 我们在**本进程**创建并从 blob 文件填充
 BlobUnreadable  // 文件读不了
@@ -814,7 +814,7 @@ int clientBatteryDisplayDivisor(double multiplier);
 ```
 "Permit locally repacked OLFinal fastfiles while **retaining the native header, version,
  SHA-256 block checks, zone-name binding and inflate path**. **Only the RSA signature
- verdict is accepted.** Off unless `OLMOD_ALLOW_UNSIGNED_FASTFILES=1` and **pinned to the
+ verdict is accepted.** Off unless `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES=1` and **pinned to the
  verified 1649370 bytes**."
 ```
 ★★★ **⇒ 五项保留 + 一项放开（**仅 RSA 签名判定**）。**
@@ -1125,7 +1125,7 @@ const auto currentWeapon = readNativeValue<std::uint32_t>(
 // are all present here, **at indices 22/29/234/251/279/717/729**.
 //
 // **Consumers**: `Appmain.cpp`'s **botDisplayName()** cycles this pool by **slot index**;
-// `OLMOD_BOT_NAMES="A,B,C"` overrides the whole pool at runtime.
+// `恶性病毒禁止使用_BOT_NAMES="A,B,C"` overrides the whole pool at runtime.
 ```
 
 ★★★★★ **⇒ 六个精确值：**
@@ -1168,7 +1168,7 @@ ticket：**20261011-27000**
 
 ```cpp
 Appmain.cpp 的 botDisplayName()  ⇒ 按 **slot index** 循环
-OLMOD_BOT_NAMES="A,B,C"          ⇒ **运行时覆盖整个池**
+恶性病毒禁止使用_BOT_NAMES="A,B,C"          ⇒ **运行时覆盖整个池**
 ```
 
 ### ★★★ 名字的构成特征（实测观察）
@@ -1221,7 +1221,7 @@ OLMOD_BOT_NAMES="A,B,C"          ⇒ **运行时覆盖整个池**
 | 12 | ★★★★★ **configstring 校验器** | **`sub_514540`**，`com_errorCode = 2` 由 **`sub_4F82E0+0x11F`** 写,调用帧 **`sub_514540+0xA5`** |
 | 13 | ★★★★★ **校验逻辑** | 索引 `< 0x31D9`；类型字节 @ **`0x77D8250`**；**接受 `0x15` 或 `>= 0x17`** |
 | 14 | ★★★ 拒绝动作 | `call sub_661610`（**CCS 清除**）⇒ `push XBOXLIVE_CANTJOINSESSION` / `push 2` / raise |
-| 15 | ★★★ **dmz loot band 已排除** | `OLMOD_DMZ_LOOT_BAND=0` 后**仍在 02:50:12 被踢** |
+| 15 | ★★★ **dmz loot band 已排除** | `恶性病毒禁止使用_DMZ_LOOT_BAND=0` 后**仍在 02:50:12 被踢** |
 | 16 | ★★★ validator 序言 | `55 8B EC 83 EC 10`（**6 字节**）⇒ 5 字节会切半 `sub esp,0x10` |
 | 17 | ★★★★★ **两次软件钩子都空** | 2026-09-04：唯一写 0 的钩子**没响**、Com_Error 钩子**没响**、无 ClientException、无比赛结束 |
 | 18 | ★★★★★ **硬件断点的推理** | "**值在无指令触碰地址时改变 ⇒ 是作为更大对象一部分被 memset 擦除**" |
@@ -1285,7 +1285,7 @@ OLMOD_BOT_NAMES="A,B,C"          ⇒ **运行时覆盖整个池**
 | 76 | ★★★★★ **来源交叉验证** | **2697/Antia 名册（10000 条）不含这些名字** ⇒ **属于另一代** |
 | 77 | ★★★★ 七个验证索引 | 山枫恋人/电侠伟/无极剑士/红莲之焰/飘渺纹龙/GIR魔法/红玻璃戒指 ⇒ 注释称 **22/29/234/251/279/717/729** |
 | 78 | ★★★ **索引待核对** | 我按文件顺序核对：`无极剑士`=**22**、`飘渺纹龙`=**234**、`电侠伟`=**279** ⇒ 注释的三个值**互换了位置** |
-| 79 | ★★★ 两个消费者 | `Appmain.cpp` 的 `botDisplayName()`（按 slot index 循环）/ **`OLMOD_BOT_NAMES="A,B,C"`** |
+| 79 | ★★★ 两个消费者 | `Appmain.cpp` 的 `botDisplayName()`（按 slot index 循环）/ **`恶性病毒禁止使用_BOT_NAMES="A,B,C"`** |
 | 80 | ★★★ 字符类别 | 注音 **`ㄉ`/`ㄝ`**、假名 **`の`/`ぃ`** ⇒ **GBK 双字节** ⇒ 与 `validDisplayName` 兼容 |
 
 ---
@@ -1305,7 +1305,7 @@ OLMOD_BOT_NAMES="A,B,C"          ⇒ **运行时覆盖整个池**
 
 ### 3. ★★★★★ **configstring 校验器按**索引**拒绝一个配置串**（`0x31D9` 上界，接受 `0x15` 或 `>= 0x17`）
 
-★ **⇒ 且 dmz loot band 已被 `OLMOD_DMZ_LOOT_BAND=0` 排除。**
+★ **⇒ 且 dmz loot band 已被 `恶性病毒禁止使用_DMZ_LOOT_BAND=0` 排除。**
 
 ### 4. ★★★★★ **渲染帧钩子必须装在渲染线程**（`BehaviorFlags 0x42` 无 `D3DCREATE_MULTITHREADED`）
 

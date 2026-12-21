@@ -174,7 +174,7 @@ analysis_logs\ / toolchain\ / restore_iips_contract_*\ / ace_facade\
 | T41 | 10-07 18:06–18:08 | 协议 | **推送序号机制 + 事故** | 修 0x85 推送序号 | push_seq_offset.txt；lobby_server.py 推送段 | 记录 18:06:28 的客户端 seq 冲突事故；定 +1000 偏移 | 与 019 的 marker 疑问相关 |
 | T42 | 10-07 18:20 | 战斗 | BATTLE_SERVER_PROTOCOL.md（41 KB） | 战斗服协议 | 写报告 | — | → T44 |
 | T43 | 10-07 19:01 | 冻结 | **GOLDEN-LOBBY-001 冻结** | 立只读基线 | 22 个文件 SHA-256 + _golden_hashes.json | 冻结值含 lobby_server.py D7EEB456… / nt10.py 05863EBA… / codol_crypto.py E836C63A… | 后续所有"未改 Golden"以它为准 |
-| T44 | 10-07 19:13 | 阶段 | STAGE_REPORT_BATTLE.md | 三阶段报告 | P0-1 冻结；P0-2 找 ol-mod 源码；P0-3 Lobby→Booking→Battle | **P0-2 BLOCKED**（全盘 0 命中）；booking 需走独立 DedicatedControl/client bridge 但端口与帧格式 UNKNOWN | → DEV-BOOKING |
+| T44 | 10-07 19:13 | 阶段 | STAGE_REPORT_BATTLE.md | 三阶段报告 | P0-1 冻结；P0-2 找 恶性病毒禁止使用 源码；P0-3 Lobby→Booking→Battle | **P0-2 BLOCKED**（全盘 0 命中）；booking 需走独立 DedicatedControl/client bridge 但端口与帧格式 UNKNOWN | → DEV-BOOKING |
 | T45 | 10-07 19:22–19:46 | Booking | 静态阶段 001–004 | 契约→协议规格 | BOOKING-CLIENT-CONTRACT-001 / PROTOCOL_SPEC-001..004 / STATE-001 / evidence-002 | 定位 handler 0x632680；A/B 真实写入 0x62F6F0；reservation 数组 this+0x75D8 stride 0x238 | → T46 |
 | T46 | 10-07 19:50 | Booking | BOOKING_RUNTIME_TRACE-001 | 想断点观测 | 评估运行期能力 | **INSTRUMENTATION_BLOCKED**（只有 ReadProcessMemory；Frida 因 ACE 禁用） | ABANDONED → T47 |
 | T47 | 10-07 20:10 | Booking | BOOKING_RUNTIME_NETWORK-002 | NDIS 抓包观测 6/14 | netsh trace + 窗口文本 | 6/14 **NOT_SENT**；弹 EXE_DOWNLOAD_PUBLISHER_FILE_FAILURE；28960 出现 33 次但非 booking | → T48 |
@@ -576,8 +576,8 @@ E：CODOLServer\IW4X_CODOL_REUSE_REPORT.md。I：**"当前 Server 基于 IW4X"�
 F: 盘的 C# 参考（CodolLocalLobbyServer.cs 58.8KB、CodolLocalBattleServer.cs 28.9KB、CodolBattleKeyExchange.cs、CodolMotionSnapshot.cs 等）+ 大厅 python 套件；本地副本 _ref\CodolLocalLobbyServer.cs（10-01 23:06）与 _ref\lsg.log（10-02 22:58）。
 I：anchor 之后的实现**依赖 F: 的 C# 参考**，不依赖 IW4X 代码。
 
-**REF-03 ol-mod 解锁检查 → BLOCKED**（ABANDONED）
-E:\handoff2\ol-mod-olfinal.zip 不存在；E:\handoff2\ 不存在；全机 depth-6 搜 Servers.cpp / DedicatedControl.* / sharedRoomClient.* / bookingDispatcher.* / ol-mod*.zip → 0 命中。
+**REF-03 恶性病毒禁止使用 解锁检查 → BLOCKED**（ABANDONED）
+E:\handoff2\恶性病毒禁止使用.zip 不存在；E:\handoff2\ 不存在；全机 depth-6 搜 Servers.cpp / DedicatedControl.* / sharedRoomClient.* / bookingDispatcher.* / 恶性病毒禁止使用*.zip → 0 命中。
 R：BOOKING_SOURCE = BLOCKED；BOOKING_PROTOCOL = UNKNOWN；BATTLE_ENTRY = NOT_OBSERVED。
 ⚠ 注意与 DEV-BOOKING 的关系：DEV-BOOKING 的 booking 实验**仍在继续**，该"停止"只作用于 battle stage-report 那条支线。
 
@@ -638,7 +638,7 @@ TOOL-03 observer/实验目录清单（多为 pre-anchor，anchor 后 0 活动）
 ```
 在 anchor 之后这个领域**没有独立的新工作流**，它分散在三处：
 1) T10 的靶场开关组（10-05 16:55:12，新建 firingrange-session.enabled 与 firingrange-battle.enabled）；
-2) 21/5 / 11/4 / 11/13 handler 本体是 **ol-mod 移植**，代码注释日期为 2026-10-03/10-04（pre-anchor）：
+2) 21/5 / 11/4 / 11/13 handler 本体是 **恶性病毒禁止使用 移植**，代码注释日期为 2026-10-03/10-04（pre-anchor）：
    lobby_server.py:19（21/5、21/16 findSessions 会话对象 258B）、:587（靶场模式 2026-10-03）、
    :784（2026-10-03 实测）、:806（2026-10-04 重做）、:832+（11/5、11/10）、:458-486（SESSION_ID/ROOM_ID）；
 3) 10-07 之后的路线选择工作：B-10 的 coop_map 自纠环、B-12 的"无独立靶场入口"、
@@ -710,7 +710,7 @@ F-4  DYNAMIC-VALIDATION-011：UAC 未批 → ENVIRONMENT_BLOCKER（T58）
 F-5  013 的 A/B MATCH 推断：被 017/018 证伪（T60）
 F-6  强制靶场 session（三开关全开）：仍 RX=0（B-13）
 F-7  "用靶场信封回答 PvE booking"：9/9 断连，冻结为 .OFF_CONFIRMED_CRASH（B-11）
-F-8  ol-mod 源码获取：全盘 0 命中 → BOOKING_SOURCE = BLOCKED（REF-03）
+F-8  恶性病毒禁止使用 源码获取：全盘 0 命中 → BOOKING_SOURCE = BLOCKED（REF-03）
 F-9  .ff 层二静态解密：所有假设被否（ASSET-02）
 F-10 从 .ifs/文件系统找 6 张 coMarketplace 表：0/6（MK-07/ASSET-05）
 F-11 MOTD/挑战/活动占位文件重写：审了、计划了、**没做**（MO-01）
@@ -926,7 +926,7 @@ FL-4  **"用靶场信封回答 PvE booking"9/9 断连** → 冻结为 .OFF_CONFI
 FL-5  **强制靶场 session 仍 RX=0** —— 第三方已验证的路径对本客户端版本无效。
 FL-6  **BATTLE_TRIGGER_PATH 始终未找到** —— accepted → battle UDP 的触发点在客户端不可达；
       战斗服从 10-06 21:28 之后再也没有真实客户端接入。
-FL-7  **ol-mod 源码全盘不存在** → BOOKING_SOURCE = BLOCKED，PvE booking 的真实 wire 格式永远缺失。
+FL-7  **恶性病毒禁止使用 源码全盘不存在** → BOOKING_SOURCE = BLOCKED，PvE booking 的真实 wire 格式永远缺失。
 FL-8  **Frida/断点路线被 ACE 与 Golden 纪律双重封死** → 只能"只读采样"，观测能力天花板明确。
 FL-9  **.ff 层二静态解密彻底失败**（所有假设被否），以及 **.ifs/文件系统找不到 6 张 coMarketplace 表**（0/6）
       —— 客户端目录体系至今只能靠运行时内存/行为反推。
@@ -1159,7 +1159,7 @@ U0-5 **BATTLE_TRIGGER_PATH**：matching/lobby → battle 直接 call = 0；跨�
 
 ### P1（重要但非当前阻塞）
 ```
-U1-1 **PvE booking（6/14）真实 wire 格式** —— ol-mod 源码全盘不存在
+U1-1 **PvE booking（6/14）真实 wire 格式** —— 恶性病毒禁止使用 源码全盘不存在
 U1-2 **80/70 SKUObj 页的真实字段顺序** —— 三次真机尝试全被否；只有 exe accessor 字段名清单
 U1-3 **客户端 battle UDP socket 创建点与握手 parser**
 U1-4 **#7 vs #28 客户端实际读哪个**（019 推断只读 #7，018 说要再展开 0x806F20 读序）
@@ -1241,10 +1241,10 @@ D-22 **不要把 marketplace-catalog-merged.json 的低 Item 条目当"安全"**
 | **Publisher** | DEV 已解决 | 10 个 .info 全部下发；fatal 消失；SHA-256 基线齐全 | Golden 冻结副本仍缺 3 个数据目录（publisher_files/player_profiles/user_files） | PUBLISHER_FAILURE_SPEC-001；PUBLISHER_FILE_RECOVERY-001/002 |
 | **Protocol** | 可用 | 0x81/0x82/0x83/0x85 框架、KDF challenge、keepalive、seq/replyId 纪律全部成立；6/14 响应通道 = 大厅 TCP；分派链闭合 | 推送 marker=0x02 的派发可达性未证实；PvE booking 真实应答格式未知 | LOBBY_REACHED.md；RESPONSE-CHANNEL-003 / DISPATCH-004；lobby_server.py:4-14 |
 | **Local Server** | 可用 | REF_LOBBY_KIT 一套（lobby_server / codol_crypto / battle_server / fake_auth_tls / marketplace_store / nt10 / run_all） | 自研 CODOLServer 栈自 10-05 15:05 冻结，已非产品路径 | REF_LOBBY_KIT/*.py；_golden_hashes.json；S1 结构发现 |
-| **Room** | 部分可用 | 11/13 createRoom OK；11/4 setRoomData 空应答（靶场用） | 无真实房间流程验证；handler 为 ol-mod 移植（注释日期 10-03/10-04） | LOBBY_MAP §1.3；lobby_server.py:769-836 |
+| **Room** | 部分可用 | 11/13 createRoom OK；11/4 setRoomData 空应答（靶场用） | 无真实房间流程验证；handler 为 恶性病毒禁止使用 移植（注释日期 10-03/10-04） | LOBBY_MAP §1.3；lobby_server.py:769-836 |
 | **Session** | 可用 | 21/5 findSessions 下发单条会话对象（靶场/PvE）；SESSION_ID / ROOM_ID 约定明确 | 21/5 应答长度口径冲突（258 / 306 / 338 字节，SC-4）；客户端是否只读 #7 未逐帧证 | codol_crypto.py:539-551；lobby_server.py:591-628 |
 | **Matchmaking** | 部分可用 | PvE playlist 路由已加（PVE_PLAYLIST_IDS）；coop_map 自纠环 | 只能滞后一轮收敛；无独立匹配流程；playlist 集合仅 [1..6,10] | BATTLE_SERVER_PROTOCOL §8.1-§8.7；lobby_server.py:862-879；coop_map.txt（0B） |
-| **PvE** | 部分可用 | 6/14 mmbook 真正发出（09:23:45）；accepted 推送确实上线；UIException 可解 | accepted 分支不可达；靶场路径不可达；ol-mod 源码缺失 | PUBLISHER_FILE_RECOVERY-002；PVE-ACCEPTED-STATE-DYNAMIC-017；PVE-MATCHING-AB-ALIGN-019 |
+| **PvE** | 部分可用 | 6/14 mmbook 真正发出（09:23:45）；accepted 推送确实上线；UIException 可解 | accepted 分支不可达；靶场路径不可达；恶性病毒禁止使用 源码缺失 | PUBLISHER_FILE_RECOVERY-002；PVE-ACCEPTED-STATE-DYNAMIC-017；PVE-MATCHING-AB-ALIGN-019 |
 | **Booking** | 静态闭合 / 动态卡住 | 契约→通道→分派→参数→状态全链静态闭合；A/B 身份与对齐成立 | **accepted handler 未执行**；marker 通道未证实；armed 窗口时序未定 | BOOKING-CLIENT-CONTRACT-001；SPEC-001..004；FIELD-IDENTITY-018；ALIGN-019 |
 | **Battle** | 服务端就绪 / 客户端未接入 | NAT/DTLS/ECDH/数据帧实现；connect_done 修复；snapshot 29/29；selftest 13/13 | **BATTLE_TRIGGER_PATH 未定位**；10-06 之后无真实客户端接入 | battle_server.py；BATTLE_SERVER_PROTOCOL.md；battle_selftest.py |
 | **UDP** | 就绪未用 | 0.0.0.0:28960 持续监听（含通宵）；端口归属由 21/5 下发 | 客户端从未拨入；4 个 UDP 创建点无一可证属 battle | battle_srv.log（64 次启动）；MVP-PVE-MATCH-ENTRY-009 |
@@ -1253,7 +1253,7 @@ D-22 **不要把 marketplace-catalog-merged.json 的低 Item 条目当"安全"**
 | **Assets** | 部分可用 | mkt_assets 清单 34911 唯一路径 / 124929 条目 / 18 包；callsign_*.csv（4784 refs）；playlists .info 重建 | 资产→itemID 映射未解；callsign 8 张表全缺；configs_s.info / market_ui.info 未解 | mkt_assets/mkt_assets_summary.md；ASSET-03 |
 | **Reverse Engineering** | 强（有明确边界） | image_best.bin 静态体系；listener/type-2/0x818de0/0x803830 全部定性；唯一判据法（disp+imm 扫描）；RTTI 0 条已确认 | 断点/Frida 不可用；壳虚拟化节（.tvm0 / tp_runtime.bin）是静态天花板 | DEV-BOOKING 全系列；_015_* 至 _019_* 工具链 |
 | **Tools** | 丰富且可复现 | battle_selftest.py（13/13）；snapshot_diff.py；check_run.py；_accprobe 只读采样；_020_* 文档索引；一整套 capstone 脚本 | 部分一次性脚本（_lb015 45 个、_s1.py）无输出留存 | 见 §18 工具清单 |
-| **Reference Research** | 结论明确 | IW4X 不 ABI/协议兼容（仅结构参考）；依赖 F: 盘 C# 参考；ol-mod 全盘不存在 | F: 盘内容不在本工作区（外部依赖）；playerstate-motion-trace.json 缺失 | IW4X_CODOL_REUSE_REPORT.md；STAGE_REPORT_BATTLE.md:180-206 |
+| **Reference Research** | 结论明确 | IW4X 不 ABI/协议兼容（仅结构参考）；依赖 F: 盘 C# 参考；恶性病毒禁止使用 全盘不存在 | F: 盘内容不在本工作区（外部依赖）；playerstate-motion-trace.json 缺失 | IW4X_CODOL_REUSE_REPORT.md；STAGE_REPORT_BATTLE.md:180-206 |
 | **Other（环境/守护）** | 受限但清楚 | 提权代理（agent_client.py + nt10.py）是唯一动态通道；ACE/TP3 封死外部读内存与断点 | ACE 未移除、未绕过（NOT_COMPLETE）；UAC 需人工批准；10-08 20:32 的 IIPS 活动未解释 | CODOLServer/_mainline；GOLDEN-LOBBY-001.md:180；run_codol_001/* |
 
 ---
@@ -1312,7 +1312,7 @@ D-22 **不要把 marketplace-catalog-merged.json 的低 Item 条目当"安全"**
         │
         ├──► [10-07 19:01] ★ GOLDEN-LOBBY-001 冻结（22 文件 + 哈希）
         │
-        └──► [10-07 19:13] STAGE_REPORT_BATTLE：P0-2 ol-mod 源码 ──► **BLOCKED（全盘 0 命中）**
+        └──► [10-07 19:13] STAGE_REPORT_BATTLE：P0-2 恶性病毒禁止使用 源码 ──► **BLOCKED（全盘 0 命中）**
         │
         ▼
 [2026-10-07 19:22 → 19:46] Booking 静态第一阶段（001-004 规格）
@@ -1409,7 +1409,7 @@ M-27（codol_crypto #7，已回滚）；以及 sku_table_v2.csv、item_sku_array
 **Q7. 哪些失败了？**
 见 §5.3 的 F-1 至 F-11 与 §9 的 FL-1 至 FL-11。最重的三个：
 **自编/sentinel/itemgroup 三次 SKU 页事故（两次把角色锁死，FL-1/FL-2/FL-3）**、
-**accepted 分支始终不可执行（FL-6）**、**ol-mod 源码缺失导致 PvE booking 格式永久未知（FL-7）**。
+**accepted 分支始终不可执行（FL-6）**、**恶性病毒禁止使用 源码缺失导致 PvE booking 格式永久未知（FL-7）**。
 
 **Q8. 哪些被回滚了？**
 见 §7 的 RB-1 至 RB-11。完整清单：
@@ -1615,7 +1615,7 @@ keepalive、seq 纪律）、把 71/7 变成可用的诊断通道、修好购买�
 accepted 不可达的原因从"字段错"精确定位到"通道/marker"、并把战斗服做到可离线自证（selftest 13/13）。
 同一时期也留下三处明确的失败与两处未解事件：商城 80/70 页格式始终未解（三次真机把角色锁死）、
 BATTLE_TRIGGER_PATH 始终未定位（战斗服自 10-06 21:28 起再没接过真实客户端）、
-ol-mod 源码全盘不存在（PvE booking 真实格式永久缺失）、
+恶性病毒禁止使用 源码全盘不存在（PvE booking 真实格式永久缺失）、
 以及 10-07 15:43 的不明数据写入与 10-08 20:32 的 974 个 .ifs 整体重写。**
 ```
 

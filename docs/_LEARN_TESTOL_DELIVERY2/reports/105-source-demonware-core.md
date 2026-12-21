@@ -32,7 +32,7 @@ struct AuthIdentity
 ### ★★★★★ **`0x1100001DEADC0DE` 与报告 083 的对照**
 
 ```
-报告 083（`ol-mod-runtime-manifest.json`）：
+报告 083（`恶性病毒禁止使用-runtime-manifest.json`）：
   玩家种子目录名 = **`1100001DEADC0DE`**
   而我推断 = `Platform.json` 的 `platformUserId` **`"01100001DEADC0DE"` 去掉前导 0**
         ↓
@@ -135,7 +135,7 @@ bool parsePlatformUserId(std::string_view value, std::uint64_t &output)
 ### ★★★ 环境变量（第 35–47 行）
 
 ```cpp
-if (_dupenv_s(&configured, &size, "**OLMOD_PLATFORM_USER_ID**") == 0 && configured)
+if (_dupenv_s(&configured, &size, "**恶性病毒禁止使用_PLATFORM_USER_ID**") == 0 && configured)
 {
     std::uint64_t parsed{};
     if (parsePlatformUserId(configured, parsed))
@@ -144,7 +144,7 @@ if (_dupenv_s(&configured, &size, "**OLMOD_PLATFORM_USER_ID**") == 0 && configur
 }
 ```
 
-★★ **⇒ 第 **14** 个 `OLMOD_*` 环境变量。**
+★★ **⇒ 第 **14** 个 `恶性病毒禁止使用_*` 环境变量。**
 
 ### ★★★ `AuthSession` 的线程安全
 
@@ -433,7 +433,7 @@ private:
 | 4 | ★★★★★ **更正报告 103** | `sessionKey` 是 **24 字节**,`makeTicket` 复制 24 字节到 ticket `[97, 120]` ⇒ **`97+24=121` 正好紧接 `'3','U','"'`** ✓ |
 | 5 | ★★★★★ **`0x0110000100000000 \| parsed`** | 若 `parsed ≤ 0xFFFFFFFF` ⇒ **高 32 位填 `0x01100001`**（**平台前缀**） |
 | 6 | ★★★ 完整 ID 结构 | `0x` **`01100001`**（平台前缀）+ **32 位用户 ID** |
-| 7 | ★★ 环境变量 | **`OLMOD_PLATFORM_USER_ID`**（第 **14** 个） |
+| 7 | ★★ 环境变量 | **`恶性病毒禁止使用_PLATFORM_USER_ID`**（第 **14** 个） |
 | 8 | ★★★★★ **10 个 Demonware 类型码** | **`0x01` Bool / `0x03` U8 / `0x06` U16 / `0x07` I32 / `0x08` U32 / `0x09` I64 / `0x0A` U64 / `0x10` String / `0x13` Blob / `0x6C` Array** |
 | 9 | ★★★★★ **`TypeI32 = 0x07`** | = **`TypeU32 - 1`**；用于 **matchmaking 的 query-criterion**；★★★ **客户端逐值检查类型** ⇒ 用 U32 写有符号值**会失败**（"not a cosmetic difference"） |
 | 10 | ★★★ 数组格式 | `Array(0x6C) + 元素类型(0x08) + 字节数(u32) + 个数(u32) + 数据`，且校验 **`byteSize == count * 4`** |

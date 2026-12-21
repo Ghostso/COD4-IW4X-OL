@@ -1,7 +1,7 @@
 # T2_2_RUNTIME_READINESS_REVIEW — 真实客户端验证前置条件审查
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **本轮性质**：**仅静态审查、离线测试、环境信息核对、方案编制。未启动游戏、未附加 Frida、未读取游戏内存、未部署。**
 **上游**：[T2_1_CALLER_REGRESSION_REPORT.md](T2_1_CALLER_REGRESSION_REPORT.md)（有条件通过）· [T2_RUNTIME_VALIDATION_PREREQUISITES.md](T2_RUNTIME_VALIDATION_PREREQUISITES.md)
 
@@ -36,11 +36,11 @@
 | T-2.1 证据文件校验 | `_t2_1_evidence/` 7 个文件 | **全部 OK** ✅ |
 | T-1 冻结基线 | `REPRODUCE.ps1` 7/7 OK | ✅ |
 | `build\stage` mtime | `2026-10-09 17:01:07` | **未变**，无部署 ✅ |
-| D 历史副本 | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal`：HEAD 同 F、`statusCount=6`（与 T-2 manifest 逐字相同） | **未修改** ✅ |
+| D 历史副本 | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用`：HEAD 同 F、`statusCount=6`（与 T-2 manifest 逐字相同） | **未修改** ✅ |
 | D 副本的 runtime 工具 | `CodolGame.py` `3324CD8D…`、`CodolGameServerControl.py` `EF3A8F16…`、`CodolGameTests.py` `E5668698…` = **HEAD 版** | 证明 D 未含 T-2/T-2.1 改动 ✅ |
 | 破坏性操作 | 未执行 `reset` / `rebase` / `clean` / `commit` / `push` / `ol_deploy` | ✅ |
 
-> 注：`D:\BaiduNetdiskDownload\使命召唤OL` 根目录**不是** git 工作树；D 历史副本实为 `_e1_regression\ol-mod-olfinal`。
+> 注：`D:\BaiduNetdiskDownload\使命召唤OL` 根目录**不是** git 工作树；D 历史副本实为 `_e1_regression\恶性病毒禁止使用`。
 
 ## 2. T-2.1 实现与报告一致性（E-Static / E-Offline）
 

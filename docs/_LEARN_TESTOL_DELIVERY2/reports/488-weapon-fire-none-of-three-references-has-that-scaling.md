@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```cpp
-// CODDIFF(fire_weapon): playerSizeScale * 11/40/60 is an ol-mod CODOL
+// CODDIFF(fire_weapon): playerSizeScale * 11/40/60 is an 恶性病毒禁止使用 CODOL
 // adapter difference; none of the three reference functions contains
 // that scaling. Do not promote it to recovered native behavior without
 // a CODOL player-size/view-height producer or runtime trace.
@@ -18,7 +18,7 @@
 ### 2.2 二十四层
 
 ```text
-1. **`playerSizeScale × 11/40/60` 【是【一个 ol-mod 的 CODOL 适配器差异**】
+1. **`playerSizeScale × 11/40/60` 【是【一个 恶性病毒禁止使用 的 CODOL 适配器差异**】
 2. ⇒ **⇒ 而【那三个参照函数【没有**一个【含有【那个缩放**】
 3. ⇒ **⇒ 所以【不要【把它【提升为【已恢复的原生行为**】
 4. ⇒ **⇒ 而【除非【有一个 CODOL 的玩家尺寸/视高**生产者**】
@@ -34,7 +34,7 @@
 **⇒ 三层**：
 ```text
 若【接受【那个缩放**】⇒ **⇒ 一个【看似**原生**的数
-而【它是【一个 ol-mod 的**适配器差异**】⇒ **⇒ 所以【标注【是【必须的**】
+而【它是【一个 恶性病毒禁止使用 的**适配器差异**】⇒ **⇒ 所以【标注【是【必须的**】
 ```
 
 **✅ ⭐⭐⭐ **"标注是必须的"** —— 与 §476 的"§51i 的 FOREIGN 被推翻"**相反**（那里**一个错误的标注被修正**，这里**一个正确的标注被保留**）。
@@ -49,7 +49,7 @@ const auto standHeight = input.playerSizeScale * 60.0f;
 ```
 ```text
 1. **`11` / `40` / `60` 【三个**高度**（**以 `scale` 为单位**）**
-2. ⇒ **⇒ 而【注释说【那【是【一个 ol-mod 的差异**】
+2. ⇒ **⇒ 而【注释说【那【是【一个 恶性病毒禁止使用 的差异**】
 3. ⇒ **⇒ 而【代码【仍然【用它**】
 ⇒ **⇒ 所以【那个标注【是【一个**来源【的诚实**】，不是【一个**禁用**】
 ```
@@ -386,7 +386,7 @@ return SvBulletFirePlan{
 
 ## 八、关键结论
 
-1. **⭐⭐⭐ "`playerSizeScale × 11/40/60` 是一个 ol-mod 的 CODOL 适配器差异；**没有那三个参照函数含有那个缩放**。不要在没有一个 CODOL 玩家尺寸/视高生产者或运行时追踪的情况下把它提升为已恢复的原生行为"`** ⇒ **"那个标注是一个来源的诚实，不是一个禁用"**；而 **独立验证：那三个（`11` prone / `40` crouch / `60` stand）正是 §483 的 `15/70/50/30/60/40/11` 里的三个** ⇒ **"§483 给了它一个原生的出处"**（`PM_GetStandHeight = round(scale × 60)` 也与那个 `60` 一致）。
+1. **⭐⭐⭐ "`playerSizeScale × 11/40/60` 是一个 恶性病毒禁止使用 的 CODOL 适配器差异；**没有那三个参照函数含有那个缩放**。不要在没有一个 CODOL 玩家尺寸/视高生产者或运行时追踪的情况下把它提升为已恢复的原生行为"`** ⇒ **"那个标注是一个来源的诚实，不是一个禁用"**；而 **独立验证：那三个（`11` prone / `40` crouch / `60` stand）正是 §483 的 `15/70/50/30/60/40/11` 里的三个** ⇒ **"§483 给了它一个原生的出处"**（`PM_GetStandHeight = round(scale × 60)` 也与那个 `60` 一致）。
 2. **⭐⭐⭐ `214013x + 2531011` 的四轮是 MSVC CRT 的 `rand()` 的 LCG**（**独立识别：`214013 = 0x3443D`、`2531011 = 0x269EC3`**）⇒ **"那四轮是一个预热"**；而 **左手加 `10` ⇒ "两只手用不同的种子 ⇒ 那防止一个同步的双手射击"**；而 `Bullet_RandomDir` 每次 `Bullet_Endpos` 推进两次（**"两个独立的随机量各自一个"**）。
 3. **⭐⭐⭐ "BO2 的 `Bullet_Fire` 反而调用 `BG_seedRandWithGameTime`，所以它的 XOR/移位种子不被导入"** —— 一个**正确的参照过滤**（与 §476 的"§51i 的 FOREIGN 被推翻"**相反**：这里**正确地拒绝了一个参照**）。
 4. **⭐⭐⭐ 六点伤害曲线的三段**（`<= front` / `> back` / 中间插值）⇒ **"BO2 在距离恰好等于那个最终活跃范围时回落到 `damage[0]`"** ⇒ **"只有超过它的距离才用 `damage[5]`"** —— **独立分析：`distance == back` ⇒ `> back` 为假 ⇒ 进 `else` ⇒ 那个循环找不到 `> distance` ⇒ `foundRange == false` ⇒ 回落**；而 `scaledRanges[index] < 0.001f ⇒ continue` ⇒ **"一个零或近零的范围被当作未使用"**。

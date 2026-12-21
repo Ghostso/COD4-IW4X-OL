@@ -179,7 +179,7 @@ static_assert(
 ### 6.1 状态
 
 ```text
-OLMOD(section-67-resolution-gate): ON BY DEFAULT SINCE SECTION 69
+恶性病毒禁止使用(section-67-resolution-gate): ON BY DEFAULT SINCE SECTION 69
 ```
 
 ### 6.2 为什么曾经关
@@ -212,7 +212,7 @@ native server player DObj active entity=0
 
 ### 6.4 保留为 kill switch 的理由
 
-> **这个开关留作 kill switch —— `OLMOD_RESOLVE_CHARACTER_MODELS=0` 恢复桩 —— 因为这是那条决定"玩家到底能不能被打中"的路径（§55），而一个不用重编译就能关掉的途径值一次 `getenv`。**
+> **这个开关留作 kill switch —— `恶性病毒禁止使用_RESOLVE_CHARACTER_MODELS=0` 恢复桩 —— 因为这是那条决定"玩家到底能不能被打中"的路径（§55），而一个不用重编译就能关掉的途径值一次 `getenv`。**
 >
 > **任何不是 "0" 的值都保持它开着，所以某人环境里一个陈旧的 "=1" 仍然意味着它以前的意思。**
 

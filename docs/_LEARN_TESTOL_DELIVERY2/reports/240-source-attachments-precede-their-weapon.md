@@ -126,7 +126,7 @@ B. 这次读取把【一个 class 的附件】错配到了另一个 class 的武
 static std::mutex ordinalMutex;
 static std::set<std::string> ordinalReported;
 if (ordinalReported.insert(line).second)
-    OlMod::RuntimeLog::write(...);
+    恶性病毒禁止使用::RuntimeLog::write(...);
 ```
 
 **对**整行文本**去重**（不是对 id 去重）—— 所以同一 id 出现在不同 class 下**都会打印**。

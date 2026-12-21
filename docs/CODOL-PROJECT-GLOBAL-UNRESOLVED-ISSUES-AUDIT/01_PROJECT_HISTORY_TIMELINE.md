@@ -27,7 +27,7 @@
 |---|---|---|
 | 2026-10-05 | 大厅首次到达；REF_LOBBY_KIT 可用；推送进大厅；大厅 bug 清单 | `HANDOFF_20261005_LOBBY_REACHED.md`、`_PUSH_TO_LOBBY.md`、`_LOBBY_BUGS.md`、`_REFKIT_WORKS.md`、`_TAKEOVER_NO_ADVANCE.md` |
 | 2026-10-09 | 运行时阻塞清除 | `CODOL_RUNTIME_BLOCKER_CLEARANCE_20261009.md` |
-| 2026-10-09 | ol-mod 审计 | `CODOL_OLMOD_AUDIT_20261009_094312` |
+| 2026-10-09 | 恶性病毒禁止使用 审计 | `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312` |
 
 **关键成果**：`REF_LOBBY_KIT` 七件套冻结，成为受保护基线。
 **关键问题**：`HANDOFF_20261005_LOBBY_BUGS.md` 列出的问题从未系统收敛；

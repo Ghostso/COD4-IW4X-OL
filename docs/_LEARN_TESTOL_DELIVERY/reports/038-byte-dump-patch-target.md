@@ -234,7 +234,7 @@
 
 ### 3. ★★ 这是**可选增强**，不影响换战斗服
 
-★★ **默认 `OLMOD_ALLOW_UNSIGNED_FASTFILES` 不设 ⇒ 状态 0 ⇒ 不打补丁。**
+★★ **默认 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES` 不设 ⇒ 状态 0 ⇒ 不打补丁。**
 
 ---
 

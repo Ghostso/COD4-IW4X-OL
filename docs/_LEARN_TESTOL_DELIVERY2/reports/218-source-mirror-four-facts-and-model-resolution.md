@@ -108,7 +108,7 @@ return *serverGameEntitiesPointer_ == gEntities_ &&
 ### 4.1 那句设计原则
 
 ```cpp
-// OLMOD(mirror-mismatch-diagnostics): "the mirror does not match" is
+// 恶性病毒禁止使用(mirror-mismatch-diagnostics): "the mirror does not match" is
 // four different facts and the caller could only ever see one bit of
 // it. Name which check failed, for which entity, and - for the byte
 // image - the FIRST OFFSET that differs, because that offset is the field.

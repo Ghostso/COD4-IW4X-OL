@@ -21,8 +21,8 @@
 | `UNKNOWN` | 历史资料未证明 |
 
 **两类必须分开的记录**
-1. **两套启动/战斗线**：`ol-mod-olfinal`（C++ Ayria 插件 `CodolGameServer.Localnet32`）与 `CODOLServer / REF_LOBBY_KIT`（Python 协议逆向线，含 `lobby_server.py` / `battle_server.py`）。本任务点名的事实（`CodolGameServer.Localnet32`、`Createserver`、`combined/dedicated/client`、`EngineBindings::bind()`、146 RVA/82 守卫、`0x0E5D6000` vs `0x0E659000`）**全部属于 ol-mod 线**。
-2. **两套工作树**：**F** = `F:\桌面\ol\ol-mod-olfinal`（唯一活动基准）与 **D** = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal`（冻结历史回归副本，只读）。两树 HEAD 均为 `2a75bdd8872bb9f54006382a924c3006ec9affc2`（`OLfinal-live`）。
+1. **两套启动/战斗线**：`恶性病毒禁止使用`（C++ Ayria 插件 `CodolGameServer.Localnet32`）与 `CODOLServer / REF_LOBBY_KIT`（Python 协议逆向线，含 `lobby_server.py` / `battle_server.py`）。本任务点名的事实（`CodolGameServer.Localnet32`、`Createserver`、`combined/dedicated/client`、`EngineBindings::bind()`、146 RVA/82 守卫、`0x0E5D6000` vs `0x0E659000`）**全部属于 恶性病毒禁止使用 线**。
+2. **两套工作树**：**F** = `F:\桌面\ol\恶性病毒禁止使用`（唯一活动基准）与 **D** = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用`（冻结历史回归副本，只读）。两树 HEAD 均为 `2a75bdd8872bb9f54006382a924c3006ec9affc2`（`OLfinal-live`）。
 
 ---
 
@@ -36,8 +36,8 @@
 
 | 对象 | 目标定义 | 证据 |
 |---|---|---|
-| **ol-mod 战斗线** | `src/game_server` 是 **x86 dedicated gameplay server 实现**，通过 `Com_Frame` hook 驱动网络与 server core，负责**局内 authoritative simulation**，不负责 Auth3/仓库/档案/商城/匹配策略 | `.agents/modules/game_server.md:193-195` |
-| **ol-mod 战斗线（B3 结论）** | 战斗服务器**不是独立进程**，而是**客户端进程内嵌模块**；另有 `ol_room_owner.exe` 只做房间/会话归属，不承载战斗模拟 | `COMBAT_SERVER_RECOVERY_BASELINE.md:140-149` |
+| **恶性病毒禁止使用 战斗线** | `src/game_server` 是 **x86 dedicated gameplay server 实现**，通过 `Com_Frame` hook 驱动网络与 server core，负责**局内 authoritative simulation**，不负责 Auth3/仓库/档案/商城/匹配策略 | `.agents/modules/game_server.md:193-195` |
+| **恶性病毒禁止使用 战斗线（B3 结论）** | 战斗服务器**不是独立进程**，而是**客户端进程内嵌模块**；另有 `ol_room_owner.exe` 只做房间/会话归属，不承载战斗模拟 | `COMBAT_SERVER_RECOVERY_BASELINE.md:140-149` |
 | **协议逆向线目标** | 重建目标 = **CODOL observable compatibility**（wire 协议、可达 service/task、持久化副作用、服务端推送、启动到持续对局的状态转换）；不要求指令级等价 | `.agents/research/project_nova_codol_scope.md:57-67` |
 | **协议逆向线剩余高价值frontier** | ready-to-map 与服务分配、listen/dedicated 游戏服务器建立、challenge/gamestate/snapshot、地图加载/GSC/持续play、赛后持久化、真实双客户端 LAN | `project_nova_codol_scope.md:131-138` |
 | **大厅阶段目标（另一任务书口径）** | 该阶段的最终交付是**大厅复现**，**不是 PvE 对局** | `DEV-REPRO/REPRODUCTION-BASELINE-LOBBY-001.md` §1.1–§1.3（转引自本轮子代理盘点） |
@@ -77,7 +77,7 @@
 
 | 项 | 内容 | 证据 |
 |---|---|---|
-| 活动基准 | **F = `F:\桌面\ol\ol-mod-olfinal`** 是唯一活动工作基准；新源码修改/构建/测试只允许在 F | `BASELINE_ADJUDICATION.md` R1 |
+| 活动基准 | **F = `F:\桌面\ol\恶性病毒禁止使用`** 是唯一活动工作基准；新源码修改/构建/测试只允许在 F | `BASELINE_ADJUDICATION.md` R1 |
 | 冻结副本 | **D** 只读：禁止构建/运行/写入/清理/双向同步；D 的 pre-T-1 标注不可信；D 的"回归通过"记录作废；禁恢复 E1 | `BASELINE_ADJUDICATION.md` R2–R5/R8 |
 | 构建纪律 | 必须**显式命名目标**（`ol_deploy` 是 `set_default(true)` 且 `config/codol-game-dir.txt` 非空） | `BASELINE_ADJUDICATION.md` R6 |
 | 受保护常量 | 协议常量 / ABI / RVA / 机器码前缀 / 固定启动链 / S2–S3 默认值**一个字节都不改** | `NEXT_PHASE_PLAN.md:19-23` |
@@ -94,7 +94,7 @@
 **B. Agent 曾提出但尚未批准的建议（不得写成已批准决策）**
 - `NEXT_PHASE_PLAN.md` 的 **P1–P4 全部任务**（P1-1 T-1 最小修复、P1-2 插件边界测试目标、P1-4 离线绑定重放工具、P1-6 协议向量扩展；P3-1..P3-5 运行时验证；**P4-1 启动客户端+注入 / P4-2 读内存 / P4-3 改常量 / P4-4 部署**）。
 - `CODOL_RUNTIME_BLOCKER_CLEARANCE_20261009.md` §4.3 的三条新测试方案 **T1/T2/T3**（仅方案）。
-- `COMBAT_SERVER_RECOVERY_BASELINE.md` §6 的 **T-3.0**（门禁具名化 + 复合守卫首失败者具名 + `OLMOD_BINDING_IMAGE_SIZE_TOLERANCE` 默认关闭的受控旁路）。
+- `COMBAT_SERVER_RECOVERY_BASELINE.md` §6 的 **T-3.0**（门禁具名化 + 复合守卫首失败者具名 + `恶性病毒禁止使用_BINDING_IMAGE_SIZE_TOLERANCE` 默认关闭的受控旁路）。
 - P0 处置路线 **R-A（取得去壳 out.exe）/ R-B（受控试验 + 目录移植）** —— **待用户裁定**。
 - 商城目录放量、首页挑战/公告 .info 语法等（需先取得真实键名）。
 
@@ -253,7 +253,7 @@ if (nt->Signature != IMAGE_NT_SIGNATURE ||
 |---|---|---|
 | 1 | `DllMain(DLL_PROCESS_ATTACH)` → `initialize()` | `Appmain.cpp:9511-9519` |
 | 2 | `initialize()`：`StartupMutex` 守卫 + `Installed` 早退 | `Appmain.cpp:7012-7017` |
-| 3 | `role = OlMod::processRole()`（读 `OLMOD_PROCESS_ROLE`） | `Appmain.cpp:7017`；`ProcessRole.hpp:17-40` |
+| 3 | `role = 恶性病毒禁止使用::processRole()`（读 `恶性病毒禁止使用_PROCESS_ROLE`） | `Appmain.cpp:7017`；`ProcessRole.hpp:17-40` |
 | 4 | unsigned fastfile patch | `Appmain.cpp:7022-7035` |
 | 5 | Client 角色：单实例 mutex patch | `Appmain.cpp:7100-7109` |
 | 6 | Dedicated 角色：`installDedicatedProcessPatches()`，失败即 return | `Appmain.cpp:7111-7132` |
@@ -301,7 +301,7 @@ if (nt->Signature != IMAGE_NT_SIGNATURE ||
 ### 3.6 combined / dedicated / client 三种角色
 
 `ProcessRole.hpp`：`combined`（默认，兼容旧单进程）/`client`（backend 依附客户端 socket bridge，仅装最小 Com_Frame hook 做 session capture，**不跑 gameplay**）/`dedicated`（仅游戏服务器，装 gameplay hook + 控制端口并在**游戏线程**消费 `SessionStart`）。`runsBackend = role != Dedicated`；**`runsGameServer = role != Client`**。
-`UNKNOWN`：生产环境是否真的设置 `OLMOD_PROCESS_ROLE=dedicated` / `OLMOD_HOST_ADDRESS`（树内只有读取方，无启动脚本）。
+`UNKNOWN`：生产环境是否真的设置 `恶性病毒禁止使用_PROCESS_ROLE=dedicated` / `恶性病毒禁止使用_HOST_ADDRESS`（树内只有读取方，无启动脚本）。
 
 ### 3.7 `Createserver` 的现有实现与调用关系
 
@@ -367,18 +367,18 @@ UDP socket 生命周期与 `SvUdpTransport`；DTLS 状态机（含固定向量�
 
 | 线 | 链路要素 | 终点 |
 |---|---|---|
-| **ol-mod 线** | Localnetworking 载入插件 → `initialize()` → `bind()` → `installFrameHook(Com_Frame)`；后端 `ConfigureSession` → DedicatedControl 28961 → `Network.start()` → UDP 28960；`SessionStart` schema v5 → 地图/CCS/booking/gamestate | 进程内 authoritative server |
+| **恶性病毒禁止使用 线** | Localnetworking 载入插件 → `initialize()` → `bind()` → `installFrameHook(Com_Frame)`；后端 `ConfigureSession` → DedicatedControl 28961 → `Network.start()` → UDP 28960；`SessionStart` schema v5 → 地图/CCS/booking/gamestate | 进程内 authoritative server |
 | **协议逆向线** | lobby(3074) → `0x81/0x82/0x83` → `0x85` 任务帧 → `6/14 mmbook/mmstart` booking → 战斗地址下发 → UDP 28960 → NAT/DTLS/ECDH → getchallenge/connect/stats/heartbeat → gamestate → snapshot | Python `battle_server.py` |
 
-> **两线关系 = `UNKNOWN`**。协议逆向线在其 `STAGE_REPORT_BATTLE.md` P0-2 明确记录：**当时全机找不到 ol-mod 源码**（`E:\handoff2\ol-mod-olfinal.zip` 不存在），因此它是**独立重建**的。二者是否可互换、是否同一协议，均无证据。
+> **两线关系 = `UNKNOWN`**。协议逆向线在其 `STAGE_REPORT_BATTLE.md` P0-2 明确记录：**当时全机找不到 恶性病毒禁止使用 源码**（`E:\handoff2\恶性病毒禁止使用.zip` 不存在），因此它是**独立重建**的。二者是否可互换、是否同一协议，均无证据。
 
 ### 4.2 逐问回答
 
 **D-1「从大厅进入战斗的真实入口」**
-- ol-mod 线的**客户端入口**：未在 ol-mod 源码中定位到"大厅按钮 → 战斗"的函数；已记录的是后端侧驱动：`ready room message (event 8) → FIND_SERVERS → mmbook → mmbook accepted (event 21) → mmstart → gameplay connection challenge`（`playable_architecture.md:140-147`）。
+- 恶性病毒禁止使用 线的**客户端入口**：未在 恶性病毒禁止使用 源码中定位到"大厅按钮 → 战斗"的函数；已记录的是后端侧驱动：`ready room message (event 8) → FIND_SERVERS → mmbook → mmbook accepted (event 21) → mmstart → gameplay connection challenge`（`playable_architecture.md:140-147`）。
 - 协议逆向线的**客户端入口**：`findSessions`（`0x15/5`，query kind 1=FIND_SERVERS / 3=FIND_LOBBIES_BY_PLAYLIST）→ `6/14 mmbook` → `mmstart`；`21/5` 返回 mission session 对象。
 - **明确否证（协议逆向线）**：客户端把对局流量送到**外部腾讯地址** `101.67.36.18:10035`（发送方为 `gcloudvoice.dll`），600 秒日志中 `28960` 出现 **0 次** ⇒ 客户端**未采用** session 里下发的 `127.0.0.1:28960`（`BATTLE_SERVER_PROTOCOL.md` §8.9）。
-- 结论：**"从大厅进入战斗的真实入口"在两线上都未闭合**；ol-mod 线未做客户端入口定位，协议逆向线定位到 booking 层但地址路由被否证。`BATTLE_ENTRY = NOT_OBSERVED`。
+- 结论：**"从大厅进入战斗的真实入口"在两线上都未闭合**；恶性病毒禁止使用 线未做客户端入口定位，协议逆向线定位到 booking 层但地址路由被否证。`BATTLE_ENTRY = NOT_OBSERVED`。
 
 **D-2「战斗创建请求如何产生」**
 - 后端 `MatchmakingService`：`mmbook → mmstart → BookingSink → DedicatedBookingDispatcher`（单 worker、递增 request ID、capture 失败最多重试 3 次）（`CODOL_SERVER_PROGRESS_20261009.md:83`）。
@@ -423,7 +423,7 @@ UDP socket 生命周期与 `SvUdpTransport`；DTLS 状态机（含固定向量�
 **实测**：三次启动中 28960 **从未监听**（沙箱探针记录 28960/28961/28962/28970 全部无监听）。
 
 **D-9「客户端进入地图及开始对局所需的协议与状态转换」**
-- ol-mod 线（源码级）：DTLS **INIT(0x01) → INIT_ACK(0x02) → COOKIE_ECHO(0x03) → COOKIE_ACK(0x04) → DATA(0x06)**；解密后 `0xFFFFFFFF` 前缀 ⇒ `SV_ConnectionlessPacket`：**getchallenge → challengeResponse → connect → connectResponse**；在册 XUID 校验 ⇒ `ClientState::Connected → ClientLoading → Active`；gamestate（configstring 0 serverinfo / 2 `cod` / CCS checksum）+ snapshot。
+- 恶性病毒禁止使用 线（源码级）：DTLS **INIT(0x01) → INIT_ACK(0x02) → COOKIE_ECHO(0x03) → COOKIE_ACK(0x04) → DATA(0x06)**；解密后 `0xFFFFFFFF` 前缀 ⇒ `SV_ConnectionlessPacket`：**getchallenge → challengeResponse → connect → connectResponse**；在册 XUID 校验 ⇒ `ClientState::Connected → ClientLoading → Active`；gamestate（configstring 0 serverinfo / 2 `cod` / CCS checksum）+ snapshot。
 - 协议逆向线（真实抓包逐字节，2026-10-04/10-07）：NAT 29B → DTLS init 16B → **38B cookie** → cookie+公钥 **219B** → **114B key-exchange ack** → 数据帧 `06 02 <serverTag:2> <seq:2> <hmac8> <len:2> <cipher>` → `getchallenge` → `challengeResponse` → `connect` → `connectResponse` → `stats` → `statResponse` → `heartbeat` → usercmd(14B) → gamestate(259B) → 运动快照（字段序列 **29/29 对齐实录**）。
 - **`UNKNOWN`**：客户端"进入实际地图并开始对局"的**完成判据**在两线上都未取得（协议逆向线记录：早期合成 snapshot 使客户端越过 `waiting for player data` 进入地图，但**世界全黑、玩家不在有效出生状态**）。
 
@@ -434,7 +434,7 @@ UDP socket 生命周期与 `SvUdpTransport`；DTLS 状态机（含固定向量�
 3. 原版 gametype/playlist 初始化入口。
 4. `6/14 mmbook/mmstart` booking 应答的**帧格式**；DedicatedControl 的客户端桥**端口号**与帧格式（协议逆向线记录为 UNKNOWN）。
 5. 客户端"对局流量地址"的真实来源（`gcloudvoice.dll` 发出到 `101.67.36.18:10035`，但**谁下发该地址未定位**）。
-6. ol-mod 线与协议逆向线的接口关系。
+6. 恶性病毒禁止使用 线与协议逆向线的接口关系。
 7. 运行时映像 O-4 的 PE 头与 RVA 字节（`0x0FEA20` / `0x8371A`）。
 
 ---
@@ -483,7 +483,7 @@ UDP socket 生命周期与 `SvUdpTransport`；DTLS 状态机（含固定向量�
 | TCLS 目录协议 | DIRTREEREQ 33B / DIRTREERESP 774B、26B 固定头；本机复刻**字节一致** |
 | ServerDir 语义 | 目录走 `tcls.qq.com:10009`；目录里**没有** CODOL 大厅地址（只有测速 URL）；无有效条目时**不连默认 IP** |
 | **CODOLLauncher** | 自研 Win32 启动器；在 `ResumeThread` **之前**创建 `TCLS_SHAREDMEMEMORY+pid`；实测仍到致命错误窗口、`BOOT_DEPTH=2` ⇒ **仅 TCLS 映射不足以推进** |
-| **Ayria（ol-mod 战斗线）** | `Injector32.exe → Bootstrapper32.dll → Plugins/*.Ayria32 → Localnetworking 枚举 *.Localnet32 → LoadLibraryW + GetProcAddress("Createserver")`；backend TCP `127.0.0.1:4200` |
+| **Ayria（恶性病毒禁止使用 战斗线）** | `Injector32.exe → Bootstrapper32.dll → Plugins/*.Ayria32 → Localnetworking 枚举 *.Localnet32 → LoadLibraryW + GetProcAddress("Createserver")`；backend TCP `127.0.0.1:4200` |
 | IIPS/IFS | IFS 是 IIPS 的本地归档/VFS 子系统（`ifs2.dll`）；`enable_iips=1` 是启动链闸门 |
 | EngineBridge(RM) | Gate 跨越后引擎 standby：RM vtable 0 调用、无 FF/Zone/Asset 文件访问；结论 = 由 Base VM dispatch continuation 控制 |
 
@@ -544,8 +544,8 @@ hosts       = 127.0.0.1 formal-zone-auth / 127.0.0.2 formal-zone-lsg
 | `GOLDEN-LOBBY-001/REF_LOBBY_KIT/` | 冻结只读基线 | 只读；改前先复制 |
 | `DEV-PUBLISHER-RESTORE/REF_LOBBY_KIT/` | 数据恢复/实验副本 | 可实跑 |
 | `run_codol_001/sandbox_datafix_20260929` | 当前 `GAME_ROOT` | 无文档声明不可改（UNRESOLVED） |
-| **F** = `F:\桌面\ol\ol-mod-olfinal` | **战斗线唯一活动基准** | 新源码/构建/测试只允许在 F |
-| **D** = `_e1_regression/ol-mod-olfinal` | **冻结历史回归副本**（robocopy 自 F，2026-10-09 18:27） | **只读**：禁构建/运行/写入/清理/同步 |
+| **F** = `F:\桌面\ol\恶性病毒禁止使用` | **战斗线唯一活动基准** | 新源码/构建/测试只允许在 F |
+| **D** = `_e1_regression/恶性病毒禁止使用` | **冻结历史回归副本**（robocopy 自 F，2026-10-09 18:27） | **只读**：禁构建/运行/写入/清理/同步 |
 
 ---
 
@@ -558,7 +558,7 @@ hosts       = 127.0.0.1 formal-zone-auth / 127.0.0.2 formal-zone-lsg
 **位置**：`E:\CODOL_SANDBOX\RUN001\Ayria\Logs\`（本轮实测该目录存在，6 个日志）
 **日期与编号**：2026-10-10 15:47:48 / 15:48:28 / 15:50:14（三次）
 **实际运行目标**：`E:\CODOL_SANDBOX\RUN001\codoMP_client_shipRetail.exe`（7,841,344 B，`36997674…`）
-**实际执行动作**：照搬出货启动器 `Launch_OLMod.bat` 的调用形式（`Injector32.exe "codoMP_client_shipRetail.exe"`，**无参数**、**不设 `OLMOD_PROCESS_ROLE`** ⇒ 角色 = `combined`）。**不是** `CodolGame.py launch`（该入口失败，见 §6.5）。
+**实际执行动作**：照搬出货启动器 `Launch_恶性病毒禁止使用.bat` 的调用形式（`Injector32.exe "codoMP_client_shipRetail.exe"`，**无参数**、**不设 `恶性病毒禁止使用_PROCESS_ROLE`** ⇒ 角色 = `combined`）。**不是** `CodolGame.py launch`（该入口失败，见 §6.5）。
 
 | 日志 | 关键内容 | 意义 |
 |---|---|---|
@@ -592,14 +592,14 @@ hosts       = 127.0.0.1 formal-zone-auth / 127.0.0.2 formal-zone-lsg
 
 | 制品 | 大小 | SHA-256 | 时间 |
 |---|---|---|---|
-| **F 构建产物** `F:\桌面\ol\ol-mod-olfinal\build\bin\release\CodolGameServer.Localnet32` | 6,559,232 | `DBA7273A0C9DD31CDD5619DD47B11C01EDC21AE17EEFC18FDD71F43B992097BC` | 2026-10-10 12:52:50 |
-| **D 构建产物** `_e1_regression\ol-mod-olfinal\build\bin\release\CodolGameServer.Localnet32` | 6,556,672 | `0EABD5F54763976CA4A92CC4C0DBB34A5CC8E60DE6EBFE4A3C6FA28A6A157971` | 2026-10-09 17:32:40 |
+| **F 构建产物** `F:\桌面\ol\恶性病毒禁止使用\build\bin\release\CodolGameServer.Localnet32` | 6,559,232 | `DBA7273A0C9DD31CDD5619DD47B11C01EDC21AE17EEFC18FDD71F43B992097BC` | 2026-10-10 12:52:50 |
+| **D 构建产物** `_e1_regression\恶性病毒禁止使用\build\bin\release\CodolGameServer.Localnet32` | 6,556,672 | `0EABD5F54763976CA4A92CC4C0DBB34A5CC8E60DE6EBFE4A3C6FA28A6A157971` | 2026-10-09 17:32:40 |
 | **stage/部署件（F 与 D 相同）** `…\build\stage\codol\Ayria\Plugins\CodolGameServer.Localnet32` | 6,556,672 | `6D493B820E84A21B096C9914616B75DCEC488920D7AC76867049B20C5C6B2021` | 2026-10-09 13:49:42 |
 | **沙箱实际部署件** `E:\CODOL_SANDBOX\RUN001\Ayria\Plugins\CodolGameServer.Localnet32` | 6,556,672 | `6D493B820E84A21B096C9914616B75DCEC488920D7AC76867049B20C5C6B2021` | 2026-10-09 13:49:42 |
 | 另一历史构建哈希 | — | `21D1481735828B48…` | `_batch2_build.log` |
 | 其余 4 个运行时制品 | — | `Localnetworking.Ayria32 8F1BC5D4…100A`、`Platformwrapper.Ayria32 A7420E17…8D2F`、`Alwaysoffline.Localnet32 D2B9CA40…EF54`、`ol_room_owner.exe 354D5B29…BCB3` | 均与 build **SAME** |
 
-⇒ **5 个运行时制品中只有战斗服务器本体是旧的**；当前源码树的改动**从未落到沙箱**。任何"改源码后直接跑"的验证都无效。部署清单 `ol-mod-runtime-manifest.json`（schemaVersion 1 / titleId 1004 / x86 / `gameExecutable=codoMP_client_shipRetail.exe`）。
+⇒ **5 个运行时制品中只有战斗服务器本体是旧的**；当前源码树的改动**从未落到沙箱**。任何"改源码后直接跑"的验证都无效。部署清单 `恶性病毒禁止使用-runtime-manifest.json`（schemaVersion 1 / titleId 1004 / x86 / `gameExecutable=codoMP_client_shipRetail.exe`）。
 **约束**：`ol_deploy` 被禁用；禁止本轮构建/部署重新验证。
 
 ### 6.4 制品门禁与身份测量（只读，静态）
@@ -674,7 +674,7 @@ hosts       = 127.0.0.1 formal-zone-auth / 127.0.0.2 formal-zone-lsg
 | **C-15** | `REF_LOBBY_KIT` 核心文件是否已漂移 | `MASTER-POST-LOBBY-FULL-HISTORY-001.md` §13 D-20 称"已漂移" vs 本轮实测 `REF_LOBBY_KIT/` 与 `GOLDEN-LOBBY-001/REF_LOBBY_KIT/` **9/9 命中** `_golden_hashes.json`（而 `DEV-PUBLISHER-RESTORE/REF_LOBBY_KIT/` 确有 2 文件漂移） | 二说并列；使用前按 `_golden_hashes.json` 现算现验 |
 | **C-16** | "本机从未成功初始化过一次" vs 2026-08-14 双客户端验证记录 | `COMBAT_SERVER_RECOVERY_BASELINE.md:9`（针对 OLfinal-live/1649370 线）vs `.agents/research/dedicated_*_20260814.md`（`v3.3.3.3-dedicated` 线） | **两条不同目标线**；且后者原始证据 `.runtime/` 不存在。**并列保留**，不合并 |
 | **C-17** | `gsc.md` 与 `CODOL_SERVER_PROGRESS` 关于 Lua thread/wait | 前者记"后续已补第一阶段 `codol.thread`/`codol.wait`" vs 后者（10-09）记"无 thread/wait/endon/通用 notify" | 未裁定（时间序可能解释） |
-| **C-18** | 2026-10-10 三次启动的方式 | `CODOL_RUNTIME_BLOCKER_CLEARANCE_20261009.md` §6 建议用 `CodolGame.py launch-dedicated`（role=dedicated）vs `COMBAT_SERVER_RECOVERY_BASELINE.md` §1.6 记实际用 `Launch_OLMod.bat`（**无参数、role=combined**），实测日志前缀为 `combined` | 已由日志前缀裁定为 **combined** |
+| **C-18** | 2026-10-10 三次启动的方式 | `CODOL_RUNTIME_BLOCKER_CLEARANCE_20261009.md` §6 建议用 `CodolGame.py launch-dedicated`（role=dedicated）vs `COMBAT_SERVER_RECOVERY_BASELINE.md` §1.6 记实际用 `Launch_恶性病毒禁止使用.bat`（**无参数、role=combined**），实测日志前缀为 `combined` | 已由日志前缀裁定为 **combined** |
 
 ---
 
@@ -685,14 +685,14 @@ hosts       = 127.0.0.1 formal-zone-auth / 127.0.0.2 formal-zone-lsg
 | U1 | 加壳映像**运行时**在 `0x0FEA20` / `0x8371A` 等 RVA 处的字节是否等于目录期望 | 决定 R-A/R-B，是 P0 的核心未知 |
 | U2 | `out.exe`（`044c396c…`）本体是否存在 | 决定 R-A 可行性 |
 | U3 | 全加密客户端 EXE 的导出表 | — |
-| U4 | 生产是否设置 `OLMOD_PROCESS_ROLE=dedicated` / `OLMOD_HOST_ADDRESS` | 影响对局形态 |
+| U4 | 生产是否设置 `恶性病毒禁止使用_PROCESS_ROLE=dedicated` / `恶性病毒禁止使用_HOST_ADDRESS` | 影响对局形态 |
 | U5 | 后端下发 `ConfigureSession` 的真实 Demonware 描述符字节（含 16 B 会话密钥） | 阻断 28960 监听 |
 | U6 | 沙箱 `Alwaysoffline` 的 44 项 overlay 是否与当前源码一致 | 影响后端行为 |
 | U7 | Frida 为何无法注入该客户端 | 影响"读运行时映像"手段可行性 |
 | U8 | 原版引擎独立的"战斗/会话创建"函数、原版 `NET_Frame`、原版 gametype 初始化入口 | 战斗创建入口判定的根本缺口 |
 | U9 | `6/14 mmbook/mmstart` booking 应答帧格式；DedicatedControl 客户端桥端口与帧格式 | 阻断协议逆向线 Lobby→Battle |
 | U10 | 客户端"对局流量地址"的真实来源（`101.67.36.18:10035` 由谁下发） | 阻断"客户端改用我们的 28960" |
-| U11 | ol-mod 线与协议逆向线的接口关系 | 影响能否复用 |
+| U11 | 恶性病毒禁止使用 线与协议逆向线的接口关系 | 影响能否复用 |
 | U12 | `E3823FD6…F37B` 归属 | 影响可接受制品集合 |
 | U13 | `ICH059` PRCL `.tls` scheduler | `NOT_LOCATED` |
 | U14 | `Appmain.cpp` 十处多行导出的精确符号名 | — |

@@ -11,7 +11,7 @@
 ```cpp
 // THE NAME OF THE NATIVE STAGE CURRENTLY EXECUTING, for the vectored fault witness.
 // Every clientThink stage calls into the same shared BG code, so a faulting RVA on its
-// own cannot say which of ol-mod's calls arrived there.
+// own cannot say which of 恶性病毒禁止使用's calls arrived there.
 ```
 
 **同一个 RVA 可能来自多个调用者**，所以单看崩溃地址说不清是谁调进来的。

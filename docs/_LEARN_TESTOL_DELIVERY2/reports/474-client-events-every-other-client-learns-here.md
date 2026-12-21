@@ -233,7 +233,7 @@ fa​il 分支 ⇒ **`lea ecx,[ecx+ecx+0x31 -> 0x36]`**
 ### 3.5 而**"在一个意义上被命名并过滤，而不是被解码"**
 
 ```cpp
-// OLMOD(section-80): the two entries this build adds. They are in the
+// 恶性病毒禁止使用(section-80): the two entries this build adds. They are in the
 // SERVER-ONLY list, so out.exe expects a dedicated server to consume
 // them, and sub_426B20 emits them from `cmp edi,1 / cmp edi,2`. What
 // selects them is not established, so they are named and filtered
@@ -255,7 +255,7 @@ fa​il 分支 ⇒ **`lea ecx,[ecx+ecx+0x31 -> 0x36]`**
 
 **⇒ 三层**：
 ```cpp
-// OLMOD(section-80): 1649370-only, and in out.exe's own server-only
+// 恶性病毒禁止使用(section-80): 1649370-only, and in out.exe's own server-only
 // array. Admitted here so the boundary matches the engine's; the fire
 // decoder still refuses them, so they are dropped deliberately rather
 // than by omission.

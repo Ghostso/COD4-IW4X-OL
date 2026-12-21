@@ -334,7 +334,7 @@ REFUTED: 6/14 响应通道是独立端口/桥（无任何非 3074/28960 的本�
 1. **（推荐）在大厅连接上做"单帧 accepted 注入"验证，但不发送**：
    - 仅**记录** `RESPONSE_FORMAT_CANDIDATE`：
      `build_push(marker=2)` 包裹 `instant_push_body(1,"localhost", u32len(16)+b"mmbook accepted\0")`。
-   - 按纪律**不发**，等拿到真实 PvE coop 响应样本（官方 pcap / ol-mod 源码）再逐字节对照。
+   - 按纪律**不发**，等拿到真实 PvE coop 响应样本（官方 pcap / 恶性病毒禁止使用 源码）再逐字节对照。
 
 2. **静态补齐最后一跳**：从 `0x7E7E30`（网络对象取包）出发，沿 0x85 解密后的
    service/task 分派表，定位 service=21（InstantMessage）的 handler 表项，
@@ -344,7 +344,7 @@ REFUTED: 6/14 响应通道是独立端口/桥（无任何非 3074/28960 的本�
    确认 `mmbook timedout` 的触发阈值来源，把 `BOOKING_RETRY_TRIGGER` 从 CANDIDATE 升 CONFIRMED。
 
 4. **解锁条件不变**：要真正让 PvE booking 成功，仍需外部提供
-   `ol-mod`（src/network/DedicatedControl.* / src/game_server/）或真实 booking 应答样本。
+   `恶性病毒禁止使用`（src/network/DedicatedControl.* / src/game_server/）或真实 booking 应答样本。
    在此之前任何"自编 accepted 响应"都属于被禁的猜测发送。
 
 ---

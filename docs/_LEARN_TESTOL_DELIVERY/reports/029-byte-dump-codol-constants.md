@@ -102,7 +102,7 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 
 ★★ **`RESOLVE_HOOK`** = **在"解析动画树名 → 指针"时插入 hook。**
 
-★★★ **这解释了 `OLMOD_VIEWHANDS_TF141` 和 `OLMOD_OUTFIT_ATTACHMENTS`**（报告 026）：
+★★★ **这解释了 `恶性病毒禁止使用_VIEWHANDS_TF141` 和 `恶性病毒禁止使用_OUTFIT_ATTACHMENTS`**（报告 026）：
 **换武器外观/手臂模型需要在动画树解析时替换模型指针。**
 
 ### 2. `CODOL_ANIMTREE_TRACE` / `CODOL_ANIMTREE_WRITE_WATCH`
@@ -141,21 +141,21 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 
 ★★ **`RAW_MOUSE_INPUT`** = `WM_INPUT` / `RegisterRawInputDevices` 的原始鼠标。
 
-★★★ **⇒ 与 `OLMOD_SWAY_PHASE`（报告 026，"瞄准摆动相位"）呼应：**
+★★★ **⇒ 与 `恶性病毒禁止使用_SWAY_PHASE`（报告 026，"瞄准摆动相位"）呼应：**
 **作者在研究鼠标输入到瞄准的映射。**
 
 ★ **也可能是为了"离线机器人"注入鼠标输入。**
 
 ---
 
-## 三、★★★ `OLMOD_SNAPSHOT_*` 的完整契约（逐串）
+## 三、★★★ `恶性病毒禁止使用_SNAPSHOT_*` 的完整契约（逐串）
 
-### `OLMOD_SNAPSHOT_ENTITY_BASELINES` @ `0x5D1294`
+### `恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES` @ `0x5D1294`
 
 ```
 上下文：
   ...n_with_baseline...packet_entities.clients.overflow....client_infos....
-  OLMOD_SNAPSHOT_ENTITY_BASELINES....
+  恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES....
   predicted-mode client=%u frames=%u mode0=%u (%.1f%%) ctMatch=%u
   worstDist=%.4f noPred=%u weaponForced=%u
 ```
@@ -179,13 +179,13 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 ★★ **⇒ 与记忆里的"位置 XOR 增量 bug"直接相关**（记忆 `codol-snapshot-field-diff-vs-references`）：
 **如果位置写成 `to^from` 而位置没变 ⇒ 客户端读到 0 ⇒ `worstDist` 会很大。**
 
-### `OLMOD_SNAPSHOT_ENTRY_FLAG` @ `0x5D132C`
+### `恶性病毒禁止使用_SNAPSHOT_ENTRY_FLAG` @ `0x5D132C`
 
 ```
 上下文：
   ...ctMatch=%u worstDist=%.4f noPred=%u weaponForced=%u....
   solid=.
-  OLMOD_SNAPSHOT_ENTRY_FLAG...
+  恶性病毒禁止使用_SNAPSHOT_ENTRY_FLAG...
   useEntityBaselines=....
   [num=.. scriptMovers=.. brushModels=...
   -- the client will decode this messag
@@ -204,21 +204,21 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 ★★★ **`"the client will decode this messag"`（被截断）** ——
 **这是警告文本，说明某种情况下客户端会解错消息。**
 
-★★ **`useEntityBaselines` 正是 `OLMOD_SNAPSHOT_ENTITY_BASELINES` 的效果开关。**
+★★ **`useEntityBaselines` 正是 `恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES` 的效果开关。**
 
-### `OLMOD_SNAPSHOT_HEX` @ `0x5DD4D4`
+### `恶性病毒禁止使用_SNAPSHOT_HEX` @ `0x5DD4D4`
 
 ```
 上下文：
   ...configuration ACCEPTED classMask=. firstDynamicWeapon=....
   buckets=...
-  OLMOD_SNAPSHOT_HEX_OBITUARY.
-  OLMOD_SNAPSHOT_HEX.. delta=. init=..
+  恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY.
+  恶性病毒禁止使用_SNAPSHOT_HEX.. delta=. init=..
   snapshot build rejected client=. failure=...
   SNAPHEX seq=.... len=.
 ```
 
-★★★ **`SNAPHEX seq=.... len=.`** = **快照十六进制转储**（`OLMOD_SNAPSHOT_HEX` 开启时）。
+★★★ **`SNAPHEX seq=.... len=.`** = **快照十六进制转储**（`恶性病毒禁止使用_SNAPSHOT_HEX` 开启时）。
 
 ★★ **`snapshot build rejected client=. failure=.`** ——
 **说明有**"快照构建被拒绝"**的分支，带 `failure` 原因。**
@@ -228,20 +228,20 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 
 ---
 
-## 四、★★★ `OLMOD_BOT_NAMES` / `OLMOD_BOT_*` 的机器人体系
+## 四、★★★ `恶性病毒禁止使用_BOT_NAMES` / `恶性病毒禁止使用_BOT_*` 的机器人体系
 
-### `OLMOD_BOT_NAMES` @ `0x5DFCD0`
+### `恶性病毒禁止使用_BOT_NAMES` @ `0x5DFCD0`
 
 ```
 上下文：
   ...ls=... readUs=....BOTTRACE|class-resolve index=... lookupUs=..
   first=.
-  OLMOD_BOT_NAMES.
+  恶性病毒禁止使用_BOT_NAMES.
   BOTTRACE|name-pool count=...official21..
-  OLMOD_BOT_FILL..
-  OLMOD_BOT_CHARACTERS....
+  恶性病毒禁止使用_BOT_FILL..
+  恶性病毒禁止使用_BOT_CHARACTERS....
   minPlanar=.
-  OLMOD_BOTS..
+  恶性病毒禁止使用_BOTS..
   BOTTRACE|r
 ```
 
@@ -254,18 +254,18 @@ CODOL_RAW_MOUSE_INPUT            ← ★★★ 原始鼠标输入
 ### ★★ 机器人相关的 12 个变量（报告 026）
 
 ```
-OLMOD_BOTS                ← 总开关
-OLMOD_BOT_AI              ← AI 开关
-OLMOD_BOT_AI_TRACE        ← AI 追踪
-OLMOD_BOT_CHARACTER       ← 单个角色
-OLMOD_BOT_CHARACTERS      ← 角色列表
-OLMOD_BOT_CLASS_TIMING    ← 职业时序
-OLMOD_BOT_FILL            ← 自动填满
-OLMOD_BOT_LIFE_GATE       ← 生命门槛
-OLMOD_BOT_NAMES           ← 名字池
-OLMOD_BOT_WAYPOINTS       ← 路径点
-OLMOD_BATTLECHATTER_TEAM  ← 队友战吼
-OLMOD_BATTLECHATTER_EXCLUDE_SELF
+恶性病毒禁止使用_BOTS                ← 总开关
+恶性病毒禁止使用_BOT_AI              ← AI 开关
+恶性病毒禁止使用_BOT_AI_TRACE        ← AI 追踪
+恶性病毒禁止使用_BOT_CHARACTER       ← 单个角色
+恶性病毒禁止使用_BOT_CHARACTERS      ← 角色列表
+恶性病毒禁止使用_BOT_CLASS_TIMING    ← 职业时序
+恶性病毒禁止使用_BOT_FILL            ← 自动填满
+恶性病毒禁止使用_BOT_LIFE_GATE       ← 生命门槛
+恶性病毒禁止使用_BOT_NAMES           ← 名字池
+恶性病毒禁止使用_BOT_WAYPOINTS       ← 路径点
+恶性病毒禁止使用_BATTLECHATTER_TEAM  ← 队友战吼
+恶性病毒禁止使用_BATTLECHATTER_EXCLUDE_SELF
 ```
 
 ★★ **⇒ 这是一套**完整的离线机器人系统**。**
@@ -282,7 +282,7 @@ OLMOD_BATTLECHATTER_EXCLUDE_SELF
 搜 GameWorld        0 次
 搜 world ==         0 次
 搜 world=           0 次
-搜 OLMOD_WORLD_BIND 未找到
+搜 恶性病毒禁止使用_WORLD_BIND 未找到
 ```
 
 ★★★ **⇒ `CodolGameServer.Localnet32` 里**完全没有** `bind_world` 这个符号/字符串。**
@@ -318,9 +318,9 @@ OLMOD_BATTLECHATTER_EXCLUDE_SELF
 | 1 | 唯一 `CODOL_*` 串 | **61 个** |
 | 2 | `CODOL_GameServer*` 导出名 | **52 个**（+ 3 个非前缀导出 = 55） |
 | 3 | 未导出的 `CODOL_*` 常量 | **9 个**（ANIMTREE×3 / FORGE×3 / CLIENT_EXECUTION_STATE / IMAGE_UPLOAD / RAW_MOUSE_INPUT） |
-| 4 | `OLMOD_SNAPSHOT_ENTITY_BASELINES` | `0x5D1294` |
-| 5 | `OLMOD_SNAPSHOT_ENTRY_FLAG` | `0x5D132C` |
-| 6 | `OLMOD_SNAPSHOT_HEX` | `0x5DD4D4` |
+| 4 | `恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES` | `0x5D1294` |
+| 5 | `恶性病毒禁止使用_SNAPSHOT_ENTRY_FLAG` | `0x5D132C` |
+| 6 | `恶性病毒禁止使用_SNAPSHOT_HEX` | `0x5DD4D4` |
 | 7 | ★ `worstDist=%.4f` | 预测质量核心指标 |
 | 8 | ★ `useEntityBaselines=` | 实体基线开关 |
 | 9 | ★ `snapshot build rejected client=` | 拒收诊断 |
@@ -334,9 +334,9 @@ OLMOD_BATTLECHATTER_EXCLUDE_SELF
 ### 结论 1：★★★ 战斗服的**可调试面极完整**
 
 ```
-OLMOD_SNAPSHOT_*     快照/实体/位置诊断
-OLMOD_BOT_*          机器人调试
-OLMOD_*_PROBE        各类探针
+恶性病毒禁止使用_SNAPSHOT_*     快照/实体/位置诊断
+恶性病毒禁止使用_BOT_*          机器人调试
+恶性病毒禁止使用_*_PROBE        各类探针
 CODOL_ANIMTREE_*     动画树 hook
 SNAPHEX / BOTTRACE   十六进制/追踪日志
 ```

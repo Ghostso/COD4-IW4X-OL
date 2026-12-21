@@ -254,7 +254,7 @@ constexpr std::uint16_t ClientSessionCapturePayloadKind = 3;
 void writeHeader(Writer &writer, const std::uint16_t kind)
 {
     writer.u32(PayloadMagic);                                  // 4 字节
-    writer.u16(OlMod::DedicatedSession::SchemaVersion);         // 2 字节
+    writer.u16(恶性病毒禁止使用::DedicatedSession::SchemaVersion);         // 2 字节
     writer.u16(kind);                                          // 2 字节
 }
 ```
@@ -266,7 +266,7 @@ void writeHeader(Writer &writer, const std::uint16_t kind)
 ```cpp
 return reader.u32(magic) && reader.u16(version) && reader.u16(kind) &&
     magic == PayloadMagic &&
-    (version >= 5 && version <= OlMod::DedicatedSession::SchemaVersion) &&
+    (version >= 5 && version <= 恶性病毒禁止使用::DedicatedSession::SchemaVersion) &&
     kind == expectedKind;
 ```
 
@@ -481,7 +481,7 @@ constexpr std::uint32_t MaximumRoundLimit = 1'000;
    ⇒ 否则"认不出的名字"会落到 accept-anything ⇒ **静默失败**
 ```
 
-★★ **⇒ 这解释了为什么 `valid()` 里第一行就是 `const auto gameType = OlMod::CodolPlaylist::bookingToken(rawGameType);`**
+★★ **⇒ 这解释了为什么 `valid()` 里第一行就是 `const auto gameType = 恶性病毒禁止使用::CodolPlaylist::bookingToken(rawGameType);`**
 
 ---
 
@@ -493,7 +493,7 @@ constexpr std::uint32_t MaximumRoundLimit = 1'000;
 bool validUsername(const std::string &username)
 {
     return !username.empty() &&
-        username.size() <= OlMod::DedicatedSession::MaximumUsernameSize &&
+        username.size() <= 恶性病毒禁止使用::DedicatedSession::MaximumUsernameSize &&
         // ★ 2026-10-07 15:0x -- 放宽到「无控制符」：名字线编码 = GBK 字节
         //   （`Lifetime丷` = `... 81 52`），与 `IdentityConfig::validateDisplayName`
         //   同一口径（≤16 字节 / ≥0x20 / ≠0x7F）。原先的 0x7E 上限会把 GBK 名字拒掉。

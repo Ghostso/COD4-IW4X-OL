@@ -89,7 +89,7 @@ std::uint64_t demonwareAccountIdForPlatformId(const std::uint64_t platformId)
     constexpr std::uint64_t KnownPlatformId  = **0x01100001DEADC0DE**ull;
     constexpr std::uint64_t DefaultAccountId = **0xE7C8A98A6B4C2D0E**ull;
     auto accountId = DefaultAccountId;
-    // OLMOD_DW_ACCOUNT_ID 覆盖
+    // 恶性病毒禁止使用_DW_ACCOUNT_ID 覆盖
     return platformId == KnownPlatformId ? accountId : platformId;   // ★ 名单外原样透传
 }
 ...
@@ -205,7 +205,7 @@ else if (gameType == "ffa")
     // - **23 ("Free For All")** or **154 ("Snipers Only")** - declares a single `scr_*` rule,
     // so the limits are the gametype's own defaults rather than playlist-driven.
     //
-    // OLMOD: **30 and 10 are read from the retail demo `C-2021-7-25[1-19-26]dm.demo`,
+    // 恶性病毒禁止使用: **30 and 10 are read from the retail demo `C-2021-7-25[1-19-26]dm.demo`,
     // configstrings 467 and 468**. Those two indices were identified with an **oracle**
     // rather than by eye - the shipped playlist pins `scr_cha_scorelimit 50` and
     // `scr_cha_timelimit 10`, and **467/468 are the only candidates that read exactly 50 and
@@ -254,7 +254,7 @@ else if (gameType == "ffa")
 ### ★★★ 时间限制改成 60 的理由（第 254–261 行，逐字）
 
 ```cpp
-// OLMOD(ffa-test-limits): the time limit is **raised to 60 for development**.
+// 恶性病毒禁止使用(ffa-test-limits): the time limit is **raised to 60 for development**.
 // `SV_BuildGameState` computes configstring 15 as
 // **`matchStartServerTime + minutes * 60 * 1000` in uint64**,
 // so 60 is **3,600,000 ms** and nowhere near an overflow; a zero here would mean NO limit

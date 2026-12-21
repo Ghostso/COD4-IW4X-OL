@@ -146,7 +146,7 @@ python -X utf8 "CODOLServer\_mainline\agent_client.py" run python -X utf8 `
 | 项 | 说明 |
 |---|---|
 | 占位 `TextField` | `mp_playlists_shipRetail_release.info` 是诊断占位内容，需换成真实 playlist 数据 |
-| 商城 `80/*` | 仍是按 ol-mod 语义的空应答，商城页可能为空白 |
+| 商城 `80/*` | 仍是按 恶性病毒禁止使用 语义的空应答，商城页可能为空白 |
 | 房间/靶场 | `21/*` `68/*` 已开始出现，可在此基础上做进房间/进对局 |
 | 战斗服 | `firingrange-battle.enabled` 等开关未启用 |
 

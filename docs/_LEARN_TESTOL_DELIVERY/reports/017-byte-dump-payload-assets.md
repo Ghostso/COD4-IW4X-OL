@@ -423,6 +423,6 @@ preflight.ps1:  dwauth.ini 第三行 = 0x03EA = 1002
 - [ ] `configs_s.info` (26,249 B)、`mp_playlists_shipRetail_release.info` (112,274 B)、`sku_tags.info` (3,520 B)
 - [ ] `market_ui.info` (2,010 B)
 - [ ] `MarketplaceSkus.json` (2,578,582 B) —— 头部/尾部
-- [ ] `ol-mod-runtime-manifest.json` (28,209 B)
+- [ ] `恶性病毒禁止使用-runtime-manifest.json` (28,209 B)
 - [ ] 四个插件 PE 头部（`MZ` → `PE\0\0` → 节表）
 - [ ] `_ca.pem` / `_leaf2.chain` / `_leaf2.key` 的 DER/PEM 字节

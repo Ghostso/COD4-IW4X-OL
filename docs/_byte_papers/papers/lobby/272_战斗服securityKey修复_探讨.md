@@ -84,10 +84,10 @@ CLIENTCHAL→16 / BDDATA→72**——正是 `codol_crypto.py` 里给**大厅**�
 
 `codol_crypto.py:571-573`：
 
-> ★ 本轮借鉴 ol-mod 的核心: 逆出密钥派生…
-> 出处: ol-mod src/backend/Demonware/Crypto.cpp:153-216
+> ★ 本轮借鉴 恶性病毒禁止使用 的核心: 逆出密钥派生…
+> 出处: 恶性病毒禁止使用 src/backend/Demonware/Crypto.cpp:153-216
 
-而 AGENTS.md 明写 **ol-mod 非权威、禁止照抄其常量/字段布局/协议值**。
+而 AGENTS.md 明写 **恶性病毒禁止使用 非权威、禁止照抄其常量/字段布局/协议值**。
 
 更关键的是它**自己**的实测注记（2026-10-03）：
 

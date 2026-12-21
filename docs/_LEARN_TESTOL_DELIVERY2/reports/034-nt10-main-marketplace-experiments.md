@@ -6,7 +6,7 @@
 
 ---
 
-## 一、★★★★★ `OLMOD_UNLOCK_ALL` 的**四轮反复**（第 1514–1593 行）
+## 一、★★★★★ `恶性病毒禁止使用_UNLOCK_ALL` 的**四轮反复**（第 1514–1593 行）
 
 ### 1.1 ★★★ 老外的原始依据（第 1516–1525 行，逐字引用）
 
@@ -47,7 +47,7 @@
 ### 1.2 ★★★ 补丁点与开关（第 1526–1528 行）
 
 ```python
-# 开关在 `ClientProcessPatches.cpp:1349`（读 OLMOD_UNLOCK_ALL），由游戏服务端插件的
+# 开关在 `ClientProcessPatches.cpp:1349`（读 恶性病毒禁止使用_UNLOCK_ALL），由游戏服务端插件的
 # `Appmain.cpp:1122-1129` 在启动时安装；补丁点按 `EngineBindings::ExpectedImageSize`
 # （`0x0E659000` = **我们这一代**）校验，所以对本客户端应当可用。
 ```
@@ -168,7 +168,7 @@ unlock-all 让客户端**显示**成全部已拥有（sub_5E3550 恒真，quanti
 ### 1.7 ★★★★★ 第四轮：19:4x **撤回 18:5x**（第 1569–1593 行）
 
 ```python
-# ★★★★ 2026-10-05 19:4x 撤回 18:5x 的改动：**`OLMOD_UNLOCK_ALL` 回到 "1"**。
+# ★★★★ 2026-10-05 19:4x 撤回 18:5x 的改动：**`恶性病毒禁止使用_UNLOCK_ALL` 回到 "1"**。
 #
 # 18:5x 我把它关成 "0"，理由写的是"它会让档案校验失败并重置背包"。
 # **那条归因是错的**，本轮拿到了反证链：
@@ -202,7 +202,7 @@ unlock-all 让客户端**显示**成全部已拥有（sub_5E3550 恒真，quanti
 
 ★★★ **⇒ 最终设置（第 1593 行）：**
 ```python
-os.environ["OLMOD_UNLOCK_ALL"] = "1"
+os.environ["恶性病毒禁止使用_UNLOCK_ALL"] = "1"
 ```
 
 ★★★ **⇒ 完整的时间线：**
@@ -215,7 +215,7 @@ os.environ["OLMOD_UNLOCK_ALL"] = "1"
 
 ---
 
-## 二、★★★ `OLMOD_KILLCAM_ARCHIVE`（第 1594–1601 行）
+## 二、★★★ `恶性病毒禁止使用_KILLCAM_ARCHIVE`（第 1594–1601 行）
 
 ```python
 # ★★ 28100 刀AF（甲方 2026-10-17：「killcam 可以开，我会一并验收」）——
@@ -225,7 +225,7 @@ os.environ["OLMOD_UNLOCK_ALL"] = "1"
 #   打开后启动日志会有一行：
 #     KILLCAM|archive on record-only clients=24 frames=160 windowMs=8000 playback=off
 #   回放（A2）由并发方单独开票，本开关**不产生回放**。
-os.environ["OLMOD_KILLCAM_ARCHIVE"] = "1"
+os.environ["恶性病毒禁止使用_KILLCAM_ARCHIVE"] = "1"
 ```
 
 ★★★ **⇒ 精确参数：**
@@ -240,7 +240,7 @@ os.environ["OLMOD_KILLCAM_ARCHIVE"] = "1"
 
 ---
 
-## 三、★★★★ `OLMOD_MARKETPLACE_MAX_ITEMS` 的**三条依据**（第 1602–1617 行）
+## 三、★★★★ `恶性病毒禁止使用_MARKETPLACE_MAX_ITEMS` 的**三条依据**（第 1602–1617 行）
 
 ```python
 # ★ 2026-10-05 19:5x：400 -> **5361**。
@@ -279,8 +279,8 @@ os.environ["OLMOD_KILLCAM_ARCHIVE"] = "1"
 ### ★★ 最终设置（第 1616–1617 行）
 
 ```python
-os.environ["OLMOD_MARKETPLACE_MAX_ITEMS"] = "5361"
-os.environ["OLMOD_MARKETPLACE_MAX_REPLY_BYTES"] = "524288"
+os.environ["恶性病毒禁止使用_MARKETPLACE_MAX_ITEMS"] = "5361"
+os.environ["恶性病毒禁止使用_MARKETPLACE_MAX_REPLY_BYTES"] = "524288"
 ```
 
 ★ **⇒ `524288 = 512 KB`** —— 与老外说的"客户端每任务传 512 KB 缓冲"一致。**
@@ -371,7 +371,7 @@ os.environ["OLMOD_MARKETPLACE_MAX_REPLY_BYTES"] = "524288"
 | 4 | ★★★ unlock-all 机制 | 谓词**只有一个调用者**，强制为真 ⇒ quantity **-1** |
 | 5 | ★ 补丁点校验 | `ExpectedImageSize = 0x0E659000`（3.19） |
 | 6 | `UnlockAllPredicateRva` | **`0x1E3550`** |
-| 7 | ★★★ `OLMOD_UNLOCK_ALL` 时间线 | 17:18 开 → 17:45 撤回 → 18:5x 关 → **19:4x 回到 "1"** |
+| 7 | ★★★ `恶性病毒禁止使用_UNLOCK_ALL` 时间线 | 17:18 开 → 17:45 撤回 → 18:5x 关 → **19:4x 回到 "1"** |
 | 8 | ★★★★★ **重置真因** | **`8/1`（seq=7）时服务端缓存为空**（不是 UNLOCK_ALL） |
 | 9 | ★★★ 80/203 出现次数 | **22 次 230 vs 3 次 203**，203 全在购买后 |
 | 10 | ★★★ 档案对照 | 1511 B（配的）vs **1405 B**（重置版） |

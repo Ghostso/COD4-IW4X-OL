@@ -317,10 +317,10 @@ return std::filesystem::path(path.data()).parent_path();
 ## 七、`gameplayScriptRoot`
 
 ```php
-return executableDirectory() / L"Ayria" / L"Assets" / L"OlMod" / L"GameScripts";
+return executableDirectory() / L"Ayria" / L"Assets" / L"恶性病毒禁止使用" / L"GameScripts";
 ```
 
-**⇒ `Ayria/Assets/OlMod/GameScripts`** —— 一个**深四层**的路径。
+**⇒ `Ayria/Assets/恶性病毒禁止使用/GameScripts`** —— 一个**深四层**的路径。
 
 **⇒ 与 §243/§247 的 `Ayria/Logs` 同级但在 `Assets` 下。**
 

@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Continue'
 $ws = 'D:\BaiduNetdiskDownload\使命召唤OL'
 $log = Join-Path $ws '_run_tests.log'
 $done = Join-Path $ws '_run_tests.done'
-$repo = 'F:\桌面\ol\ol-mod-olfinal'
+$repo = 'F:\桌面\ol\恶性病毒禁止使用'
 Remove-Item $done -ErrorAction SilentlyContinue
 Set-Content -LiteralPath $log -Value '=== BUILD+RUN TEST SUITES ===' -Encoding UTF8
 function L($m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }

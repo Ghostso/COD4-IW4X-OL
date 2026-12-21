@@ -1,6 +1,6 @@
 # 学习报告 064（重开）— `cha.lua` 后半（175–378 行）：击杀特效与死亡计分
 
-**学习范围**：`payload\Ayria\Assets\OlMod\GameScripts\gametypes\cha.lua` 第 175–378 行
+**学习范围**：`payload\Ayria\Assets\恶性病毒禁止使用\GameScripts\gametypes\cha.lua` 第 175–378 行
 **性质**：全实测（**`cha.lua` 377 行全文完成**）
 **★★★ 本报告收录**12 个击杀特效的两类划分**与**五个新原生 API**
 

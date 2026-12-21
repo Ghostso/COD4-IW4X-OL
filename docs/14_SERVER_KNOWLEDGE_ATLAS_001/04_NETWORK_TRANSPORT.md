@@ -134,7 +134,7 @@ MAC 输入 = record[0:6] + cipher
 | 项 | 证据 |
 |---|---|
 | 服务器心跳 | `SV_MasterHeartbeatInit`（sv_main.c:3717 区域） |
-| 统计轮询 | `sh1x_status`（codol_match_status.c:38-61） |
+| 统计轮询 | `恶性病毒禁止使用_status`（codol_match_status.c:38-61） |
 | 可靠消息队列 | `SV_UpdateServerCommandsToClient`（sv_snapshot.c:97-111） |
 | 限速 | `SVC_RateLimitInit` |
 | 分片 ACK/重传调度 | OLD 作者自述**待完成**（EV-Old-Incomplete） |

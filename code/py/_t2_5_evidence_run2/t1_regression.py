@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-BIN = Path(r"F:\桌面\ol\ol-mod-olfinal\build\bin\release")
+BIN = Path(r"F:\桌面\ol\恶性病毒禁止使用\build\bin\release")
 TZ = timezone(timedelta(hours=8))
 PORTS = (28960, 28961, 28962, 28970)
 

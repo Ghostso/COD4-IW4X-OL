@@ -128,7 +128,7 @@ Renderer 不能沿 BO1/Ghosts 的 dedicated guard 只裁一个 CODOL callsite。
 
 ```
 自然实验 v30 只 NOP `Com_Init` RVA `0x19CBE5` 的完整 `E8 36 B2 EC FF` 后，
-patch 成功且 dedicated 进程保持存活，却始终不能到达 ol-mod control listener
+patch 成功且 dedicated 进程保持存活，却始终不能到达 恶性病毒禁止使用 control listener
 ```
 
 ### ★★★★★ 精确的五个字节
@@ -149,7 +149,7 @@ RVA 0x19CBE5 处的字节：E8 36 B2 EC FF
 ### 3.3 ★★★ 失败现象（第 139–140 行）
 
 ```
-patch 成功且 dedicated 进程保持存活，却始终不能到达 ol-mod control listener
+patch 成功且 dedicated 进程保持存活，却始终不能到达 恶性病毒禁止使用 control listener
         ↓
 ★★★ 这表明 CODOL 后续初始化仍消费 renderer 状态。
 ```

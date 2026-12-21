@@ -101,7 +101,7 @@ python -X utf8 tests\gen_session_golden.py
 ## 2697 协议模式（新增，默认关闭）
 
 ```powershell
-.\build\bin\CODOLCombatServer.exe --run +set protocol_mode codol2697 +set port 28960
+.\build\bin\CODOLCombatServer.exe --run +set protoc恶性病毒禁止使用e codol2697 +set port 28960
 ```
 
 该模式已实现本地 2697 服务端证据支持的部分：

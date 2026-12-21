@@ -22,7 +22,7 @@ for b in range(0, 61):
     print('  %5d  %5d  %s' % (k, n, bar))
 
 # playercard ids from MarketplaceSkus
-mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
+mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
 pc = {}
 for p in mk['products']:
     for g in p.get('grants', []):

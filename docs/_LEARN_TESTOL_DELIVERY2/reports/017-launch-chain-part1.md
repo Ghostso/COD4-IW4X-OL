@@ -45,7 +45,7 @@ PowerShell 把 stderr 有输出 ⇒ 包成 NativeCommandError
 
 ### 2.1 ★★★ 为什么不用上游的 `CodolGame.py launch-dedicated`（第 13–19 行）
 
-> `olmod-merge/tools/runtime/CodolGame.py launch-dedicated` starts the three
+> `恶性病毒禁止使用-merge/tools/runtime/CodolGame.py launch-dedicated` starts the three
 > processes (`ol_room_owner.exe` + client + dedicated), but **its client goes
 > straight through `Injector32.exe` with NO `nt10.py`**. That **breaks LSG for us**
 > (see `docs/LSG-移植差异清单.md:164-173`): **the session keys are NOT derivable
@@ -117,19 +117,19 @@ codoMP_client_shipRetail.exe        ★ 只剩 1 个（本该 2 个）
 
 ```
 1. stop client + nt10 watcher
-2. start ol_room_owner.exe            (OLMOD_ROOM_OWNER_PORT=28970)
+2. start ol_room_owner.exe            (恶性病毒禁止使用_ROOM_OWNER_PORT=28970)
 3. run nt10.py -> launches the client through Ayria\Injector32.exe -qa,
    inheriting the chain environment (nt10.py never touches these keys:
-   it only sets 8 OLMOD_* of its own -- measured 2026-10-05)
-4. start the dedicated: same exe, OLMOD_PROCESS_ROLE=dedicated
+   it only sets 8 恶性病毒禁止使用_* of its own -- measured 2026-10-05)
+4. start the dedicated: same exe, 恶性病毒禁止使用_PROCESS_ROLE=dedicated
 5. report the three listeners
 ```
 
 ★★★ **⇒ 第 3 步的括号是关键：**
-> **`nt10.py` never touches these keys: it only sets 8 OLMOD_* of its own
+> **`nt10.py` never touches these keys: it only sets 8 恶性病毒禁止使用_* of its own
 > -- measured 2026-10-05**
 
-★★★ **⇒ **`nt10.py` 只设 8 个 `OLMOD_*`**，不动 `launch_chain.py` 设的 9 个。**
+★★★ **⇒ **`nt10.py` 只设 8 个 `恶性病毒禁止使用_*`**，不动 `launch_chain.py` 设的 9 个。**
 
 ★ **⇒ 这是**环境变量不冲突**的实测依据。**
 
@@ -139,15 +139,15 @@ codoMP_client_shipRetail.exe        ★ 只剩 1 个（本该 2 个）
 ### 2.5 ★★★ 环境变量（第 40–50 行）—— 引自 `CodolGame.py:297-319`
 
 ```
-OLMOD_PROCESS_ROLE           client | dedicated | combined
-OLMOD_DEDICATED_CONTROL_PORT 28961
-OLMOD_CLIENT_BRIDGE_PORT     28962
-OLMOD_ROOM_OWNER_PORT        28970
-OLMOD_CLIENT_INSTANCE        1
-OLMOD_CLAIM_LOBBY=1          REQUIRED
+恶性病毒禁止使用_PROCESS_ROLE           client | dedicated | combined
+恶性病毒禁止使用_DEDICATED_CONTROL_PORT 28961
+恶性病毒禁止使用_CLIENT_BRIDGE_PORT     28962
+恶性病毒禁止使用_ROOM_OWNER_PORT        28970
+恶性病毒禁止使用_CLIENT_INSTANCE        1
+恶性病毒禁止使用_CLAIM_LOBBY=1          REQUIRED
 ```
 
-★★★ **⇒ `OLMOD_CLAIM_LOBBY` 的逐字引用（`CodolGame.py:311-314`）：**
+★★★ **⇒ `恶性病毒禁止使用_CLAIM_LOBBY` 的逐字引用（`CodolGame.py:311-314`）：**
 > "route `lobby.codol.localhost` to **this process's own backend** instead of
 >  the C# LobbyServer, so **MatchmakingService runs** and can send
 >  `ConfigureSession` to the game server. Without it `QueryEndpoint` reports
@@ -161,14 +161,14 @@ OLMOD_CLAIM_LOBBY=1          REQUIRED
 
 ```python
 _HERE = os.path.dirname(os.path.abspath(__file__))
-BASE = os.environ.get("OLMOD_BASE") or _HERE
-# ★ 2026-10-20：客户端根目录可被 OLMOD_GAME_ROOT 覆盖（旧基线 TESTOL 仍是默认）。
+BASE = os.environ.get("恶性病毒禁止使用_BASE") or _HERE
+# ★ 2026-10-20：客户端根目录可被 恶性病毒禁止使用_GAME_ROOT 覆盖（旧基线 TESTOL 仍是默认）。
 #   这样「Final 版启动器」只需设这个环境变量即可复用整条启动链。
-GAME = os.environ.get("OLMOD_GAME_ROOT") or r"D:\repo\03-live\client\TESTOL"
+GAME = os.environ.get("恶性病毒禁止使用_GAME_ROOT") or r"D:\repo\03-live\client\TESTOL"
 if not os.path.isdir(GAME):
-    raise SystemExit("set OLMOD_GAME_ROOT to the client root (got %r)" % GAME)
+    raise SystemExit("set 恶性病毒禁止使用_GAME_ROOT to the client root (got %r)" % GAME)
 PY = r"C:\Program Files\Python314\python.exe"
-BASE_TOOLS = os.environ.get("OLMOD_BASE_TOOLS") or _HERE
+BASE_TOOLS = os.environ.get("恶性病毒禁止使用_BASE_TOOLS") or _HERE
 INJ = os.path.join(GAME, r"Ayria\Injector32.exe")
 TGT = os.path.join(GAME, "codoMP_client_shipRetail.exe")
 ROOM = os.path.join(GAME, r"Ayria\ol_room_owner.exe")
@@ -179,10 +179,10 @@ ROOM = os.path.join(GAME, r"Ayria\ol_room_owner.exe")
 | 常量 | 值 | 可覆盖 |
 |---|---|---|
 | `_HERE` | 脚本所在目录 | — |
-| `BASE` | `OLMOD_BASE` 或 `_HERE` | ✓ |
-| **`GAME`** | **`D:\repo\03-live\client\TESTOL`** | ✓ `OLMOD_GAME_ROOT` |
+| `BASE` | `恶性病毒禁止使用_BASE` 或 `_HERE` | ✓ |
+| **`GAME`** | **`D:\repo\03-live\client\TESTOL`** | ✓ `恶性病毒禁止使用_GAME_ROOT` |
 | **`PY`** | **`C:\Program Files\Python314\python.exe`** | ★ **不可覆盖** |
-| `BASE_TOOLS` | `OLMOD_BASE_TOOLS` 或 `_HERE` | ✓ |
+| `BASE_TOOLS` | `恶性病毒禁止使用_BASE_TOOLS` 或 `_HERE` | ✓ |
 | `INJ` | `<GAME>\Ayria\Injector32.exe` | 派生 |
 | `TGT` | `<GAME>\codoMP_client_shipRetail.exe` | 派生 |
 | `ROOM` | `<GAME>\Ayria\ol_room_owner.exe` | 派生 |
@@ -191,11 +191,11 @@ ROOM = os.path.join(GAME, r"Ayria\ol_room_owner.exe")
 **⇒ 两处都要改才能换 Python 路径。**
 
 ★★★ **⇒ `GAME` 的默认 `D:\repo\03-live\client\TESTOL` 会在第 70 行抛 `SystemExit`。**
-**⇒ `run.cmd:99` 设 `OLMOD_GAME_ROOT` 绕开（报告 014 已记录）。**
+**⇒ `run.cmd:99` 设 `恶性病毒禁止使用_GAME_ROOT` 绕开（报告 014 已记录）。**
 
 ### ★★ 第 67–68 行注释揭示的"Final 版启动器"
 
-> ★ 2026-10-20：客户端根目录可被 `OLMOD_GAME_ROOT` 覆盖（**旧基线 TESTOL 仍是默认**）。
+> ★ 2026-10-20：客户端根目录可被 `恶性病毒禁止使用_GAME_ROOT` 覆盖（**旧基线 TESTOL 仍是默认**）。
 >   这样「**Final 版启动器**」只需设这个环境变量即可复用整条启动链。
 
 ★★★ **⇒ "Final 版启动器" 是**另一个未交付的组件**（可能对应 `ol_launcher` target）。**
@@ -245,7 +245,7 @@ STUN_PORT2 = 19302
 #              ⇒ `71/3 Address Fail|result = -3` ⇒ `t≈54s 致命错误`。
 #    ⇒ 只听 3478/19302 等于一个探针都收不到（这正是「STUN 假设被否证」的真因）。
 STUN_PORT_DW = 3074
-STUN_SCRIPT = os.environ.get("OLMOD_STUN") or os.path.join(_HERE, "stun_local.py")
+STUN_SCRIPT = os.environ.get("恶性病毒禁止使用_STUN") or os.path.join(_HERE, "stun_local.py")
 ```
 
 ★★★★★ **⇒ 完整的抓包证据链（逐字）：**
@@ -392,7 +392,7 @@ def wait_port(port, seconds, label):
 | 5 | ★★ 密钥唯一来源 | `nt10.py` → `secrets.txt` |
 | 6 | ★★★ 同 EXE 双进程 | client 与 dedicated 是**同一个 EXE** |
 | 7 | ★ 实测 pid | room_owner 22072（父 8724） |
-| 8 | ★★ `nt10.py` 只设 | **8 个 `OLMOD_*`** |
+| 8 | ★★ `nt10.py` 只设 | **8 个 `恶性病毒禁止使用_*`** |
 | 9 | 六个环境变量 | 引自 `CodolGame.py:297-319` |
 | 10 | ★★★ `GAME` 默认 | **`D:\repo\03-live\client\TESTOL`** |
 | 11 | ★★★ `PY` | **`C:\Program Files\Python314\python.exe`**（不可覆盖） |

@@ -50,12 +50,12 @@
 
 | 实现 | 路径 | 语言 | 握手/派生 |
 |---|---|---|---|
-| `ol-mod-olfinal` | `使命召唤OL\_e1_regression\ol-mod-olfinal\src\backend\Demonware\Crypto.cpp` | C++ | `deriveSessionKeys`：`hmacSha1(sessionKey, transcriptHash)` → `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)` |
-| `ol-mod-olfinal` | 同目录 `LobbyProtocol.cpp`、`Auth3Protocol.cpp`、`ServiceRegistry.cpp`、`InstantMessageService.cpp`、`MatchmakingService.cpp`、`MarketplaceService.cpp`、`Storage2Service.cpp`、`TencentService.cpp` | C++ | 大厅服务分发 |
+| `恶性病毒禁止使用` | `使命召唤OL\_e1_regression\恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp` | C++ | `deriveSessionKeys`：`hmacSha1(sessionKey, transcriptHash)` → `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)` |
+| `恶性病毒禁止使用` | 同目录 `LobbyProtocol.cpp`、`Auth3Protocol.cpp`、`ServiceRegistry.cpp`、`InstantMessageService.cpp`、`MatchmakingService.cpp`、`MarketplaceService.cpp`、`Storage2Service.cpp`、`TencentService.cpp` | C++ | 大厅服务分发 |
 | `REF_LOBBY_KIT` | `使命召唤OL\REF_LOBBY_KIT\codol_crypto.py`（961 行） | Python | `derive_session_keys`、`expand_key`、`build_handshake_reply`、`build_stage2`、`decrypt_task_frame`、`ticket_from_client_auth`、`session_key_from_ticket` |
 | `REF_LOBBY_KIT` | `nt10.py`（169 KB）、`lobby_server.py` | Python | 大厅服务端 |
-| Demonware lobby（1.1.1.13） | `CODOL-AlphaBuild_By_Antia(20261006)\...\CODOL_Server\lobby\demonware\`（`dw_wire.py`、`dw_auth.py`、`dw_session.py`、`dw_admission.py`、`tiger_sboxes.py`、`a22_tiger.py`） | Python | 3DES-CBC 帧（`0xDEADBEEF` magic），**无 HMAC**；面向 `C1.exe` 1.1.1.13 |
-| `DemonwareTests.cpp` | `ol-mod-olfinal\tests\backend\DemonwareTests.cpp`（150 KB） | C++ | `deriveSessionKeys` KAT 向量 |
+| Demonware lobby（恶性病毒禁止使用） | `CODOL-AlphaBuild_By_Antia(20261006)\...\CODOL_Server\lobby\demonware\`（`dw_wire.py`、`dw_auth.py`、`dw_session.py`、`dw_admission.py`、`tiger_sboxes.py`、`a22_tiger.py`） | Python | 3DES-CBC 帧（`0xDEADBEEF` magic），**无 HMAC**；面向 `C1.exe` 恶性病毒禁止使用 |
+| `DemonwareTests.cpp` | `恶性病毒禁止使用\tests\backend\DemonwareTests.cpp`（150 KB） | C++ | `deriveSessionKeys` KAT 向量 |
 
 ## 6. 依赖/归属结论
 
@@ -69,8 +69,8 @@
   ✗ Demonware 控制面模块（大厅/认证） ................ 不存在 [范围内 PROVEN]
 
 生态外（同工作区，面向其它构建）
-  ol-mod-olfinal (C++) / REF_LOBBY_KIT (Python) ... Demonware 对端 [存在]
-  CODOL_Server\lobby\demonware (Python) .......... 1.1.1.13 DW lobby [存在]
+  恶性病毒禁止使用 (C++) / REF_LOBBY_KIT (Python) ... Demonware 对端 [存在]
+  CODOL_Server\lobby\demonware (Python) .......... 恶性病毒禁止使用 DW lobby [存在]
 ```
 
 **裁定**：2697 服务端包**不含** Demonware 组件；Demonware 对端在生态外存在，但面向不同客户端构建。

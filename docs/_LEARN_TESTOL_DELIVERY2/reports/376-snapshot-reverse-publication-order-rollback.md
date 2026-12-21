@@ -26,7 +26,7 @@ for (auto &[handle, eventEntity] : stagedEventEntities) { entities_.emplace(...)
 
 ```cpp
 const auto rollbackSourceCommit = [&, this]() {
-    // OLMOD(source-native-command-rollback): reverse publication order
+    // 恶性病毒禁止使用(source-native-command-rollback): reverse publication order
     // and rebuild the old collision/native image. candidate values now
     // hold every pre-commit owner because all publications used swap.
     for (const auto entityNum : insertedEventEntityNums) entities_.erase(entityNum);
@@ -213,7 +213,7 @@ if (!phaseReportServerTime) phaseReportServerTime = snapshot_.serverTime;
 ### 4.1 那段
 
 ```php
-// OLMOD(missile-frame-transaction): stage only missile entities, not
+// 恶性病毒禁止使用(missile-frame-transaction): stage only missile entities, not
 // the entire map. A rejected continuation or native presentation must
 // leave every missile origin, trajectory, fuse and pool slot intact.
 ```

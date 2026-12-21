@@ -1,7 +1,7 @@
 # 06_SIX_WAY_CROSS_VALIDATION
 
 **核心工作包 D:** 六方协议/架构对照(延续 045)+ 新增移动物理维度。
-**对象:** OLD / 2697 / OL-mod(ol-mod-olfinal) / CoD4x / IW4x / 最终 CODOL 客户端。
+**对象:** OLD / 2697 / 恶性病毒禁止使用(恶性病毒禁止使用) / CoD4x / IW4x / 最终 CODOL 客户端。
 **关系类型(限定):** `DIRECT_LINEAGE` · `DIRECT_CALL_MAPPING` · `ARCHITECTURAL_ANALOGY` · `STRUCTURAL_SIMILARITY` · `NAME_ONLY` · `CONTRADICTION` · `UNKNOWN` · `BLOCKED`。
 
 **每项必录:** 对象 / 证据来源 / 直接观察 / 对应关系 / 证据等级 / 反证 / 未知项。
@@ -26,7 +26,7 @@
 |---|---|---|---|---|---|---|---|---|
 | M1 | usercmd 编码及角度 | 最终 CODOL 客户端 | 本任务:全映像搜索 | **未**在官方映像内定位 usercmd 解码器;`svc_/clc_/netchan` 字符串 = 0 命中 | `UNKNOWN` | UNKNOWN | 无(只是未找到) | 官方 usercmd 解码点 |
 | M1b | usercmd 编码及角度 | 项目侧(移动资料) | `CodolClientCommandReader.cs`;`usercmd-native-vectors.json`(20 组) | 混合位/字节游标;Delta(1位 present + 宽度 + key);yaw=`ushort`,`×360/65536` | `DIRECT_ARTIFACT`(仅对该产物) | DIRECT_ARTIFACT | 测试向量是合成数据;真实日志缺原始文件 | 官方是否同构 |
-| M1c | usercmd 角度 | OLD / 2697 / OLMod / CoD4x / IW4x | 045 `05_PROTOCOL_EVIDENCE_MATRIX.tsv`;CoD4x `net_chan.h`;IW4x `Structs.hpp` | 各自 usercmd 结构存在(angles 字段) | `ARCHITECTURAL_ANALOGY` | REPORT_ONLY(未重查) | 无字节级对应 | 是否同一编码 |
+| M1c | usercmd 角度 | OLD / 2697 / 恶性病毒禁止使用 / CoD4x / IW4x | 045 `05_PROTOCOL_EVIDENCE_MATRIX.tsv`;CoD4x `net_chan.h`;IW4x `Structs.hpp` | 各自 usercmd 结构存在(angles 字段) | `ARCHITECTURAL_ANALOGY` | REPORT_ONLY(未重查) | 无字节级对应 | 是否同一编码 |
 | M2 | 混合缓冲区读取规则 | 最终 CODOL 客户端 | 本任务:`0x87C110`/`0x87D5A0` 反汇编 | 变长 `sizeinfo` 逐元素解包;net_start/net_end 边界 | 归属 **TDR**(腾讯),`DIRECT_STATIC` | DIRECT_STATIC | 无到游戏快照的边 | 游戏侧是否另有混合读 |
 | M2b | 混合缓冲区读取规则 | 项目侧 | `demo_parse.py` `MixedReader`;trace `cursor` | 位游标 + 字节游标双游标 | `DIRECT_ARTIFACT` | DIRECT_ARTIFACT | `demo-player-fields-trace.json` 未完成(`Unclassified call`) | 与官方一致性 |
 | M3 | snapshot 字段编码 | 最终 CODOL 客户端 | 本任务:全映像搜索 | `snapshot` 仅 Flash/工具链命中;官方网络 snapshot 解码未定位 | `UNKNOWN` | UNKNOWN | 无 | 官方 snapshot 解码点 |
@@ -35,9 +35,9 @@
 | M4 | PlayerState 与预测态职责边界 | 最终 CODOL 客户端 | 本任务:未在映像内定位 | 未观察到 | `UNKNOWN` | UNKNOWN | 无 | 内存↔网络的桥 |
 | M4b | PlayerState 与预测态职责边界 | 项目侧 | `docs` §2/§9;`playerstate-fields.json`;`nt10.py` | 内存偏移(`+0x30 origin`、`+0xa4 gravity`、`+0xb0 speed` 等);预测态/权威态双副本 | `DIRECT_ARTIFACT`(**内存布局**) | DIRECT_ARTIFACT | 判别依赖同源扫描,非独立 | **网络编码**格式 |
 | M5 | netfield 机制 | 最终 CODOL 客户端 | 本任务:`0x879AC0`/`0x87A890` 归 TDR | 变长长度前缀 + 元素类型跳表(值与 `>0x14` 拒绝) | 归属 **TDR** | DIRECT_STATIC | 042 的 CoD-netfield 归因被推翻 | 游戏侧 netfield |
-| M5b | netfield 机制 | IW4x / CoD4x / OLMod | CoD4x `net_chan.h`;IW4x 源码 | 各自 netfield/delta 机制 | `ARCHITECTURAL_ANALOGY` | REPORT_ONLY | 未复核 | 语义一致性 |
+| M5b | netfield 机制 | IW4x / CoD4x / 恶性病毒禁止使用 | CoD4x `net_chan.h`;IW4x 源码 | 各自 netfield/delta 机制 | `ARCHITECTURAL_ANALOGY` | REPORT_ONLY | 未复核 | 语义一致性 |
 | M6 | gamestate | 最终 CODOL 客户端 | 本任务字符串 xref | `gamestateupdate %d`→RVA`0x54B7B`/`0x73214`;`CA_GAMESTATE`→`0x1C809D`;`EXE_AWAITINGGAMESTATE`→`0x20C14C` | **字符串存在,消费链未闭合** | DIRECT_STATIC(串)/UNKNOWN(链) | 与 045 选定链无交叉 | 客户端 gamestate 读取/转换 |
-| M6b | gamestate | OLD / 2697 / OLMod | 045 `P06`;2697 报告 | OLD 写 2,5;2697 `0x03`/`0x02` | `NAME_ONLY` | REPORT_ONLY | 版本代际差异 | 客户端 opcode |
+| M6b | gamestate | OLD / 2697 / 恶性病毒禁止使用 | 045 `P06`;2697 报告 | OLD 写 2,5;2697 `0x03`/`0x02` | `NAME_ONLY` | REPORT_ONLY | 版本代际差异 | 客户端 opcode |
 | M7 | configstrings | 最终 CODOL 客户端 | 本任务字符串 xref | `EXE_CONFIGSTRINGMISMATCH`→`0x731E1`/`0xF2833`;`EXE_POSSIBLECONFIGSTRINGMISMATCH`→`0x731CF`;`ExpectedNetConfigStringMismatch`→`0x778D7` | 字符串存在,消费链未闭合 | DIRECT_STATIC(串)/UNKNOWN(链) | 无 | 0x04 读取/存储 |
 | M8 | snapshot | 最终 CODOL 客户端 | 045 | `0x87D5A0` 归 TDR(本任务) | `CONTRADICTION`(原归因) | DIRECT_STATIC | 4/4 调用者 TQOS | 官方 snapshot 解码 |
 | M9 | reliable commands | 最终 CODOL 客户端 | 本任务字符串 xref | `EXE_LOSTRELIABLECOMMANDS`→`0xF2737`/`0x376B14`;`EXE_SERVERCOMMANDOVERFLOW`→`0xF26C7`;`EXE_ERR_RELIABLE_CYCLED_OUT` 无 xref | 字符串存在,分派未闭合 | DIRECT_STATIC(串)/UNKNOWN(分派) | 无 | 客户端 0x01/0x02 分派 |
@@ -71,7 +71,7 @@
 | `DIRECT_STATIC_EVIDENCE`(客户端) | 3 | TDR 归属、TQOS 归属、游戏串区分离 |
 | `DIRECT_ARTIFACT_EVIDENCE`(项目侧) | 5 | usercmd/snapshot/PlayerState/镜像预测/Pmove |
 | `CONTRADICTION` | 2 | 042 CoD-netfield 归因、045 业务链归因 |
-| `ARCHITECTURAL_ANALOGY` | 4 | CoD4x / IW4x / OLD / OLMod |
+| `ARCHITECTURAL_ANALOGY` | 4 | CoD4x / IW4x / OLD / 恶性病毒禁止使用 |
 | `NAME_ONLY` | 3 | 2697 snapshot/EOF、gamestate/configstring 编号 |
 | `UNKNOWN` | 5 | 官方 usercmd/snapshot/gamestate/configstring 消费点、官方 Pmove |
 | `BLOCKED` | 2 | 第3节区不可读、未恢复区 |

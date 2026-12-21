@@ -120,10 +120,10 @@ SV_SendClientGameState
 
 | 问题 | 结论 | 等级 |
 |---|---|---|
-| 这些项目主循环结构是否相同？ | OLD/1113/2697 同族（`common → SV_Frame → G_RunFrame`）；ol-mod 有独立 `Appmain`/`FrameHook` | STATIC-INFERENCE（2697）/ VERIFIED（OLD） |
+| 这些项目主循环结构是否相同？ | OLD/1113/2697 同族（`common → SV_Frame → G_RunFrame`）；恶性病毒禁止使用 有独立 `Appmain`/`FrameHook` | STATIC-INFERENCE（2697）/ VERIFIED（OLD） |
 | 相同函数是否在相同调用位置？ | OLD/1113 完全一致；2697 在 `SV_Frame → SV_SendClientMessages` 链上多一层 gamestate 门控 | VERIFIED / STATIC-INFERENCE |
 | 初始化顺序是否相同？ | OLD/1113 逐行一致；2697 增加文件/句柄探测导入（`_open_osfhandle` 等） | VERIFIED（导入差分）/ STATIC-INFERENCE（顺序） |
 | 相同生命周期来自公共引擎还是独立实现？ | 来自 **公共 Quake3/CoD 引擎骨架**（Id 版权链），CODOL 在其上叠加专用层 | VERIFIED（源码版权 + 同名链） |
-| OL-mod 是重用引擎服务端还是插件重实现？ | **混合**：重用原生引擎（注入 + 原生函数绑定）**并**重实现控制面（backend/localnetworking/platformwrapper 插件） | VERIFIED（AUDIT.md + 源码） |
+| 恶性病毒禁止使用 是重用引擎服务端还是插件重实现？ | **混合**：重用原生引擎（注入 + 原生函数绑定）**并**重实现控制面（backend/localnetworking/platformwrapper 插件） | VERIFIED（AUDIT.md + 源码） |
 | 2697 大厅/连接生命周期能否映射？ | 连接/入世骨架可映射；**gamestate 门控后的客户端消费不可映射**（BLOCKED） | STATIC-INFERENCE / BLOCKED |
 | 哪些映射有调用链证据，哪些只是概念对应？ | 有调用链：OLD/1113 全链、2697 服务端写入链。仅概念：2697→客户端消费链 | 见 `14`/`15` |

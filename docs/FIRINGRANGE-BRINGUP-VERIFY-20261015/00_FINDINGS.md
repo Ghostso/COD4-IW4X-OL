@@ -16,7 +16,7 @@
 
 ## 1. 交接词的核心主张：REFUTED
 
-交接词称 `_e1_regression/ol-mod-olfinal/src/game_server/server_mp/sv_snapshot_mp.cpp`
+交接词称 `_e1_regression/恶性病毒禁止使用/src/game_server/server_mp/sv_snapshot_mp.cpp`
 **10290-10335 行**记录了"原生铁律"：
 
 > `deltaMessageDistance > 0` → `frames[deltaNum & 31].valid == 0` → `msg->overflowed = 1` 丢弃
@@ -29,7 +29,7 @@
 | `valid == 0`     | **0** |
 | `msg->overflowed`| **0** |
 
-10290-10335 行的真实内容是该文件自己的 OLMOD 注释块，讲的是**反面**：
+10290-10335 行的真实内容是该文件自己的 恶性病毒禁止使用 注释块，讲的是**反面**：
 
 - 10265-10275：`BIT 0x02 IS THE CLIENT'S TICKET OUT OF CA_PRIMED...`
 - 10312-10326：**两个极端都错** ——
@@ -76,9 +76,9 @@
 
 ## 3. 实机截图：是加载画面，不是进图
 
-`_now_state.png`（1920x1080，本轮实机抓取）与 ol-mod 自己带注解的参考图逐字对应：
+`_now_state.png`（1920x1080，本轮实机抓取）与 恶性病毒禁止使用 自己带注解的参考图逐字对应：
 
-`_e1_regression/ol-mod-olfinal/docs/devlog/2026-07-31-natural-match-automation.md` §49-51：
+`_e1_regression/恶性病毒禁止使用/docs/devlog/2026-07-31-natural-match-automation.md` §49-51：
 
 > ![loading](assets/2026-07-31-natural-match-loading.png)
 >
@@ -97,7 +97,7 @@
 
 但：
 
-1. 自测默认跑在 `protocol_mode=Codol2697`，日志明确写
+1. 自测默认跑在 `protoc恶性病毒禁止使用e=Codol2697`，日志明确写
    `snapshot 发送保持关闭：2697 帧边界/delta 基准仍是 BLOCKED`
    —— **自测根本没走实机失败的那条 legacy 快照路径**。
 2. `golden_first_snapshot.hex` 对应的用例在 `SelfTest.cs:532` 强制
@@ -205,7 +205,7 @@ Select-String -LiteralPath CODOL-Combat-Server-v0.1\logs\firingrange_live.log `
    写入器/读取器互逆判据；否则后续任何字段改动都无法离线验证。
 3. **补测试**：把 `SnapshotEntryFlag` 的两种取值都纳入 KAT；
    让自测真正跑一遍 legacy 快照路径（而不是 2697 的 BLOCKED 分支）。
-4. **入场门禁改动回滚或收窄**：既然 OLMOD 明确标注"每帧 0x02"有害，
+4. **入场门禁改动回滚或收窄**：既然 恶性病毒禁止使用 明确标注"每帧 0x02"有害，
    应恢复"首帧带 0x02、之后 0x08"（参考实现即 `first ? 8 : 4`）。
 5. 上述完成后，再用 `launch_game_for_user_test.py` 做实机验证，
    判据是 `ack >= FirstSnapshotSeq` 且 `★ Client successfully entered world` 出现。

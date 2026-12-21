@@ -287,7 +287,7 @@ RunThree  = [FieldObjectives,  RowStride)       = [164,198)  ⇒ 34 字节
 ### 5.1 那段
 
 ```cpp
-// OLMOD(scoreboard-rebuild-every-command, 20261015-22310): EVERY
+// 恶性病毒禁止使用(scoreboard-rebuild-every-command, 20261015-22310): EVERY
 // command rebuilds, not just the last.
 //
 // A live cha session on 2026-10-15 handed this to us: the client's

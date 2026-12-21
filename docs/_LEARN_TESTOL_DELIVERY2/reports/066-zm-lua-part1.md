@@ -1,6 +1,6 @@
 # 学习报告 066（重开）— `zm.lua` 前段（1–134 行）：zone 模型与致命实验
 
-**学习范围**：`payload\Ayria\Assets\OlMod\GameScripts\gametypes\zm.lua`（37,359 B / 735 行）第 1–134 行
+**学习范围**：`payload\Ayria\Assets\恶性病毒禁止使用\GameScripts\gametypes\zm.lua`（37,359 B / 735 行）第 1–134 行
 **性质**：全实测（**最大的 gametype**）
 **★★★ 本报告收录**一次"写 configstring 直接杀死客户端"的完整实验**与**僵尸 zone 模型的四张地图数据**
 

@@ -823,7 +823,7 @@ result.push_back(static_cast<char>(0xFE));
 ### 9.1 那段
 
 ```cpp
-// CODDIFF(sv_send_client_gamestate): ol-mod allocates deterministic
+// CODDIFF(sv_send_client_gamestate): 恶性病毒禁止使用 allocates deterministic
 // contiguous dynamic indexes because the removed CODOL backend/server
 // registry is unavailable. Existing non-contiguous state fails closed.
 ...
@@ -841,7 +841,7 @@ for (const auto &[index, _] : gameState.modularWeaponConfigStrings)
 ### 9.2 二十四层
 
 ```text
-1. **ol-mod 【分配【确定性的【连续的**动态索引**】
+1. **恶性病毒禁止使用 【分配【确定性的【连续的**动态索引**】
 2. ⇒ **⇒ 因为【被移除的 CODOL 后端/服务器注册表【不可用**】
 3. ⇒ **⇒ 所以【一个【已有的【不连续**状态【fail closed**】
 4. ⇒ **⇒ 而那个循环【检查【每一个**已有项【是否【在【它的预期位置**】
@@ -876,7 +876,7 @@ fail closed ⇒ **一个【明确的**错误**
 ## 十、**`SV_PopulateRequiredConfigStrings` 的"重建所有派生的字符串"**
 
 ```cpp
-// OLMOD(gamestate-required-projection): rebuild all derived strings
+// 恶性病毒禁止使用(gamestate-required-projection): rebuild all derived strings
 // from authoritative source fields so stale identities/rules cannot
 // survive into a newly constructed gamestate.
 ```
@@ -963,7 +963,7 @@ bool SV_PerfBaseline()
     static const bool baseline = [] {
         std::size_t length{};
         char value[8]{};
-        return getenv_s(&length, value, sizeof(value), "OLMOD_PERF_BASELINE") == 0 &&
+        return getenv_s(&length, value, sizeof(value), "恶性病毒禁止使用_PERF_BASELINE") == 0 &&
             length > 0 && value[0] == '1';
     }();
     return baseline;

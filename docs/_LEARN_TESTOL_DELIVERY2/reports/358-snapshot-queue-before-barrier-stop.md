@@ -140,7 +140,7 @@ constexpr float DirectPursuitMaximumLength = 320.0f;
 // 0x90A670 grows/reduces that budget after prediction; 0x908820 owns
 // progress against the previous lookahead plane. The fixed 60-unit
 // substitute pulled every actor back toward the same short segments.
-// OLMOD(bounded-lookahead-adapter): retain the existing 100-ms trace
+// 恶性病毒禁止使用(bounded-lookahead-adapter): retain the existing 100-ms trace
 // cadence, full CODOL capsule, floor/negotiation boundaries and final
 // grounded step owner. This is not the original CODOL AI controller.
 if (!pursuitLeg && route.spawnBarrierPassed && route.fullNavigationBounds &&
@@ -510,7 +510,7 @@ serverTime / barrier / actor / lane / slot（+1 基）/ animation / boardMs / en
 // ground probe for this entire graph edge.  That made an actor slide
 // through the wall in whichever pose happened to be latched, and the
 // full standing capsule could also settle on the sandbags at z=26.
-// OLMOD(window-root-motion): pair the selected resident clip with its
+// 恶性病毒禁止使用(window-root-motion): pair the selected resident clip with its
 // original asset-local track, clock and authored start-node facing.
 // Both v6/v7 are observed at these windows. Selection below is a stable
 // reconstructed choice, not a recovered native probability/gait rule.

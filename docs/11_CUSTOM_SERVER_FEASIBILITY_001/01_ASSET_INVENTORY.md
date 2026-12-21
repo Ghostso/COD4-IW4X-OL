@@ -10,21 +10,21 @@
 | 2.6.9.7 客户端 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_2.6.9.7\codoMP_client_shipRetail.exe` | 9,964,656 / `353754047dbbfe3afbf6c7d97de3faca785b3d5d5e34a9053c820ee78814d6e1` | 无 | A–G | 最终兼容目标 | 保护/恢复镜像等价性 BLOCKED |
 | 客户端 manifest | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher\manifest.json` | 1,558 / `34017bf787800678a66d277520869873c3352c713da883e9dce2d348f669da00` | 无 | A–E | 版本与组件哈希基线 | 无 |
 | 2697 原生服务端 | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher\runtime\game\server2697\native\bin2697\codol_dedrun.exe` | 7,295,919 / `80816711946a5392abab81a625a516f24fb4d649e9b8008fc5a4e506be750ea1` | 无 | A–G | 2697 协议事实源、原生路线验证对象 | 注册/资源/初始化门控与来源未完全闭合 |
-| 旧版服务端主 EXE | `D:\BaiduNetdiskDownload\使命召唤OL\EARLY_SERVER_ANALYSIS\13_NATIVE_TAP_BUILD_001\experiment_copy\bin\codol_dedrun.exe` | 8,469,493 / `28366ae992310bfe41d3c8975ec8dbc36e4de202ce438c1266e1a09e335dd98a` | 有（CoD4x fork） | EARLY_SERVER 00–16 | 网络/引擎/旧协议底座 | 目标是 1.1.1.13，不直接等于 2697 |
+| 旧版服务端主 EXE | `D:\BaiduNetdiskDownload\使命召唤OL\恶性病毒禁止使用\恶性病毒禁止使用\experiment_copy\bin\codol_dedrun.exe` | 8,469,493 / `28366ae992310bfe41d3c8975ec8dbc36e4de202ce438c1266e1a09e335dd98a` | 有（CoD4x fork） | EARLY_SERVER 00–16 | 网络/引擎/旧协议底座 | 目标是 恶性病毒禁止使用，不直接等于 2697 |
 | 旧版 `codol_dedrun_next.exe` | 同目录 | 8,469,493 / 与上项逐字节相同 | 有（重复构建产物） | 已确认重复 | 低；使用主 EXE 即可 | 无 |
 | 独立 C# 战斗服 | `D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1` | 源码 22 文件；构建产物 `CODOLCombatServer.exe` 126,464 / `3fa92e97453f298a27af5cf9ec0bf235100f9b18f2962723ea43a5a7297bb378` | 有 | README、源码、证据日志 | 最快可构建的实验底座 | 真实客户端连接 NOT-OBSERVED |
-| ol-mod 全源码服务端 | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal` | 源码树完整，含 game_server/backend | 有 | 当前 handoff、模块文档、源码 | 最完整的 CODOL 原生服务器参考 | 目标是 3.3.3.3 QA，不直接等于 2697 |
+| 恶性病毒禁止使用 全源码服务端 | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用` | 源码树完整，含 game_server/backend | 有 | 当前 handoff、模块文档、源码 | 最完整的 CODOL 原生服务器参考 | 目标是 3.3.3.3 QA，不直接等于 2697 |
 | Python 研究服务端 | `D:\BaiduNetdiskDownload\使命召唤OL\CODOLServer` | `codol_server.py` 27,374；lobby_server 多文件 | 有 | A–G/历史报告 | lobby、认证、IIPS/TCLS、抓包洞察 | 多版本/实验性，接口需核对 |
 
 ## 2. 旧源码树
 
 | 资产 | 路径 | 内容 | 结论 |
 |---|---|---|---|
-| CoD4x fork 源码 | `EARLY_SERVER_ANALYSIS\13_NATIVE_TAP_BUILD_001\experiment_copy\src` | `netchan.c`、`msg.c`、`sv_main.c`、`sv_client.c`、`sv_snapshot.c`、`codol/net`、`codol/snapshot` | REUSE/ADAPT；目标 1.1.1.13（VERIFIED） |
+| CoD4x fork 源码 | `恶性病毒禁止使用\恶性病毒禁止使用\experiment_copy\src` | `netchan.c`、`msg.c`、`sv_main.c`、`sv_client.c`、`sv_snapshot.c`、`codol/net`、`codol/snapshot` | REUSE/ADAPT；目标 恶性病毒禁止使用（VERIFIED） |
 | CoDOL net 层 | `src/codol/net` | `codol_handshake.c`、`codol_crypto.c`、`codol_ecdh.c`、`codol_netchan.c`、`codol_wire.c`、`codol_connect.c` 等 | 有逐字节参考实现；与 2697 代码/版本需重新验证（ADAPT/BLOCKED） |
 | CoDOL snapshot 层 | `src/codol/snapshot` | configstrings、client/player/entity、delta、events、frame builder、snapshot 等 76 文件 | 逻辑丰富；旧报告指出 gamestate/configstrings/snapshot 序列化未收敛（BLOCKED） |
-| ol-mod game_server | `ol-mod-olfinal/src/game_server/server_mp` | gamestate、snapshot、network、player/pmove、weapon、entity、collision 等大量源码 | 高价值参考/适配源；目标 3.3.3.3 QA（VERIFIED） |
-| ol-mod backend | `ol-mod-olfinal/src/backend/Demonware` | Auth、ByteBuffer、booking、控制面 | 大厅/认证参考；版本需改（ADAPT） |
+| 恶性病毒禁止使用 game_server | `恶性病毒禁止使用/src/game_server/server_mp` | gamestate、snapshot、network、player/pmove、weapon、entity、collision 等大量源码 | 高价值参考/适配源；目标 3.3.3.3 QA（VERIFIED） |
+| 恶性病毒禁止使用 backend | `恶性病毒禁止使用/src/backend/Demonware` | Auth、ByteBuffer、booking、控制面 | 大厅/认证参考；版本需改（ADAPT） |
 
 ## 3. 2697 服务端配套资源
 
@@ -60,11 +60,11 @@
 
 结论：
 - **C# 独立战斗服可直接进入离线构建/测试流程（NOT-RUN）**。
-- **旧 CoD4x/ol-mod 源码目前不能在本机按 README 直接重建**，需要既有工具链或另行批准的环境；本任务不安装工具。
+- **旧 CoD4x/恶性病毒禁止使用 源码目前不能在本机按 README 直接重建**，需要既有工具链或另行批准的环境；本任务不安装工具。
 
 ## 6. 资产级结论
 
 - 已有足够材料开展自建服务器可行性/接口设计，不需继续泛化扫描。
 - 直接可用于原型的是 C# 战斗服与本项目 Python lobby/研究工具。
-- 旧 CoD4x/ol-mod 是**架构和算法参考**，不是 2.6.9.7 的现成实现。
+- 旧 CoD4x/恶性病毒禁止使用 是**架构和算法参考**，不是 2.6.9.7 的现成实现。
 - 2697 原生 EXE 是协议事实源，但没有源码且初始化门控未完全闭合。

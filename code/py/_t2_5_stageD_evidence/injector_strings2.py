@@ -17,7 +17,7 @@ for name in ("Injector32.exe", "Bootstrapper32.dll"):
     print("total strings:", len(ss))
     keys = ["create", "process", "error", "Error", "fail", "Fail", "exe", "path", "Path",
             "target", "Target", "command", "Command", "argv", "usage", "Usage",
-            "OLMOD", "boot", "Boot", "inject", "Inject", "dll", "DLL", "CODOL", "Ayria"]
+            "恶性病毒禁止使用", "boot", "Boot", "inject", "Inject", "dll", "DLL", "CODOL", "Ayria"]
     hits = [t for t in ss if any(k in t for k in keys)]
     for t in hits[:120]:
         print(repr(t))

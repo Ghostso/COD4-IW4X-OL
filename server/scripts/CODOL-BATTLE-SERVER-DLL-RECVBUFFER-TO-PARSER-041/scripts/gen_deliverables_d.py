@@ -54,7 +54,7 @@ W("07_UNKNOWN_BLOCKED.md", u"""# 07_UNKNOWN_BLOCKED — 未解决问题、原因
 
 1. 本报告**不**主张已恢复 `.tvm0`/`.tls` 内任何函数。
 2. 本报告**不**据函数名/相邻字符串推断协议语义(判定依据为 ICMP type/code/checksum/id/seq/TTL 机器码)。
-3. 本报告**不**主张该 ping 通道与 OLD/2697/OL-mod/CoD4x/IW4x 任一实现相同。
+3. 本报告**不**主张该 ping 通道与 OLD/2697/恶性病毒禁止使用/CoD4x/IW4x 任一实现相同。
 4. 本报告**不**主张客户端存在或不存在游戏业务接收通道;仅声明:在 `.text` 可达范围内,`recvfrom 0x235F7E` 的接收数据**不**进入游戏协议解析器。
 """)
 
@@ -103,7 +103,7 @@ W("01_EXECUTIVE_SUMMARY.md", u"""# 01_EXECUTIVE_SUMMARY — CODOL-BATTLE-SERVER-
 1. 上游调用者位于 `.tvm0 0x3512437`(受保护),不可静态展开 → `BLOCKED`。
 2. `.tvm0`(熵 7.023)/`.tls`(熵 7.532)未做线性反汇编;其中 `@icmp`/`PING`/`latency` 字样仅作旁证,不作证据。
 3. 本报告仅覆盖 `.text` 可达范围;不能据此断言客户端整体"没有"游戏业务接收通道(仅声明:凡 `recv`/`recvfrom` 站点中,仅 `0x235F7E` 属该独立 ping 簇,其余属 libcurl/OpenSSL)。
-4. 未执行真实客户端 E2E;不宣布与 OLD/2697/OL-mod/CoD4x/IW4x 协议相同。
+4. 未执行真实客户端 E2E;不宣布与 OLD/2697/恶性病毒禁止使用/CoD4x/IW4x 协议相同。
 
 ---
 

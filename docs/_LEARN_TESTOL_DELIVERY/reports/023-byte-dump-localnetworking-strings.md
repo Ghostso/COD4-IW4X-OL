@@ -17,12 +17,12 @@
 0x050010  70    "No Localnetworking backend port was available in the configured range."
 0x050058  25    "Loaded Localnet32 plugin "          ← ★★★ 加载日志
 0x050074  14    "127.0.0.2:3074"                     ← ★★★ 默认 LSG 地址
-0x050084  18    "OLMOD_LOBBY_LISTEN"                 ← ★★★ 环境变量
-0x050098  46    "Lobby listener disabled by OLMOD_LOBBY_LISTEN."
+0x050084  18    "恶性病毒禁止使用_LOBBY_LISTEN"                 ← ★★★ 环境变量
+0x050098  46    "Lobby listener disabled by 恶性病毒禁止使用_LOBBY_LISTEN."
 0x0500C8  25    "\" is not a valid ip:port."
-0x0500E4  44    "Lobby listener skipped: OLMOD_LOBBY_LISTEN=\""
+0x0500E4  44    "Lobby listener skipped: 恶性病毒禁止使用_LOBBY_LISTEN=\""
 0x050114  28    "formal-zone-lsg.codol.qq.com"       ← ★★★ LSG 主机名
-0x050134  16    "OLMOD_LOBBY_HOST"                   ← ★★★ 环境变量
+0x050134  16    "恶性病毒禁止使用_LOBBY_HOST"                   ← ★★★ 环境变量
 0x050148  41    "Lobby listener skipped: no plugin claims "
 0x050174  46    "; another process already owns that address?)."
 0x0501A4  16    " (Winsock error "
@@ -44,7 +44,7 @@
 | 4. 绑定 backend 端口 | `No Localnetworking backend port was available in the configured range.` |
 | 5. ★★★ **绑定 Lobby 监听器** | `Lobby listener bound ` / `COULD NOT BIND` |
 | 6. 默认 LSG 地址 `127.0.0.2:3074` | 字面串 |
-| 7. 环境变量覆盖 | `OLMOD_LOBBY_LISTEN` / `OLMOD_LOBBY_HOST` |
+| 7. 环境变量覆盖 | `恶性病毒禁止使用_LOBBY_LISTEN` / `恶性病毒禁止使用_LOBBY_HOST` |
 | 8. 调 `Createserver` | 字面串 |
 
 ---
@@ -72,16 +72,16 @@ stun_local.py      同样的域名映射
 
 ---
 
-## 三、★★★ 关键发现 2：`OLMOD_LOBBY_LISTEN` 是"让出大厅"的开关
+## 三、★★★ 关键发现 2：`恶性病毒禁止使用_LOBBY_LISTEN` 是"让出大厅"的开关
 
 ### 字符串链（按日志顺序）
 
 ```
-0x050084  "OLMOD_LOBBY_LISTEN"
-0x050098  "Lobby listener disabled by OLMOD_LOBBY_LISTEN."
+0x050084  "恶性病毒禁止使用_LOBBY_LISTEN"
+0x050098  "Lobby listener disabled by 恶性病毒禁止使用_LOBBY_LISTEN."
 0x0500C8  "\" is not a valid ip:port."
-0x0500E4  "Lobby listener skipped: OLMOD_LOBBY_LISTEN=\""
-0x050134  "OLMOD_LOBBY_HOST"
+0x0500E4  "Lobby listener skipped: 恶性病毒禁止使用_LOBBY_LISTEN=\""
+0x050134  "恶性病毒禁止使用_LOBBY_HOST"
 0x050148  "Lobby listener skipped: no plugin claims "
 0x050174  "; another process already owns that address?)."
 ```
@@ -90,18 +90,18 @@ stun_local.py      同样的域名映射
 
 | 日志 | 条件 |
 |---|---|
-| `Lobby listener disabled by OLMOD_LOBBY_LISTEN.` | `OLMOD_LOBBY_LISTEN` 设了值但**不是 ip:port**（或空） |
-| `Lobby listener skipped: OLMOD_LOBBY_LISTEN="<值>" is not a valid ip:port.` | 设了但格式错 |
-| `Lobby listener skipped: no plugin claims <host>; another process already owns that address?` | ★ **没插件认领这个主机名**（`OLMOD_CLAIM_LOBBY` 未设！） |
+| `Lobby listener disabled by 恶性病毒禁止使用_LOBBY_LISTEN.` | `恶性病毒禁止使用_LOBBY_LISTEN` 设了值但**不是 ip:port**（或空） |
+| `Lobby listener skipped: 恶性病毒禁止使用_LOBBY_LISTEN="<值>" is not a valid ip:port.` | 设了但格式错 |
+| `Lobby listener skipped: no plugin claims <host>; another process already owns that address?` | ★ **没插件认领这个主机名**（`恶性病毒禁止使用_CLAIM_LOBBY` 未设！） |
 | `Lobby listener bound <addr>` | ✓ 成功 |
 | `Lobby listener COULD NOT BIND <addr> (Winsock error <n>)` | 绑失败（端口占用） |
 
-★★★ **`no plugin claims <host>` 这条直接对应报告 010 的 `OLMOD_CLAIM_LOBBY`**：
+★★★ **`no plugin claims <host>` 这条直接对应报告 010 的 `恶性病毒禁止使用_CLAIM_LOBBY`**：
 
 ```cpp
 // Servers.cpp:109-116（报告 010 引用）
 if (contains(value, "lobby.codol.localhost")) {
-    enabled = (OLMOD_CLAIM_LOBBY == "1");
+    enabled = (恶性病毒禁止使用_CLAIM_LOBBY == "1");
     return enabled ? ServerKind::lobby : ServerKind::none;
 }
 ```
@@ -109,27 +109,27 @@ if (contains(value, "lobby.codol.localhost")) {
 ★★ **⇒ `Localnetworking` 在绑 Lobby 之前**问每个插件"你认领 `formal-zone-lsg.codol.qq.com` 吗"**
 （这就是 `Broadcastmessage` 的用途！报告 020 的数组遍历 + 短路）。
 
-★★★ **如果 `OLMOD_CLAIM_LOBBY=1`（`launch_chain.py` 会设）：`Alwaysoffline` 认领 ⇒ 绑 `127.0.0.2:3074`。**
+★★★ **如果 `恶性病毒禁止使用_CLAIM_LOBBY=1`（`launch_chain.py` 会设）：`Alwaysoffline` 认领 ⇒ 绑 `127.0.0.2:3074`。**
 
-★★ **如果 `OLMOD_SKIP_AUX=1`（走我们的大厅）：**
-**`Localnetworking` 仍然会尝试绑 —— 除非 `OLMOD_LOBBY_LISTEN` 显式禁用或改端口。**
+★★ **如果 `恶性病毒禁止使用_SKIP_AUX=1`（走我们的大厅）：**
+**`Localnetworking` 仍然会尝试绑 —— 除非 `恶性病毒禁止使用_LOBBY_LISTEN` 显式禁用或改端口。**
 
-★ **这解释了报告 015 的 `OLMOD_SKIP_AUX=1` 注释**：
+★ **这解释了报告 015 的 `恶性病毒禁止使用_SKIP_AUX=1` 注释**：
 > 2026-10-20：走他们的大厅时，auth / STUN 都归他们（3074 不能抢）。
 
 ★★★ **但注释只跳过了 Python 侧的 auth/STUN，
 没说 `Localnetworking` 的 `Lobby listener` 也要让出！**
 
-★★ **⇒ 若用 `OLMOD_SKIP_AUX=1` 与我们的大厅共存，
-必须额外设 `OLMOD_LOBBY_LISTEN`（让它跳过绑定），否则端口冲突。**
+★★ **⇒ 若用 `恶性病毒禁止使用_SKIP_AUX=1` 与我们的大厅共存，
+必须额外设 `恶性病毒禁止使用_LOBBY_LISTEN`（让它跳过绑定），否则端口冲突。**
 
 ### ★ 这是本报告最重要的**操作结论**
 
 ```
 走我们的大厅时，必须：
-  OLMOD_SKIP_AUX=1              ← 跳 Python auth/STUN/room_owner
-  OLMOD_LOBBY_LISTEN=<disable>  ← ★ 跳 Localnetworking 的 Lobby 绑定
-  OLMOD_CLAIM_LOBBY 不设 / ≠1   ← 让插件不认领
+  恶性病毒禁止使用_SKIP_AUX=1              ← 跳 Python auth/STUN/room_owner
+  恶性病毒禁止使用_LOBBY_LISTEN=<disable>  ← ★ 跳 Localnetworking 的 Lobby 绑定
+  恶性病毒禁止使用_CLAIM_LOBBY 不设 / ≠1   ← 让插件不认领
 ```
 
 ---
@@ -220,7 +220,7 @@ if (contains(value, "lobby.codol.localhost")) {
    ```
    ★ **`0x519B0` 在 `.rdata`（VA `0x46000`, Size `0xFC7C` → 到 `0x55C7C`）内** ✓
    ★ **44 字节的字符串** —— 在报告 023 第一节的日志串区里：
-   **`0x0500E4` 的 `"Lobby listener skipped: OLMOD_LOBBY_LISTEN=\""` 正好 44 字节！**
+   **`0x0500E4` 的 `"Lobby listener skipped: 恶性病毒禁止使用_LOBBY_LISTEN=\""` 正好 44 字节！**
 
    ★★★ **但偏移不匹配**（`0x519B0` vs `0x500E4`）。
    **⇒ `0x519B0` 是**另一处**的 44 字节字符串。
@@ -259,7 +259,7 @@ if (contains(value, "lobby.codol.localhost")) {
 ★ **如果 `Platformwrapper::onMessage` 是真函数，那 `Broadcastmessage` 的
 "谁认领 LSG 主机名"查询就由它回答。**
 
-★★★ **但 `OLMOD_CLAIM_LOBBY` 是 `Alwaysoffline` 的**（`Servers.cpp:109-116`，报告 010）。
+★★★ **但 `恶性病毒禁止使用_CLAIM_LOBBY` 是 `Alwaysoffline` 的**（`Servers.cpp:109-116`，报告 010）。
 **⇒ `Alwaysoffline.Localnet32` 也必须实现 `onMessage` 才能回答认领查询。**
 
 ★★ **可是报告 022 实测：`Alwaysoffline.Localnet32` 的 `onStartup` 出现 0 次！**
@@ -268,12 +268,12 @@ Alwaysoffline.Localnet32:  onStartup = 0
 ```
 ★★★ **⇒ `Alwaysoffline` **没有** `onStartup` 导出，也就无法被 `Bootstrapper` 加载。**
 
-★★ **那它怎么回答 `OLMOD_CLAIM_LOBBY`？**
+★★ **那它怎么回答 `恶性病毒禁止使用_CLAIM_LOBBY`？**
 
 ★★★ **⇒ 由 `Localnetworking` 通过 `Createserver` 之后的**另一条路径**问它，
-或者 `OLMOD_CLAIM_LOBBY` 由 `Localnetworking` 自己读**。
+或者 `恶性病毒禁止使用_CLAIM_LOBBY` 由 `Localnetworking` 自己读**。
 
-★ **`Localnetworking` 里 `OLMOD_CLAIM_LOBBY` 出现次数？** —— **待查。**
+★ **`Localnetworking` 里 `恶性病毒禁止使用_CLAIM_LOBBY` 出现次数？** —— **待查。**
 
 ---
 
@@ -284,9 +284,9 @@ Alwaysoffline.Localnet32:  onStartup = 0
 | 1 | `0x04FF70` | `directory_iterator::operator++` | ★ 目录遍历 |
 | 2 | `0x050058` | `Loaded Localnet32 plugin ` | ★★★ 加载 `.Localnet32` |
 | 3 | `0x050074` | `127.0.0.2:3074` | ★★★ 硬编码 LSG 地址 |
-| 4 | `0x050084` | `OLMOD_LOBBY_LISTEN` | ★★★ 让出大厅的开关 |
+| 4 | `0x050084` | `恶性病毒禁止使用_LOBBY_LISTEN` | ★★★ 让出大厅的开关 |
 | 5 | `0x050114` | `formal-zone-lsg.codol.qq.com` | ★ LSG 主机名 |
-| 6 | `0x050134` | `OLMOD_LOBBY_HOST` | ★ 覆盖主机名 |
+| 6 | `0x050134` | `恶性病毒禁止使用_LOBBY_HOST` | ★ 覆盖主机名 |
 | 7 | `0x050148` | `Lobby listener skipped: no plugin claims ` | ★★ 认领查询失败 |
 | 8 | `0x050228` | `Createserver` | ★★★ `GetProcAddress` 参数 |
 | 9 | `0x16FC0` | `onStartup` 真函数，116 字节栈帧 | ★ 主逻辑在 `0x4F00` |
@@ -307,12 +307,12 @@ Localnetworking    → 扫描 *.Localnet32 → Alwaysoffline / CodolGameServer
 ### 结论 2：★★★ 与我们大厅共存的**完整**环境变量组合
 
 ```
-OLMOD_SKIP_AUX=1                 跳 Python auth/STUN/room_owner
-OLMOD_LOBBY_LISTEN=<非 ip:port>  ★ 跳 Localnetworking 的 Lobby 绑定（新增！）
-OLMOD_CLAIM_LOBBY 不设或≠1       ★ 让插件不认领 LSG
+恶性病毒禁止使用_SKIP_AUX=1                 跳 Python auth/STUN/room_owner
+恶性病毒禁止使用_LOBBY_LISTEN=<非 ip:port>  ★ 跳 Localnetworking 的 Lobby 绑定（新增！）
+恶性病毒禁止使用_CLAIM_LOBBY 不设或≠1       ★ 让插件不认领 LSG
 ```
 
-★★★ **报告 016 只发现了 `OLMOD_SKIP_AUX`，漏了 `OLMOD_LOBBY_LISTEN`。**
+★★★ **报告 016 只发现了 `恶性病毒禁止使用_SKIP_AUX`，漏了 `恶性病毒禁止使用_LOBBY_LISTEN`。**
 **如果不设它，`Localnetworking` 会抢绑 `127.0.0.2:3074`，与我们的 `lobby_server.py` 冲突。**
 
 ### 结论 3：★★ `Localnetworking::onMessage` 是空桩
@@ -331,16 +331,16 @@ Alwaysoffline.Localnet32:  onStartup = 0 次
 ★ **⇒ 它无法被 `Bootstrapper` 的 `*.Ayria32` 扫描加载**（这没错，它是 `.Localnet32`）。
 ★★ **但它**也没有** `onMessage`** ⇒ 无法回答认领查询。
 
-★★★ **⇒ `OLMOD_CLAIM_LOBBY` 的读取方必须是 `Localnetworking` 自己。**
+★★★ **⇒ `恶性病毒禁止使用_CLAIM_LOBBY` 的读取方必须是 `Localnetworking` 自己。**
 
-★ **这需要用字节验证（在 `Localnetworking` 里搜 `OLMOD_CLAIM_LOBBY`）。**
+★ **这需要用字节验证（在 `Localnetworking` 里搜 `恶性病毒禁止使用_CLAIM_LOBBY`）。**
 
 ---
 
 ## 九、待逐字节继续（★ 优先级）
 
 - [ ] ★★★ **读 `0x100519B0`（RVA `0x519B0`）的 44 字节字符串内容**
-- [ ] ★★★ **在 `Localnetworking` 里搜 `OLMOD_CLAIM_LOBBY`**（谁读它）
+- [ ] ★★★ **在 `Localnetworking` 里搜 `恶性病毒禁止使用_CLAIM_LOBBY`**（谁读它）
 - [ ] ★★★ **反汇编 `0x4F00`（`onStartup` 的主逻辑 = 插件遍历 + 绑 Lobby）**
 - [ ] ★★ **读 `0x1007C270`（`.data` 里的字符串/结构）**
 - [ ] ★★ **`Platformwrapper::onMessage` @ `0x190F0` 是否空桩**

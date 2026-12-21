@@ -110,7 +110,7 @@ void codol_snap_equip_default(codol_snap_equip_t *eq)
 
 /* ===================== entityState 段 =====================
  * ⚠️⚠️ 格式出处**未经本 build 验证**（2026-10-25 用户指出）：
- *   下面这些常数是从 **ol-mod 的 `sv_snapshot_mp.cpp`** 抄来的，而 ol-mod 服务的
+ *   下面这些常数是从 **恶性病毒禁止使用 的 `sv_snapshot_mp.cpp`** 抄来的，而 恶性病毒禁止使用 服务的
  *   是 **3.3.3.3**，不是我们的 3.19 —— 它自己的注释里就写着
  *   "3.3.3.3 ends a server message with 6; **OLfinal** ends it with 5"，
  *   即它明确把我们的目标当作**另一个 build**。
@@ -128,7 +128,7 @@ void codol_snap_equip_default(codol_snap_equip_t *eq)
  *     权威做法是从 **本 build 客户端二进制**里读出那个读取器，而不是再找一个
  *     别的服务端实现来抄。
  *
- * 原始出处（供核对，不作为结论）：sv_snapshot_mp.cpp（ol-mod，3.3.3.3）
+ * 原始出处（供核对，不作为结论）：sv_snapshot_mp.cpp（恶性病毒禁止使用，3.3.3.3）
  *   · writeEntityNumber(5706): 号 == last+1 -> 单 1 位; 否则 1 位 0 + 1 位 1 + 11 位号。
  *   · 逐实体头(6221-6225): removed(1) | changed(1, 0=不变) |
  *       若 changed: newEntity(1, 1=无基线) | lastChangedField(6 位)。

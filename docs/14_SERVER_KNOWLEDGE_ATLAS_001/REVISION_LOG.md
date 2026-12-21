@@ -14,12 +14,12 @@
 - **保留：** 旧结论保留于 `10_EVIDENCE_CONFLICTS.md` CONFLICT-03。
 - **裁定日期：** 2026-10-12
 
-## REV-002 · 2026-10-12 · “ol-mod 基于 IW4x” → 推翻
+## REV-002 · 2026-10-12 · “恶性病毒禁止使用 基于 IW4x” → 推翻
 
-- **旧结论：** ol-mod 基于 IW4x，可优先复用 IW4x 实现。
-- **推翻理由：** AUDIT.md 明示 ol-mod 是 CODOL 专有链路（Project Nova / Ayria）源码重建，**不基于 IW4x**；IW4/BO1/BO2/Ghosts 仅作 CODREF/CODDIFF 跨版本反编译参照。
-- **证据来源：** `CODOL_OLMOD_AUDIT_20261009_094312\AUDIT.md`；本档案 EV-R-OlMod-NoIW4x。
-- **新结论：** ol-mod 与 IW4x **血统无关**（`UNRELATED_OR_DIVERGED`）。
+- **旧结论：** 恶性病毒禁止使用 基于 IW4x，可优先复用 IW4x 实现。
+- **推翻理由：** AUDIT.md 明示 恶性病毒禁止使用 是 CODOL 专有链路（Project Nova / Ayria）源码重建，**不基于 IW4x**；IW4/BO1/BO2/Ghosts 仅作 CODREF/CODDIFF 跨版本反编译参照。
+- **证据来源：** `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312\AUDIT.md`；本档案 EV-R-恶性病毒禁止使用-NoIW4x。
+- **新结论：** 恶性病毒禁止使用 与 IW4x **血统无关**（`UNRELATED_OR_DIVERGED`）。
 - **裁定日期：** 2026-10-12
 
 ## REV-003 · 2026-10-12 · “IW4x 提供可复用服务器实现” → 推翻

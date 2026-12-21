@@ -191,7 +191,7 @@ attachmentCount          ← 线格式的（6）
 ```cpp
 const auto perks = schema->resolve("weaponClasses[0].perks");
 if (perks && perks->index >= weapons->index && perks->stride &&
-    perks->count <= OlMod::DedicatedSession::PerkSlotCount &&
+    perks->count <= 恶性病毒禁止使用::DedicatedSession::PerkSlotCount &&
     perks->index - weapons->index + perks->count * perks->stride <=
         weapons->stride)
 {

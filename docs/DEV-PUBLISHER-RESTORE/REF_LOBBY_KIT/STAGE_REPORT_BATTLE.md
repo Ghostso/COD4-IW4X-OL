@@ -57,11 +57,11 @@ SHA-256 与清单**逐项核对一致**，只读属性 22/22 生效。
 
 ---
 
-## P0-2 获取 ol-mod `src/game_server/` —— ⛔ **BLOCKED（需外部输入）**
+## P0-2 获取 恶性病毒禁止使用 `src/game_server/` —— ⛔ **BLOCKED（需外部输入）**
 
 ### ① 做了什么
 
-全盘搜索 `ol-mod` / `olfinal` / `handoff2` 相关包：
+全盘搜索 `恶性病毒禁止使用` / `olfinal` / `handoff2` 相关包：
 
 ```
 D:\   E:\   F:\   G:\   C:\Users\Z7-CT5N1   （含 4~5 层深度）
@@ -70,7 +70,7 @@ D:\   E:\   F:\   G:\   C:\Users\Z7-CT5N1   （含 4~5 层深度）
 ### ② 观察到什么
 
 ```
-命中 0 个 ol-mod 包 / 仓库 / zip
+命中 0 个 恶性病毒禁止使用 包 / 仓库 / zip
 命中 0 个 src\game_server 目录
 命中 0 个 DedicatedControl / sharedRoomClient 源文件
 
@@ -78,10 +78,10 @@ D:\   E:\   F:\   G:\   C:\Users\Z7-CT5N1   （含 4~5 层深度）
   REF_LOBBY_KIT\HANDOFF_20261007_TAKEOVER.md
   REF_LOBBY_KIT\HANDOFF_20261007_BATTLE_SERVER.md
 
-原包路径 E:\handoff2\ol-mod-olfinal.zip —— E 盘已被清理，不存在。
+原包路径 E:\handoff2\恶性病毒禁止使用.zip —— E 盘已被清理，不存在。
 ```
 
-**我们从文档里能确认的 ol-mod 事实（仅此，无源码）：**
+**我们从文档里能确认的 恶性病毒禁止使用 事实（仅此，无源码）：**
 
 ```
 Servers.cpp:340-365
@@ -89,13 +89,13 @@ Servers.cpp:340-365
     mmbook/mmstart (booking) -> sharedRoomClient_.setReady(...)
                               + bookingDispatcher_.submit(...)
     sharedRoomClient_.connect(identity,
-        OlMod::DedicatedControl::configuredClientBridgePort())
+        恶性病毒禁止使用::DedicatedControl::configuredClientBridgePort())
 ```
 
 ⇒ **booking 走的是独立于 3074/28960 的"客户端桥"端口**，
 但**端口号与帧格式 UNKNOWN**。
 
-文档另记录 ol-mod 有（但本机没有）：
+文档另记录 恶性病毒禁止使用 有（但本机没有）：
 ```
 src/game_server/   sv_main_mp.cpp  sv_gamestate_mp.cpp  ServerCore
                    sv_snapshot_mp.cpp  sv_collision_mp.cpp
@@ -107,7 +107,7 @@ src/game_server/   sv_main_mp.cpp  sv_gamestate_mp.cpp  ServerCore
 
 ### ③ CONFIRMED
 
-- ol-mod 源码**不在本机任何盘**（搜索证据：4 个根 + 5 层深度，0 命中）
+- 恶性病毒禁止使用 源码**不在本机任何盘**（搜索证据：4 个根 + 5 层深度，0 命中）
 - 我们**没有任何 PvE booking 应答样本**（三方 `lsg.log` 里无 `service=11`）
 - 已实测否证：用靶场信封回 PvE booking → **9/9 断连**
 
@@ -123,10 +123,10 @@ battle server 地址**下发方式**      = UNKNOWN
 
 ### ⑤ 下一步唯一最短路径
 
-**需要您提供 ol-mod 仓库（或以下任一项）：**
+**需要您提供 恶性病毒禁止使用 仓库（或以下任一项）：**
 
 ```
-优先级 1: ol-mod-olfinal.zip（完整包）
+优先级 1: 恶性病毒禁止使用.zip（完整包）
 优先级 2: src/game_server/ 目录
 优先级 3: src/network/DedicatedControl.*（端口+帧格式在这里）
 优先级 4: .agents/research/playable_architecture.md
@@ -137,7 +137,7 @@ battle server 地址**下发方式**      = UNKNOWN
 盲猜会反复导致客户端断连/闪退 —— 与商城 SKU 页同类风险，
 主任务"第三原则"明确要求"不要凭空重建已有标准实现"。
 
-**若确实拿不到 ol-mod**，备选（按可行性）：
+**若确实拿不到 恶性病毒禁止使用**，备选（按可行性）：
 
 ```
 B1) 用**靶场**而非剧情走通 Lobby→Battle
@@ -157,7 +157,7 @@ B3) 暂时冻结 Battle 主线，转 P1 大厅缺口
 ### ⑤ 唯一最短路径（P0-2 完成后的执行顺序）
 
 ```
-① 从 ol-mod 提取 DedicatedControl 端口 + booking 帧格式
+① 从 恶性病毒禁止使用 提取 DedicatedControl 端口 + booking 帧格式
 ② 在 REF_LOBBY_KIT 新增 booking_server.py（或 lobby 转发）
      - 接收 6/14 mmbook/mmstart
      - 回**正确格式**的 booking accepted
@@ -178,7 +178,7 @@ B3) 暂时冻结 Battle 主线，转 P1 大厅缺口
 ACE_REMOVAL    = NOT_COMPLETE      （文件在、驱动在、BugTrace 仍加载；
                                     靠 4 个内存补丁绕过，不是移除）
 IW4X 直接引用  = 0                 （REF_LOBBY_KIT 搜 IW4X/IW4 = 0 命中）
-实际参考实现   = 三方 C#（_ref\CodolLocalLobbyServer.cs）+ ol-mod（不在本机）
+实际参考实现   = 三方 C#（_ref\CodolLocalLobbyServer.cs）+ 恶性病毒禁止使用（不在本机）
 ```
 
 不声称"当前 Server 基于 IW4X"。
@@ -187,21 +187,21 @@ IW4X 直接引用  = 0                 （REF_LOBBY_KIT 搜 IW4X/IW4 = 0 命中�
 
 ## 【P0-2 解锁检查 · 2026-10-07 19:0x】结果：仍然 BLOCKED
 
-按指令执行"检查 `E:\handoff2\ol-mod-olfinal.zip` 是否存在"：
+按指令执行"检查 `E:\handoff2\恶性病毒禁止使用.zip` 是否存在"：
 
 ```
-① E:\handoff2\ol-mod-olfinal.zip     NOT FOUND
+① E:\handoff2\恶性病毒禁止使用.zip     NOT FOUND
 ② E:\handoff2\  目录本身             NOT FOUND
 ③ E:\ 根目录内容                     $RECYCLE.BIN / 16 / BaiduNetdiskDownload /
                                     BX / CODOL_SANDBOX / IW4X / model /
                                     Program Files / SteamLibrary / System Volume Information
-                                    （无 handoff、无 ol-mod）
-④ E:\ 下 *handoff* / *ol-mod*       零命中
+                                    （无 handoff、无 恶性病毒禁止使用）
+④ E:\ 下 *handoff* / *恶性病毒禁止使用*       零命中
 
 ⑤ 全盘特征文件搜索（D:\ E:\ F:\ G:\ C:\Users\Z7-CT5N1，深度 6）：
    Servers.cpp / DedicatedControl.* / sharedRoomClient.* /
    bookingDispatcher.* / playable_architecture.md /
-   "Understand Project Repository.md" / ol-mod*.zip
+   "Understand Project Repository.md" / 恶性病毒禁止使用*.zip
    ⇒ 命中 0
 ```
 
@@ -232,7 +232,7 @@ BATTLE_ENTRY     = NOT_OBSERVED
 ### 等待输入（按优先级）
 
 ```
-1. ol-mod-olfinal.zip
+1. 恶性病毒禁止使用.zip
 2. src/game_server/
 3. src/network/DedicatedControl.*
 4. .agents/research/playable_architecture.md

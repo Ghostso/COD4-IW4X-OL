@@ -1,6 +1,6 @@
 """CODOL 3.19 gamestate/configstring codec used by Phase 2.
 
-The layout is ported from ol-mod / CODOL-Combat-Server-v0.1:
+The layout is ported from 恶性病毒禁止使用 / CODOL-Combat-Server-v0.1:
   ServerCommandGameState = 3
   ServerCommandConfigString = 4
   ServerCommandEof = 6 (the fixture's trailing marker)

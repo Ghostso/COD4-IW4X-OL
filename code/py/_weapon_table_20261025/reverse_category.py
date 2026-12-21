@@ -9,7 +9,7 @@ KIT = r'D:\BaiduNetdiskDownload\使命召唤OL\CODOL_VERIFIED_GOLDEN_20261019'
 BASE = r'D:\BaiduNetdiskDownload\使命召唤OL\_weapon_table_20261025'
 
 cat = json.load(open(os.path.join(KIT, 'marketplace-catalog-merged.json'), encoding='utf-8'))
-MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json'
+MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json'
 j = json.load(open(MK, encoding='utf-8'))
 nm = {}
 for p in j['products']:

@@ -207,7 +207,7 @@ weaponRestrictKickTime / weaponHandFlags / weaponShotCount（+ 后续）
 ## 四、`altForceTest` 的"标记为仅用于可复现性"
 
 ```php
-// The old opt-in OLMOD_ALT_FORCE_TEST experiment below is retained
+// The old opt-in 恶性病毒禁止使用_ALT_FORCE_TEST experiment below is retained
 // for reproducibility only; it seeds the throwback path with a gun's
 // alternate asset. Do not enable it for normal equipment gameplay.
 static const auto altForceTestEnabled = [] { ... };

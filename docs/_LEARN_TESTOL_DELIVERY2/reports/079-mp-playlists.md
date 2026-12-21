@@ -634,6 +634,6 @@ nojip
 ## 十二、下一步
 
 - `coop_training_mp_cargoship.lua`（4,683 行）—— `coop.lua` 让渡的那一层
-- `ol-mod-runtime-manifest.json`（28,209 B）
+- `恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 - `maps\*.lua`（18 个）
-- 其余 payload 文件与 bundle 收尾（`OlMod\GameScripts\` 下的其他文件）
+- 其余 payload 文件与 bundle 收尾（`恶性病毒禁止使用\GameScripts\` 下的其他文件）

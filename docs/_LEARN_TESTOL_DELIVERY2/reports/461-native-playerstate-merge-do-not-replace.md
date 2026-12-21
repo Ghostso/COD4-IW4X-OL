@@ -51,11 +51,11 @@ writeValue(
 ⇒ **⇒ 所以【同一个代码【在两个 build 上一个对一个错**】
 ```
 
-**✅ ⭐⭐⭐ **"同一个代码在两个 build 上一个对一个错"** —— 而**这正是 `AGENTS.md` 的"ol-mod 服务的是 3.3.3.3"那条纪律的又一个实例**。
+**✅ ⭐⭐⭐ **"同一个代码在两个 build 上一个对一个错"** —— 而**这正是 `AGENTS.md` 的"恶性病毒禁止使用 服务的是 3.3.3.3"那条纪律的又一个实例**。
 
 **⇒ 三层**：
 ```text
-`AGENTS.md`：**"ol-mod 只在同类参考，不得引用其常量"**
+`AGENTS.md`：**"恶性病毒禁止使用 只在同类参考，不得引用其常量"**
 §456  **"那个注释想避免的错误，在另一个方向上犯了"**
 §461  **"3.3.3.3 的服务器没有这套机械，而那就是为什么姿态在它上面能工作"**
 ⇒ **⇒ 三次"3.3.3.3 的简单来自它的 build**】
@@ -306,7 +306,7 @@ static_assert(PredictableEventsOffset + 4 * sizeof(SvNativePredictableEvent) <= 
 ## 五、`SV_OverlayPlayerStateToNative` 的"故意的保留每一个未知的原生字节"
 
 ```cpp
-// OLMOD(native-playerstate-forward-projection): source gameplay owners
+// 恶性病毒禁止使用(native-playerstate-forward-projection): source gameplay owners
 // maintain the recovered field domains; this overlay deliberately
 // preserves every unknown native byte. The reverse projection below
 // remains the fail-closed admission boundary after native mutation.
@@ -346,7 +346,7 @@ static_assert(PredictableEventsOffset + 4 * sizeof(SvNativePredictableEvent) <= 
 ## 六、`readObjectives` 的"私有副本"
 
 ```cpp
-// OLMOD(native-playerstate-objective-admission): use a private
+// 恶性病毒禁止使用(native-playerstate-objective-admission): use a private
 // copy so a malformed late record cannot publish earlier records.
 auto next = destination;
 for (...) { ... if (bad) return false; next[index] = {...}; }

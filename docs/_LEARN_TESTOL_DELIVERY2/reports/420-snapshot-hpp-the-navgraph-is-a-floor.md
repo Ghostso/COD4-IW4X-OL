@@ -395,7 +395,7 @@ RespawnRequestResult：Queued / ClientNotFound / NotPlaying / NotDead / InvalidD
 ### 6.1 而**`roundBasedDeathHold_` 的"sd 每回合一条命"**
 
 ```cpp
-// OLMOD(sd-round-death-hold): 经典爆破 (sd) is round-based and gives ONE
+// 恶性病毒禁止使用(sd-round-death-hold): 经典爆破 (sd) is round-based and gives ONE
 // life per round, so the death animation must not arm a respawn of its
 // own. The round already owns it: beginNextRound() bumps every Active
 // client's spawnSequence (sv_client_mp.cpp:2228), which respawns them a

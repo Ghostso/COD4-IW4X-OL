@@ -139,13 +139,13 @@ sub_407E10 的 `mov ecx,[edi+158h]` 然后 `imul ecx,450h; lea ecx,[ecx+edx+0AF3
 ```cpp
 if (slot >= ServerCharacterInfoSlotCount)
 {
-    if (OlMod::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）
-    OlMod::RuntimeLog::write(...);
+    if (恶性病毒禁止使用::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）
+    恶性病毒禁止使用::RuntimeLog::write(...);
     return;
 }
 ...
-if (OlMod::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）：逐帧动画条件诊断默认关
-OlMod::RuntimeLog::write(...);
+if (恶性病毒禁止使用::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）：逐帧动画条件诊断默认关
+恶性病毒禁止使用::RuntimeLog::write(...);
 ```
 
 ### 5.2 注意缩进
@@ -170,7 +170,7 @@ RuntimeLog::write(...);   // ← 【没有缩进】
 ## 六、`logServerAnimConditions` 的两个判据
 
 ```cpp
-// OLMOD(locomotion-anim-diagnostics): read back the conditions the
+// 恶性病毒禁止使用(locomotion-anim-diagnostics): read back the conditions the
 // native PmoveSingle just wrote through the derived characterInfo. A
 // zero at +0x288 means the relocation is still wrong; a non-zero
 // +0x288 with a zero +0x2A0 means the conditions arrive but the

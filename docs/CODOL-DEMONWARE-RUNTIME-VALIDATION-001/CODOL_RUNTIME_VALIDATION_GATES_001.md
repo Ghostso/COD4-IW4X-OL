@@ -76,7 +76,7 @@
 3. 差异定位能力可用（不一致时输出首个差异偏移）。
 
 **失败条件**
-- 所谓"两个实现"实为同源代码副本（例如 `ol-mod` C++ ↔ `codol_crypto.py` ↔ C# `DecodeKey` 同源）；
+- 所谓"两个实现"实为同源代码副本（例如 `恶性病毒禁止使用` C++ ↔ `codol_crypto.py` ↔ C# `DecodeKey` 同源）；
 - 仅内部自洽（同一实现自比）；
 - 向量输入未固定（依赖随机 IV / 运行时内存）。
 
@@ -90,7 +90,7 @@
 - 仍**不可**声明与**真实 Demonware 服务端**兼容。
 
 **独立性现状（本轮判定）**：现有参考材料**不满足**独立性要求。
-`ol-mod` C++（`Crypto.cpp`）、`REF_LOBBY_KIT` Python（`codol_crypto.py`）、C#（`CodolLocalLobbyServer.cs`）
+`恶性病毒禁止使用` C++（`Crypto.cpp`）、`REF_LOBBY_KIT` Python（`codol_crypto.py`）、C#（`CodolLocalLobbyServer.cs`）
 三者互为**同源派生**（Python 自述"依据三方 CodolLocalLobbyServer.cs 照抄"；C++ 与 Python 共用同一组 KAT）。
 因此 G2 需要**新引入一份与被测客户端无派生关系的实现**（例如独立重写的参考实现/独立密码库），否则不得判通过。
 

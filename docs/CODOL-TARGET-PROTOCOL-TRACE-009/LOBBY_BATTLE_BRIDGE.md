@@ -104,10 +104,10 @@
 
 | 来源 | 形态 | 说明 |
 |---|---|---|
-| ol-mod 存档断言（`DemonwareTests.cpp:1602-1606`） | `13 08 \| 13 00 00 00 \| 0f 00 00 00 \| "mmbook accepted"`（**带 u32 前缀**） | 逐字节单测 |
+| 恶性病毒禁止使用 存档断言（`DemonwareTests.cpp:1602-1606`） | `13 08 \| 13 00 00 00 \| 0f 00 00 00 \| "mmbook accepted"`（**带 u32 前缀**） | 逐字节单测 |
 | 本项目 023 之后实现 | **去掉 4 字节前缀** | 疑似 REGRESSION |
 
-**冲突未裁定：** `OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030.md` 明确将此标记为
+**冲突未裁定：** `恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030.md` 明确将此标记为
 `ACCEPTED_BLOB_FORM_PRE023 = 正确`、`023 的"去掉 4 字节前缀"很可能是 REGRESSION`，
 并要求用单变量实验判定。
 
@@ -126,11 +126,11 @@
 | 未证实 | 说明 |
 |---|---|
 | `0x85` push 通道 | 属 2.6.9.7 证据，**不得**套用 |
-| DedicatedControl | ol-mod 自建桥，非原版客户端事实 |
-| ClientSessionBridge | ol-mod 进程内桥，**不属于客户端协议事实** |
+| DedicatedControl | 恶性病毒禁止使用 自建桥，非原版客户端事实 |
+| ClientSessionBridge | 恶性病毒禁止使用 进程内桥，**不属于客户端协议事实** |
 | TCP / UDP / IPC / 共享内存 | 四者均未证实 |
 
-> **判定：** `accepted` 的传输通道 = `UNKNOWN`。**不得**据 ol-mod 的桥实现反推客户端通道。
+> **判定：** `accepted` 的传输通道 = `UNKNOWN`。**不得**据 恶性病毒禁止使用 的桥实现反推客户端通道。
 
 ---
 

@@ -17,7 +17,7 @@
 // exists if the next game session produces it -- and bounded, because the
 // trigger is a client reliable 's' plus the match-end pushes: a client
 // that re-sent 's' every frame would otherwise flood the log. Set
-// OLMOD_SCOREBOARD_TRACE=0 to silence it.
+// 恶性病毒禁止使用_SCOREBOARD_TRACE=0 to silence it.
 constexpr std::uint32_t ScoreboardTraceLineBudget = 200;
 ```
 
@@ -33,7 +33,7 @@ constexpr std::uint32_t ScoreboardTraceLineBudget = 200;
 7. ⇒ **因为触发器是一个客户端的可靠 `s` 加比赛末的推送**
 8. ⇒ **一个【每帧重发 `s`**】的客户端【否则会淹没日志**】**
 9. ⇒ **⇒ 预算 `200` 行**
-10. ⇒ **`OLMOD_SCOREBOARD_TRACE=0` 静默它**
+10. ⇒ **`恶性病毒禁止使用_SCOREBOARD_TRACE=0` 静默它**
 ```
 
 ### 2.3 ⭐⭐⭐ **"证据只有在下一场游戏产生它时才存在"**

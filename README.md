@@ -36,3 +36,17 @@
 
 文档与自有代码见 [LICENSE](LICENSE)；引用的第三方项目（CoD4x_Server / iw4x-client）
 分别遵循其 AGPL-3.0 / GPL-3.0 许可，本仓库**未复制其代码**。
+
+## 2026-12 更新
+
+本轮把 IW4X 方法落地的引擎宿主（codol_dedi）与 C# 战斗服（2026-12 可靠性树）加入仓库：
+
+| 路径 | 内容 |
+|---|---|
+| `server/scripts/_IW4X_METHOD_WORK_20261213/` | IW4X 方法工作副本：地址簿 ol_iw4x_addr、319 外层握手/加密层 ol_battle_host（NAT/DTLS/KX/数据帧）、网络宿主 ol_net_host（OOB/netchan/usercmd/快照）、live 接线、工具 
+et_loopback_client.py；附设计文档 docs/IW4X_METHOD_IMPLEMENTATION_20261213/ |
+| `server/scripts/_CODOL_CS_RELIABILITY_20261211/` | C# 战斗服（2026-12 可靠性树）：协议/引擎实现 src、config、tests 与 docs（含引擎服可行性报告与 IW4X/外部方案 复用分析） |
+| `server/scripts/_CODOL_CS_RELIABILITY_20261212_ENTERING/` | 能进 CA_ACTIVE 的已知良好树快照（src + config） |
+| `docs/docs/外部方案_REUSE_20261213/` | 外部方案 复用分析（GSC / 地图出生点 / 平台数据契约） |
+
+说明：按既有约定，仓库不收录二进制/游戏资产（`*.bin`、`*.ff`、`*.exe`、构建产物）与 `config/maps/*.json` 大地图数据。

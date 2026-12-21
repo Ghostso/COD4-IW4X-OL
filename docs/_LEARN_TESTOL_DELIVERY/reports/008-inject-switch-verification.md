@@ -101,15 +101,15 @@ Line 56: call :need "%PAYLOAD%\Injector32.exe"              "payload Injector32.
 检查 `chain_env()`：
 
 ```python
-env["OLMOD_PROCESS_ROLE"] = role
-env["OLMOD_DEDICATED_CONTROL_PORT"] = str(DEDICATED_PORT)
-env["OLMOD_CLIENT_BRIDGE_PORT"] = str(BRIDGE_PORT)
-env["OLMOD_ROOM_OWNER_PORT"] = str(ROOM_PORT)
-env["OLMOD_CLIENT_INSTANCE"] = "1"
-env["OLMOD_CLAIM_LOBBY"] = "1"
-env["OLMOD_CONSOLE_LOG"] = ...
+env["恶性病毒禁止使用_PROCESS_ROLE"] = role
+env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = str(DEDICATED_PORT)
+env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = str(BRIDGE_PORT)
+env["恶性病毒禁止使用_ROOM_OWNER_PORT"] = str(ROOM_PORT)
+env["恶性病毒禁止使用_CLIENT_INSTANCE"] = "1"
+env["恶性病毒禁止使用_CLAIM_LOBBY"] = "1"
+env["恶性病毒禁止使用_CONSOLE_LOG"] = ...
 env["CODOL_FORCE_RECORD_VALIDATOR"] = "1"
-env["OLMOD_STATS_NAME_UTF8"] = "1"
+env["恶性病毒禁止使用_STATS_NAME_UTF8"] = "1"
 ```
 
 **没有 `NT10_INJECT`。**

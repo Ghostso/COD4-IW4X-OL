@@ -27,10 +27,10 @@ void reportWorldFrameRejection(const std::string_view phase)
     if (current == phase) return;
     current = phase;
     if (phase.empty()) {
-        OlMod::RuntimeLog::write(..., "world frame publishing again");
+        恶性病毒禁止使用::RuntimeLog::write(..., "world frame publishing again");
         return;
     }
-    OlMod::RuntimeLog::write(..., "WORLD FRAME REJECTED in " + std::string(phase) +
+    恶性病毒禁止使用::RuntimeLog::write(..., "WORLD FRAME REJECTED in " + std::string(phase) +
         " - nothing is published, so every snapshot will report "
         "missing_playerstate. The fault is upstream: look for a native "
         "entity mirror failure on the lines above.");

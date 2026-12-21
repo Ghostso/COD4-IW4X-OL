@@ -19,21 +19,21 @@
 
 | 客户端样本 | SHA-256 | 静态分析 | 运行时 dump | 抓包 | 函数级定位 | 目标 3.9.9.7？ |
 |---|---|---|---|---|---|---|
-| C-3333 EXE (`codoMP_client_shipRetail.exe`) | `36997674…b537` | **已建立**（ol-mod 反汇编注解、`codol_server_function_matrix.json`） | 无（EXE 本体无 dump） | **已建立**（`pktmon.pcapng` 系列） | **已建立**（ol-mod RVA/函数矩阵，3.3.3.3 族） | 否 |
+| C-3333 EXE (`codoMP_client_shipRetail.exe`) | `36997674…b537` | **已建立**（恶性病毒禁止使用 反汇编注解、`codol_server_function_matrix.json`） | 无（EXE 本体无 dump） | **已建立**（`pktmon.pcapng` 系列） | **已建立**（恶性病毒禁止使用 RVA/函数矩阵，3.3.3.3 族） | 否 |
 | C-3333 主 DLL (`codoMP_client_shipRetailBase.dll`) | `ef75220d…6a20` | **已建立**（`CLIENT-DEMONWARE-CODEC-KEYFLOW-001`、`CLIENT-DEMONWARE-PEER-REUSE-AUDIT-001` 对其分析） | **已建立**（`codoMP_client_shipRetailBase.image.bin`，基址 0x55B70000） | 同上（间接，通过同族 EXE） | **已建立**（Demonware codec / 分派器函数） | 否 |
 | C-2697 EXE (`CODOL_2.6.9.7\codoMP_client_shipRetail.exe`) | `35375404…4d6e1` | **部分建立**（服务端 2697 静态分析对应 C-2697 生态） | 无（无运行时解包镜像） | 无 2697 真实抓包 | **部分**（C-2697-Rec 上的 Demonware 链） | 否 |
 | C-2697-Rec (`codol2697-static-candidate.bin`) | `24b4ef25…b97e4` | **已建立**（E06/E08/E09/E11/E12/E15/E20… 系列） | 非运行时（静态恢复镜像） | 无 | **已建立**（Demonware 分派器 0x6AC0C0、帧读取器 0x6ABBC0 等） | 否 |
-| C-1113 EXE (`CODOL_1.1.1.13\...`) | `90443648…5ed3b6` | **已建立**（`EARLY_SERVER_ANALYSIS` 系列） | 无 | 无（早期样本） | **已建立**（早期 CoD4x 对照） | 否 |
+| C-1113 EXE (`CODOL_恶性病毒禁止使用\...`) | `90443648…5ed3b6` | **已建立**（`恶性病毒禁止使用` 系列） | 无 | 无（早期样本） | **已建立**（早期 CoD4x 对照） | 否 |
 | **3.9.9.7 目标** | **（无）** | **无** | **无** | **无** | **无** | — |
 
 ---
 
 ## 2. 已建立的关联（逐条）
 
-### A-01 3.3.3.3 族 EXE ↔ 静态分析（ol-mod）
+### A-01 3.3.3.3 族 EXE ↔ 静态分析（恶性病毒禁止使用）
 
 - 样本：`36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537`（7,841,344 B）
-- 关联依据：ol-mod 仓库（`_e1_regression\ol-mod-olfinal`）的 `tools/reverse/annotations/codoMP_client_shipRetail.exe.json`、`tools/reverse/catalogs/codol_server_function_matrix.json` 记录该构建为运行目标。
+- 关联依据：恶性病毒禁止使用 仓库（`_e1_regression\恶性病毒禁止使用`）的 `tools/reverse/annotations/codoMP_client_shipRetail.exe.json`、`tools/reverse/catalogs/codol_server_function_matrix.json` 记录该构建为运行目标。
 - 结论：**已建立**，但归属 3.3.3.3 族，非目标。
 - 强度：中（依赖外部仓库声明；二进制内无 `3.3.3.3` 串，且被加壳）。
 
@@ -64,11 +64,11 @@
 - 结论：**已建立**（2.6.9.7），非目标。
 - 缺口：恢复镜像**不是运行时 dump**，运行时映射等价性未证。
 
-### A-06 1.1.1.13 ↔ 早期分析
+### A-06 恶性病毒禁止使用 ↔ 早期分析
 
 - 样本：`90443648…5ed3b6`
-- 分析：`EARLY_SERVER_ANALYSIS` 系列（含 `09_CLIENT_CONSUMER_001`）。
-- 结论：**已建立**（1.1.1.13），非目标。
+- 分析：`恶性病毒禁止使用` 系列（含 `09_CLIENT_CONSUMER_001`）。
+- 结论：**已建立**（恶性病毒禁止使用），非目标。
 
 ---
 
@@ -90,7 +90,7 @@
 
 1. **不能把 3.3.3.3 抓包当作 3.9.9.7 行为**：抓包来自 3.3.3.3 族环境，与目标版本无身份映射。
 2. **不能把 C-2697-Rec 的 Demonware 链当作 3.9.9.7**：它是 2.6.9.7 的静态恢复镜像。
-3. **不能把 ol-mod 的 RVA/函数矩阵当作 3.9.9.7 地址**：其构建为 FileVersion 1649370（3.3.3.3 族），且记录目标为 `out.exe`（本机不存在）。
+3. **不能把 恶性病毒禁止使用 的 RVA/函数矩阵当作 3.9.9.7 地址**：其构建为 FileVersion 1649370（3.3.3.3 族），且记录目标为 `out.exe`（本机不存在）。
 4. **不能把服务端 writer 当作客户端 reader 证据**：S-2697 的 `_CODOL2697_WriteSnapshot` 链仅证明服务端写入，客户端消费未闭合。
 5. **目录名 / 时间戳不构成关联**：`CODOL_2.6.9.7` 目录名只反映配置意图；本机存在大量同尺寸副本，必须按 SHA-256 区分。
 
@@ -98,6 +98,6 @@
 
 ## 5. 结论
 
-- 现有全部静态分析、dump、抓包、函数定位均可归属到 **1.1.1.13 / 3.3.3.3 族 / 2.6.9.7**。
+- 现有全部静态分析、dump、抓包、函数定位均可归属到 **恶性病毒禁止使用 / 3.3.3.3 族 / 2.6.9.7**。
 - **没有任何证据与 CODOL 3.9.9.7 建立关联**，因为目标样本本身不存在。
 - 因此目标版本的“客户端消费链”仍完全空缺，后续协议研究不得引用其他版本结论作为目标事实。

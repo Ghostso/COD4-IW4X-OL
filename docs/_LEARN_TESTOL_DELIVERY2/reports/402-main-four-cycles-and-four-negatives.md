@@ -13,7 +13,7 @@
 //
 // MEASURED in both captures -- dm at serverTime 43100 (seq 35) and dmz at 23000
 // (seq 51), once each, a few seconds after the join burst. A grep of the whole
-// ol-mod tree for "0201" returns nothing, so this server has never sent it.
+// 恶性病毒禁止使用 tree for "0201" returns nothing, so this server has never sent it.
 //
 // This project already named it: the C# GameServer's status-command work called
 // it the thing that "lets the client into the match", and its own fix was gated
@@ -41,7 +41,7 @@
       · **dm 在 `serverTime 43100`（seq 35）**
       · **dmz 在 `23000`（seq 51）**
       · **各一次，在加入突发【几秒之后】**
-3. ⇒ **对整个 ol-mod 树 grep `"0201"` 【返回空】**
+3. ⇒ **对整个 恶性病毒禁止使用 树 grep `"0201"` 【返回空】**
 4. ⇒ **所以这个服务器【从未】发过它**
 5. ⇒ **这个项目【已经命名过】它**：**C# GameServer 的 status-command 工作叫它"让客户端进入比赛"的那个东西**
 6. ⇒ **而它自己的修复坐在 `server-commands.txt`（默认 0）后面 ⇒ 所以它在那里也【保持惰性】**
@@ -80,7 +80,7 @@
 
 **⇒ **第二次确认那个 `46` 秒。**
 
-### 2.4 而**"对整个 ol-mod 树 grep `0201` 返回空"**
+### 2.4 而**"对整个 恶性病毒禁止使用 树 grep `0201` 返回空"**
 
 **✅ 与 §340 的"定向的负面"**第九次。**
 
@@ -194,7 +194,7 @@
 
 ### 3.5 而**"若客户端的武器出来是错的而不是加入失败 ⇒ 先怀疑它"**
 
-**✅ 与 §352 的"`OLMOD_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第九次"假设一个值不可移植"）。**
+**✅ 与 §352 的"`恶性病毒禁止使用_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第九次"假设一个值不可移植"）。**
 
 **⚠ 而"`firstDynamicWeapon=1147`"⇒ 与 §388 的"`1147..1154`"**完全闭合 ✓
 
@@ -461,7 +461,7 @@ if (life.prematchUntil)
 8. ⇒ **每秒 `ask("d 510 prematch", "cha prematch hold")`**
 9. ⇒ **而 `⚠ 28100 已撤`：「战斗即将开始并不会滴滴」⇒ 不再发 `p 52`**
 10. ⇒ **（`ui_mp_timer_countdown` 不是开场倒计时音，是我早先的错误推断）**
-11. ⇒ **`28500`：`INF` 在 `OLMOD_LOG_LEVEL=warn` 下不可见 ⇒ 窗口完全没有证人**
+11. ⇒ **`28500`：`INF` 在 `恶性病毒禁止使用_LOG_LEVEL=warn` 下不可见 ⇒ 窗口完全没有证人**
 12. ⇒ **所以 `PREMATCH|` 提升到 `Warn`**
 ```
 
@@ -493,7 +493,7 @@ if (life.prematchUntil)
 
 ```text
 日志级别 `INF`
-⇒ **而启动器跑在 `OLMOD_LOG_LEVEL=warn`**
+⇒ **而启动器跑在 `恶性病毒禁止使用_LOG_LEVEL=warn`**
 ⇒ **⇒ 所以每一行 `INF` 都被丢弃**
 ```
 
@@ -503,7 +503,7 @@ if (life.prematchUntil)
 
 ## 八、关键结论
 
-1. **⭐⭐ `s 0201 "1"` 是零售【在每一个模式都发】而我们【一个都不发】的那条** —— 在 dm（`43100`）与 dmz（`23000`）各测到一次，而**对整个 ol-mod 树 grep `"0201"` 返回空**。
+1. **⭐⭐ `s 0201 "1"` 是零售【在每一个模式都发】而我们【一个都不发】的那条** —— 在 dm（`43100`）与 dmz（`23000`）各测到一次，而**对整个 恶性病毒禁止使用 树 grep `"0201"` 返回空**。
 2. **⭐ "C# GameServer 的 status-command 工作叫它『让客户端进入比赛』，而它自己的修复坐在 `server-commands.txt`（默认 0）后面 ⇒ 所以它在那里也保持惰性"`** —— **两个独立实现都指向同一点**。
 3. **⭐⭐ "dmz 没有那样的路径：客户端拿 gamestate、发 `68` 个包、然后等 `46` 秒并拆掉会话 ⇒ 那是一个【等待一个永不到来的信号】的客户端，不是一个拒绝任何东西的客户端"`** —— 第二次确认 `46` 秒。
 4. **⭐ "若它改变了失败但没有修好它，延迟是下一个要移动的变量，不是那条命令"`**。
@@ -521,7 +521,7 @@ if (life.prematchUntil)
 16. **`PMFLAGS|` 的七个字段**（含单独的 `frozen800=`）—— 第八次"命名失败项"。
 17. **⭐⭐ "这一块就是『把瞬间结束变成 10 秒倒计时』的执行体；到期主动 reset（不做清理就会变成永久 prematch，和永久冻结同类的坑）"`** —— 第二次"忘记释放"。
 18. **⭐ "`⚠ 28100 已撤`：『战斗即将开始并不会滴滴』⇒ prematch 窗口内只重发状态词，不再发 `p 52`（`ui_mp_timer_countdown` 不是开场倒计时音，是我早先的错误推断）"`** —— 第七次自我更正。
-19. **⭐ "`28500`：`INF` 在 `OLMOD_LOG_LEVEL=warn` 下不可见 ⇒ 窗口完全没有证人 ⇒ 所以 `PREMATCH|` 提升到 `Warn`"`** —— 第二次确认那个日志级别问题。
+19. **⭐ "`28500`：`INF` 在 `恶性病毒禁止使用_LOG_LEVEL=warn` 下不可见 ⇒ 窗口完全没有证人 ⇒ 所以 `PREMATCH|` 提升到 `Warn`"`** —— 第二次确认那个日志级别问题。
 
 ## 九、未闭合点
 

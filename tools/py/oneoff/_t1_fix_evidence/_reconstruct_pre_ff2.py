@@ -1,5 +1,5 @@
 import hashlib, pathlib, sys
-F = pathlib.Path(r'F:\桌面\ol\ol-mod-olfinal')
+F = pathlib.Path(r'F:\桌面\ol\恶性病毒禁止使用')
 EV = pathlib.Path(r'D:\BaiduNetdiskDownload\使命召唤OL\_t1_fix_evidence')
 def sha(p): return hashlib.sha256(p.read_bytes()).hexdigest().upper()
 cpp_now = (F / 'src/game_server/server_mp/sv_network_mp.cpp').read_text(encoding='utf-8')

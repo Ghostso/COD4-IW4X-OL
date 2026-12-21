@@ -1,6 +1,6 @@
 import pefile, capstone
 
-dll_path = r"_e1_regression\ol-mod-olfinal\build\bin\release\CodolGameServer.Localnet32"
+dll_path = r"_e1_regression\恶性病毒禁止使用\build\bin\release\CodolGameServer.Localnet32"
 pe = pefile.PE(dll_path)
 base = pe.OPTIONAL_HEADER.ImageBase
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)

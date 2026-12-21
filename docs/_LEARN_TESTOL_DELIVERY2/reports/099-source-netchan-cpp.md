@@ -479,10 +479,10 @@ if (chan.reliableFragments)
 
 ★ **⇒ 非可靠模式（`else` 分支）用简单的"第一个未发送的"（`fragmentSendCount == 0`）。**
 
-### ★★★★★ `OLMOD(netchan-owned-buffer)` 的差异声明（第 1112–1114 行，逐字）
+### ★★★★★ `恶性病毒禁止使用(netchan-owned-buffer)` 的差异声明（第 1112–1114 行，逐字）
 
 ```cpp
-// OLMOD(netchan-owned-buffer): unlike native netchan_t, the source
+// 恶性病毒禁止使用(netchan-owned-buffer): unlike native netchan_t, the source
 // retains the complete immutable message and derives progress from
 // send counts instead of advancing a raw buffer pointer.
 ```
@@ -715,7 +715,7 @@ if (chan.incomingSequenceReceived && parsed.sequence <= chan.incomingSequence) r
 | 21 | ★★★★★ **选择性重传** | **`Netchan_TransmitNextFragment = 0x6743D0`**；bit30 声明模式 ⇒ 对端回 bit29 + **128 位位图**；`outgoingSequence` **只在全部确认后前进** |
 | 22 | ★★★★ **旧实现的故障** | 只发 bit31（fire-and-forget）⇒ **丢一个分片就整条消息作废** |
 | 23 | ★★★ 分片调度 | **"最低发送次数水位"**公平调度（`fragmentSendCount ≤ lowest` 且未确认 ⇒ 选；否则抬水位） |
-| 24 | ★★★ `OLMOD(netchan-owned-buffer)` | 原生推进**缓冲区指针**；本实现**保留完整不可变消息 + 从发送次数推导进度** ⇒ 选择性重传才可能 |
+| 24 | ★★★ `恶性病毒禁止使用(netchan-owned-buffer)` | 原生推进**缓冲区指针**；本实现**保留完整不可变消息 + 从发送次数推导进度** ⇒ 选择性重传才可能 |
 | 25 | ★★★★★ **`Com_HashKey` 算法** | `hash += (int8)ch * (119 + index)`,最多 **32** 字符,遇 NUL 停；收尾 `u ^ ((u ^ (u>>10)) >> 10)` |
 | 26 | ★★ 有符号字符 | 按 **`int8_t`** 解释 ⇒ ≥0x80 是**负数** |
 | 27 | ★★★★★ **`Netchan_XorCommands`** | `key` 初值 = `seed & 0xFF`；每字节 `key ^= commandByte << (index & 1)`（**交替左移 0/1**）；输出 `payload ^ key` |

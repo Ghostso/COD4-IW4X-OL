@@ -12,7 +12,7 @@
 ```
 # BUILD · 从源码重建 TESTOL 的两个插件（完整交付版）
 
-本包 `source\` 就是 `TESTOL GO v2` 里那几个插件的**上游源码树**（`ol-mod`，GPL-3.0，见 `source\LICENSE`）。
+本包 `source\` 就是 `TESTOL GO v2` 里那几个插件的**上游源码树**（`恶性病毒禁止使用`，GPL-3.0，见 `source\LICENSE`）。
 以下命令与要求全部来自源码树自带的 `README.md` / `tools\build.ps1` / `xmake.lua`，不是猜的。
 ```
 
@@ -106,7 +106,7 @@ powershell -ExecutionPolicy Bypass -File .\tools\build.ps1 -Action stage  -Mode 
 | `BUILD.md:35` | **`AlwaysofflineRe.Localnet32`** |
 | `payload\Ayria\Plugins\` 实际 | **`Alwaysoffline.Localnet32`** |
 | `MANIFEST.sha256:71` | **`payload/Ayria/Plugins/Alwaysoffline.Localnet32`** |
-| `ol-mod-runtime-manifest.json` | **`Ayria/Plugins/Alwaysoffline.Localnet32`** |
+| `恶性病毒禁止使用-runtime-manifest.json` | **`Ayria/Plugins/Alwaysoffline.Localnet32`** |
 | 插件内部 DLL 名（上一轮 PE 实测） | **`AlwaysofflineRe.Localnet32`** |
 
 ★★★ **⇒ **三个不同的名字，各有各的位置：**

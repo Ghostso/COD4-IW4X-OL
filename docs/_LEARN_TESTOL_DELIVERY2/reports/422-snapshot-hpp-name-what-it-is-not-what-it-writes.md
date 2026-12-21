@@ -410,7 +410,7 @@ void setPlayerPrematchHold(std::uint32_t clientNum, std::uint32_t untilServerTim
 ## 八、`spawnPlayerCorpse` 的"18 个尸体号"**
 
 ```php
-// OLMOD(player-corpse-pool): a corpse is a SEPARATE entity from the
+// 恶性病毒禁止使用(player-corpse-pool): a corpse is a SEPARATE entity from the
 // player who died, because the respawn resets the player's own entity
 // and the death animation has to keep playing after it. The dm demo
 // shows 18 distinct corpse entity numbers across a whole match - more

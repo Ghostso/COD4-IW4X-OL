@@ -168,7 +168,7 @@ slot->baselineFrame.reset();
 ### 3.1 那段
 
 ```php
-// OLMOD(reliable-key-desync-witness): SAY WHICH BRANCH TOOK THE KEY AWAY.
+// 恶性病毒禁止使用(reliable-key-desync-witness): SAY WHICH BRANCH TOOK THE KEY AWAY.
 //
 // A REMOTE client wedged permanently mid-match 2026-08-25 (HANDOFF 150e): its ack
 // counter froze at 1835/103 and never moved again while two local clients carried on,

@@ -23,7 +23,7 @@ This list does not treat every historical gap as a round-three blocker. It answe
 | R3-A08 | Player collision/shape and Pmove constants | Generic movement physics notes exist; target values and runtime consumption remain open | The known no-floor / wall-clipping failure cannot be resolved from generic physics alone. | Runtime/static capture of player mins/maxs, eye offset, gravity, step size, friction, acceleration, ground trace and actual trace calls. |
 | R3-A09 | Target server-side game rules | No playable damage/death/respawn/score/round chain exists | A complete-server comparison cannot distinguish a protocol skeleton from a playable server. | Recover the target client/game event consumers and the 2697 writer paths for spawn, weapon fire, hit/damage, death, respawn, scoring and round transition. |
 | R3-A10 | 2697 original package and correspondence to 3.19 | Reports identify `codol_dedrun.exe` SHA `80816711...50ea1` and client paths; original `server2697` directory is not visible | 2697 is currently a derived evidence source, not a reproducible paired reference. | Provide original 2697 package, legal server/client binary pair, PE headers, section hashes and load test. |
-| R3-A11 | Booking / external endpoint delivery trace | Control-plane evidence exists for ol-mod/REF kit, but no 3.19 same-build delivery chain | Cross-validation can compare architecture but cannot prove the 3.19 client can be routed to our battle server. | Capture lobby/booking response, chosen battle endpoint, client connect attempt and the exact endpoint field consumed. |
+| R3-A11 | Booking / external endpoint delivery trace | Control-plane evidence exists for 恶性病毒禁止使用/REF kit, but no 3.19 same-build delivery chain | Cross-validation can compare architecture but cannot prove the 3.19 client can be routed to our battle server. | Capture lobby/booking response, chosen battle endpoint, client connect attempt and the exact endpoint field consumed. |
 
 ## B. P1: existing artifacts that can still be worked locally
 
@@ -46,7 +46,7 @@ This list does not treat every historical gap as a round-three blocker. It answe
 ## D. Do not capture / do not treat as blocking
 
 - Marketplace, TCLS update UI, pure UI text and cosmetic assets.
-- Old 1.1.1.13 labels as if they were 3.19 facts.
+- Old 恶性病毒禁止使用 labels as if they were 3.19 facts.
 - Hash-only duplicates as new evidence.
 - A self-test count or a process staying alive as proof of client compatibility.
 - Old 2697 writer fields promoted to 3.19 without consumer evidence.

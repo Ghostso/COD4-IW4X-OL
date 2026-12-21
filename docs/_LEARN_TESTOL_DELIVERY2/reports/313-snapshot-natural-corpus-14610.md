@@ -247,7 +247,7 @@ std::atomic<std::uint16_t> gZmActorWalkAnim{ 0 };
 // has the evidence those probes were added to collect; keep the code
 // available for a deliberate diagnostic build without charging normal
 // zombie play for it.
-// OLMOD(aim-state-probe 2026-10-09): switched ON to answer the
+// 恶性病毒禁止使用(aim-state-probe 2026-10-09): switched ON to answer the
 // "sniper scope twitches / the reticle is pulled back" report. This
 // is a COMPILE-TIME flag and the block below is log-only: it prints
 // the server's own playerState.viewAngles next to the accepted
@@ -262,7 +262,7 @@ constexpr bool PlayerKinematicsDiagnostics = true;
 1. **只在扶持期诊断**：两条路径从**热游戏循环**格式化大记录并通过 `RuntimeLog` 的**共享锁**写
 2. Factory 现在有了那些探针要收集的证据
 3. ⇒ **保留代码以便一次刻意的诊断构建，而不为正常僵尸游戏收费**
-4. **`OLMOD(aim-state-probe 2026-10-09)`：打开了**以回答**"狙击镜抖动 / 分划被拉回"的报告**
+4. **`恶性病毒禁止使用(aim-state-probe 2026-10-09)`：打开了**以回答**"狙击镜抖动 / 分划被拉回"的报告**
 5. ⇒ 这是一个**编译期标志**而下面那块**只有日志**
 6. ⇒ 它每秒每客户端一次打印**服务器自己的 `playerState.viewAngles`** 与**被接受的 usercmd 的 buttons 与 angles**
 7. ⇒ **翻回 `false` 完全移除成本**
@@ -288,7 +288,7 @@ constexpr bool PlayerKinematicsDiagnostics = true;
 
 ```cpp
 static const bool enabled = [] {
-    const auto *value = std::getenv("OLMOD_ZM_ROUTE_DIAGNOSTICS");
+    const auto *value = std::getenv("恶性病毒禁止使用_ZM_ROUTE_DIAGNOSTICS");
     return value != nullptr && value[0] != '\0' &&
         !(value[0] == '0' && value[1] == '\0');
 }();
@@ -508,7 +508,7 @@ viewmodelIndex（10 位）        发 1 ⇒ 是 defaultvehicle ⇒ 致命
 ## 十一、`PlayerSizeScaleBootstrap = 1.0f` 的**三项**
 
 ```php
-// OLMOD(player-size-bootstrap): CODOL's retained consumer chain proves
+// 恶性病毒禁止使用(player-size-bootstrap): CODOL's retained consumer chain proves
 // playerState +0x98 -> entityState +0x54 -> DObj +0xC8. BO1/Ghosts do
 // not have this field, and the deleted CODOL initializer is not
 // recoverable from the client. This single owner prevents a zero-scale

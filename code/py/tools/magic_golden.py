@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""解析 ol-mod 权威黄金向量 FULL_DESCRIPTOR_HEX（21/1 createSession 会话描述符），
+"""解析 恶性病毒禁止使用 权威黄金向量 FULL_DESCRIPTOR_HEX（21/1 createSession 会话描述符），
 定位 0xD692ADAB / 0x8D51E398 的确切字段位置与邻居语义。"""
 import sys
 

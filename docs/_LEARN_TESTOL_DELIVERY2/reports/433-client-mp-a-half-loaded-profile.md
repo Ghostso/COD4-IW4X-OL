@@ -213,7 +213,7 @@ matchFingerprint = fingerprintStep(matchFingerprint, match.scoreLimit);
 ### 3.1 那段（2891–2902）
 
 ```php
-// OLMOD(scoreboard-response): CODOL's removed dedicated producer is
+// 恶性病毒禁止使用(scoreboard-response): CODOL's removed dedicated producer is
 // unavailable. This source producer is constrained by the retained
 // client chain CL_ParseServerMessage 0x0046E6A0 -> sub_46E470 ->
 // sub_57E330 -> sub_57BF70 -> CG_InitScoreboardFromProfile 0x0057B760.

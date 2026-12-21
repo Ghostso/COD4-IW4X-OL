@@ -11,8 +11,8 @@
 
 | 项 | 裁定 |
 | --- | --- |
-| **唯一活动工作基准** | **F = `F:\桌面\ol\ol-mod-olfinal`** |
-| **冻结历史回归副本** | **D = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal`** |
+| **唯一活动工作基准** | **F = `F:\桌面\ol\恶性病毒禁止使用`** |
+| **冻结历史回归副本** | **D = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用`** |
 | D 的允许操作 | 只读检视、哈希核验、差异比对。**禁止**构建、运行、写入、清理、同步 |
 | T-1 实现采用版本 | **F**（D 的 `start()` 是人工回退的 pre-T-1 体） |
 | T-1 测试采用版本 | **F**（106 断言 / 13 用例；D 的 49 断言 / 9 用例是 F 的严格子集） |
@@ -28,11 +28,11 @@
 
 | 项 | F | D |
 | --- | --- | --- |
-| 绝对路径 | `F:\桌面\ol\ol-mod-olfinal` | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal` |
+| 绝对路径 | `F:\桌面\ol\恶性病毒禁止使用` | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用` |
 | HEAD | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 同 F |
 | 分支 | `OLfinal-live` | 同 F |
 | upstream / 追踪 | `origin/OLfinal-live`，`branch.ab +8 -0` | 同 F |
-| `origin` URL | `https://github.com/CODOL-EMU/ol-mod-olfinal.git` | 同 F |
+| `origin` URL | `https://github.com/CODOL-EMU/恶性病毒禁止使用.git` | 同 F |
 | `.git` 形态 | 真实目录（非 gitfile、非 linked worktree） | 真实目录 |
 | `.git` 体积 | 27.2 MB | 27.2 MB（**逐字节同尺寸**） |
 | `.git\index` mtime | 2026-10-09 12:26:40 | 2026-10-09 12:26:40（**相同**） |
@@ -111,7 +111,7 @@
 
 Batch 10 报告（[CODOL_SERVER_PROGRESS_20261009.md](CODOL_SERVER_PROGRESS_20261009.md)，第 4 行）自己声明的评估基准是：
 
-> 工程副本 `_e1_regression\ol-mod-olfinal`（HEAD `2a75bdd`，`OLfinal-live`）
+> 工程副本 `_e1_regression\恶性病毒禁止使用`（HEAD `2a75bdd`，`OLfinal-live`）
 
 即 **报告实测的是 D，不是 F**。可用行数独立复核：
 
@@ -172,8 +172,8 @@ Batch 10 报告（[CODOL_SERVER_PROGRESS_20261009.md](CODOL_SERVER_PROGRESS_2026
 | --- | --- | --- |
 | `D:\BaiduNetdiskDownload\使命召唤OL\_batch10_evidence\` | 5 个归档文件（2 份 patch、1 份对比 patch、2 份测试副本）+ 2 份新日志 | 新建目录，工作区侧 |
 | `D:\...\使命召唤OL\`（工作区根） | 本轮的 5 份交付文档 | 新建文件 |
-| `F:\...\ol-mod-olfinal\build\` | `ol_transport_lifecycle_tests.exe` 被强制重建（`.gitignore` 已忽略 `/build/`），以及该 exe 目录下的 `Ayria\Logs\CodolGameServer.log` | **仅构建输出**，未触碰任何受版本控制文件 |
-| `F:\...\ol-mod-olfinal\.xmake\` | `xmake f` 刷新了项目配置缓存（`.gitignore` 已忽略 `/.xmake/`） | 同上 |
+| `F:\...\恶性病毒禁止使用\build\` | `ol_transport_lifecycle_tests.exe` 被强制重建（`.gitignore` 已忽略 `/build/`），以及该 exe 目录下的 `Ayria\Logs\CodolGameServer.log` | **仅构建输出**，未触碰任何受版本控制文件 |
+| `F:\...\恶性病毒禁止使用\.xmake\` | `xmake f` 刷新了项目配置缓存（`.gitignore` 已忽略 `/.xmake/`） | 同上 |
 
 > F 的工作区源码**一个字节都没有被改动**：轮次结束时 F 的 9 个待处理路径哈希与轮次开始时逐项相同（见 [FILE_OWNERSHIP_MANIFEST.md](FILE_OWNERSHIP_MANIFEST.md)）。
 
@@ -185,7 +185,7 @@ Batch 10 报告（[CODOL_SERVER_PROGRESS_20261009.md](CODOL_SERVER_PROGRESS_2026
 
 1. **确认 F 可用**：`xmake --version`、`git -C F status --porcelain`、`git -C F rev-parse HEAD` 三项与 [FILE_OWNERSHIP_MANIFEST.md](FILE_OWNERSHIP_MANIFEST.md) 记录一致。
 2. **冻结 D**：把 D 的 `build\` 与 `.xmake\` 只读化（`attrib +R`）或整体移出构建路径，防止误构建。
-3. **显式化 F 路径**：所有构建/测试脚本改为显式 `--project=F:\桌面\ol\ol-mod-olfinal` 或 `workdir=F`，不依赖当前目录。
+3. **显式化 F 路径**：所有构建/测试脚本改为显式 `--project=F:\桌面\ol\恶性病毒禁止使用` 或 `workdir=F`，不依赖当前目录。
 4. **切换后复验**：在 F 重新执行 `xmake f` + `xmake build ol_transport_lifecycle_tests` + 运行，并把日志写入 F 侧而非工作区侧。
 5. **登记**：把切换前后的 `git status`、`HEAD`、产物哈希写入 [FILE_OWNERSHIP_MANIFEST.md](FILE_OWNERSHIP_MANIFEST.md)。
 

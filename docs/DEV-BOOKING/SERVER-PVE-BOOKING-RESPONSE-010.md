@@ -67,16 +67,16 @@ STAGE_REPORT_BATTLE.md：
 
 ---
 
-## 6. ol-mod Source Search
+## 6. 恶性病毒禁止使用 Source Search
 
 搜索范围：D:\、C:\Users\Z7-CT5N1、E:\handoff2（含 `DedicatedControl*`、
 `Servers.cpp`、`sharedRoomClient*`、`bookingDispatcher*`、`sv_main_mp.cpp`、
-`playable_architecture.md`、`ol-mod*`、`olfinal*`）。
+`playable_architecture.md`、`恶性病毒禁止使用*`、`olfinal*`）。
 
 结果：**全部 0 命中**。E:\handoff2 不存在。
 
 ```
-OL_MOD_SOURCE = NOT_FOUND（booking 应答权威源码不在本机）
+恶性病毒禁止使用_SOURCE = NOT_FOUND（booking 应答权威源码不在本机）
 ```
 
 ---
@@ -288,7 +288,7 @@ UDP_DTLS = NOT_TESTED
 | dispatcher senderId → A/B | HIGH-CONFIDENCE |
 | senderId 必须 = SessionId | HIGH-CONFIDENCE |
 | 根因 = senderId 不匹配 | HIGH-CONFIDENCE |
-| ol-mod 源码 | NOT_FOUND |
+| 恶性病毒禁止使用 源码 | NOT_FOUND |
 
 ---
 

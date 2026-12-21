@@ -89,7 +89,7 @@ stage(6D493B82)   == 沙箱(6D493B82)            <- 同一制品（字节级同�
 
 | B-1 特征字符串 | 新构建 DLL | 旧构建 DLL | 沙箱部署 DLL |
 |---|:--:|:--:|:--:|
-| `OLMOD_COMBAT_P0_SAMPLE` | **有** | 无 | 无 |
+| `恶性病毒禁止使用_COMBAT_P0_SAMPLE` | **有** | 无 | 无 |
 | `image-sample v=1` | **有** | 无 | 无 |
 | `sampler=combat-p1-b1` | **有** | 无 | 无 |
 | `stage=module_missing` | **有** | 无 | 无 |
@@ -128,7 +128,7 @@ void SampleHostImageIdentity(std::uint8_t *const module)
 {
     char enabled[8]{};
     const auto enabledLength = GetEnvironmentVariableA(
-        HostImageSampleSwitch,        // "OLMOD_COMBAT_P0_SAMPLE"
+        HostImageSampleSwitch,        // "恶性病毒禁止使用_COMBAT_P0_SAMPLE"
         enabled,
         static_cast<DWORD>(sizeof(enabled)));
     if (enabledLength != 1 || enabled[0] != '1')
@@ -145,7 +145,7 @@ void SampleHostImageIdentity(std::uint8_t *const module)
         module_ = reinterpret_cast<std::uint8_t *>(GetModuleHandleW(nullptr));
 
         // AUTHORISED COMBAT-P1 B-1 DIAGNOSTIC. Read-only and opt-in: returns immediately
-        // unless OLMOD_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
+        // unless 恶性病毒禁止使用_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
         // consulted by any condition below; the gate and every guard are unchanged.
         SampleHostImageIdentity(module_);
 
@@ -249,7 +249,7 @@ void SampleHostImageIdentity(std::uint8_t *const module)
 - **R-1（部署范围）**：部署 `175BBC31…` 等于部署"当前工作树"，含 B-1 之外的既有未提交修改。需用户明确接受，或另立收窄方案（任何收窄都需单独授权，本轮不得实施）。
 - 部署方式必须**不经 `ol_deploy`**（替代落盘流程），且部署前备份沙箱现有 `6D493B82…`；
 - 部署后**只做只读日志采样**，**不启用任何尺寸容差**、**不放宽门禁**；
-- 采样必须在**开关开启**（`OLMOD_COMBAT_P0_SAMPLE=1`）与**关闭**两种条件下各观察一次，以验证默认路径不变；
+- 采样必须在**开关开启**（`恶性病毒禁止使用_COMBAT_P0_SAMPLE=1`）与**关闭**两种条件下各观察一次，以验证默认路径不变；
 - 采样结果只用于回答 `gate_timestamp_equal` / `gate_sizeofimage_equal` 与两个 RVA 的 `match`，随后按 `COMBAT_P1_DECISION_MATRIX.json` 的 A/B/C/D 判定，**不得**据采样结果直接改常量。
 
 **本任务不申请、不执行 B-3；不授权 B-4；不做任何运行实验。**

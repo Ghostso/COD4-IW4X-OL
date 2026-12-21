@@ -1,4 +1,4 @@
-# 427 · **"一个捕获的样本是唯一存在的独立判据"** —— `usercmd` 的 `11` 位 vs `10` 位、`OLMOD(section-86)` 的"改变不是非零"、以及"首次目击每比特"
+# 427 · **"一个捕获的样本是唯一存在的独立判据"** —— `usercmd` 的 `11` 位 vs `10` 位、`恶性病毒禁止使用(section-86)` 的"改变不是非零"、以及"首次目击每比特"
 
 ## 一、范围
 
@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```php
-// OLMOD(section-85): CAPTURE ONE REAL USERCMD SAMPLE, BECAUSE THE GOLDEN
+// 恶性病毒禁止使用(section-85): CAPTURE ONE REAL USERCMD SAMPLE, BECAUSE THE GOLDEN
 // NEEDS A CAPTURED ONE AND HAS NEVER HAD IT.
 //
 // The two red goldens (section 58f) are red because their wire sample is
@@ -104,10 +104,10 @@ usercmd ⇒ **客户端 → 服务器**（**另一个方向**）
 
 **✅ ⭐⭐⭐ **一个"零信息实验"的三例表**。
 
-### 2.5 而**"`OLMOD(section-86)` 的改变不是非零"**
+### 2.5 而**"`恶性病毒禁止使用(section-86)` 的改变不是非零"**
 
 ```php
-// OLMOD(section-86): AND "EXERCISES" MEANS CHANGED, NOT NON-ZERO. The
+// 恶性病毒禁止使用(section-86): AND "EXERCISES" MEANS CHANGED, NOT NON-ZERO. The
 // first gate here was `weapon != 0`, and the three samples it caught all
 // carried weapon=1224 against a baseline of weapon=1224 -- unchanged, so
 // the eleven-bit path was not walked and the sample could not have shown
@@ -479,7 +479,7 @@ delta 源 ⇒ **必须来自 `snapshotHistory`**（一个双方同意的代次�
 1. **⭐⭐⭐ "一个 demo 记录一个服务器发什么而完全不含 usercmd"** ⇒ **一个捕获的真实 usercmd 样本是这条方向上【唯一存在的独立判据】**。
 2. **⭐⭐⭐ "对称往返即使两边都错也会通过"（第 `51j` 节）** ⇒ **测试的两端必须来自不同来源** —— 第三次"零信息的实验"（与 §397、§423 同族）。
 3. **⭐⭐ "两个红色的金样本是手工构建的，在【十个位】上编码三个武器索引 delta，而【这个 build 读十一个位】"`**。
-4. **⭐⭐⭐ `OLMOD(section-86)` 的"改变不是非零"**：**第一个门是 `weapon != 0`，抓到的三个样本全部携带 `weapon = 1224` 而基准也是 `1224` ⇒ 未改变 ⇒ `11` 位路径没有被走过 ⇒ 那个样本不可能显示缺陷** ⇒ **改为与【基准】比较**。
+4. **⭐⭐⭐ `恶性病毒禁止使用(section-86)` 的"改变不是非零"**：**第一个门是 `weapon != 0`，抓到的三个样本全部携带 `weapon = 1224` 而基准也是 `1224` ⇒ 未改变 ⇒ `11` 位路径没有被走过 ⇒ 那个样本不可能显示缺陷** ⇒ **改为与【基准】比较**。
 5. **⭐⭐ "门槛必须对准它要测的那个机制"`** —— 与 §411 的"卡死判据的等价速度被改了"同族。
 6. **⭐⭐⭐ `reliableCommandResolver` 的三分支**：**`ack > serverSequence` ⇒ `REJECTED`**；**`ack <= serverSequence 且 gap < capacity` ⇒ 返回 `xorKey()`**（正常）；**其余 ⇒ `EMPTY`**（含 `ack == 0` 的正常路径）—— **而日志只对 `ack != 0` 打印**。
 7. **⭐ "`ServerReliableCommandCapacity` 是 2 的幂（`ack & (capacity - 1)`）"** ⇒ 环形缓冲的容量 = **可寻址的历史深度**。

@@ -309,7 +309,7 @@ enum class FinishPlayerDamageResult {
 const auto before = state.client.playerState.health;
 const auto result = finishPlayerDamage(*payload);
 const auto after = clientStates_.count(clientNum) ? clientStates_.at(clientNum).client.playerState.health : 0;
-OlMod::RuntimeLog::write(..., "fall damage client=... damage=... health " +
+恶性病毒禁止使用::RuntimeLog::write(..., "fall damage client=... damage=... health " +
     std::to_string(before) + " -> " + std::to_string(after) + " result=" + damageResultName(result));
 ```
 

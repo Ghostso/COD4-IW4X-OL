@@ -13,7 +13,7 @@
 ┌──────────────────────────────────────────────────────────────┐
 │ 大厅/控制面（HTTP/自有契约）                                    │
 │   登录、心跳、配置下发、匹配（21/5 findSessions 等）             │
-│   由 REF_LOBBY_KIT / CODOLServer / ol-mod backend 模拟          │
+│   由 REF_LOBBY_KIT / CODOLServer / 恶性病毒禁止使用 backend 模拟          │
 └──────────────────────────────────────────────────────────────┘
                           ↓ （下发 Battle 端点 127.0.0.1:28960）
 ┌──────────────────────────────────────────────────────────────┐
@@ -84,7 +84,7 @@
 | 字段 | 值 A | 值 B | 冲突 |
 |---|---|---|---|
 | 内部 codec | `CODOL_PROTOCOL 187`（codol_wire.h:8） | — | — |
-| connectResponse 出站 | `protocol\1\shortversion\1.1.1.13` | — | — |
+| connectResponse 出站 | `protocol\1\shortversion\恶性病毒禁止使用` | — | — |
 | 实机二分（2026-09-02） | 187 卡住客户端 | 1 能连 | `codol_connect.c:89-91` |
 
 → 保留为冲突（EV-Protocol-Conflict）：**内部选择 vs 出站线值**。任何“CODOL 协议号是 187”的断言都必须标注这一冲突。

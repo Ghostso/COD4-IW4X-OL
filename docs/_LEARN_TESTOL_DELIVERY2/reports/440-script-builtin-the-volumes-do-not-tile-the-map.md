@@ -420,6 +420,6 @@ if (name->empty() || name->size() > MaximumGameObjectNameLength) ⇒ InvalidArgu
 
 - `SV_ZmZoneAt` 的"在区域内"判定（体积凸包）。
 - `zm_sumpf_sh` 的 `74` 个 spawn 点与 `275` 个实体条目的关系。
-- `OLMOD_ZM_COOP_SPAWN_ZONES` 的"cooperative-union-reconstruction" vs "legacy-first-player"。
+- `恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES` 的"cooperative-union-reconstruction" vs "legacy-first-player"。
 - `MaximumGameClients` 是否为 `18`。
 - `sv_script_builtin_mp.cpp` 1040 行之后未读取（**共 `4424` 行**）。

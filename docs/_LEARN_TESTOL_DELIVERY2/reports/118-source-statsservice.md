@@ -110,7 +110,7 @@ bool isWarGodBoard(const std::uint32_t leaderboardId)
 std::int64_t warGodRetailBase()
 {
     static const auto base = static_cast<std::int64_t>(envU32(
-        "**OLMOD_WARGOD_RETAIL_BASE**", static_cast<std::uint32_t>(WarGodRetailBase)));
+        "**恶性病毒禁止使用_WARGOD_RETAIL_BASE**", static_cast<std::uint32_t>(WarGodRetailBase)));
     return base;
 }
 
@@ -120,7 +120,7 @@ std::int64_t warGodValueFromScore(const std::int64_t score)
 }
 ```
 
-★★ **⇒ `OLMOD_*` 累计 **23 个**。**
+★★ **⇒ `恶性病毒禁止使用_*` 累计 **23 个**。**
 
 ---
 
@@ -179,11 +179,11 @@ if (leaderboardId == **1000u**)
 ```cpp
 // ★ 2026-10-20 第四轮：转生（prestige）只有"我"有 —— 甲方 = **四转 70 级（满级）**，
 //   其余人 0 转（甲方实测："除了我以外其他人似乎都没有转生"）。
-//   lb1000 的 `u8 prestige` 就是这个位；`OLMOD_STATS_SELF_PRESTIGE` 可改（5/6/…），**上限 15**。
+//   lb1000 的 `u8 prestige` 就是这个位；`恶性病毒禁止使用_STATS_SELF_PRESTIGE` 可改（5/6/…），**上限 15**。
 std::uint8_t selfPrestige()
 {
     static const auto prestige = static_cast<std::uint8_t>(
-        std::min<std::uint32_t>(**15u**, envU32("OLMOD_STATS_SELF_PRESTIGE", **4u**)));
+        std::min<std::uint32_t>(**15u**, envU32("恶性病毒禁止使用_STATS_SELF_PRESTIGE", **4u**)));
     return prestige;
 }
 ```
@@ -606,7 +606,7 @@ static const std::array<std::int32_t, NumColumns> columns{
 | 3 | ★★★ 两个例子 | **75,957 → 273,957** / **9,000 → 207,000** ✓ 算术正确 |
 | 4 | ★★★★★ **五轮迭代** | 观察差 **72,000** → 删 → 加回 ⇒ **界面从 3,957 变成 1,244（更错）** → 撤回 → **基数 198,000 达成** |
 | 5 | ★★★ 战神板范围 | **`lb 900..949`** ⇒ ✓ 与报告 078 的 `tournament1..14` 的 `leaderboard_id` **吻合** |
-| 6 | ★★ `OLMOD_WARGOD_RETAIL_BASE` | 可改基数 ⇒ `OLMOD_*` 累计 **23 个** |
+| 6 | ★★ `恶性病毒禁止使用_WARGOD_RETAIL_BASE` | 可改基数 ⇒ `恶性病毒禁止使用_*` 累计 **23 个** |
 | 7 | ★★★★★ **`lb 1000` 的 11 字段** | `u8 level=**70**` / `u8 prestige` / `string clan` / `u32 clanId` / `u16×3 = 0` / **`u32 wargodScore`** / **`u16 1`** / `u16×2 = 0` |
 | 8 | ★★★ 缺字段的后果 | **客户端缓存 `available=false` 1200 s ⇒ "未定级"** |
 | 9 | ★★ 转生默认 | **4**（四转），上限 **15** |

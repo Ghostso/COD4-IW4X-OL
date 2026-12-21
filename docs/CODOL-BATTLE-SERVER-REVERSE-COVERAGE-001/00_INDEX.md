@@ -38,7 +38,7 @@
 
 **两条硬纪律（贯穿全部交付物）**：
 1. **「服务端能写」≠「客户端能读」**；**「字段形状一致」≠「opcode 兼容」**；**「离线编码通过」≠「客户端互通」**。
-2. **版本隔离**：`1.1.1.13`、`3.3.3.3 QA`、`2.6.9.7`（最终版）互为不同构建；其他 CODOL/CoD/IW4X 版本只能作参考，**不得标注为目标版本已确认**。
+2. **版本隔离**：`恶性病毒禁止使用`、`3.3.3.3 QA`、`2.6.9.7`（最终版）互为不同构建；其他 CODOL/CoD/IW4X 版本只能作参考，**不得标注为目标版本已确认**。
 
 ---
 
@@ -51,8 +51,8 @@
 |---|---|---|
 | 最终版客户端 | C-2697 `codoMP_client_shipRetail.exe` | 兼容目标；加壳，客户端消费链多处 `UNKNOWN` |
 | 2697 原生服务端 | S-2697 `codol_dedrun.exe` | 唯一含 2697 协议层的服务端（协议事实源） |
-| 旧版服务端（含源码） | S-Old / S-1113（CoD4x fork，目标 1.1.1.13） | 网络/引擎/消息层**参考实现**，非 2697 |
-| ol-mod 全源码 | `_e1_regression\ol-mod-olfinal`（目标 3.3.3.3 QA） | 最完整的 CODOL 原生服务端**参考** |
+| 旧版服务端（含源码） | S-Old / S-1113（CoD4x fork，目标 恶性病毒禁止使用） | 网络/引擎/消息层**参考实现**，非 2697 |
+| 恶性病毒禁止使用 全源码 | `_e1_regression\恶性病毒禁止使用`（目标 3.3.3.3 QA） | 最完整的 CODOL 原生服务端**参考** |
 | 协议逆向线 | `REF_LOBBY_KIT`（`battle_server.py`） | **唯一有真实大厅→战斗握手抓包**的实现（3.3.3.3 客户端） |
 | C# 战斗服 | `CODOL-Combat-Server-v0.1` | 可用 `csc` 构建的最小实验底座 |
 | 外部参考 | CoD4x_Server / iw4x-client | 骨架参考；**协议不可移植** |
@@ -66,18 +66,18 @@
 - 2697 服务端侧**已闭合**：可靠命令 `0x01`/`0x02` 选择条件与字段格式、gamestate/configstring/snapshot 写入链、注册门控格式链、configstring body 位编码（`count1` = 2 字节，已裁定）。
 - 客户端侧 configstring body 消费者 **RVA 0xA2660** 与服务端逐字段一致（PROVEN）；客户端共享位读取器 **0x1AC670**（LSB-first）。
 - 真实战斗握手的**完整字节链**已被协议逆向线记录（NAT→DTLS init→cookie→219B→114B ack→getchallenge/connect/stats/heartbeat→usercmd 14B→gamestate→snapshot）。
-- ol-mod 全源码与 `DedicatedControl` 协议（ProtocolVersion 2、端口 28961/28962、`OLDC` magic、24B 头、MessageType 1–20）**现已在本工作区**（推翻 2026-10-07 的「ol-mod 源码 BLOCKED」）。
+- 恶性病毒禁止使用 全源码与 `DedicatedControl` 协议（ProtocolVersion 2、端口 28961/28962、`OLDC` magic、24B 头、MessageType 1–20）**现已在本工作区**（推翻 2026-10-07 的「恶性病毒禁止使用 源码 BLOCKED」）。
 
 **关键缺口**
 - **无任何端到端协议兼容被证明**：客户端 `0x02` 分派、`0x06` 语义、`0x03` gamestate parser、`0x04` configstring 外层分帧、snapshot 帧边界**均 `UNKNOWN`**。
 - **无 2697 战斗通道抓包、无完整黄金向量**（BLK-6）。
 - 客户端静态恢复镜像 `.data` 仅 0.14% 在文件内，`.tpm0/.tvm0` 未解码，`.tp3` 未归还 → 客户端侧结论上限被**结构性限制**。
-- ol-mod（L1）硬阻塞：`EngineBindings::bind()` 宿主身份门禁要求去壳 `out.exe`（`SizeOfImage=0x0E5D6000`），本机仅有加壳件（`0x0E659000`）→ 28960 从未监听。
+- 恶性病毒禁止使用（L1）硬阻塞：`EngineBindings::bind()` 宿主身份门禁要求去壳 `out.exe`（`SizeOfImage=0x0E5D6000`），本机仅有加壳件（`0x0E659000`）→ 28960 从未监听。
 - 大厅→战斗的 **booking/DedicatedControl 应答**接入未完成；早期「boo区源码 BLOCKED」已随源码到位而消解，但**接线与实机验证仍未发生**。
 
 **最值得优先执行的三项**
 1. **取得 2697 战斗通道的真实字节证据**（同 SHA-256 客户端运行时 dump + 一条 configstring/snapshot 抓包）——一次性解除 BLK-1/2/3/5/6 与 BQ-17/21/22/23/24/25 的结构性根因。
-2. **把 ol-mod 的 booking/DedicatedControl 接线打通并纳入冻洁大厅基线**（源码已在本地），解除 U-1/U-4/U-6，使「大厅→战斗」具备第一条闭环路径。
+2. **把 恶性病毒禁止使用 的 booking/DedicatedControl 接线打通并纳入冻洁大厅基线**（源码已在本地），解除 U-1/U-4/U-6，使「大厅→战斗」具备第一条闭环路径。
 3. **把 9 个插件专属文件（31,953 行，含全部 RVA/前缀校验）纳入测试目标**，消除当前最大工程风险（插件边界零测试）。
 
 ---

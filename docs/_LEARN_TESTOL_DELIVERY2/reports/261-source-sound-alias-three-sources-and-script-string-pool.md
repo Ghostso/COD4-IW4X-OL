@@ -58,7 +58,7 @@ SV_ParseModularWeaponConfigString(weaponName) 成功   ← 【只有模块化串
 // CODREF(actor_head_attachment): exact CODOL XModel boneNames at +44,
 // numBones at +4; DObj assembly 0x52FBE0/0x781110 keeps the base skeleton
 // first. BO1/Ghosts attachment comparisons are in the head-attachment review.
-// OLMOD(death_fx_resolution): resident map-load lookup, no asset loading or
+// 恶性病毒禁止使用(death_fx_resolution): resident map-load lookup, no asset loading or
 // fallback bone zero. Attachment-local indices are not actor bone indices.
 ```
 

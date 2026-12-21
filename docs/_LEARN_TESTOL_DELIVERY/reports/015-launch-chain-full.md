@@ -11,10 +11,10 @@
 0   保真检查：Injector32 / 客户端 exe / ol_room_owner 三个文件必须存在
     stop_all()                              ← 先杀干净
     │
-0   fake_auth_tls.py          → 127.0.0.1:3074 (TCP)    [OLMOD_SKIP_AUX=1 时跳过]
-0b  stun_local.py --ports 3074,3478,19302 (UDP)          [OLMOD_SKIP_AUX=1 时跳过]
+0   fake_auth_tls.py          → 127.0.0.1:3074 (TCP)    [恶性病毒禁止使用_SKIP_AUX=1 时跳过]
+0b  stun_local.py --ports 3074,3478,19302 (UDP)          [恶性病毒禁止使用_SKIP_AUX=1 时跳过]
       绑不上 3074 ⇒ return 7
-1   ol_room_owner.exe         → 28970                    [OLMOD_SKIP_AUX=1 时跳过]
+1   ol_room_owner.exe         → 28970                    [恶性病毒禁止使用_SKIP_AUX=1 时跳过]
       20s 内没监听 ⇒ return 4
 2   nt10.py --root GAME --secs 2400 --delay 0 --apis API
       ★ 客户端由 nt10.py 拉起（唯一能读会话密钥的路径）
@@ -128,7 +128,7 @@
 
 ### ★★ 推论（作者原文）
 
-> So under `OLMOD_PROCESS_ROLE=client` —— **what our chain has been using** ——
+> So under `恶性病毒禁止使用_PROCESS_ROLE=client` —— **what our chain has been using** ——
 > **the CLIENT PROCESS RUNS NO GAME SERVER AT ALL.**
 > The game server lives **only in the second (dedicated) process**,
 > **which this client never talks to.**
@@ -199,7 +199,7 @@ role=combined     → ★ 一个进程里全有
 
 > ⚠ **三处必须逐字节相同，缺一即进不去服**（拒单形态见本节 §①）：
 > 1. **本常量**；
-> 2. **启动器 `restart_chain.ps1` 的 `OLMOD_DISPLAY_NAME` 且 `..._ENC='utf-8'`**；
+> 2. **启动器 `restart_chain.ps1` 的 `恶性病毒禁止使用_DISPLAY_NAME` 且 `..._ENC='utf-8'`**；
 > 3. **`force_display_name.py` 写进 16 字节字段的字节**（编码 utf-8）
 
 ### 三处对照（交付包内实测）
@@ -207,7 +207,7 @@ role=combined     → ★ 一个进程里全有
 | # | 位置 | 交付包内的值 | 状态 |
 |---|---|---|---|
 | 1 | `IdentityConfig.hpp:85` `DefaultUsername` | **`"SGamingSH0X"`** | 现役 |
-| 2 | `launch_chain.py:377` `OLMOD_DISPLAY_NAME` 默认 | **`"Easily_"`** | ★★ **失配！** |
+| 2 | `launch_chain.py:377` `恶性病毒禁止使用_DISPLAY_NAME` 默认 | **`"Easily_"`** | ★★ **失配！** |
 | 2 | `launch_chain.py:389` `..._ENC` 默认 | `"utf-8"` | ✓ |
 | 3 | `force_display_name.py` 写入 | 由 2 决定 ⇒ `"Easily_"` | ★★ **失配！** |
 
@@ -296,7 +296,7 @@ connect userinfo name does not match the session roster
 | **1** | `_rsa.txt` 不存在 | `fake_auth_tls.py:117` | **启动第一行 `FileNotFoundError`** |
 | **2** | `C:\Program Files\Python314\python.exe` 不存在 | `launch_chain.py:72` | **所有 Popen 全失败** |
 | **3** | `start_dedicated.ps1` 全包不存在 | `launch_chain.py:425` | **步骤 3 必然 exit≠0**（但 `--no-dedicated` 可绕过） |
-| **4** | `OLMOD_GAME_ROOT` 默认 `D:\repo\03-live\client\TESTOL` 不存在 | `launch_chain.py:69` | **`SystemExit`（在 `--help` 之前就抛）** |
+| **4** | `恶性病毒禁止使用_GAME_ROOT` 默认 `D:\repo\03-live\client\TESTOL` 不存在 | `launch_chain.py:69` | **`SystemExit`（在 `--help` 之前就抛）** |
 | **5** | `inject_ayria.on` 不存在 | `nt10.py:1373` | 插件不加载（报告 009） |
 
 ### 静默降级（不崩但不对）
@@ -305,7 +305,7 @@ connect userinfo name does not match the session roster
 |---|---|---|---|
 | **6** | `display_name()` 两个 game 候选都不存在 | `fake_auth_tls.py:209` | 名字恒 `Client青` |
 | **7** | `--needle` 默认 `AdministraClient` | `force_display_name.py:157` | 非 `Administrator` 账户扫不到 |
-| **8** | ★★ `OLMOD_DISPLAY_NAME` 默认 `Easily_` ≠ 源码 `SGamingSH0X` | `launch_chain.py:377` | **名字校验拒单** |
+| **8** | ★★ `恶性病毒禁止使用_DISPLAY_NAME` 默认 `Easily_` ≠ 源码 `SGamingSH0X` | `launch_chain.py:377` | **名字校验拒单** |
 
 ### ★ 数量统计
 
@@ -319,11 +319,11 @@ connect userinfo name does not match the session roster
 
 ---
 
-## 十、`OLMOD_SKIP_AUX` —— 与我们方案对接的接口（行 282-284, 305-306, 334-336）
+## 十、`恶性病毒禁止使用_SKIP_AUX` —— 与我们方案对接的接口（行 282-284, 305-306, 334-336）
 
 ```python
-if os.environ.get("OLMOD_SKIP_AUX") == "1":
-    say("OLMOD_SKIP_AUX=1 -> skip fake_auth_tls.py and stun_local.py")
+if os.environ.get("恶性病毒禁止使用_SKIP_AUX") == "1":
+    say("恶性病毒禁止使用_SKIP_AUX=1 -> skip fake_auth_tls.py and stun_local.py")
 ```
 
 注释（行 283）：
@@ -336,7 +336,7 @@ if os.environ.get("OLMOD_SKIP_AUX") == "1":
 ★★★ **这就是"融合"的现成接口！**
 
 ```
-OLMOD_SKIP_AUX=1
+恶性病毒禁止使用_SKIP_AUX=1
     ⇒ 跳过 fake_auth_tls (3074)
     ⇒ 跳过 stun_local (3074)
     ⇒ 跳过 ol_room_owner (28970)
@@ -346,9 +346,9 @@ OLMOD_SKIP_AUX=1
 ★★ **这正好对应"只替换战斗服"的需求**：
 - 我们的链提供 auth / lobby / STUN
 - 外部方案提供**进程内战斗服**（`--combined`）
-- **`OLMOD_SKIP_AUX=1` + `--combined`** = 我们的大厅 + 他们的战斗服
+- **`恶性病毒禁止使用_SKIP_AUX=1` + `--combined`** = 我们的大厅 + 他们的战斗服
 
-★ **前提**：`OLMOD_GAME_ROOT` 指向正确、Python 路径修好、
+★ **前提**：`恶性病毒禁止使用_GAME_ROOT` 指向正确、Python 路径修好、
 名字三处对齐、且 `--combined` 时插件要能加载。
 
 ---
@@ -363,7 +363,7 @@ OLMOD_SKIP_AUX=1
 | `Bootstrapper32.dll` | 159,744 | ★ 32 位引导器（扫 `Plugins\`） |
 | `Bootstrapper64.dll` | 204,288 | 64 位版（本游戏不用） |
 | `ol_room_owner.exe` | 283,648 | 房间所有者 |
-| `ol-mod-runtime-manifest.json` | 28,209 | 运行时清单 |
+| `恶性病毒禁止使用-runtime-manifest.json` | 28,209 | 运行时清单 |
 
 ### `Plugins\`（★★ 四个进程内插件）
 
@@ -384,7 +384,7 @@ OLMOD_SKIP_AUX=1
 | `Alwaysoffline\1004\MarketplaceSkus.json` | **2.5 MB** 商城 |
 | `Alwaysoffline\1004\Server\*.info` | 12 个服务器配置文件 |
 | `Platformwrapper\Platform.json` | ★ 见下 |
-| `OlMod\GameScripts\` | 41 个 Lua（gametype 11 + maps 21 + common） |
+| `恶性病毒禁止使用\GameScripts\` | 41 个 Lua（gametype 11 + maps 21 + common） |
 
 ### ★★★ `Platform.json`（256 B）—— 关键常量
 
@@ -430,11 +430,11 @@ OLMOD_SKIP_AUX=1
 1. **`role=combined` 是唯一能让 gameplay server 在客户端进程内跑的 role**；
    **`role=client`（`--no-dedicated` 用的）根本没有战斗服。**
 2. **dedicated 起得早会杀死会话**（20:45/48/50 全死于 `71/4`）。
-3. **`OLMOD_SKIP_AUX=1` 是与我们方案对接的现成开关**（让出 3074 和 28970）。
+3. **`恶性病毒禁止使用_SKIP_AUX=1` 是与我们方案对接的现成开关**（让出 3074 和 28970）。
 
 ### 契约层面（★★★ 最硬的）
 
-4. **名字必须三处逐字节相同**（源码常量 / `OLMOD_DISPLAY_NAME` / 写进内存的字节），
+4. **名字必须三处逐字节相同**（源码常量 / `恶性病毒禁止使用_DISPLAY_NAME` / 写进内存的字节），
    **缺一即进不去服**（拒单原文有）。
 5. **16 字节定长字段**：UTF-8 中文装不下（24 字节），GBK 能装（16 字节）；
    **装满是合法的（无 NUL）**。
@@ -456,5 +456,5 @@ OLMOD_SKIP_AUX=1
       —— 哪个是最后的？`Easily_` 注释说 10-11，源码说 10-13 `SGamingSH0X`。
 - [ ] ★★ **`--combined` 是否真能让我们进图**（14:57 那次 dtls 认证失败）
 - [ ] `platformUserId.lstrip("0")` 的意图（去掉前导 0 是 bug 还是有意？）
-- [ ] `ol-mod-runtime-manifest.json`（28 KB）的 `start_dedicated.ps1` 无命中 ⇒ 部署脚本里也没它
+- [ ] `恶性病毒禁止使用-runtime-manifest.json`（28 KB）的 `start_dedicated.ps1` 无命中 ⇒ 部署脚本里也没它
 - [ ] `MarketplaceSkus.json` 2.5 MB 的内容（商城数据，与进图无关？）

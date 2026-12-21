@@ -173,13 +173,13 @@ Server.setCharacterOptionMaskProvider([](uint32 clientNum) {
 
 **✅ 与 §300 的"`han_` 在 `mp_nuked` 不发布 ⇒ 玩家穿着 tf141 的手"**完全一致** ✓**
 
-## 四、**`OLMOD_VIEWHANDS_TF141` 的默认开**
+## 四、**`恶性病毒禁止使用_VIEWHANDS_TF141` 的默认开**
 
 ```cpp
 static const bool ViewhandsOverrideEnabled = [] {
     std::array<char, 8> value{};
     std::size_t size = 0;
-    if (getenv_s(&size, value.data(), value.size(), "OLMOD_VIEWHANDS_TF141") != 0 || size < 2)
+    if (getenv_s(&size, value.data(), value.size(), "恶性病毒禁止使用_VIEWHANDS_TF141") != 0 || size < 2)
         return true;
     return value[0] != '0';
 }();
@@ -202,7 +202,7 @@ getenv_s 失败 或 size < 2  ⇒ true（【默认开】）
 
 **⇒ 第十四种解析。**
 
-### 4.3 而"**`OLMOD_VIEWHANDS_TF141=0` 关掉它；预期上面那个致命错误**"
+### 4.3 而"**`恶性病毒禁止使用_VIEWHANDS_TF141=0` 关掉它；预期上面那个致命错误**"
 
 **⇒ 所以这个开关的"关"是**危险的**。**
 
@@ -425,7 +425,7 @@ CachedGenericViewhandsIndex  全局（atomic）
 6. **`viewmodelIndex` 在 PLAYERSTATE 里走（10 位）**，而 `CG_SetupClientCharacterInfo` **不读它**。
 7. **五个输入**：`clientState +0x150/+0x154/+0x158/+0x7C/+0x4C`。
 8. **"它替换了每一个角色自己的 viewhands 为 tf141，两个玩家都有它们就是原因"**。
-9. **`OLMOD_VIEWHANDS_TF141=0` 会崩** —— 一个**反直觉**的开关方向。
+9. **`恶性病毒禁止使用_VIEWHANDS_TF141=0` 会崩** —— 一个**反直觉**的开关方向。
 10. **角色 545 解析成五个名字**，确认 `hea_` 是头、`han_` 是手。
 11. **`139` 是 `viewhands_tf141` 的索引**（每地图的，不可硬编码）。
 12. **"缓存未命中也要缓存"** —— 因为 `resolveModelConfigStringIndex` 扫 1024 个而 provider 每帧每客户端跑。

@@ -339,7 +339,7 @@ if (onLeadingTeam) {
 ### 4.5 而**"三个 id 打进日志便于替换"**
 
 ```php
-OlMod::RuntimeLog::write(..., "announcer lead change: " + ... +
+恶性病毒禁止使用::RuntimeLog::write(..., "announcer lead change: " + ... +
     " ids=" + std::to_string(leadTakenSound_) + "/" +
     std::to_string(leadLostSound_) + "/" +
     std::to_string(winningFightSound_));
@@ -353,7 +353,7 @@ OlMod::RuntimeLog::write(..., "announcer lead change: " + ... +
 3. ⇒ **⇒ 因为它们在 `leadTakenSound_` / `leadLostSound_` / `winningFightSound_` 三个成员里**
 ```
 
-**✅ 与 §378 的"`OLMOD_OUTFIT_TAG` 的旋钮"**同族（**第十一次"可替换的推断值"）。**
+**✅ 与 §378 的"`恶性病毒禁止使用_OUTFIT_TAG` 的旋钮"**同族（**第十一次"可替换的推断值"）。**
 
 ## 五、**`SV_BuildFactoryEntryHud` 的四个偏移**（本组第四重要）
 
@@ -498,8 +498,8 @@ if (status->events[index].event != SvEventReloadStartNotify) continue;
 // speaker hears their own callouts, which is this project's own
 // choice and not IW4's -- see the enum. EXCLUDE_SELF restores
 // retail's behaviour without going all the way to team-only.
-if (flag("OLMOD_BATTLECHATTER_TEAM")) return SvBattleChatterAudience::Team;
-if (flag("OLMOD_BATTLECHATTER_EXCLUDE_SELF")) return SvBattleChatterAudience::Everyone;
+if (flag("恶性病毒禁止使用_BATTLECHATTER_TEAM")) return SvBattleChatterAudience::Team;
+if (flag("恶性病毒禁止使用_BATTLECHATTER_EXCLUDE_SELF")) return SvBattleChatterAudience::Everyone;
 return SvBattleChatterAudience::EveryoneIncludingSpeaker;
 ```
 

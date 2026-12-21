@@ -9,7 +9,7 @@ assert s.count(old) == 1, s.count(old)
 
 # 找 Build 调用的结束行
 anchor = '''            uint seq;
-            if (_cfg.ProtocolMode == CodolProtocolMode.Codol2697)'''
+            if (_cfg.Protoc恶性病毒禁止使用e == CodolProtoc恶性病毒禁止使用e.Codol2697)'''
 assert s.count(anchor) == 1, s.count(anchor)
 ins = '''            // [LEN-SCAN 2026-10-16] 快照体长度扫描实验 (默认关: SnapshotPadBytes/Step 均为 0)
             if (_cfg.SnapshotPadBytes > 0 || _cfg.SnapshotPadStep > 0)

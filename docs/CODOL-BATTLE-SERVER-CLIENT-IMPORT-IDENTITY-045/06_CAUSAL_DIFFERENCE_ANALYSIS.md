@@ -10,7 +10,7 @@
 
 | # | 差异 | 证据状态 | 归类 |
 |---|---|---|---|
-| 1 | 客户端收包 = `select`+`recv`(045 新证);OLD/2697/OLMod/CoD4x/IW4x 的收包侧本任务未复核 | 客户端 `CONFIRMED`;其余 `NOT-OBSERVED`(非"不同") | **不可归因**;需对每一方独立取证据 |
+| 1 | 客户端收包 = `select`+`recv`(045 新证);OLD/2697/恶性病毒禁止使用/CoD4x/IW4x 的收包侧本任务未复核 | 客户端 `CONFIRMED`;其余 `NOT-OBSERVED`(非"不同") | **不可归因**;需对每一方独立取证据 |
 | 2 | OLD/2697 服务端线常量(187/1162/0x1fffffff;0x01/0x05) | 服务端源码级 `VERIFIED`;客户端**无对应绑定** | **服务端单侧事实**,不得外推 |
 | 3 | 2697 新编号(0x03/0x04/0x06)、注册门控、netconst 发布审计 | 服务端 `VERIFIED`;客户端 `BLOCKED` | **不可归因** |
 | 4 | 客户端 net-buffer 长度编码(标签 0xC;阈值 128/256/65536) | 客户端 `CONFIRMED`;其余各方未提供等价字节证据 | 客户端自证;不可用于判定他方 |
@@ -22,16 +22,16 @@
 | E1 | 服务端编号代际:`0x01/0x05`(legacy) vs `0x02/0x06`(2697) | 2697/07/E3、E2 明确"legacy 回退 0x01/0x05,2697 分支 0x02/0x06";同一样本内可切换 | 同一代码基的**通道换代**,非两个不相关协议 | `CONFIRMED`(服务端侧) |
 | E2 | 服务端工具链换代:OLD(ld 2.30,20 节区,无 DYNAMIC_BASE) → 2697(ld 2.47,11 节区,`.eh_fram`,DYNAMIC_BASE) | 2697/03_BINARY_DIFF §1 | 构建配置整体换代 | `VERIFIED` |
 | E3 | 客户端二进制时间戳 `0x6096930A`(2021-05) vs 客户端 DLL `0x5E551315`(2020-02) | 本任务 PE 头 | DLL 早于主 EXE,属**同包内不同期组件**,非协议差异本身 | `CONFIRMED` |
-| E4 | OLMod 记录 CODREF:"CODOL 0x005A5960 使用序列标志 0x80000000/0x40000000/0x20000000,分片头为 index,last-index,1154 步长,payload length;不是旧 qport/start/length 布局" | OLMod `net_chan_mp.cpp:692-695`(CODREF) | 与 CoD4x `fragmentStart(MSG_ReadLong)/fragmentLength(MSG_ReadShort)` 的**旧布局**相比,CODOL 分片头**已换代** | `ARCHITECTURAL_ANALOGY`(OLMod 声明层) |
+| E4 | 恶性病毒禁止使用 记录 CODREF:"CODOL 0x005A5960 使用序列标志 0x80000000/0x40000000/0x20000000,分片头为 index,last-index,1154 步长,payload length;不是旧 qport/start/length 布局" | 恶性病毒禁止使用 `net_chan_mp.cpp:692-695`(CODREF) | 与 CoD4x `fragmentStart(MSG_ReadLong)/fragmentLength(MSG_ReadShort)` 的**旧布局**相比,CODOL 分片头**已换代** | `ARCHITECTURAL_ANALOGY`(恶性病毒禁止使用 声明层) |
 
-> E4 说明:**若** OLMod 的 CODREF 准确,则 CODOL 分片头与 CoD4x 的 `start/length` 布局是**版本演化**关系。
+> E4 说明:**若** 恶性病毒禁止使用 的 CODREF 准确,则 CODOL 分片头与 CoD4x 的 `start/length` 布局是**版本演化**关系。
 > 但本任务**未能用现有客户端证据独立复现 1154** —— 045 在节区 #1 找到多个 `1154/1162` 立即数候选
 > (见 `evidence/p01_fragment_constants.txt`、`p02_fragment_context.txt`),**均未绑定到 netchan 调用链**。
 > 故 E4 记为**有据推断**,不作 `CONFIRMED`。
 
 ## 3. 仍存在**竞争性解释**的差异(必须并列保留)
 
-### C1. 分片步长 `1154`(OLMod)对 `1162`(OLD `codol_wire.h`)
+### C1. 分片步长 `1154`(恶性病毒禁止使用)对 `1162`(OLD `codol_wire.h`)
 
 - **解释 α(版本演化):** CODOL 客户端 vs OLD 服务端属不同代;步长在代际间改变。
 - **解释 β(单一来源错误):** 两者其一(或两者)是重建/推断值,并非从最终版客户端读出。
@@ -72,9 +72,9 @@
 ## 5. 因果链总结
 
 ```
-  版本演化(可解释):  CoD4x start/length 分片  --->  CODOL index/last-index/stride/length (OLMod CODREF, 推断)
+  版本演化(可解释):  CoD4x start/length 分片  --->  CODOL index/last-index/stride/length (恶性病毒禁止使用 CODREF, 推断)
   服务端代际(可解释): legacy 0x01/0x05/0x02/0x03  --->  2697 0x02/0x06/0x03/0x04 (服务端 VERIFIED)
-  竞争性(未决):      1154 (OLMod)  <==?>  1162 (OLD codol_wire.h)   [客户端未裁决]
+  竞争性(未决):      1154 (恶性病毒禁止使用)  <==?>  1162 (OLD codol_wire.h)   [客户端未裁决]
   竞争性(未决):      0x85Dxxx 业务层  <==?>  平台层(TQOS 邻近)
   已裁定:            H1 select+recv (CONFIRMED)   推翻   H2 ReadFile (REJECTED)
 ```

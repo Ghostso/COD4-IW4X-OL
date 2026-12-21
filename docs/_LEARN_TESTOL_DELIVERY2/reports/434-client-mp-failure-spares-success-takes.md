@@ -403,7 +403,7 @@ void SvClientSystem::setGameplayAuthorityReady(const bool ready)
 // client would send, through the same dispatcher, and let the rest of the flow run
 // untouched.
 //
-// Deliberately NOT a gameplay behaviour: it is off unless OLMOD_AUTO_LOADOUT=1, it
+// Deliberately NOT a gameplay behaviour: it is off unless 恶性病毒禁止使用_AUTO_LOADOUT=1, it
 // only ever fires for a client that has been Active for a while without choosing,
 // and it picks custom1 -- the first class the session roster registered. A real pick
 // arriving first wins, because pendingSelectedLoadout is then already set.
@@ -424,7 +424,7 @@ void SvClientSystem::setGameplayAuthorityReady(const bool ready)
 7. ⇒ **通过【同一个 `dispatcher`**】**
 8. ⇒ **而【流程的其余部分【原样跑**】】**
 9. ⇒ **⇒ 刻意地【不是一个玩法行为**】**
-10. ⇒ **`OLMOD_AUTO_LOADOUT=1` 才开**
+10. ⇒ **`恶性病毒禁止使用_AUTO_LOADOUT=1` 才开**
 11. ⇒ **只对一个【已经 `Active` 一段时间而没有选**】的客户端触发**
 12. ⇒ **而它选 `custom1` —— 名册注册的第一个职业**
 13. ⇒ **⇒ 而【一个先到的真实选择【赢**】，因为 `pendingSelectedLoadout` 那时【已经设了**】**
@@ -497,6 +497,6 @@ void SvClientSystem::setGameplayAuthorityReady(const bool ready)
 - `stage=server_commit_failed` 的完整阶段枚举。
 - `SV_ValidateGameState` 的具体条件。
 - `custom1` 的命名（名册注册的第一个职业）。
-- `OLMOD_AUTO_LOADOUT` 的"Active 一段时间"阈值。
+- `恶性病毒禁止使用_AUTO_LOADOUT` 的"Active 一段时间"阈值。
 - `dupenv_s` 的返回值处理（未读完）。
 - `sv_client_mp.cpp` 3480 行之后未读取（**共 `4500` 行**）。

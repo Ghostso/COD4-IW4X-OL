@@ -15,7 +15,7 @@
 // not a constexpr, so audit-carried-constants cannot see it, and
 // audit-duplicate-constants is blind to a name with only one declaration site.
 //
-// OLMOD(section-85): CONFIRMED SAFE ON out.exe, and it is not the engine's
+// 恶性病毒禁止使用(section-85): CONFIRMED SAFE ON out.exe, and it is not the engine's
 // number at all -- it is a cap two bytes under the engine's real ceiling. The
 // client's store reads at most `push 400h` into a 0x404 frame and keeps at most
 // `push 3FFh` characters, identically on both builds (sub_46E3B0 / sub_4737E0),

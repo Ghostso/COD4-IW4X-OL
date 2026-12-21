@@ -23,7 +23,7 @@
 **B. 如果已证明,第一项应立即实现的协议模块?**
 链未闭环,但**唯一达到实现条件的模块**是:
 `握手与连接状态(Connectionless / OOB)`。
-证据:见 `03_STRING_TO_HANDLER.md` §3 与 `06_PROTOCOL_MODULE_READINESS.md` §2。该模块的
+证据:见 `03_STRING_TO_HANDLER.md` §3 与 `06_PROTOC恶性病毒禁止使用ULE_READINESS.md` §2。该模块的
 词表方向来自客户端自身比较点(`0x1C13A0`),不是项目侧假设。
 
 **C. 若未证明,最小断点在哪里?**
@@ -72,7 +72,7 @@ commit 基线 `a9f0314` → 本分支 `8f3e331`。
 | `03_STRING_TO_HANDLER.md` | 游戏协议字符串 → handler 反向追踪 |
 | `04_SOCKET_TO_CONSUMER.md` | recv/recvfrom/select → 缓冲区 → 分派 正向追踪 + 最后已证实节点 |
 | `05_GAME_PATH_ATTRIBUTION.md` | 业务归属判定、反证、替代解释、负证据 |
-| `06_PROTOCOL_MODULE_READINESS.md` | 八类协议模块实现准备度 |
+| `06_PROTOC恶性病毒禁止使用ULE_READINESS.md` | 八类协议模块实现准备度 |
 | `07_FOUNDATION_047_CHANGES.md` | 047 实际代码变更及依据 |
 | `08_TESTS_AND_BUILD.md` | 构建 / 测试 / 回归结果 |
 | `09_EVIDENCE_DUMPS.md` | 反汇编、交叉引用、数据流证据索引 |

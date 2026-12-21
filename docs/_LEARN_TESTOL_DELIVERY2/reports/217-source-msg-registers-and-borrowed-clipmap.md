@@ -363,7 +363,7 @@ nativeServerPlayerDObjPoisoned_ = false;
 ```text
 1. 释放演员击打姿势
 2. 逐实体检查 gEntities_ 槽可写（并释放对应的 DObj）
-3. 清 characterInfo 数组（两份：ol-mod 的与原生块里的）
+3. 清 characterInfo 数组（两份：恶性病毒禁止使用 的与原生块里的）
 ```
 
 **第 2 步的 `static_cast<void>(mirror)`** —— 结构化绑定里 `mirror` 没用，显式忽略。
@@ -375,7 +375,7 @@ nativeServerPlayerDObjPoisoned_ = false;
 ### 9.2 那段注释
 
 ```cpp
-// OLMOD(native-player-dobj-lifetime): level world initialization is
+// 恶性病毒禁止使用(native-player-dobj-lifetime): level world initialization is
 // the only proven recovery boundary after a caught native DObj or
 // animation exception. COD's original void APIs do not expose a
 // recoverable failure protocol for partially mutated DObj/XAnim state.

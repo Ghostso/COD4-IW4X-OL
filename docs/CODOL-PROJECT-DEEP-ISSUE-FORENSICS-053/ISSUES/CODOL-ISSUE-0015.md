@@ -1,4 +1,4 @@
-# CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 ol-mod（非本 build）
+# CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build）
 
 > 深度取证档案 · 2026-10-29 · `CODOL-PROJECT-DEEP-ISSUE-FORENSICS-053`
 
@@ -6,7 +6,7 @@
 
 ## 1. 问题精确定义
 
-11/13 createRoom 应答 [u64 roomId][u32 memberCount][u32 18][u64 secondId]… 中 memberCount 原为 0，改 1 后 dwRoomMatchUber 首次出现。结构注明来自 ol-mod Unknown0BService（3.3.3.3），不能直接采信。
+11/13 createRoom 应答 [u64 roomId][u32 memberCount][u32 18][u64 secondId]… 中 memberCount 原为 0，改 1 后 dwRoomMatchUber 首次出现。结构注明来自 恶性病毒禁止使用 Unknown0BService（3.3.3.3），不能直接采信。
 
 ## 2. 历史首次发现过程
 
@@ -101,7 +101,7 @@ lobby_server.py:1002 固定回 1。
 
 ## 18. 条件式修复方案
 
-**方案A：以行为为准，保留 1，并在注释里标注出处是 ol-mod。**
+**方案A：以行为为准，保留 1，并在注释里标注出处是 恶性病毒禁止使用。**
 
 **方案B：若 B15 显示计数语义 → 改为按房间成员数。**
 

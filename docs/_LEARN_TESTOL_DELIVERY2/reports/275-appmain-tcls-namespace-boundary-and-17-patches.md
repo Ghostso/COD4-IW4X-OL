@@ -17,11 +17,11 @@
 ⑧ installClientUiOperatorResolverGuardPatch()
 ⑨ installClientBatteryDisplayPatch()            （返回局部变量，不入全局槽）
 ⑩ installClientRawInputPatch()                  CODOL_RAW_MOUSE_INPUT
-⑪ installDisconnectWitness()                    OLMOD_DISCONNECT_WITNESS=1
+⑪ installDisconnectWitness()                    恶性病毒禁止使用_DISCONNECT_WITNESS=1
 ⑫ publishTclsMapping()                          
-⑬ installUnlockAllPatch()                       OLMOD_UNLOCK_ALL=1
-⑭ installPlaintextConfigPatch()                 OLMOD_PLAINTEXT_CONFIG=1
-⑮ installMaxFpsCeilingPatch()                   OLMOD_MAXFPS_CEILING=<n>
+⑬ installUnlockAllPatch()                       恶性病毒禁止使用_UNLOCK_ALL=1
+⑭ installPlaintextConfigPatch()                 恶性病毒禁止使用_PLAINTEXT_CONFIG=1
+⑮ installMaxFpsCeilingPatch()                   恶性病毒禁止使用_MAXFPS_CEILING=<n>
 ⑯ installClientAnimtreeHook()                   CODOL_ANIMTREE_RESOLVE_HOOK=1
 ⑰ installClientRenderFrameHook()                CODOL_IMAGE_UPLOAD_HOOK=1
 ```
@@ -163,10 +163,10 @@ TenProxy still got Error code = 2  （仍然 ERR_FILE_NOT_FOUND）
 
 **⇒ 两个都是"你以为在同一个空间里，但不是"。**
 
-## 五、`OLMOD_UNLOCK_ALL` 的**六种结果**
+## 五、`恶性病毒禁止使用_UNLOCK_ALL` 的**六种结果**
 
 ```php
-// OWN EVERY ITEM. Off unless OLMOD_UNLOCK_ALL=1, and it says which of the six
+// OWN EVERY ITEM. Off unless 恶性病毒禁止使用_UNLOCK_ALL=1, and it says which of the six
 // outcomes it got -- "UNEXPECTED BYTES" is the one that matters, because it means
 // this is not the build the predicate was read from and NOTHING was written.
 const auto unlockAll = installUnlockAllPatch();
@@ -184,7 +184,7 @@ if (unlockAll != UnlockAllPatchResult::NotRequested)
 
 ### 5.2 而在 `installClientInputPatches` 里调用
 
-**⇒ 与 §239 的 `OLMOD_UNLOCK_ALL` 的 `call_once` 在 `readProfileWeaponClasses` 里是**两个不同的触发器**。**
+**⇒ 与 §239 的 `恶性病毒禁止使用_UNLOCK_ALL` 的 `call_once` 在 `readProfileWeaponClasses` 里是**两个不同的触发器**。**
 
 **⚠ 两处都可能触发 `reportUnlockAllCoverage`？**
 
@@ -192,10 +192,10 @@ if (unlockAll != UnlockAllPatchResult::NotRequested)
 
 **⇒ 待读 `ClientProcessPatches.cpp`。**
 
-## 六、`OLMOD_PLAINTEXT_CONFIG` 的**两次一个字节跳转**
+## 六、`恶性病毒禁止使用_PLAINTEXT_CONFIG` 的**两次一个字节跳转**
 
 ```php
-// READABLE players/config_mp.cfg. Off unless OLMOD_PLAINTEXT_CONFIG=1. The game
+// READABLE players/config_mp.cfg. Off unless 恶性病毒禁止使用_PLAINTEXT_CONFIG=1. The game
 // already writes that file as text and re-encrypts it in a second pass, so this
 // skips the second pass and the matching decrypt on load -- two one-byte jumps.
 ```
@@ -221,10 +221,10 @@ if (unlockAll != UnlockAllPatchResult::NotRequested)
 
 **⇒ 这是一处重要的补充** —— 记忆里的结论需要更新为"加密是第二遍，可以跳过"。
 
-## 七、`OLMOD_MAXFPS_CEILING` 的**320 天花板**
+## 七、`恶性病毒禁止使用_MAXFPS_CEILING` 的**320 天花板**
 
 ```php
-// RAISE com_maxfps' REGISTERED MAX. Off unless OLMOD_MAXFPS_CEILING=<n>. Only the
+// RAISE com_maxfps' REGISTERED MAX. Off unless 恶性病毒禁止使用_MAXFPS_CEILING=<n>. Only the
 // dvar's upper BOUND moves; its default stays 200, so this changes nothing until
 // somebody sets the dvar. Above ~320 the client outruns the server's per-frame
 // usercmd queue -- see the ceiling note in the header.

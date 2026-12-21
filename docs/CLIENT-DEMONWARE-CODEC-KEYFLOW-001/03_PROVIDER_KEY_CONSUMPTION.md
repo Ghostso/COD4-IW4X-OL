@@ -75,7 +75,7 @@ vtable `0x00C5A31C`（由 `0xA87BDE` push 的立即数确证；`0xA87BDC mov dwo
 
 | 证据 | `data[0:20]` | `data[20:40]` | `data[40:56]` | `data[56:72]` |
 |---|---|---|---|---|
-| `ol-mod` C++ `Crypto.cpp:205-212` + `LobbyProtocol.cpp:382/415` | 校验客户端帧（request） | 签服务端应答（response） | 解客户端帧（decrypt） | 加密服务端应答（encrypt） |
+| `恶性病毒禁止使用` C++ `Crypto.cpp:205-212` + `LobbyProtocol.cpp:382/415` | 校验客户端帧（request） | 签服务端应答（response） | 解客户端帧（decrypt） | 加密服务端应答（encrypt） |
 | `REF_LOBBY_KIT/codol_crypto.py:643-651` | `request_hmac` | `response_hmac` | `decrypt` | `encrypt` |
 | **2697 客户端实测** | 出站 HMAC（`0xAAACE3`→`0xAAB884` 前） | 入站 HMAC（`0xAAB046`） | 出站 AES（`0xAAACB5`） | 入站 AES（`0xAAB140`） |
 | 匹配 | ✅ | ✅ | ✅ | ✅ |
@@ -122,4 +122,4 @@ codec 的**唯一净效果**是把密钥在内存中留成"掩码态"，降低�
 ## 6. 限制说明
 
 - 本品为**静态**等价性证明：未采样运行时密钥，未做逐字节运行时比对。其成立前提是"同一函数在同一常量表/置换表下按 `dl` 两分支执行"，该前提已由指令级证据完全确定。
-- 参考对端是否**主动**实现该掩码层不影响客户端等价性：客户端消费的是去掩码后的原值，故 `ol-mod` C++/Python 直接使用 `deriveSessionKeys` 输出即为正确值。
+- 参考对端是否**主动**实现该掩码层不影响客户端等价性：客户端消费的是去掩码后的原值，故 `恶性病毒禁止使用` C++/Python 直接使用 `deriveSessionKeys` 输出即为正确值。

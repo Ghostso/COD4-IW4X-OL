@@ -124,7 +124,7 @@ end
 > **WHAT IS ACTUALLY MISSING IS SMALLER THAN IT LOOKS.** The **ASSETS survived the
 > strip** — `mp_battlecity`'s **model band** publishes the whole **pickup set**, the
 > **parachute**, the **care-package pod** and the **play-area cylinder**
-> (dumped with **`OLMOD_DUMP_MODEL_BAND=1`**, **283 entries**).
+> (dumped with **`恶性病毒禁止使用_DUMP_MODEL_BAND=1`**, **283 entries**).
 > **Only the script that places them is gone.**
 > This is step one of putting it back: **loot you can walk up to and see.**
 
@@ -142,7 +142,7 @@ end
 ```
 mp_battlecity 的 model band 有 283 项
 含：pickup set / parachute / care-package pod / play-area cylinder
-导出工具：OLMOD_DUMP_MODEL_BAND=1
+导出工具：恶性病毒禁止使用_DUMP_MODEL_BAND=1
 ```
 
 ★★★ **⇒ 这与报告 008 的"configstring band"是同一个概念 —— `model band` 就是那个 band。**
@@ -228,7 +228,7 @@ method:sendservercommand      (player, command)         ★ 本报告
 
 ```
 setloot                       ★ 登记箱内容（dmz）
-OLMOD_DUMP_MODEL_BAND=1       ★ 导出 model band（283 项）
+恶性病毒禁止使用_DUMP_MODEL_BAND=1       ★ 导出 model band（283 项）
 ```
 
 ---
@@ -248,7 +248,7 @@ OLMOD_DUMP_MODEL_BAND=1       ★ 导出 model band（283 项）
 | 9 | ★★ 新 API | `method:sendservercommand` |
 | 10 | ★★★ dmz 身份 | **BattleCity / Brave Games / battle royale** |
 | 11 | ★★★ **被剥的是逻辑** | **"Only the script that places them is gone"** |
-| 12 | model band 项数 | **283**（`OLMOD_DUMP_MODEL_BAND=1`） |
+| 12 | model band 项数 | **283**（`恶性病毒禁止使用_DUMP_MODEL_BAND=1`） |
 | 13 | band 内容 | pickup set / parachute / care-package pod / play-area cylinder |
 | 14 | ★ 拾取语义 | PRESS-USE（`cursorHint` 0→1 + `cursorHintEntIndex`） |
 | 15 | ★★★ 桥拒绝 | **`entity_touch`** |
@@ -265,7 +265,7 @@ OLMOD_DUMP_MODEL_BAND=1       ★ 导出 model band（283 项）
 > **"The ASSETS survived the strip... Only the script that places them is gone."**
 > **"WHAT IS ACTUALLY MISSING IS SMALLER THAN IT LOOKS."**
 
-★★★ **⇒ 整个 ol-mod/TESTOL 工程是"**把出版商删掉的脚本放回去**"。**
+★★★ **⇒ 整个 恶性病毒禁止使用/TESTOL 工程是"**把出版商删掉的脚本放回去**"。**
 **资产（模型/数据/cvar）都在客户端里，缺的是把它们**串起来的逻辑**。**
 
 ★ **⇒ 这也解释了为什么包里**没有游戏本体**（`README §5` 说不含 `.ff/.ifs`）——

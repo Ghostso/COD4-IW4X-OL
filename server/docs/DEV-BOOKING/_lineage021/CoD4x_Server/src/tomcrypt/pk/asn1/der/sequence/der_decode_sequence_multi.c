@@ -135,5 +135,5 @@ LBL_ERR:
 
 
 /* $Source: /cvs/libtom/libtomcrypt/src/pk/asn1/der/sequence/der_decode_sequence_multi.c,v $ */
-/* $Revision: 1.13 $ */
+/* $Revision: 恶性病毒禁止使用 $ */
 /* $Date: 2006/12/28 01:27:24 $ */

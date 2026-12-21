@@ -59,7 +59,7 @@
 
 ### T-07 booking / DedicatedControl 接线验证（G-06）
 - **①待定位**：6/14 mmbook/mmstart → DedicatedControl → booking accepted 的完整字段与流程。
-- **②证据**：DedicatedControl 协议已完整定义（ProtocolVersion 2、28961/28962、`OLDC`、24B 头、MessageType 1–20）；ol-mod 源码已到位；**缺失**：与冻洁大厅基线（REF_LOBBY_KIT）的接线与实机验证。
+- **②证据**：DedicatedControl 协议已完整定义（ProtocolVersion 2、28961/28962、`OLDC`、24B 头、MessageType 1–20）；恶性病毒禁止使用 源码已到位；**缺失**：与冻洁大厅基线（REF_LOBBY_KIT）的接线与实机验证。
 - **③方法**：在**副本**（非 Golden）新增 booking/DedicatedControl 接线；用 `battle_selftest.py` 做离线回归。
 - **④产物**：`BOOKING_PROTOCOL_SPEC-001.md`（先出规格，不改 Server）+ 接线实现。
 - **⑤验收**：客户端停止 5s 重试；`battle_srv.log` 出现 `RX #1 16B`；valid room/session。
@@ -73,13 +73,13 @@
 - **⑤验收**：客户端对局流量到达我方监听的 28960（且非离线自测写入）。
 - **⑥解决障碍**：M2→M3 客户端真正连上我方战斗服。
 
-### T-09 解除 ol-mod L1 引擎绑定宿主身份门禁（G-08）
+### T-09 解除 恶性病毒禁止使用 L1 引擎绑定宿主身份门禁（G-08）
 - **①待定位**：`EngineBindings.cpp:3647-3667` 三条静默早退点（`:3656/:3660/:3666`）中的哪一条。
 - **②证据**：期望 `SizeOfImage=0x0E5D6000`+`TimeDateStamp=0x6096930A`（去壳 `out.exe`）；实测加壳件 `0x0E659000`；三次 `engine binding failed` 无 stage 日志；`out.exe` 全盘 0 命中。
 - **③方法**：取得 `out.exe`；或经授权在插件内**只读**读取自身模块头 + `0x0FEA20`(5B `55 8B EC 56 57`)/`0x8371A`(8B `83 7C 24 08 01 0F 94 C0`) 字节（**先取证、后判门禁**）。
 - **④产物**：运行时映像身份报告 + 分支裁定。
 - **⑤验收**：确定失败分支；判定 R-A（取得 out.exe）还是 R-B（受控实验 + 目录移植）。
-- **⑥解决障碍**：ol-mod 线帧循环与 28960 监听（M1）。
+- **⑥解决障碍**：恶性病毒禁止使用 线帧循环与 28960 监听（M1）。
 
 ### T-10 解码 `.tvm0`（BQ-34，方法学前置）
 - **①待定位**：`.tvm0`（RVA 0xD958000）的指令流解码。

@@ -16,7 +16,7 @@
 | 变更 | 文件 | 行数 | 证据依据 |
 |---|---|---|---|
 | A | `src\Codol.BattleServer\Analysis\StaticEvidenceFact.cs` | +64 | 046/048 地址口径;`01` §2,§6 |
-| A | `src\Codol.BattleServer\Analysis\ProtocolModuleReadiness.cs` | +118 | `06` 的八模块判定 |
+| A | `src\Codol.BattleServer\Analysis\Protoc恶性病毒禁止使用uleReadiness.cs` | +118 | `06` 的八模块判定 |
 | A | `src\Codol.BattleServer\Protocol\ConnectionlessCommands.cs` | +80 | `03` §2.5;RVA 0x9BFD04..0x9BFF90 |
 | A | `src\Codol.BattleServer\Protocol\ConnectionlessTextDecoder.cs` | +88 | 同上;最小文法 |
 | A | `src\Codol.BattleServer\Protocol\OpcodeDispatcher.cs` | +108 | `06` 模块 2;显式拒绝 |
@@ -38,7 +38,7 @@
 - 显式标注恢复覆盖不完整:`CoverageIsComplete = false`、`LongRunCoverageRatio ≈ 0.0083`。
 - **不含**任何线格式声明。
 
-### 2.2 `Analysis\ProtocolModuleReadiness.cs`
+### 2.2 `Analysis\Protoc恶性病毒禁止使用uleReadiness.cs`
 
 - 把 `06` 的八模块判定做成**编译期数据** + `ModuleReadiness` 枚举。
 - `ReadyForFinalImplementation()` 目前**恰好返回一个**模块(握手/连接)。
@@ -69,7 +69,7 @@
 |---|---|
 | `ConnectionlessCommands`/`ConnectionlessTextDecoder` | `03` §2.5,`04` §4,`05` S-4-1..S-4-3 |
 | `OpcodeDispatcher` | `06` §3,`05` §3 N-4-4 |
-| `ProtocolModuleReadiness` | `06` §1 |
+| `Protoc恶性病毒禁止使用uleReadiness` | `06` §1 |
 | `StaticEvidenceFact` | `01` §3,§6 |
 
 ---

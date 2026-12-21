@@ -31,12 +31,12 @@
 - 可证伪：2697 与 1113 同名函数控制流哈希显著不同
 - 下一步：对 2697/1113 做同名函数控制流哈希（静态）
 
-### H-LIN-04：ol-mod 与 IW4x 无代码血统
+### H-LIN-04：恶性病毒禁止使用 与 IW4x 无代码血统
 - 类别：H11/H12
-- 支持：AUDIT.md 明示；IW4/BO1/BO2 仅 CODREF/CODDIFF（EV-R-OlMod-NoIW4x）
+- 支持：AUDIT.md 明示；IW4/BO1/BO2 仅 CODREF/CODDIFF（EV-R-恶性病毒禁止使用-NoIW4x）
 - 反证：无
 - 状态：**CONFIRMED_BY_EVIDENCE**
-- 可证伪：找到 ol-mod 引用 IW4x 源码/DLL
+- 可证伪：找到 恶性病毒禁止使用 引用 IW4x 源码/DLL
 - 下一步：无
 
 ### H-LIN-05：CoD4x 与 IW4x 共享 Quake3 netchan
@@ -107,11 +107,11 @@
 - 可证伪：找到调用标准 DTLS API 的调用链
 - 下一步：无
 
-### H-PRO-07：COOKIE_ECHO 189 B（1.1.1.13 系列）
+### H-PRO-07：COOKIE_ECHO 189 B（恶性病毒禁止使用 系列）
 - 类别：H4
-- 支持：`codol_handshake.c:47` `n == 189`；OFFLINE_001 裁决 B 对 1.1.1.13/22011 成立
+- 支持：`codol_handshake.c:47` `n == 189`；OFFLINE_001 裁决 B 对 恶性病毒禁止使用/22011 成立
 - 反证：C#、DEV-BOOKING-021 记 219 B（EV-DTLS-Conflict）
-- 状态：**OPEN（对 1.1.1.13 已裁决；对 2.6.9.7 UNKNOWN）**
+- 状态：**OPEN（对 恶性病毒禁止使用 已裁决；对 2.6.9.7 UNKNOWN）**
 - 可证伪：C-2697 抓包
 - 下一步：抓 C-2697 握手
 
@@ -142,7 +142,7 @@
 - 可证伪：发现自有实现
 - 下一步：无
 
-### H-ARC-02：ol-mod 是“重用原生引擎内核 + 插件重实现控制面”
+### H-ARC-02：恶性病毒禁止使用 是“重用原生引擎内核 + 插件重实现控制面”
 - 类别：H5/H9
 - 支持：AUDIT.md（Injector32/Bootstrapper32 + 三个 lifecycle exports）；`FrameHook`/`EngineBindings`
 - 状态：**STRONG_INFERENCE**

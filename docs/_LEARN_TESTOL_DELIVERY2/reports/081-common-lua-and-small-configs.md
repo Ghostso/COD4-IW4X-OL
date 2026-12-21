@@ -1,6 +1,6 @@
 # 学习报告 081（重开）— `common.lua` + Alwaysoffline 小配置 + `market_ui.info` 解压
 
-**学习范围**：`OlMod\GameScripts\common.lua`（2,866 B）+ `Alwaysoffline\` 下 10 个小配置文件
+**学习范围**：`恶性病毒禁止使用\GameScripts\common.lua`（2,866 B）+ `Alwaysoffline\` 下 10 个小配置文件
 **性质**：全实测（**发现 `common.lua` 是家族级伤害处理器,发现 `market_ui.info` 是 zlib 压缩**）
 **★★★★★ 本报告收录四个重大发现**：①**`codol_friendly_fire_mode` 四值的实现处在 `common.lua`** ②**`market_ui.info` 是 zlib 压缩（全包唯一）** ③**三份 `supply_drop` 配置版本不同** ④**`Identity.json` 就是显示名载体**
 
@@ -471,7 +471,7 @@ uipage_limit=30
 
 ## 六、下一步
 
-- `payload\Ayria\ol-mod-runtime-manifest.json`（28,209 B）
+- `payload\Ayria\恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 - 五个尚未覆盖的 PE 二进制：**`Injector32.exe`（126,464 B）/ `Bootstrapper32.dll`（159,744 B）/
   `ol_room_owner.exe`（283,648 B）/ `Localnetworking.Ayria32`（519,168 B）/
   `Platformwrapper.Ayria32`（543,232 B）**

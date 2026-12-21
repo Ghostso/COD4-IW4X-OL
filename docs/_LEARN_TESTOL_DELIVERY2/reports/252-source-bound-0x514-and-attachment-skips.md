@@ -319,7 +319,7 @@ alphaNetworkAssetIndex        【网络】索引
 static std::once_flag audited;
 std::call_once(audited, [this] {
     char *value = nullptr; size_t size = 0;
-    if (_dupenv_s(&value, &size, "OLMOD_AUDIT_WEAPON_TABLE") == 0 && value)
+    if (_dupenv_s(&value, &size, "恶性病毒禁止使用_AUDIT_WEAPON_TABLE") == 0 && value)
     {
         const bool wanted = value[0] == '1';
         free(value);
@@ -331,9 +331,9 @@ std::call_once(audited, [this] {
 ### 10.1 与 §239 的两个 `call_once` 是**同一族**
 
 ```text
-§239  OLMOD_UNLOCK_ALL        ⇒ reportUnlockAllCoverage()
-§239  OLMOD_AUDIT_ITEM_NAMES  ⇒ auditItemNames()（独立线程）
-§252  OLMOD_AUDIT_WEAPON_TABLE ⇒ auditWeaponItemsTable()
+§239  恶性病毒禁止使用_UNLOCK_ALL        ⇒ reportUnlockAllCoverage()
+§239  恶性病毒禁止使用_AUDIT_ITEM_NAMES  ⇒ auditItemNames()（独立线程）
+§252  恶性病毒禁止使用_AUDIT_WEAPON_TABLE ⇒ auditWeaponItemsTable()
 ```
 
 ### 10.2 为什么这里是**内联**而 §239 的 item names 要独立线程

@@ -16,7 +16,7 @@ try {
     L ('admin=' + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
     L ('ProxyOverride=[' + (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Internet Settings' -Name ProxyOverride -ErrorAction SilentlyContinue).ProxyOverride + ']')
     $ninjaSrc = 'E:\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\Ninja\ninja.exe'
-    $toolDir = Join-Path $vc 'downloads\tools\ninja-1.13.2-windows'
+    $toolDir = Join-Path $vc 'downloads\tools\ninja-恶性病毒禁止使用.2-windows'
     New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
     Copy-Item $ninjaSrc (Join-Path $toolDir 'ninja.exe') -Force
     L ('seeded ' + (Join-Path $toolDir 'ninja.exe') + ' = ' + (Test-Path (Join-Path $toolDir 'ninja.exe')))

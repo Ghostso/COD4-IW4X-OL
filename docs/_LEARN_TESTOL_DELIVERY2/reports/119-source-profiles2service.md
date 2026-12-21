@@ -2,7 +2,7 @@
 
 **学习范围**：`backend\Demonware\Profiles2Service.cpp` 全文（**669 行逐行读完**）
 **性质**：全实测
-**★★★★★ 本报告收录七个重大发现**：①**背包重置的自维持死循环与 `A=0` 判据** ②**档案规范形态 33,428 字节的精确算式** ③**`8/1` 的四种 framing 与 `OLMOD_PUBLIC_PROFILE_MODE`** ④**两个 ID 的精确值（平台 vs Demonware）** ⑤**`8/2` 的"非空即致命"** ⑥**`OLMOD_SERVE_PRIVATE_PROFILE` 的 opt-in** ⑦**rank/prestige/XP 的精确偏移**
+**★★★★★ 本报告收录七个重大发现**：①**背包重置的自维持死循环与 `A=0` 判据** ②**档案规范形态 33,428 字节的精确算式** ③**`8/1` 的四种 framing 与 `恶性病毒禁止使用_PUBLIC_PROFILE_MODE`** ④**两个 ID 的精确值（平台 vs Demonware）** ⑤**`8/2` 的"非空即致命"** ⑥**`恶性病毒禁止使用_SERVE_PRIVATE_PROFILE` 的 opt-in** ⑦**rank/prestige/XP 的精确偏移**
 
 ---
 
@@ -33,7 +33,7 @@
 //
 // 从前是「客户端吐 0 -> 服务端照存 0 -> 下次 `8/1` 原样发回 0 -> 客户端又判异常」，
 // 每登一次转一圈，配置永远留不住。**存这份 0 没有任何价值**，所以默认拒收，
-// 保住上一份好档案；`OLMOD_SAVE_RESET_PROFILE=1` 可恢复旧行为（纯开关，无需重编）。
+// 保住上一份好档案；`恶性病毒禁止使用_SAVE_RESET_PROFILE=1` 可恢复旧行为（纯开关，无需重编）。
 ```
 
 ### ★★★★★ 完整的死循环
@@ -216,17 +216,17 @@ constexpr std::size_t TailSize      = **625**;
 ### 3.1 ★★★★★ 完整枚举（第 236–256 行，逐字）
 
 ```cpp
-//   **`OLMOD_PUBLIC_PROFILE_MODE=canonical`** (default since 2026-10-07)
+//   **`恶性病毒禁止使用_PUBLIC_PROFILE_MODE=canonical`** (default since 2026-10-07)
 //                                       `0A <u64 owner>` + canonical storage body.
 //                                       owner = **the id THIS request asked for**（客户端的
 //                                       Demonware account id）；body = **33428 B** 形态。
-//   **`OLMOD_PUBLIC_PROFILE_MODE=body`** 裸 `Publicprofile` 字节,无前缀。
+//   **`恶性病毒禁止使用_PUBLIC_PROFILE_MODE=body`** 裸 `Publicprofile` 字节,无前缀。
 //                                       Same shape as `getPrivateInfo()` (task 2, rank/level survives)
-//   **`OLMOD_PUBLIC_PROFILE_MODE=prefixed`** `u64 session userId` 然后裸字节。这是上游
+//   **`恶性病毒禁止使用_PUBLIC_PROFILE_MODE=prefixed`** `u64 session userId` 然后裸字节。这是上游
 //                                       `getPublicInfos` 的做法,也是本文件 18:35 之前的做法。
 //                                       **It produced NO anomaly warning, and also no persistence
 //                                       -- the client appears to discard it.**
-//   **`OLMOD_PUBLIC_PROFILE_MODE=off`** 回 **ZERO objects**。客户端然后没有档案可加载,
+//   **`恶性病毒禁止使用_PUBLIC_PROFILE_MODE=off`** 回 **ZERO objects**。客户端然后没有档案可加载,
 //                                       自己建一份并通过 `8/3` 上传（实测 17:25 与 17:31）
 ```
 
@@ -263,7 +263,7 @@ constexpr std::size_t TailSize      = **625**;
 ③ ★ **能从 `nt10.py` 翻转（无需重编）** ⇒ 让后续几轮变便宜
 ```
 
-★ **⇒ 第 ③ 条是**"开关即实验"的设计哲学**（与报告 114 的 `OLMOD_MARKETPLACE_ANSWER_230` 同）。**
+★ **⇒ 第 ③ 条是**"开关即实验"的设计哲学**（与报告 114 的 `恶性病毒禁止使用_MARKETPLACE_ANSWER_230` 同）。**
 
 ---
 
@@ -337,15 +337,15 @@ constexpr std::size_t TailSize      = **625**;
 
 ★ **⇒ 第 ④ 条与报告 106 的"`DefaultUsername` 才是生效值"**同一根因**（`Auth3Protocol` 不跑）。**
 
-### ★★★ `OLMOD_DW_ACCOUNT_ID`（第 296–316 行）
+### ★★★ `恶性病毒禁止使用_DW_ACCOUNT_ID`（第 296–316 行）
 
 ```cpp
-// `OLMOD_DW_ACCOUNT_ID` overrides (hex, with or without `0x`, or decimal).
+// `恶性病毒禁止使用_DW_ACCOUNT_ID` overrides (hex, with or without `0x`, or decimal).
 // **0 disables the self-lookup alias entirely**, which restores the exact pre-change behaviour
 // (an unmatched `8/1` returns zero objects).
 ```
 
-★★ **⇒ `OLMOD_*` 累计 **24 个**。**
+★★ **⇒ `恶性病毒禁止使用_*` 累计 **24 个**。**
 
 ### ★★★★★ `getPublicInfos` 的自查找回退（第 429–462 行，逐字）
 
@@ -430,14 +430,14 @@ if (!servePrivateProfile())
 ★★★ 所以 `StatsService` 的 `lb 1000` 必须**独立提供**这些值
 ```
 
-### ★★★ `OLMOD_SERVE_PRIVATE_PROFILE=1` 的 opt-in（第 210–214 行，逐字）
+### ★★★ `恶性病毒禁止使用_SERVE_PRIVATE_PROFILE=1` 的 opt-in（第 210–214 行，逐字）
 
 ```cpp
 // `getPrivateInfo` is task 2, and upstream deliberately answers it with an EMPTY reply, on the
 // recorded basis that "out.exe startup treats both error 800 and a non-empty task-2 private
 // profile as fatal". **That measurement is for out.exe / build 1649370, NOT for this
 // 3.19.26.13 client**, so it is kept as the default and the feature is **opt-in** via
-// `OLMOD_SERVE_PRIVATE_PROFILE=1`.
+// `恶性病毒禁止使用_SERVE_PRIVATE_PROFILE=1`.
 ```
 
 ★★★★★ **⇒ 一个极其精确的**适用性判断**：**
@@ -596,14 +596,14 @@ else return false;
 | 15 | ★★★★★ **两个 ID 的精确值** | **平台/OpenID `0x01100001DEADC0DE` = 76,561,201,696,194,782**；**DW 账号 `0xE7C8A98A6B4C2D0E` = 16,701,785,630,074,219,790** |
 | 16 | ★★★ 请求字节 | `0A 0E 2D 4C 6B 8A A9 C8 E7 00` ⇒ tag `0x0A` + **u64 LE** + trailing 0 |
 | 17 | ★★★★★ **为什么两 id 不同** | 我们走 `fake_auth_tls.py` ⇒ `Auth3Protocol` **不跑** ⇒ `identity.userId` 停在平台 id ⇒ "**the laowai never hits this because for them the two ids are the same value**" |
-| 18 | ★★ `OLMOD_DW_ACCOUNT_ID` | 可覆盖；**0 禁用自查找** ⇒ `OLMOD_*` 累计 **24 个** |
+| 18 | ★★ `恶性病毒禁止使用_DW_ACCOUNT_ID` | 可覆盖；**0 禁用自查找** ⇒ `恶性病毒禁止使用_*` 累计 **24 个** |
 | 19 | ★★★★ **自查找回退的后果** | 文件在盘上但 `8/1` 回空 ⇒ **每次重启从默认开始** ⇒ class/loadout **不存活** |
 | 20 | ★★ 边界声明 | "this emulator serves **one player**" ⇒ 多客户端时必须变**真正的按用户查找** |
 | 21 | ★★★★★ **`8/2` 两种致命** | **`error 800`** 与 **非空 task-2 档案** ⇒ 所以默认**回空成功** |
 | 22 | ★★★ 实测症状 | 2026-10-05 16:26 非空 task-2 ⇒ 客户端**启动中退出**（日志停在 **`service=80 task=119`**,**进程消失,无 ComError**） |
 | 23 | ★★★★★ **rank/prestige/XP 只在私档** | 公档在四个偏移上读**垃圾**（`0x890000EA` / `0xEA0000EA`） |
 | 24 | ★★★★★ **四个精确偏移** | **`0x12EC` = 11,056,700**(经验) / **`0x1313` = 4**(转生) / **`0x1317` = 70**(等级) / **`0x131B` = 4**(rankVersion) |
-| 25 | ★★★★ **`OLMOD_SERVE_PRIVATE_PROFILE=1`** | 理由："**That measurement is for out.exe / build 1649370, NOT for this 3.19.26.13 client**" |
+| 25 | ★★★★ **`恶性病毒禁止使用_SERVE_PRIVATE_PROFILE=1`** | 理由："**That measurement is for out.exe / build 1649370, NOT for this 3.19.26.13 client**" |
 | 26 | ★★ 8 个任务 | `1` getPublic / `2` getPrivate / `3` setPublic / `4` setPrivate / `5` delete / `6` setPrivateByUID / `7` getPrivateByUID / `8` setPublicByUID |
 | 27 | ★★ `profilePath` | `<assetRoot>/<titleId>/<USERID大写>/<filename>` ⇒ **第三次出现相同 `userIdDirectory`** |
 | 28 | ★★★ `saveProfile` 原子写 | **第四次出现**（`.writing` + `MOVEFILE_REPLACE_EXISTING \| MOVEFILE_WRITE_THROUGH`） |
@@ -639,7 +639,7 @@ else return false;
 
 ★ **⇒ 这解释了报告 118 的 `lb 1000` 为什么要独立提供这些值。**
 
-### 7. ★★★★ **`OLMOD_SERVE_PRIVATE_PROFILE` 的适用范围判断**（"那是 out.exe 1649370 的实测,不是本客户端的"）
+### 7. ★★★★ **`恶性病毒禁止使用_SERVE_PRIVATE_PROFILE` 的适用范围判断**（"那是 out.exe 1649370 的实测,不是本客户端的"）
 
 ### 8. ★★★★ **CRC 的自包含设计**（只算 `raw[4..]`,写回 `raw[0..3]`）
 

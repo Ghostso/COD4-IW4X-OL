@@ -1,7 +1,7 @@
 ﻿# CODOL 战斗服务器 · 运行时阻塞清理报告
 
 **日期**：2026-10-09
-**仓库**：F:\桌面\ol\ol-mod-olfinal
+**仓库**：F:\桌面\ol\恶性病毒禁止使用
 **分支 / HEAD**：OLfinal-live / `2a75bdd8872bb9f54006382a924c3006ec9affc2`
 **考察目标**：`ol_game_server` → `build\bin\release\CodolGameServer.Localnet32`
 **产物哈希**：6,556,672 B / SHA-256 `6D493B820E84A21B096C9914616B75DCEC488920D7AC76867049B20C5C6B2021`
@@ -30,14 +30,14 @@
 
 ## 1. 制品身份：**未确认**（三项声明必须分离）
 
-依据 `.agents/audits/2026-10-09/artifact_provenance.json` 第 81-85 行的 `sourceRelationRules`：**文件身份（SHA-256）、构建身份（guard/RVA）、源码兼容性（OLMod 绑定）是三项独立声明，必须分别记录。**
+依据 `.agents/audits/2026-10-09/artifact_provenance.json` 第 81-85 行的 `sourceRelationRules`：**文件身份（SHA-256）、构建身份（guard/RVA）、源码兼容性（恶性病毒禁止使用 绑定）是三项独立声明，必须分别记录。**
 
 | # | 声明 | 状态 | 依据 |
 | --- | --- | --- | --- |
 | 1 | **文件身份**（测量值） | CONFIRMED | `E:\CODOL_SANDBOX\RUN001\codoMP_client_shipRetail.exe` = 7,841,344 B / `36997674B18F2896DE5E9D755686F6922AF10708F355175714058D0A0172B537`（= 审计「候选 A」） |
 | 2 | **与批准目标 `E3823FD6…F37B` 的关系** | **UNKNOWN（不可比）** | `artifact_provenance.json:9` 将该哈希的对象定义为 **OLFinal unpacked `out.exe`**；实测对象是**打包**的 `codoMP_client_shipRetail.exe`。两者不是同一类文件，哈希不同是结构性必然，**不能作为匹配/不匹配的判据** |
 | 3 | **构建身份**（guard / RVA） | UNKNOWN | `artifact_provenance.json:38-41`：打包镜像，78/79 守卫失配且唯一匹配项是**数据常量**，文件字节无法定论 |
-| 4 | **源码-ABI 兼容性**（OLMod 绑定） | NOT_VERIFIED | 需运行时内存镜像级核验。本机全盘 0 个 `out.exe`；加载客户端未授权 |
+| 4 | **源码-ABI 兼容性**（恶性病毒禁止使用 绑定） | NOT_VERIFIED | 需运行时内存镜像级核验。本机全盘 0 个 `out.exe`；加载客户端未授权 |
 
 ### 1.1 更正
 
@@ -111,7 +111,7 @@
 
 | 检查 | 结果 |
 | --- | --- |
-| `build\stage\codol\ol-mod-runtime-manifest.json` | schemaVersion 1 / titleId 1004 / x86 / **44 条目** |
+| `build\stage\codol\恶性病毒禁止使用-runtime-manifest.json` | schemaVersion 1 / titleId 1004 / x86 / **44 条目** |
 | 与 `distribution/runtime-components.json` 的 15 项 destination 逐项对照 | **全部一致**（2 legacy + 5 rebuilt + 2 config + 5 资源目录 + 1 launcher） |
 | 无来源组件 | **无** —— 44 条目每一项都有 `source`、`installPolicy` 与恢复条件 |
 | 插件哈希 | `CodolGameServer.Localnet32` 仍为 `6D493B82…2021`（未被后续构建重链） |
@@ -120,12 +120,12 @@
 
 | 时点 | `E:\CODOL_SANDBOX\RUN001` | 明细 |
 | --- | --- | --- |
-| 部署前 | **缺失 44 / 44**（`present=0`） | 根目录无 `Ayria\`：缺 `Injector32.exe`、`Bootstrapper32.dll`、4 个插件、`ol_room_owner.exe`、`Launch_OLMod.bat` 及全部 `Assets` |
+| 部署前 | **缺失 44 / 44**（`present=0`） | 根目录无 `Ayria\`：缺 `Injector32.exe`、`Bootstrapper32.dll`、4 个插件、`ol_room_owner.exe`、`Launch_恶性病毒禁止使用.bat` 及全部 `Assets` |
 | 部署后 | **齐备 44 / 44**（`missing=0`） | 见 3.3 |
 
 ### 3.3 本轮已执行的隔离准备
 
-    robocopy  F:\桌面\ol\ol-mod-olfinal\build\stage\codol   E:\CODOL_SANDBOX\RUN001   /E
+    robocopy  F:\桌面\ol\恶性病毒禁止使用\build\stage\codol   E:\CODOL_SANDBOX\RUN001   /E
     copy      _map_extract\mp_crash_tropical{,_load,_const}.ff  ->  E:\CODOL_SANDBOX\RUN001\main\
 
 7 项启动前置件现全部存在：`Ayria\Injector32.exe`、`Ayria\Bootstrapper32.dll`、`Ayria\Plugins\Localnetworking.Ayria32`、`Ayria\Plugins\Platformwrapper.Ayria32`、`Ayria\Plugins\Alwaysoffline.Localnet32`、`Ayria\Plugins\CodolGameServer.Localnet32`、`Ayria\ol_room_owner.exe`。
@@ -137,7 +137,7 @@
 | `config\codol-game-dir.txt` | SHA-256 `9AEEFD107F677EDD4F2A85DA7E38FF796718C7BF64F60E1B7D1CD6F1092019AA` | **未修改**（内容仍为 `D:\codo_3.19.26.13_fresh\CoD Online`，该目录不存在） |
 | `git status --porcelain` | 0 | **工作树干净** |
 | `git rev-parse HEAD` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 未变 |
-| `E:\OLMOD_BACKUP_*` 冻结备份 | — | 未读写 |
+| `E:\恶性病毒禁止使用_BACKUP_*` 冻结备份 | — | 未读写 |
 | `ol_deploy` 目标 | — | 未触发 |
 
 ---
@@ -174,7 +174,7 @@ xmake 的 3 个测试目标只链接 `game_server_core`（`xmake.lua` 第 92-107
 - `CODOL_GameServerGetTransportStatus` / `SetEnabled` / `ConfigureSession` 全族 **零直接测试**；
 - **真实 UDP socket 绑定无测试**（现有测试走内存 `NET_DtlsPacket`）；
 - `EngineBindings` 的 RVA 校验无测试；
-- `OlMod::processRole()` 三态无测试。
+- `恶性病毒禁止使用::processRole()` 三态无测试。
 
 对照：进入测试的核心源为 **77,962 行**（`qcommon` + `server_mp` + `win32`），覆盖扎实 —— **缺口在插件边界，不在服务端逻辑**。
 
@@ -182,9 +182,9 @@ xmake 的 3 个测试目标只链接 `game_server_core`（`xmake.lua` 第 92-107
 
 | 编号 | 内容 | 影响面 | 回滚 |
 | --- | --- | --- | --- |
-| T1 | 导出面/生命周期冒烟：新增 target `ol_game_server_surface_tests`，把上述 9 个文件编入测试目标，断言 `Createserver(nullptr) == nullptr`、53 个导出名存在、`processRole()` 对 `OLMOD_PROCESS_ROLE` 三态、各 `Get*Status(nullptr)` 守卫返回 false | 仅 `xmake.lua` 新增 target，不改现有源 | 删除该 target |
+| T1 | 导出面/生命周期冒烟：新增 target `ol_game_server_surface_tests`，把上述 9 个文件编入测试目标，断言 `Createserver(nullptr) == nullptr`、53 个导出名存在、`processRole()` 对 `恶性病毒禁止使用_PROCESS_ROLE` 三态、各 `Get*Status(nullptr)` 守卫返回 false | 仅 `xmake.lua` 新增 target，不改现有源 | 删除该 target |
 | T2 | 真实传输绑定：离线单测对 `Network.start()/stop()` 做 127.0.0.1:0 绑定，断言 `bound=1`、`port≠0`、重复 `start()` 幂等、`stop()` 后 `bound=0` | 需把 `Network` 的状态查询与 socket 绑定解耦为可测函数（小幅重构 `Appmain.cpp`） | `git checkout` 该文件 |
-| T3 | 地图资源契约：以 `build\stage\codol\Ayria\Assets\OlMod\GameScripts` 作为 `scriptRoot` 做真值测试（覆盖 `mp_crash_tropical.lua` / `sd.lua` 存在与缺失容错） | 仅新增测试文件 | 删除测试文件 |
+| T3 | 地图资源契约：以 `build\stage\codol\Ayria\Assets\恶性病毒禁止使用\GameScripts` 作为 `scriptRoot` 做真值测试（覆盖 `mp_crash_tropical.lua` / `sd.lua` 存在与缺失容错） | 仅新增测试文件 | 删除测试文件 |
 
 ---
 
@@ -212,7 +212,7 @@ xmake 的 3 个测试目标只链接 `game_server_core`（`xmake.lua` 第 92-107
 
       python tools\runtime\CodolGame.py launch-dedicated --wait 15 --game-dir E:\CODOL_SANDBOX\RUN001
 
-  将启动 `Ayria\Injector32.exe` → `codoMP_client_shipRetail.exe`（`OLMOD_PROCESS_ROLE=dedicated`，参数仅 `-qa`）以及 `ol_room_owner.exe`。
+  将启动 `Ayria\Injector32.exe` → `codoMP_client_shipRetail.exe`（`恶性病毒禁止使用_PROCESS_ROLE=dedicated`，参数仅 `-qa`）以及 `ol_room_owner.exe`。
   **不抓包、不调试、不读内存、不改配置**；只读 `RUN001\Ayria\Logs\*.log`。
 
 - **验收条件**（三条全中 = `PLUGIN_LOAD_PASS` + `SERVER_INIT_PASS`）：
@@ -252,7 +252,7 @@ xmake 的 3 个测试目标只链接 `game_server_core`（`xmake.lua` 第 92-107
 | --- | --- | --- |
 | `E:\CODOL_SANDBOX\RUN001\Ayria\` | overlay 44 文件 | `Remove-Item ...\Ayria -Recurse` |
 | `E:\CODOL_SANDBOX\RUN001\main\mp_crash_tropical*.ff` | 3 个离线解包产物 | 删除该 3 个文件 |
-| `F:\桌面\ol\ol-mod-olfinal\build\stage\codol` | stage 目录（gitignore） | 删除 `build\stage` |
+| `F:\桌面\ol\恶性病毒禁止使用\build\stage\codol` | stage 目录（gitignore） | 删除 `build\stage` |
 | `D:\BaiduNetdiskDownload\使命召唤OL\_map_extract\` | 提取输出 | 删除目录 |
 
 **未发生（机械核对）**

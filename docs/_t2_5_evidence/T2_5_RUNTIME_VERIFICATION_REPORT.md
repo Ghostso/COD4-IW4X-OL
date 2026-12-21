@@ -1,7 +1,7 @@
 # T2_5_RUNTIME_VERIFICATION_REPORT — 真实客户端控制链与服务器运行验证
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **本轮实际执行**：**仅阶段 1（只读预检）**。
 **未执行**：Stage D / E / F / T。**未启动、未附加、未注入、未读取、未终止任何 CODOL 进程。**
 
@@ -24,7 +24,7 @@
 | T-2.3 已验收 6 文件 | `DF7291F3…` / `74892CDE…` / `D04479DD…` / `FF875F16…` / `0AD4FB80…` / `B892F5C9…` | **6/6 未变** |
 | T-1 冻结 9 文件 | `EF4E209B…` … `5C54E358…` | **9/9 未变** |
 | `build\stage` mtime | `2026-10-09 17:01:07` | 未变（无部署） |
-| D 历史副本 | `_e1_regression\ol-mod-olfinal` `statusCount=6` | 只读，未操作 |
+| D 历史副本 | `_e1_regression\恶性病毒禁止使用` `statusCount=6` | 只读，未操作 |
 | Python / Frida | 3.11.9 / **frida 16.5.9** + frida-tools 13.0.1 | 在 `frida>=16.5,<19` 区间内 |
 
 ## 2. 阶段 1 逐项结果

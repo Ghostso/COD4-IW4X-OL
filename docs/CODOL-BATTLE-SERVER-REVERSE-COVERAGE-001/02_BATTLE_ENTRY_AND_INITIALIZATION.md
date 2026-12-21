@@ -2,10 +2,10 @@
 
 **任务**：`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001` 第二阶段
 **起点**：已成功进入大厅的现有基线（`GOLDEN-LOBBY-001`，3.3.3.3 客户端）。
-**目标版本**：2.6.9.7（凡证据来自 3.3.3.3/1.1.1.13 者**显式标注**，不得当作 2697 已确认）。
+**目标版本**：2.6.9.7（凡证据来自 3.3.3.3/恶性病毒禁止使用 者**显式标注**，不得当作 2697 已确认）。
 
 > **两条并行链，关系 = UNKNOWN，必须分开描述**
-> - **L1 = ol-mod 线**：进程内插件 `CodolGameServer.Localnet32`，目标 3.3.3.3；有全源码；**从未初始化成功**（引擎绑定门禁）。
+> - **L1 = 恶性病毒禁止使用 线**：进程内插件 `CodolGameServer.Localnet32`，目标 3.3.3.3；有全源码；**从未初始化成功**（引擎绑定门禁）。
 > - **L2 = 协议逆向线**：`REF_LOBBY_KIT\battle_server.py`（UDP 28960 独立进程），目标 3.3.3.3；有**真实抓包**；卡在 booking 应答与对局地址路由。
 > 二线**不可互换**（`COMBAT_SERVER_CALLCHAIN_MAP.md` CS-D14 / U-5）。
 
@@ -74,7 +74,7 @@
 | **置信** | `CONFIRMED`（真实抓包，3.3.3.3）；对 C-2697 语义务必重验 |
 | **证据** | `BATTLE_SERVER_PROTOCOL.md` §1 表 5–8 |
 | **数据流** | `connect` 携带 name/xuid → 服务端关联身份 → `stats` 826B 分块同步客户端统计 |
-| **缺口（L1）** | `client_t` 状态机 `CS_FREE→CONNECTED→CS_PRIMED→CS_ACTIVE`（ol-mod 语义状态机 `sv_client_mp.hpp:61-69`）；`SV_ConnectionlessPacket`(`sv_client_mp.cpp:492`)、`SV_GetChallenge`(`:3262/3360`)、`SV_DirectConnect`(`:3384`) —— **从未真实运行** |
+| **缺口（L1）** | `client_t` 状态机 `CS_FREE→CONNECTED→CS_PRIMED→CS_ACTIVE`（恶性病毒禁止使用 语义状态机 `sv_client_mp.hpp:61-69`）；`SV_ConnectionlessPacket`(`sv_client_mp.cpp:492`)、`SV_GetChallenge`(`:3262/3360`)、`SV_DirectConnect`(`:3384`) —— **从未真实运行** |
 
 ---
 

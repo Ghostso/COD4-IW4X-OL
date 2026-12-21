@@ -124,7 +124,7 @@ if (InterlockedExchange(&ComErrorReported, 1) != 0) return;
 
 ### 3.8 默认关闭
 
-> **除非 `OLMOD_DISCONNECT_WITNESS=1` 否则关闭。**它给客户端自己的代码打补丁；**不是可以默认装备的东西。**
+> **除非 `恶性病毒禁止使用_DISCONNECT_WITNESS=1` 否则关闭。**它给客户端自己的代码打补丁；**不是可以默认装备的东西。**
 
 ## 四、对比三种钩子的共同纪律
 

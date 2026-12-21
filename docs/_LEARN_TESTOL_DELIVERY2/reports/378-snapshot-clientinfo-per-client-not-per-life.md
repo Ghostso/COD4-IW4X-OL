@@ -18,10 +18,10 @@
 // Playing means the record disappears for the length of a death and returns at the
 // respawn -- and anything resolving that player in the window gets null.
 //
-// MEASURED 2026-08-25, and it is what ruled the killcam out. With OLMOD_KILLCAM=0
+// MEASURED 2026-08-25, and it is what ruled the killcam out. With 恶性病毒禁止使用_KILLCAM=0
 // and the killcam provably suppressed in the same log, a client still died of
 // 0xC0000005 at sub_59CC70 +0x1A5 on the respawn frame:
-//     23:16:02 killcam SUPPRESSED client=1 -- OLMOD_KILLCAM=0
+//     23:16:02 killcam SUPPRESSED client=1 -- 恶性病毒禁止使用_KILLCAM=0
 //     23:16:05 respawn client=1 via=timed msSinceDeath=3050
 //     23:16:05.820 ClientException 0xc0000005  sub_59CC70 +0x1A5
 // The same signature killed a REMOTE client on map load, where the other players'
@@ -44,10 +44,10 @@
 6. ⇒ **意味着那条记录在一次死亡的时长里【消失】而在重生时回来**
 7. ⇒ **而任何在那个窗口里解析那个玩家的东西【拿到 null】**
 8. ⇒ **2026-08-25 测量，而它是【排除击杀回放】的那个证据**
-9. ⇒ **`OLMOD_KILLCAM=0` 而击杀回放在同一日志里可证明被压制**
+9. ⇒ **`恶性病毒禁止使用_KILLCAM=0` 而击杀回放在同一日志里可证明被压制**
 10. ⇒ **一个客户端【仍然】死在 `0xC0000005` 的 `sub_59CC70 +0x1A5`，在【重生帧】**
 11. ⇒ **三段日志**：
-     · `23:16:02 killcam SUPPRESSED client=1 -- OLMOD_KILLCAM=0`
+     · `23:16:02 killcam SUPPRESSED client=1 -- 恶性病毒禁止使用_KILLCAM=0`
      · `23:16:05 respawn client=1 via=timed msSinceDeath=3050`
      · `23:16:05.820 ClientException 0xc0000005 sub_59CC70 +0x1A5`
 12. ⇒ **同一签名在【地图加载时】杀了一个【远端】客户端**
@@ -270,11 +270,11 @@ clientInfoState.zombieScoreboardTeam = zmActorNamespaceEnabled_
 
 **⇒ **第二次确认 tag 28 = 收纳背部。**
 
-### 4.4 而 **`OLMOD_OUTFIT_TAG`**
+### 4.4 而 **`恶性病毒禁止使用_OUTFIT_TAG`**
 
 ```cpp
 static const std::uint16_t OutfitTag = [] {
-    const char *value = std::getenv("OLMOD_OUTFIT_TAG");
+    const char *value = std::getenv("恶性病毒禁止使用_OUTFIT_TAG");
     return value ? (uint16_t)std::atoi(value) : (uint16_t)28;
 }();
 ```
@@ -287,7 +287,7 @@ static const std::uint16_t OutfitTag = [] {
 3. ⇒ **所以"下一个候选值花一次重启而不是一次重编"**
 ```
 
-**✅ 与 §352 的"`OLMOD_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第七次环境变量旋钮）。**
+**✅ 与 §352 的"`恶性病毒禁止使用_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第七次环境变量旋钮）。**
 
 ## 五、**`clientinfo record` 的十二个字段**
 
@@ -502,7 +502,7 @@ if (!recordedWetworkOpening) { for (const auto &[entityNum, entity] : entities_)
 3. ⇒ **所以与录制的 demo 逐帧对齐**
 ```
 
-**✅ 与 §342 的 `OLMOD_SNAPSHOT_HEX`**同族（**第三次"录制/回放对齐"）。**
+**✅ 与 §342 的 `恶性病毒禁止使用_SNAPSHOT_HEX`**同族（**第三次"录制/回放对齐"）。**
 
 ## 七、`deathViewTargets` 的"抑制跟随相机"
 
@@ -581,7 +581,7 @@ otherFlags = 0x2800     FOLLOWING（这里）
 11. **⭐⭐ 标签 28 的"唯一可解析且被接受"`** —— `5896 + 28 = cs 5924 = tag_stowed_back`（**第五次确认 5896**），且是 `BG_UpdatePlayerDObj 0x0040AB30` 测试的两个 tag id 之一。
 12. **"即使一件夹克不属于背部"`** —— 一个**明知不匹配的探针**，因为它是唯一同时满足两个条件的值。
 13. **判决树**：部件出现（即使错位）⇒ 标签检查是真的；仍无 ⇒ **去 §181m 的 12 个内嵌字段**。
-14. **`OLMOD_OUTFIT_TAG` 的默认 28** —— 第七次环境变量旋钮。
+14. **`恶性病毒禁止使用_OUTFIT_TAG` 的默认 28** —— 第七次环境变量旋钮。
 15. **⭐ "移位、错但看似合理"`** —— off-by-one 的失败分类（不是"不画"而是"画错"，第九次具体视觉症状）。
 16. **`mask-selects` 打印【选项索引】而不是十六进制** —— 第二次"位集展开成索引"，而**零位命名 `none`**。
 17. **⭐ "每个客户端保留一个先前值：一个单一共享字符串会在客户端 0 与 1 之间每一快照交替 ⇒ 使去重失效并卡住服务器控制台"`** —— 第六次 static 跨客户端问题，**而这次明确修了**。

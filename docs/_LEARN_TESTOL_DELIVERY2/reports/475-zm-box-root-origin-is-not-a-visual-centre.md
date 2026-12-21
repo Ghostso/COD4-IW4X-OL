@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```cpp
-// OLMOD(factory_box_horizontal_center): the marker is centred on the box,
+// 恶性病毒禁止使用(factory_box_horizontal_center): the marker is centred on the box,
 // but the modular M9 horizontal midpoint is (-7.88635,.019425).
 // Root mesh origins are not visual centres. Compensate in the box's rotated
 // horizontal plane; keep the measured rise height and FX anchor unchanged.
@@ -92,7 +92,7 @@ origin[1]-=std::sin(yaw)*center[0]+std::cos(yaw)*center[1];
 // repeated use cannot mint further refunds.
 const bool refunded=world_.changeFactoryBattery(client.clientNum,
     static_cast<std::int32_t>(BoxCost),factoryBox_.life);
-OlMod::RuntimeLog::write(...,"ZM BOX CLAIM_REJECT client=... refunded=...");
+恶性病毒禁止使用::RuntimeLog::write(...,"ZM BOX CLAIM_REJECT client=... refunded=...");
 closeFactoryBox(now);
 return false;
 ```
@@ -152,7 +152,7 @@ return false;
 ### 4.1 那段
 
 ```cpp
-// OLMOD(factory_box_relocation): BO1 _zombiemode_weapons.gsc reference,
+// 恶性病毒禁止使用(factory_box_relocation): BO1 _zombiemode_weapons.gsc reference,
 // not recovered CODOL probability. No bear on1..3;15% on4..7; first
 // location guaranteed at8; later sites30% on8..12 and50% thereafter.
 if(paidPull<4)return false;

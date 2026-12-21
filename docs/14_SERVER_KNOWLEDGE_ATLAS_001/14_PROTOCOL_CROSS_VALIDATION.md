@@ -8,9 +8,9 @@
 
 ## 1. 协议对照矩阵（任务书 §5 指定格式）
 
-| 协议类别 | OLD | 2697 | OL-mod | CoD4x | IW4x | 最终版 C-2697 |
+| 协议类别 | OLD | 2697 | 恶性病毒禁止使用 | CoD4x | IW4x | 最终版 C-2697 |
 |---|---|---|---|---|---|---|
-| 连接建立 | `CONFIRMED` EV-Old-Connect | `PARTIAL` EV-2697-Gate | `PARTIAL` EV-R-OlMod | `PARTIAL`（无加密）EV-Netchan-CoD4x | `PARTIAL`（客户端）EV-R-IW4x-A | `UNKNOWN` EV-C-2697-NoRuntime |
+| 连接建立 | `CONFIRMED` EV-Old-Connect | `PARTIAL` EV-2697-Gate | `PARTIAL` EV-R-恶性病毒禁止使用 | `PARTIAL`（无加密）EV-Netchan-CoD4x | `PARTIAL`（客户端）EV-R-IW4x-A | `UNKNOWN` EV-C-2697-NoRuntime |
 | 可靠命令 | `CONFIRMED` EV-Old-Legacy（0x01+string） | `CONFIRMED` EV-2697-RC-Format（0x01/0x02） | `INFERRED` | `NOT_APPLICABLE`（不同实现） | `INFERRED` | `UNKNOWN`（分派 BLOCKED） |
 | Gamestate | `CONFIRMED`（0x02，源码） | `CONFIRMED`（0x03，指令级） | `INFERRED` | `PARTIAL`（0x02/0x03 分离） | `PARTIAL` | `UNKNOWN`（`0x03` reader BLOCKED） |
 | Configstrings | `CONFIRMED`（0x03） | `PARTIAL`（0x04，body bit 编码 BLOCKED） | `INFERRED` | `PARTIAL` | `PARTIAL` | `UNKNOWN` |
@@ -173,7 +173,7 @@ GS-001 结构向量：`03 04 03 02 01 6d70_5f63_726f_7373_5f66_6972_65 00 6d70 0
 | 2697 writer ↔ C-2697 `0xA2E50` | **分析链未闭合** | 无分派、无字节、无运行时 |
 | CODOL 握手 ↔ CoD4x/IW4x | **设计分层** | 对方没有 cookie+ECDH |
 | 平台层（TCLS/IIPS/TenProxy）↔ 游戏通道 | **设计分层** | 平台层是启动/认证，不经游戏 socket |
-| OLMOD 插件 ↔ 2697 门控 | **版本差异** | 3.3.3.3 vs 2.6.9.7 |
+| 恶性病毒禁止使用 插件 ↔ 2697 门控 | **版本差异** | 3.3.3.3 vs 2.6.9.7 |
 | REF_LOBBY_KIT ↔ 自研 CODOLServer | **独立实现** | 两个不同大厅服务端 |
 
 ### 7.3 模块交叉图
@@ -220,7 +220,7 @@ GS-001 结构向量：`03 04 03 02 01 6d70_5f63_726f_7373_5f66_6972_65 00 6d70 0
 
 ## 逐字节比较矩阵（更新）
 
-| 协议类别 | OLD | 2697 | OL-mod | CoD4x | IW4x | 最终版 C-2697 |
+| 协议类别 | OLD | 2697 | 恶性病毒禁止使用 | CoD4x | IW4x | 最终版 C-2697 |
 |---|---|---|---|---|---|---|
 | 连接建立 | `CONFIRMED` | `CONFIRMED`（常量级） | `PARTIAL` | `PARTIAL` | `PARTIAL` | `UNKNOWN` |
 | 可靠命令 | `CONFIRMED` | `CONFIRMED`（选择条件指令级） | `INFERRED` | `NOT_APPLICABLE` | `INFERRED` | `UNKNOWN` |

@@ -174,13 +174,13 @@ void onServerFrame(uint32 nowMilliseconds)
     const auto alphaWeaponPortStatus = Bindings.installAlphaWeaponPorts();
     Bindings.auditAlphaWeaponModelPointers();
     ...status log...
-    const auto role = OlMod::processRole();
+    const auto role = 恶性病毒禁止使用::processRole();
     if (role != ProcessRole::Dedicated)
     {
         ...SetThreadExecutionState / rawInput / maintainClientGametypeDvarCache /
            ensureClientSessionBridge / process(...)...
     }
-    if (!OlMod::runsGameServer(role)) return;
+    if (!恶性病毒禁止使用::runsGameServer(role)) return;
 
     // ③ 专用服控制
     markFramePhase(3);
@@ -215,7 +215,7 @@ markFramePhase(3)              dedicated_control
 ```cpp
 if (!Bindings.observeGameThread()) return;    // ← 阶段停在 1
 ...
-if (!OlMod::runsGameServer(role)) return;      // ← 阶段停在 2
+if (!恶性病毒禁止使用::runsGameServer(role)) return;      // ← 阶段停在 2
 ```
 
 **⇒ 所以一个**正常结束**的客户端帧会让 `FramePhase` 停在 2。**
@@ -372,7 +372,7 @@ logGameServer("client-side " + slotReport);
 ## 八、"这个探针在客户端进程里跑，而那正是要点"
 
 ```php
-// OLMOD(section-48-input-probe): THIS RUNS IN THE CLIENT PROCESS, and
+// 恶性病毒禁止使用(section-48-input-probe): THIS RUNS IN THE CLIENT PROCESS, and
 // that is the whole point. The first version of this probe fired on
 // the session-start path, which is the DEDICATED process, and
 // reported count=0 -- true, and useless, because the dedicated

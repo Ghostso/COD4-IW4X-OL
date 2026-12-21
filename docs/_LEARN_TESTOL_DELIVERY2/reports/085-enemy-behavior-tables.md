@@ -392,7 +392,7 @@ root  11 文件  ✓（README / BUILD / 5 个 .cmd / deploy.ps1 / preflight.ps1 
 bundle 11 文件 ✓（nt10.py / fake_auth_tls.py / stun_local.py / force_display_name.py /
                   launch_chain.py / 5 件证书材料 / re-auth.out.log）
 payload 55 文件 ✓（8 个 PE / 31 个 Lua / 14 个 Alwaysoffline 资源 /
-                  Platform.json / ol-mod-runtime-manifest.json /
+                  Platform.json / 恶性病毒禁止使用-runtime-manifest.json /
                   MarketplaceSkus.json / mp_playlists / configs_s.info）
 ```
 

@@ -1,7 +1,7 @@
 # CODOL 服务器侧进度评估（截至 2026-10-09）
 
-**评估对象**：`ol-mod-olfinal` 的服务端子系统 + 并行的 `CODOLServer` 协议逆向轨道
-**评估基准**：会话工作区 `D:\BaiduNetdiskDownload\使命召唤OL`，工程副本 `_e1_regression\ol-mod-olfinal`（HEAD `2a75bdd`，`OLfinal-live`）
+**评估对象**：`恶性病毒禁止使用` 的服务端子系统 + 并行的 `CODOLServer` 协议逆向轨道
+**评估基准**：会话工作区 `D:\BaiduNetdiskDownload\使命召唤OL`，工程副本 `_e1_regression\恶性病毒禁止使用`（HEAD `2a75bdd`，`OLfinal-live`）
 **口径**：只读采集。凡本工作区内无实物证据者一律标注为"文档自述"或"无法独立复核"。
 **证据分级**：✅ 可复核（代码/日志/哈希/清单） · 📄 文档自述 · ❓ 未知
 
@@ -54,7 +54,7 @@
 
 ### 1.3 进程角色（`src/shared/ProcessRole.hpp`）
 
-`OLMOD_PROCESS_ROLE` = `combined`（默认，兼容旧单进程）/ `client`（backend 依附客户端 socket bridge）/ `dedicated`（仅游戏服务器）。**后端尚未成为独立网络 daemon**——这是文档明确承认的边界（`backend.md:7`）。
+`恶性病毒禁止使用_PROCESS_ROLE` = `combined`（默认，兼容旧单进程）/ `client`（backend 依附客户端 socket bridge）/ `dedicated`（仅游戏服务器）。**后端尚未成为独立网络 daemon**——这是文档明确承认的边界（`backend.md:7`）。
 
 ---
 
@@ -243,7 +243,7 @@ scope = `src/game_server/**.{cpp,hpp}`。**`coverage=symbol` 只证明命名函�
 
 - `distribution/runtime-components.json`：titleId 1004、x86、15 项 destination（2 legacy + 5 rebuilt + 2 config + 5 资源目录 + 1 launcher）。
 - overlay manifest：44 条目，每项都有 `source` / `installPolicy` / 恢复条件。
-- 沙箱 `E:\CODOL_SANDBOX\RUN001`：`Ayria\` 44/44 齐备（`Injector32.exe`、`Bootstrapper32.dll`、4 插件、`ol_room_owner.exe`、`Launch_OLMod.bat`、Assets）。
+- 沙箱 `E:\CODOL_SANDBOX\RUN001`：`Ayria\` 44/44 齐备（`Injector32.exe`、`Bootstrapper32.dll`、4 插件、`ol_room_owner.exe`、`Launch_恶性病毒禁止使用.bat`、Assets）。
 - 沙箱插件 `CodolGameServer.Localnet32` = `6D493B82…6B2021`（13:49 构建），**与两个"当前构建"（`0EABD5F5…`、`21D14817…`）都不同**。
 - `ol_deploy` 会在 `config/codol-game-dir.txt` 非空时自动调用 `InstallCodolRuntime.ps1`；该文件当前指向一个不存在的目录。
 
@@ -263,7 +263,7 @@ scope = `src/game_server/**.{cpp,hpp}`。**`coverage=symbol` 只证明命名函�
 
 ## 8. 并行轨道：`CODOLServer` 协议逆向
 
-这是与 `ol-mod-olfinal` 并行的另一条服务器侧工作线（`CODOLServer\HANDOFF_20260930_REVERSE_MANUAL.md`，7074 行 / 55+ 小节）：
+这是与 `恶性病毒禁止使用` 并行的另一条服务器侧工作线（`CODOLServer\HANDOFF_20260930_REVERSE_MANUAL.md`，7074 行 / 55+ 小节）：
 
 | 项 | 状态 |
 | --- | --- |

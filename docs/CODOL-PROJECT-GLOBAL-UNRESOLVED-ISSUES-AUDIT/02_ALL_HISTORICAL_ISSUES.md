@@ -22,7 +22,7 @@
 | C2 | ACE / `.local` / TAS 都不是崩溃原因 | 同上 §3 表：去掉 `.local` 后模块数 83→92 仍 6 秒崩；`tas_off.flag` 一直在 | — |
 | C3 | 快照索引 run 编码必须固定 **4 位一组、步长 15** | `HANDOFF_20261025_BINARY_BISECT.md` §8；改回后 messageAck 0→4272、19022 条 usercmd、fwd/right 518/832、武器号 1156 | 10-23 的"7 位"修正方向反了 |
 | C4 | `codol_battle_service_bind_world` 从未被调用是实体层全死的根因 | 同上 §16；一行接线后 damage=33、位移 89.1、trace fraction 0.292 | Phase 7 文档曾声称"已接线"，是**错的** |
-| C5 | `11/13 createRoom` 的 memberCount 0→1 会让 dwRoomMatchUber 首次出现 | `docs/AB_MEMBERCOUNT_RESULT_20261027.md`；vtable 0x00DC795C + vtable+0x68=0x63C5E0 双校验 | 语义出处是 ol-mod，见 ISSUE-0015 |
+| C5 | `11/13 createRoom` 的 memberCount 0→1 会让 dwRoomMatchUber 首次出现 | `docs/AB_MEMBERCOUNT_RESULT_20261027.md`；vtable 0x00DC795C + vtable+0x68=0x63C5E0 双校验 | 语义出处是 恶性病毒禁止使用，见 ISSUE-0015 |
 | C6 | 71/3 的 `CreateRoom` 是 TLog 统计事件，不是开局请求 | `docs/PVE_BATTLESTART_STATUS_20261027_1220.md` §3；0xDB4C00 一带全是 TLog 日志模板 | — |
 | C7 | `dwRoomMessage*` 的 RTTI 没被剥离，偏移是 `-9` 不是 `-8` | `docs/DWROOM_PROTOCOL_20261027.md`；49/49 解析成功 | 推翻了 `codol-memdump-and-rtti-limits` 里的旧判断 |
 | C8 | 闸门 B（dvar 3291）与 0x63C5E0 属于两个不同的类，闸门 B 只是旁支 | `docs/GATE_B_INIT_PATH_20261027.md` §'重大更正' | 见 ISSUE-0014（OBSOLETE） |

@@ -114,7 +114,7 @@ if (*animationDuration > 0 && !zombieRevivalActive_ && !roundBasedDeathHold_)
 ### 2.6 而**`roundBasedDeathHold_` 的第二理由**
 
 ```php
-// OLMOD(sd-round-death-hold): the second reason to leave respawnTime
+// 恶性病毒禁止使用(sd-round-death-hold): the second reason to leave respawnTime
 // unset. A round-based mode has nothing to hold FOR either -- one
 // life per round means the round, not the animation, decides when
 // this player comes back, and beginNextRound() already does it by
@@ -122,7 +122,7 @@ if (*animationDuration > 0 && !zombieRevivalActive_ && !roundBasedDeathHold_)
 // death, otherwise "the hold was suppressed" and "the hold never
 // armed" look identical in the log.
 if (roundBasedDeathHold_ && *animationDuration > 0 && !zombieRevivalActive_) {
-    OlMod::RuntimeLog::write(..., "SD death-hold client=... animMs=... -- no engine timed respawn armed; the round owns it");
+    恶性病毒禁止使用::RuntimeLog::write(..., "SD death-hold client=... animMs=... -- no engine timed respawn armed; the round owns it");
 }
 ```
 
@@ -292,7 +292,7 @@ const auto committedDeath = std::ranges::any_of(pending,
 
 ```php
 if (committedDeath && nativeEntityMirrorSynchronizer_ && !nativeEntityMirrorSynchronized_) {
-    // OLMOD(player-die-native-transaction): a lethal transition
+    // 恶性病毒禁止使用(player-die-native-transaction): a lethal transition
     // changes corpse bounds, contents and entityState together. Do not
     // publish source death or player_killed when the real CODOL
     // gentity/CM mirror rejected that candidate. Rebuild once more

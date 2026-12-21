@@ -66,7 +66,7 @@ const auto window = (uint64)(finished - censusBegan).count()  [microseconds];
 ### 3.2 第二层：5 秒窗口 + 两个开关
 
 ```cpp
-if (window >= 5'000'000 && !SV_PerfBaseline() && OlMod::RuntimeLog::verbose())
+if (window >= 5'000'000 && !SV_PerfBaseline() && 恶性病毒禁止使用::RuntimeLog::verbose())
 ```
 
 **⇒ 三个条件**：
@@ -77,7 +77,7 @@ if (window >= 5'000'000 && !SV_PerfBaseline() && OlMod::RuntimeLog::verbose())
 【verbose 日志开启】
 ```
 
-**"★ 2026-10-13（热日志修复）：5 s 窗口统计默认关（`OLMOD_VERBOSE_LOG`）"**
+**"★ 2026-10-13（热日志修复）：5 s 窗口统计默认关（`恶性病毒禁止使用_VERBOSE_LOG`）"**
 
 **⇒ 中文注释标明这是后来的修复。**
 
@@ -139,7 +139,7 @@ censusBegan = finished;
 ### 3.7 **那两个 50 ms / 63 ms**
 
 ```cpp
-// OLMOD(trace-census): section 103d put 50 ms of a 63 ms frame in
+// 恶性病毒禁止使用(trace-census): section 103d put 50 ms of a 63 ms frame in
 // clientThink, and section 97g priced a trace at ~250 us against tens
 // of microseconds for a real CoD trace. Whether that is a handful of
 // very expensive descents or a flood of cheap ones decides the fix,
@@ -363,7 +363,7 @@ struct ActorCapsuleCost
 };
 static const bool profileActorCapsules = [] {
     std::array<char,8> value{};
-    return GetEnvironmentVariableA("OLMOD_ZM_PLAYER_COLLISION_PROFILE", value.data(), 8) == 1
+    return GetEnvironmentVariableA("恶性病毒禁止使用_ZM_PLAYER_COLLISION_PROFILE", value.data(), 8) == 1
         && value[0] == '1';
 }();
 ActorCapsuleCost cost;

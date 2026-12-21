@@ -130,7 +130,7 @@ if (populated > 1)
     if (populated != LastPopulated)
     {
         LastPopulated = populated;
-        OlMod::RuntimeLog::write(..., "client loadout cache has " +
+        恶性病毒禁止使用::RuntimeLog::write(..., "client loadout cache has " +
             std::to_string(populated) + " populated slots -- taking the first");
     }
 }
@@ -174,7 +174,7 @@ if (!populated)
 2. 缓存空 ⇒ 才调原生 build
 ```
 
-**这是 §239 里"`OLMOD_PROBE_PROFILE_SLOTS` 门控的正是 `sub_50FF30`"的接续** —— 现在连 `loadoutRecordBuild_` 都降级为回退。
+**这是 §239 里"`恶性病毒禁止使用_PROBE_PROFILE_SLOTS` 门控的正是 `sub_50FF30`"的接续** —— 现在连 `loadoutRecordBuild_` 都降级为回退。
 
 ## 七、**四武器 = 两个经典**（本组最重要的一段）
 
@@ -230,7 +230,7 @@ record[at + 1..6]     六个附件
 ### 7.5 `at + AttachmentCount >= record.size()` 的越界检查
 
 ```cpp
-if (at + OlMod::DedicatedSession::AttachmentCount >= record.size())
+if (at + 恶性病毒禁止使用::DedicatedSession::AttachmentCount >= record.size())
 {
     whole = false;
     break;
@@ -283,7 +283,7 @@ complete = complete || whole;
 ```cpp
 // THE CHARACTER ITEMS COME FROM THE RECORD TOO, and that is the point of this
 // path: valid() needs characterItemIds.front(), and the only other source for it
-// is sub_50FF30, whose call is exactly what OLMOD_PROBE_PROFILE_SLOTS gates off.
+// is sub_50FF30, whose call is exactly what 恶性病毒禁止使用_PROBE_PROFILE_SLOTS gates off.
 // Words 12..23 are the same twelve ids, already decoded by the client for itself.
 for (index = 0; index < CharacterItemCount(12); ++index)
     request.characterItemIds[index] = record[LoadoutRecordCharacterWord + index];

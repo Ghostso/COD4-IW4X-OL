@@ -22,7 +22,7 @@
 | 主题 | 状态 | 出处 |
 |---|---|---|
 | 2697 服务端生态含 Demonware | **REFUTED**（4 PE / 12,511 文件 0 命中） | E-27 |
-| Demonware 对端存在（工作区，面向 1.1.1.13/3.3.3.3） | PROVEN | E-27 |
+| Demonware 对端存在（工作区，面向 恶性病毒禁止使用/3.3.3.3） | PROVEN | E-27 |
 | 2697 客户端 Demonware 密码学参数（SHA-1/HMAC/expandKey/标签/切分） | PROVEN | PEER-REUSE-AUDIT-001 |
 | 帧格式 `u32len｜AB｜85｜seq｜iv16｜AES-128-CBC｜HMAC-SHA1[:8]` | PROVEN | PEER-REUSE-AUDIT-001 |
 | 客户端 codec 层改变最终消费密钥 | **REFUTED**（STORE/LOAD 同掩码 = 恒等） | CODEC-KEYFLOW-001 |

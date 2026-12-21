@@ -1,7 +1,7 @@
 # T1_MINIMAL_FIX_PROPOSAL — T-1 四项缺陷的最小修复与测试方案
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（唯一活动基准）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（唯一活动基准）
 **状态**：**FIXES PROPOSED, PENDING IMPLEMENTATION APPROVAL**
 **本轮对正式源码的修改：0 字节。** 本文档只提交差异方案供审阅。
 
@@ -332,7 +332,7 @@
      {
 ```
 
-**为什么选 `0x4F4C4D42`**：ASCII `'OLMB'`（OLMod Binding），**明显不在** Winsock 错误区间（约 10000–11999），因此任何日志/UI 都能一眼区分。
+**为什么选 `0x4F4C4D42`**：ASCII `'OLMB'`（恶性病毒禁止使用 Binding），**明显不在** Winsock 错误区间（约 10000–11999），因此任何日志/UI 都能一眼区分。
 
 **不改的东西**：`start()` 的拒绝**行为**、拒绝的**时机**、`lastSocketError` 的**类型与字段位置**、`AnyIpv4Address`、以及所有 RVA/前缀/协议常量。
 

@@ -146,18 +146,18 @@ def main():
     if a.dedicated_bootstrap:
         # Dedicated-only environment. The visible lobby client must not inherit
         # this role or it will skip the normal Lobby/TCLS path.
-        env["OLMOD_PROCESS_ROLE"] = "dedicated"
-        env["OLMOD_DEDICATED_CONTROL_PORT"] = "28961"
-        env["OLMOD_CLIENT_BRIDGE_PORT"] = "28962"
-        env["OLMOD_CONSOLE_LOG"] = "1"
+        env["恶性病毒禁止使用_PROCESS_ROLE"] = "dedicated"
+        env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = "28961"
+        env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = "28962"
+        env["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
     else:
         # Combined role keeps the ordinary Lobby/TCLS path while allowing the
         # in-process native plugin to claim its local control channel later.
-        env["OLMOD_PROCESS_ROLE"] = "combined"
-        env["OLMOD_DEDICATED_CONTROL_PORT"] = "28961"
-        env["OLMOD_CLIENT_BRIDGE_PORT"] = "28962"
-        env["OLMOD_CONSOLE_LOG"] = "1"
-        env["OLMOD_CLAIM_LOBBY"] = "1"
+        env["恶性病毒禁止使用_PROCESS_ROLE"] = "combined"
+        env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = "28961"
+        env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = "28962"
+        env["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
+        env["恶性病毒禁止使用_CLAIM_LOBBY"] = "1"
     launcher = subprocess.Popen(cmd, cwd=str(KIT), env=env)
     event(launch_log, "launcher_started", pid=launcher.pid, command=cmd)
     bootstrap = None

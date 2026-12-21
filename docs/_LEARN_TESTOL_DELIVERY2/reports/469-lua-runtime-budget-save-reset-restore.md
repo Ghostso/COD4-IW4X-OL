@@ -298,7 +298,7 @@ if (kind == SvScriptBuiltinKind::Method)
 ### 5.1 那段
 
 ```cpp
-// OLMOD(lua-callback-error-boundary): callbacks are
+// 恶性病毒禁止使用(lua-callback-error-boundary): callbacks are
 // exactly-once notifications. A failed callback is logged
 // and later callbacks continue; replay would duplicate any
 // builtin mutation completed before the Lua error.

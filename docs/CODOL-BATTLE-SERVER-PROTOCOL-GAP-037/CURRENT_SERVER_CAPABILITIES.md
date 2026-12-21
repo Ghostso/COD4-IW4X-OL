@@ -31,8 +31,8 @@
 
 ## 2. 协议模式与默认配置
 
-- 默认：`protocol_mode = legacy3333`（`config/combat_server.cfg`）。
-- 可切换：`protocol_mode = codol2697`。
+- 默认：`protoc恶性病毒禁止使用e = legacy3333`（`config/combat_server.cfg`）。
+- 可切换：`protoc恶性病毒禁止使用e = codol2697`。
 - 默认 `enable_experimental_snapshot2697 = 0`。
 - `ServerHost.cs:119-121` 明确：2697 且未开启实验 snapshot 时，“snapshot 发送保持关闭”。
 - `PumpSnapshot` 在 2697 模式且未开启实验时直接返回，日志写“不下发：2697 snapshot 帧边界/delta 基准仍是 BLOCKED”。
@@ -95,7 +95,7 @@ UdpTransport.TryReceive
 | 项目 | 结论 | 证据 |
 |---|---|---|
 | 默认协议配置 | `legacy3333` | `config/combat_server.cfg` |
-| 显式协议配置 | `+set protocol_mode codol2697` | 配置解析与 `ServerHost.cs:117-121` |
+| 显式协议配置 | `+set protoc恶性病毒禁止使用e codol2697` | 配置解析与 `ServerHost.cs:117-121` |
 | 编解码器与主循环接线 | 已接线 | `ServerHost.cs`、`ClientLogic.cs` |
 | 错误路径 | 有拒绝日志与计数 | `ClientLogic.cs` DTLS/DATA/NETCHAN 分支 |
 | 资源清理 | 有会话/实体归零 | FREEZE-005、本轮副本自测 |

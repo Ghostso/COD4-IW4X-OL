@@ -21,5 +21,5 @@ for dd in range(D-0x20,D+0x21):
 print("  refined: D=0x%X -> %d/%d" % (best2[0]&0xffffffff,best2[1],len(anch)))
 print()
 print("Interpretation: if no D gives most anchors, the layouts are not a simple constant shift.")
-print("Image sizes: local image_best=0x%X ; ol-mod out.exe (per 009 V-13)=0xE5D6000 ; local EXE=0xE659000" % 0xE659000)
-print("  difference(local EXE - olmod out.exe) = 0x%X" % (0xE659000-0xE5D6000))
+print("Image sizes: local image_best=0x%X ; 恶性病毒禁止使用 out.exe (per 009 V-13)=0xE5D6000 ; local EXE=0xE659000" % 0xE659000)
+print("  difference(local EXE - 恶性病毒禁止使用 out.exe) = 0x%X" % (0xE659000-0xE5D6000))

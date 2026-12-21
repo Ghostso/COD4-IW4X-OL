@@ -460,7 +460,7 @@ if (name.find("..") != std::string::npos || name.find(':') != std::string::npos 
 
 **✅ ⭐⭐⭐ **"一个编译纪律解释一个 API 选择"** —— 与 §474 的"必须写成 `result +=`"**同族**（**第二次"一个**语言的细节【解释【一个**写法**"**）。
 
-**⚠ 而 `OLMOD_BOT_WAYPOINTS` 的**六个默认根**】**。**
+**⚠ 而 `恶性病毒禁止使用_BOT_WAYPOINTS` 的**六个默认根**】**。**
 
 **⇒ 十层**：
 ```text
@@ -599,7 +599,7 @@ loaded|nodes=N|declared=N|links=N|maxdeg=N|isolated=N
 
 **`5` 个 CSV 字段**：position / links / stance / angles（可选）/ target（可选）。
 
-**`6` 个 waypoint 根** + `OLMOD_BOT_WAYPOINTS` 覆盖。
+**`6` 个 waypoint 根** + `恶性病毒禁止使用_BOT_WAYPOINTS` 覆盖。
 
 **`8` 个测量锚点**：
 ```text

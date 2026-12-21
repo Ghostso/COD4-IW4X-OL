@@ -83,7 +83,7 @@ push XBOXLIVE_CANTJOINSESSION / push 2 / raise
 
 ### 4.3 已排除的嫌疑
 
-> **dmz loot 带是明显的嫌疑，而它已经被 `OLMOD_DMZ_LOOT_BAND=0` 跑过一次【排除】**：踢出照样发生，在 02:50:12。
+> **dmz loot 带是明显的嫌疑，而它已经被 `恶性病毒禁止使用_DMZ_LOOT_BAND=0` 跑过一次【排除】**：踢出照样发生，在 02:50:12。
 
 ### 4.4 又是六字节
 

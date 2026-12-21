@@ -82,7 +82,7 @@ void writeNoHitTrace(void *const result)
 // handler 0**, so the embedded server **temporarily replaces that trace callback
 // while keeping the native PmoveSingle implementation**.
 ...
-// OLMOD(pmove-handler-swap-owner): the handler slot is **process-global**,
+// 恶性病毒禁止使用(pmove-handler-swap-owner): the handler slot is **process-global**,
 // while the authoritative trace inputs are **game-thread local**. Serialize
 // the short swap and **route incidental foreign-thread calls back to the
 // original client trace**.
@@ -152,7 +152,7 @@ if (!context)
 ```cpp
 // **playerState +0x10 IS NOT A PLAIN DWORD ON THIS BUILD.**
 //
-// ol-mod stores **otherFlags** there as a plaintext uint32, and **nothing in this tree
+// 恶性病毒禁止使用 stores **otherFlags** there as a plaintext uint32, and **nothing in this tree
 // maps 0x14, 0x18, 0x1C, 0x20 or 0x24 at all**. That gap is the shape of the answer:
 // **ps+0x10 is a THREE-DWORD PROTECTED VALUE whose accessor pair lives at ps+0x20/+0x24**,
 // and **the engine only ever reads it through the getter**.
@@ -463,7 +463,7 @@ const char gate[5] = {
 ### ★★★★★ **`PMF_RESPAWNED` 只在**不按开火键**的帧清除**（第 568–586 行，逐字）
 
 ```cpp
-// OLMOD(section-86): **AND THE PROBE MUST RELEASE THE TRIGGER BEFORE IT PULLS IT.** The
+// 恶性病毒禁止使用(section-86): **AND THE PROBE MUST RELEASE THE TRIGGER BEFORE IT PULLS IT.** The
 // gate that actually refused was **`pm_flags & 0x400`**, on every frame of every window,
 // and **PmoveSingle clears that bit in exactly ONE place** -- **0x0041CEA6 on out.exe,
 // 0x0041DDBB on 3.3.3.3**, identical logic:
@@ -505,7 +505,7 @@ inline constexpr std::uint32_t BulletFireProbeFrames = **120**;
 ### ★★★★★ **`pmove+8` = `cmd.buttons` 的 layout 论证**（第 521–530 行，逐字）
 
 ```cpp
-// OLMOD(section-85): **AND `cmdOut` IS NOT A DIFFERENT COPY.** It is
+// 恶性病毒禁止使用(section-85): **AND `cmdOut` IS NOT A DIFFERENT COPY.** It is
 // **`pmove.cmd.buttons` read AFTER invokeNativeServerPmove returns**, and the
 // **adapter's own two gates mutate that field in place** -- so **cmdOut=1 means the bit
 // survived both of them and was live in the pmove_t at the moment PmoveSingle was called**.
@@ -611,7 +611,7 @@ if ((readNativeInt(pmove->playerState, PmoveControlFlagsOffset) & **4**) != 0)
 ### 7.1 ★★★★★ 完整注释（第 1378–1401 行，逐字）
 
 ```cpp
-// OLMOD(section-84): **THE ID IS NOW READ OFF 1649370**. This comment used
+// 恶性病毒禁止使用(section-84): **THE ID IS NOW READ OFF 1649370**. This comment used
 // to say "event 7 in THIS BUILD'S OWN event table at **VA 0x00CE4A20**" and
 // **0x00CE4A20 IS 3.3.3.3's TABLE** -- out.exe's own **0x00CE4A20 is .rdata
 // holding IME strings ("RemoveList", "RepositionCandWindow")**. That is
@@ -898,7 +898,7 @@ __asm
 ### 10.1 ★★★★★ 完整注释（第 2043–2053 行，逐字）
 
 ```cpp
-// OLMOD(pmove-slice-cap): **`unexplained` is true on EVERY slice of an idle client** --
+// 恶性病毒禁止使用(pmove-slice-cap): **`unexplained` is true on EVERY slice of an idle client** --
 // an idle usercmd lets **gravity take velocity[2] from zero to -80 inside the same slice**,
 // which is exactly the shape this test looks for -- and **the injected bot commands are idle
 // by construction**. Unbounded, that printed **one line per slice per bot:
@@ -926,10 +926,10 @@ constexpr std::uint32_t PmoveSliceTraceLimit = **64**;
 ### ★★★ `stance` 诊断的默认关闭（第 1933–1936 行，逐字）
 
 ```cpp
-// ★★★ 2026-10-13（甲方令「新构建先把热日志修复掉」）—— 逐帧 stance 诊断**默认关**（`OLMOD_VERBOSE_LOG`）。
+// ★★★ 2026-10-13（甲方令「新构建先把热日志修复掉」）—— 逐帧 stance 诊断**默认关**（`恶性病毒禁止使用_VERBOSE_LOG`）。
 //   它按帧/按人放大：1 真人 1×、12 人 12×；实测 `runtime-frame beginUs≈0.55–0.71 s`、`FRAMESTALL wall≈CPU`。
-//   复现本次问题只需把 `OLMOD_VERBOSE_LOG=1` 设回去（`RuntimeLog::verbose()` 是既有开关,未新增机制）。
-if (OlMod::RuntimeLog::**verbose**() && stanceFollow && stanceLines < **400**)
+//   复现本次问题只需把 `恶性病毒禁止使用_VERBOSE_LOG=1` 设回去（`RuntimeLog::verbose()` 是既有开关,未新增机制）。
+if (恶性病毒禁止使用::RuntimeLog::**verbose**() && stanceFollow && stanceLines < **400**)
 ```
 
 ★★★ **⇒ 两个精确值：**
@@ -946,7 +946,7 @@ if (OlMod::RuntimeLog::**verbose**() && stanceFollow && stanceLines < **400**)
 // through the obfuscated accessor pair -- 0x00417E55 and 0x00417FCE -- takes bit 22 and
 // bit 24 of the SECOND dword, and `jne`s past the stance transition when either is set.**
 // **3.3.3.3's 0x00419270 makes NO such read**, which is why nothing in dest1yo's tree has
-// an opinion about these bits. The second dword is **the one ol-mod fills with otherFlags**,
+// an opinion about these bits. The second dword is **the one 恶性病毒禁止使用 fills with otherFlags**,
 // and it is **the same dword BG_PlayerStateToEntityState tests 0x1800 in at 0x00411454**.
 // So **this server owns the two bits that decide whether a crouch is allowed to happen,
 // and has never once printed them.**
@@ -960,7 +960,7 @@ if (OlMod::RuntimeLog::**verbose**() && stanceFollow && stanceLines < **400**)
 ★★★ **任一置位 ⇒ `jne` 跳过姿态转换**
         ↓
 ★★★ **3.3.3.3 的 `0x00419270` 没有这个读** ⇒ dest1yo 的树对此无意见
-★★★ 第二个 dword 就是 **ol-mod 填 `otherFlags` 的那个**
+★★★ 第二个 dword 就是 **恶性病毒禁止使用 填 `otherFlags` 的那个**
 ★★★ 也是 **`BG_PlayerStateToEntityState` 在 `0x00411454` 测 `0x1800` 的那个**
         ↓
 ★★★★★ ⇒ **服务端拥有决定"下蹲能否发生"的两个位,却从未打印过它们**
@@ -1108,9 +1108,9 @@ cg + **0x180C50** + 0x450*clientNum      // 定位公式（报告 130）
 ### ★★★ 三个环境变量
 
 ```cpp
-**OLMOD_MSGWIN_PROBE**       // 消息窗口探针（最多 2 次）
-**OLMOD_WSWITCH_PROBE**      // 武器切换时间线（只读）
-**OLMOD_BULLET_FIRE_PROBE**  // 注入开火位（**必须恰好 "1"**）
+**恶性病毒禁止使用_MSGWIN_PROBE**       // 消息窗口探针（最多 2 次）
+**恶性病毒禁止使用_WSWITCH_PROBE**      // 武器切换时间线（只读）
+**恶性病毒禁止使用_BULLET_FIRE_PROBE**  // 注入开火位（**必须恰好 "1"**）
 ```
 
 ★★★ **⇒ 三者的门禁不同：**
@@ -1188,13 +1188,13 @@ fn(text, **0, 0, 2000, 0**);
 | 48 | ★★★ `conditionalElevenBits` | **`<= 0x7FF`**（11 位） |
 | 49 | ★★★★★ **`PmoveSliceTraceLimit = 64`** | 无上限 ⇒ **94,148 行 / 25 分钟 / 198 MB**（**12 bot × 20 Hz = 240 行/秒**）⇒ **帧卡在快照步骤** |
 | 50 | ★★★ `runtime-frame beginUs` | **0.55–0.71 s** |
-| 51 | ★★★ stance 行上限 | **400** 行（`OLMOD_VERBOSE_LOG` 门禁） |
+| 51 | ★★★ stance 行上限 | **400** 行（`恶性病毒禁止使用_VERBOSE_LOG` 门禁） |
 | 52 | ★★★★★ **姿态的两个门位** | `sub_417D10` 读 **`0x00417E55`** 和 **`0x00417FCE`** ⇒ **第二 dword 的 bit 22 / bit 24**；任一置位 ⇒ **跳过姿态转换** |
 | 53 | ★★★ 3.3.3.3 无此读 | **`0x00419270`** ⇒ dest1yo 的树对此无意见 |
 | 54 | ★★★★★ **`vhCur` 收敛目标** | `0x170` 朝 **`0x178`（lerp target）** 收敛,不是朝 **`0x16C`**；从 **`0x174`（lerp time）** 起 |
 | 55 | ★★★★★ **两玩家帧交错** | "vhCur 在 **40.0–47.4** 游走" = **一个俯卧 40 + 一个下蹲 47 交替采样** |
 | 56 | ★★★ 实测（2026-09-02） | 有 clientNum 后,单次下蹲/俯卧各**单调下降**到目标 |
-| 57 | ★★★ 三个环境变量 | **`OLMOD_MSGWIN_PROBE`** / **`OLMOD_WSWITCH_PROBE`** / **`OLMOD_BULLET_FIRE_PROBE`**（**必须恰好 "1"**） |
+| 57 | ★★★ 三个环境变量 | **`恶性病毒禁止使用_MSGWIN_PROBE`** / **`恶性病毒禁止使用_WSWITCH_PROBE`** / **`恶性病毒禁止使用_BULLET_FIRE_PROBE`**（**必须恰好 "1"**） |
 | 58 | ★★★ 消息窗口 | **`sub_529440`**（RVA **`0x129440`**）；`fn(text, 0, 0, **2000**, 0)` |
 | 59 | ★★★ 无开发者控制台 | `toggleconsole` / `Con_*Console` / `con_inputBoxColor` 在 **2014 alpha / 3.3.3.3 / 3.19** 全部缺席 |
 | 60 | ★★★ `ps` 偏移总数 | **36 个**,跨 4 份报告（126/128/130/132） |

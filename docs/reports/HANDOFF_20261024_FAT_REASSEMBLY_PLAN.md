@@ -25,7 +25,7 @@ FAT 帧的真实布局已经**定死**（不是 CoD4x 那一套），重组已�
 | 三方 C# `CodolLocalBattleServer.cs` | **压根没有分片处理** —— 只判 `(seq & 0xE0000000)==0`，非 0 就 `else if` 落到 `UNIMPLEMENTED` | 所以三方也过不去这里 |
 
 **权威来源**（本机自带，离线可查）：
-`_e1_regression/ol-mod-olfinal/src/game_server/qcommon/net_chan_mp.cpp`
+`_e1_regression/恶性病毒禁止使用/src/game_server/qcommon/net_chan_mp.cpp`
 其中 `CODREF(netchan_fragment)` 直接指向 `CODOL Netchan_Process 0x005A5960`，并写明：
 
 > sequence flags `0x80000000` fragmented / `0x40000000` reliable /
@@ -73,7 +73,7 @@ Step 1 写的是「从已有 `_c_battle_out.txt` 中提取 FAT 原始帧，确�
 **做不到**：`RX_BODY` 原始字节转储写在 `if (!fat)` 分支里、且限前 200 帧，
 而 FAT 从第 5529 帧才开始 —— 日志里**没有任何 FAT 帧的原始字节**，
 只有 `head` / `bytes` / 被误读的 `ack` 三个字段。
-本轮是用「ol-mod 的参照实现」+「这三个字段的交叉验算」解的，两者互相印证，
+本轮是用「恶性病毒禁止使用 的参照实现」+「这三个字段的交叉验算」解的，两者互相印证，
 所以结论是确定的，不是猜的。
 
 ---
@@ -182,7 +182,7 @@ cd "D:\BaiduNetdiskDownload\使命召唤OL" && python -I run_codol_001\run_froze
 ## 6. 关键文件索引
 
 - 交接文档：`HANDOFF_20261024_DYNAMIC_CLOSURE.md`
-- 布局权威参照：`_e1_regression/ol-mod-olfinal/src/game_server/qcommon/net_chan_mp.cpp`
+- 布局权威参照：`_e1_regression/恶性病毒禁止使用/src/game_server/qcommon/net_chan_mp.cpp`
   （及 `net_chan_mp.hpp`：`NetchanSequenceMask=0x1FFFFFFF`、`NetchanFragmentSize=1154`、
   `NetchanMaximumFragments=128`、`NetchanMaximumFragmentedMessage=0x20000`）
 - 三方（**无分片处理**）对照：`CODOL-BATTLE-SERVER-CLIENT-PARSER-SEMANTICS-046/_extracted/reference/CodolLocalBattleServer.cs`

@@ -93,7 +93,7 @@ ONCE_20261027_202345 : 102/ 出现次数 = 10
 | EV-0074-02 | 大厅日志 | `runs\ONCE_20261026_220815\kit\lobby_srv.log` | `bf650058…` | 全文 | 成功轮**无** 102/7 | — | ✅ |
 | EV-0074-03 | 大厅日志 | `runs\ONCE_20261026_233111\kit\lobby_srv.log` | `495b9501…` | 全文 | 第一次失败轮**也无** 102/7 | — | ✅ |
 | EV-0074-04 | 大厅源码 | `CODOL_VERIFIED_GOLDEN_20261019\lobby_server.py` | `ff473204…` | 行 1181–1226 | 102/7 的请求/应答构造 | 字段语义 | ✅ |
-| EV-0074-05 | 字段表 | `_e1_regression\ol-mod-olfinal\tests\game_server\Fixtures\mp_playerdata.def.1649370.bin` | 见索引 | 22,940 B / 153 字段 | 字段名与索引 | 客户端如何用它 | ✅ 存在性 |
+| EV-0074-05 | 字段表 | `_e1_regression\恶性病毒禁止使用\tests\game_server\Fixtures\mp_playerdata.def.1649370.bin` | 见索引 | 22,940 B / 153 字段 | 字段名与索引 | 客户端如何用它 | ✅ 存在性 |
 | EV-0074-06 | 分析文档 | `docs\PVE_STUCK_INVESTIGATION_20261027.md` §3 | — | 行 35–75 | 请求结构 + 字段索引 | — | 二手，已核对 |
 
 **MISSING**：`102/7` 请求的**原始 556 B 字节**（没有一轮把它落盘）；

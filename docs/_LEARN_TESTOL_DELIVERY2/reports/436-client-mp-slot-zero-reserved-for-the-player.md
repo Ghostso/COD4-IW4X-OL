@@ -322,7 +322,7 @@ if (!command.payload.empty() &&
 ### 6.1 那段（开头）
 
 ```cpp
-// OLMOD(bot-client-p2a): build 1 of the bot surface -- a stationary
+// 恶性病毒禁止使用(bot-client-p2a): build 1 of the bot surface -- a stationary
 // second player, no AI. This function only builds the SLOT; the world
 // spawns it, exactly as it spawns a player, off the fields set below.
 if (clientNum >= clients_.size()) return false;

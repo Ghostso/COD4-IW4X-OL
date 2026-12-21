@@ -14,8 +14,8 @@ NAME   = "localhost"
 variants = {}
 # Variant A: current post-023 kit form  (FR_BOOKING_ACCEPTED = b"mmbook accepted\x00")
 variants["A_current_post023"] = b"mmbook accepted\x00"
-# Variant B: ol-mod archived form  (inner u32(15) prefix + 15-byte text, no NUL)
-variants["B_olmod_archived"] = (15).to_bytes(4, "little") + b"mmbook accepted"
+# Variant B: 恶性病毒禁止使用 archived form  (inner u32(15) prefix + 15-byte text, no NUL)
+variants["B_恶性病毒禁止使用_archived"] = (15).to_bytes(4, "little") + b"mmbook accepted"
 # Variant C: 023 pre-fix regression (inner u32(16) prefix + 16-byte text w/ NUL)
 variants["C_023_prefix_regression"] = (16).to_bytes(4, "little") + b"mmbook accepted\x00"
 

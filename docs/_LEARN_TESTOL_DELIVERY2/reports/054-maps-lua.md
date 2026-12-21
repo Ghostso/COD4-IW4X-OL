@@ -1,6 +1,6 @@
 # 学习报告 054（重开）— `maps\` 19 个 Lua 逐字节
 
-**学习范围**：`payload\Ayria\Assets\OlMod\GameScripts\maps\`（19 个文件）
+**学习范围**：`payload\Ayria\Assets\恶性病毒禁止使用\GameScripts\maps\`（19 个文件）
 **方法**：逐字节读入 + 换行/BOM 检测 + 全文内容
 **性质**：全实测
 **★★★ 本报告收录**`zm_factory_sh.lua` 的引擎契约警告**（"不要用编造材质名来修它"）

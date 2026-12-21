@@ -112,7 +112,7 @@
 | Q-83 | E-27 | 生态/对端 | Demonware 会话协议的服务端对端实现是否存在（工作区） | I4 | 8 | **PROVEN** | 1.0 | 8.0 | E27-CROSSWALK（`Crypto.cpp` L205-207；`codol_crypto.py::derive_session_keys`） |
 | Q-84 | E-27 | 生态/对端 | 对端密钥派生是否与客户端 E-21 字符串一致 | I4 | 8 | **PROVEN** | 1.0 | 8.0 | E27-CROSSWALK（`CLIENTCHAL`→16B / `BDDATA`→72B 切分 20/20/16/16） |
 | Q-85 | E-27 | 生态/对端 | 对端帧结构（`0xAB85` + AES-128-CBC + HMAC-SHA1[:8]） | I3 | 5 | **PROVEN** | 1.0 | 5.0 | E27-CROSSWALK（`codol_crypto.py` 文档头逐字段 + 实现） |
-| Q-86 | E-27 | 生态/适配 | 对端实现是否直接适用于 2697 客户端 | I4 | 8 | **REFUTED** | 0.0 | 0.0 | E27-CROSSWALK（对端引用的 `0x9CE310` 在 2697 镜像不成立；面向 1.1.1.13/3.3.3.3） |
+| Q-86 | E-27 | 生态/适配 | 对端实现是否直接适用于 2697 客户端 | I4 | 8 | **REFUTED** | 0.0 | 0.0 | E27-CROSSWALK（对端引用的 `0x9CE310` 在 2697 镜像不成立；面向 恶性病毒禁止使用/3.3.3.3） |
 | Q-87 | E-27 | 生态/分层 | Demonware 控制面与 iD-Tech 对局面是否分层共存 | I3 | 5 | **INFERRED（强）** | 0.6 | 3.0 | E27-CROSSWALK（客户端同时含两族标记；对端为 TCP 大厅，`codol_dedrun` 为 UDP 17733） |
 | Q-88 | E-27 | 生态/清单 | 2697 客户端是否为 Demonware 客户端 | I3 | 5 | **PROVEN** | 1.0 | 5.0 | E27-SIGSEARCH（`bdLobby`2 / `dwLobby`1 / `dwRoom`38 / `CLIENTCHAL`1 / `BDDATA`1） |
 | Q-89 | E-27 | 生态/对端 | 2697 客户端 Demonware 帧的魔数/解码入口 | I4 | 8 | BLOCKED | 0.0 | 0.0 | E27-BLOCKERS（`0x686210` 为写入 `0xDEADBEEF`，解码入口未定位） |

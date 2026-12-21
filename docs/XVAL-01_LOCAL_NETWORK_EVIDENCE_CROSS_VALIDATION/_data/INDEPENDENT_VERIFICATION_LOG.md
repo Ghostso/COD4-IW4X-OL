@@ -91,7 +91,7 @@ ImageBase = 0x00400000   EntryPoint RVA = 0x0074FF4F
 |---|---|
 | CoD4x_Server | `ddd65fce1a1093017bad2dbb6840d75d11c0d56f` |
 | iw4x-client | `d1b175da1a25d31043246de103a702b206269e5a` |
-| ol-mod-olfinal | `2a75bdd8872bb9f54006382a924c3006ec9affc2` |
+| 恶性病毒禁止使用 | `2a75bdd8872bb9f54006382a924c3006ec9affc2` |
 
 → 与 `E14\01` / `_EVIDENCE_REGISTER` 登记一致，引用可复现。
 

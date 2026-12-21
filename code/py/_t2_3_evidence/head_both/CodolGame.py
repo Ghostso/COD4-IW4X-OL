@@ -78,7 +78,7 @@ def find_game_directory(workspace: Path) -> Path | None:
     if explicit is not None:
         return explicit
 
-    # Walk up: `<game>/servers/ol-mod-olfinal/...` puts the install two levels above the repository.
+    # Walk up: `<game>/servers/恶性病毒禁止使用/...` puts the install two levels above the repository.
     for ancestor in repository.parents:
         if (ancestor / TARGET_NAME).is_file():
             return ancestor
@@ -165,7 +165,7 @@ def loaded_modules(pid: int) -> set[str] | None:
 
 
 def process_state_path(game_directory: Path) -> Path:
-    return game_directory / "Ayria" / "Logs" / "ol-mod-processes.json"
+    return game_directory / "Ayria" / "Logs" / "恶性病毒禁止使用-processes.json"
 
 
 def read_process_state(game_directory: Path) -> dict[str, object] | None:
@@ -303,19 +303,19 @@ def process_environment(
     room_owner_port: int = DEFAULT_ROOM_OWNER_PORT,
 ) -> dict[str, str]:
     environment = os.environ.copy()
-    environment["OLMOD_PROCESS_ROLE"] = role
-    environment["OLMOD_DEDICATED_CONTROL_PORT"] = str(dedicated_control_port)
-    environment["OLMOD_CLIENT_BRIDGE_PORT"] = str(client_bridge_port)
-    environment["OLMOD_ROOM_OWNER_PORT"] = str(room_owner_port)
-    environment["OLMOD_CONSOLE_LOG"] = "1"
-    # OLMOD(claim-lobby): route lobby.codol.localhost to this process's own backend instead of the
+    environment["恶性病毒禁止使用_PROCESS_ROLE"] = role
+    environment["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = str(dedicated_control_port)
+    environment["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = str(client_bridge_port)
+    environment["恶性病毒禁止使用_ROOM_OWNER_PORT"] = str(room_owner_port)
+    environment["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
+    # 恶性病毒禁止使用(claim-lobby): route lobby.codol.localhost to this process's own backend instead of the
     # C# LobbyServer, so MatchmakingService runs and can send ConfigureSession to the game server.
     # Without it QueryEndpoint reports sessionConfigured=false / bound=false and no match can start.
     # Unset it to hand the lobby back to the C# stack; nothing else depends on it.
-    environment["OLMOD_CLAIM_LOBBY"] = os.environ.get("OLMOD_CLAIM_LOBBY", "1")
-    environment["OLMOD_CLIENT_INSTANCE"] = str(client_instance)
+    environment["恶性病毒禁止使用_CLAIM_LOBBY"] = os.environ.get("恶性病毒禁止使用_CLAIM_LOBBY", "1")
+    environment["恶性病毒禁止使用_CLIENT_INSTANCE"] = str(client_instance)
     if platform_user_id is not None:
-        environment["OLMOD_PLATFORM_USER_ID"] = platform_user_id
+        environment["恶性病毒禁止使用_PLATFORM_USER_ID"] = platform_user_id
     return environment
 
 
@@ -386,7 +386,7 @@ def validate_launch_files(game_directory: Path) -> tuple[Path, Path]:
         stream.seek(STUN_LITERAL_OFFSET)
         literal = stream.read(len(PATCHED_STUN_LITERAL))
     deployment = ayria / "Backups" / "AlwaysofflineRe-deployment.json"
-    runtime_manifest = ayria / "ol-mod-runtime-manifest.json"
+    runtime_manifest = ayria / "恶性病毒禁止使用-runtime-manifest.json"
     reconstructed = False
     if runtime_manifest.is_file():
         try:
@@ -432,7 +432,7 @@ def launch_room_owner(
         print(f"Missing shared room owner: {executable}", file=sys.stderr)
         return None
     environment = os.environ.copy()
-    environment["OLMOD_ROOM_OWNER_PORT"] = str(room_owner_port)
+    environment["恶性病毒禁止使用_ROOM_OWNER_PORT"] = str(room_owner_port)
     try:
         process = subprocess.Popen(
             [str(executable)],
@@ -602,7 +602,7 @@ def launch(
     if dedicated_control_port == client_bridge_port or not ports_available(
         dedicated_control_port, client_bridge_port
     ):
-        print("ol-mod control ports must be distinct and available.", file=sys.stderr)
+        print("恶性病毒禁止使用 control ports must be distinct and available.", file=sys.stderr)
         return 2
     try:
         target, injector = validate_launch_files(game_directory)
@@ -939,7 +939,7 @@ def stop(game_directory: Path | None = None) -> int:
         return 3
     if game_directory:
         process_state_path(game_directory).unlink(missing_ok=True)
-    print(f"Stopped ol-mod PID(s): {', '.join(map(str, stopped))}")
+    print(f"Stopped 恶性病毒禁止使用 PID(s): {', '.join(map(str, stopped))}")
     return 0
 
 

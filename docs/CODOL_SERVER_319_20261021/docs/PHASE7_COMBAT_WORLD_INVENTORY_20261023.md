@@ -3,7 +3,7 @@
 > 证据基座：`run_codol_001/runs/OMIT_RETEST_20261022/mem/mem_005.bin`
 > 地图数据：`_map_extract/coop_train_zone.bin`
 > 武器数据：`run_codol_001/runs/PHASE7_STATIC_20261023/common_mp_zone.bin`
-> 纪律：OLmod、alpha0022、其他版本的源码只作为字段命名/结构提示；最终进入本表的偏移必须在 3.19 字节或 3.19 zone 中自洽。
+> 纪律：恶性病毒禁止使用、alpha0022、其他版本的源码只作为字段命名/结构提示；最终进入本表的偏移必须在 3.19 字节或 3.19 zone 中自洽。
 
 ## 已完成
 
@@ -74,7 +74,7 @@
 
 ## 仍未闭合
 
-1. 武器配件/合成表：已提取 3.19 type-43 附件元数据（259 条可见 metadata，27 条 unresolved），但 3.19 的 override tuple 布局与 1.1.1.13 不同；尚未把它应用到 WeaponDef。
+1. 武器配件/合成表：已提取 3.19 type-43 附件元数据（259 条可见 metadata，27 条 unresolved），但 3.19 的 override tuple 布局与 恶性病毒禁止使用 不同；尚未把它应用到 WeaponDef。
 2. 后坐力、扩散、ADS 精度、移动/姿态对扩散的完整公式。
 3. 角色命中盒几何、护甲/穿透；武器侧距离伤害和 hit-location multiplier 已闭合。
 4. 手雷、爆炸、溅射、焚烧和投掷物生命周期。

@@ -148,11 +148,11 @@ const auto bundle = SV_LoadAlphaBarrettBundle(std::filesystem::path(barrettMetad
 if (!bundle) return failBarrettAssets(InvalidDefinition, loadError);
 ```
 
-### 6.1 `OLMOD_ALPHA_BARRETT_METADATA` 的**两次读取**
+### 6.1 `恶性病毒禁止使用_ALPHA_BARRETT_METADATA` 的**两次读取**
 
 ```cpp
 // 第一次（上面用过）
-const auto convertedBarrettEnabled = GetEnvironmentVariableA("OLMOD_ALPHA_BARRETT_METADATA", nullptr, 0) > 1;
+const auto convertedBarrettEnabled = GetEnvironmentVariableA("恶性病毒禁止使用_ALPHA_BARRETT_METADATA", nullptr, 0) > 1;
 
 // 第二次
 std::array<char, 32768> barrettMetadataPath{};
@@ -244,7 +244,7 @@ A1            mov eax, [imm32]        ; ← 读一个全局
 ```cpp
 // Runtime links otherwise inherit loading zone 0 and are swept as
 // defaults during the following map transition. All converted
-// dependencies use stable ol-mod storage, so give them the same
+// dependencies use stable 恶性病毒禁止使用 storage, so give them the same
 // resident lifetime as the retained CheyTac WeaponDef clone.
 const auto retainedBarrettOwner = findXAsset(WeaponAssetType(28), "cheytac_mp", false).data;
 const auto retainedBarrettZone = retainedBarrettOwner
@@ -522,7 +522,7 @@ for (auto &storage : publishedBarrettAssets.materials)
 2. **`emptyStreamSentinel` 是"零长度流也要有合法指针"** —— 与哨兵值不同族。
 3. **`unique_ptr` 保证对象地址稳定**（引擎持有 `header` 地址）—— 而 §246 的 `std::vector<PublishedModelTable>` 有同类风险但未用 `unique_ptr`。
 4. **代际哨兵 = `viewmodel_barrett` 是否还在** —— 引擎先清、我们后清。
-5. **`OLMOD_ALPHA_BARRETT_METADATA` 被读两次，两次判据不同**（`>1` vs `>0 && <32768`）。
+5. **`恶性病毒禁止使用_ALPHA_BARRETT_METADATA` 被读两次，两次判据不同**（`>1` vs `>0 && <32768`）。
 6. **四处字节前缀守卫**，其中两处是 `A1`（读全局）——4 字节极弱。
 7. **zone 借用 `cheytac_mp`** —— 避免"继承 zone 0 ⇒ 下次地图切换被扫掉"。
 8. **`address32` 拒绝 > 0xFFFFFFFF** —— 为将来 64 位留下失败而不是截断。

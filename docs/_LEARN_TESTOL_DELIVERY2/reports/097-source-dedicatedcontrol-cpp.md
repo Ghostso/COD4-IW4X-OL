@@ -28,12 +28,12 @@ constexpr std::size_t ResponseHeaderSize = 24;
 | **`GameplayStatusMagic`** | `0x5352444F` | `4F 44 52 53` | ★ **`ODRS`** |
 | **`NoclipRequestMagic`** | `0x434E444F` | `4F 44 4E 43` | ★ **`ODNC`** |
 
-★★★ **⇒ 命名规律：`OL` = Ol-mod,`D` = Dedicated,第三个字母是**功能**：**
+★★★ **⇒ 命名规律：`OL` = 恶性病毒禁止使用,`D` = Dedicated,第三个字母是**功能**：**
 ```
-`OL` + `D` + `C`  ⇒ **OLDC** = Ol-mod Dedicated **C**ontrol（帧）
-`OD` + `S` + `E`  ⇒ **ODSE** = Ol-mod **D**edicated **S**tatus **E**ndpoint
-`OD` + `R` + `S`  ⇒ **ODRS** = Ol-mod **D**edicated **R**untime **S**tatus
-`OD` + `N` + `C`  ⇒ **ODNC** = Ol-mod **D**edicated **N**o**c**lip
+`OL` + `D` + `C`  ⇒ **OLDC** = 恶性病毒禁止使用 Dedicated **C**ontrol（帧）
+`OD` + `S` + `E`  ⇒ **ODSE** = 恶性病毒禁止使用 **D**edicated **S**tatus **E**ndpoint
+`OD` + `R` + `S`  ⇒ **ODRS** = 恶性病毒禁止使用 **D**edicated **R**untime **S**tatus
+`OD` + `N` + `C`  ⇒ **ODNC** = 恶性病毒禁止使用 **D**edicated **N**o**c**lip
         ↓
 ★ 与报告 093 的 `OLDS`（`0x53444C4F` = **O**l-mod **L**oadout **D**edicated **S**ession）
    ⇒ **同一个 `OL`/`OD` 前缀家族**
@@ -124,7 +124,7 @@ address.sin_port = htons(port);
 ★★★★★ ⇒ 这是**"默认最小暴露面"**的明确实现
 ```
 
-★★ **⇒ 与报告 095 的 `OLMOD_HOST_ADDRESS` 未设 = `127.0.0.1` **完全一致**（同一哲学）。**
+★★ **⇒ 与报告 095 的 `恶性病毒禁止使用_HOST_ADDRESS` 未设 = `127.0.0.1` **完全一致**（同一哲学）。**
 
 ### 2.2 ★★★ `listen(listener, 4)` 的 backlog
 
@@ -356,11 +356,11 @@ if (!valid) return fallback;
 ```cpp
 std::uint16_t configuredPort()
 {
-    return configuredPortValue("**OLMOD_DEDICATED_CONTROL_PORT**", DefaultPort);
+    return configuredPortValue("**恶性病毒禁止使用_DEDICATED_CONTROL_PORT**", DefaultPort);
 }
 std::uint16_t configuredClientBridgePort()
 {
-    return configuredPortValue("**OLMOD_CLIENT_BRIDGE_PORT**", DefaultClientBridgePort);
+    return configuredPortValue("**恶性病毒禁止使用_CLIENT_BRIDGE_PORT**", DefaultClientBridgePort);
 }
 ```
 
@@ -400,20 +400,20 @@ bool hostIsRemote()
 
 ★★ **⇒ 只问一个问题："这个栈是否通过网络寻址？"（报告 094 的原话）。**
 
-### ★★★ `OLMOD_*` 累计
+### ★★★ `恶性病毒禁止使用_*` 累计
 
 | 变量 | 来源 |
 |---|---|
-| **`OLMOD_DEDICATED_CONTROL_PORT`** | 094 / 097 |
-| ★★ **`OLMOD_CLIENT_BRIDGE_PORT`** | ★ **097 新增** |
-| **`OLMOD_HOST_ADDRESS`** | 094 / 097 |
-| **`OLMOD_ALLOW_RAW_COMMAND`** | 094 |
-| **`OLMOD_PROCESS_ROLE`** | 095 |
-| **`OLMOD_LOG_LEVEL`** / **`OLMOD_VERBOSE_LOG`** / **`OLMOD_CONSOLE_LOG`** | 096 |
-| `OLMOD_UNLOCK_ALL` / `OLMOD_SYNTHETIC_DNS` / `OLMOD_ZM_COOP_SPAWN_ZONES` / `OLMOD_DUMP_MODEL_BAND` | 其他 |
+| **`恶性病毒禁止使用_DEDICATED_CONTROL_PORT`** | 094 / 097 |
+| ★★ **`恶性病毒禁止使用_CLIENT_BRIDGE_PORT`** | ★ **097 新增** |
+| **`恶性病毒禁止使用_HOST_ADDRESS`** | 094 / 097 |
+| **`恶性病毒禁止使用_ALLOW_RAW_COMMAND`** | 094 |
+| **`恶性病毒禁止使用_PROCESS_ROLE`** | 095 |
+| **`恶性病毒禁止使用_LOG_LEVEL`** / **`恶性病毒禁止使用_VERBOSE_LOG`** / **`恶性病毒禁止使用_CONSOLE_LOG`** | 096 |
+| `恶性病毒禁止使用_UNLOCK_ALL` / `恶性病毒禁止使用_SYNTHETIC_DNS` / `恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES` / `恶性病毒禁止使用_DUMP_MODEL_BAND` | 其他 |
 | `NT10_INJECT` | 020–043 |
 
-★★★ **⇒ 累计 **15 个**（本报告新增 1 个：`OLMOD_CLIENT_BRIDGE_PORT`）。**
+★★★ **⇒ 累计 **15 个**（本报告新增 1 个：`恶性病毒禁止使用_CLIENT_BRIDGE_PORT`）。**
 
 ---
 
@@ -462,10 +462,10 @@ bool hostIsRemote()
 | 19 | ★★★★★ **`userId = 0` 的双语义** | **0 ⇒ "按我发送的地址解析"（CLIENT 的情况）**；非 0 ⇒ "精确指定槽位"（TOOL 的情况,且 **"fail rather than fall back"**） |
 | 20 | ★★★★★ **两套 ID 的代码级确认** | 客户端知**平台 user id**,服务端知 **`out.exe` connect string 里的 xuid** ⇒ **"those are different numbers"** |
 | 21 | ★★★ `configuredPortValue` | 四条校验（空串/整串解析/非零/≤65535）⇒ 任何失败**回退默认** |
-| 22 | ★★ **两个端口环境变量** | `OLMOD_DEDICATED_CONTROL_PORT` + ★ **`OLMOD_CLIENT_BRIDGE_PORT`** |
+| 22 | ★★ **两个端口环境变量** | `恶性病毒禁止使用_DEDICATED_CONTROL_PORT` + ★ **`恶性病毒禁止使用_CLIENT_BRIDGE_PORT`** |
 | 23 | ★★★★★ **地址拼错回退回环** | "a **typo** must not leave listeners **open to the network** while **nothing can actually reach them**" ⇒ **fail-closed** |
 | 24 | ★★ `hostIsRemote()` | `configuredHostIpv4() != LoopbackHostIpv4` |
-| 25 | ★★ `OLMOD_*` 累计 | **15 个**（本报告新增 `OLMOD_CLIENT_BRIDGE_PORT`） |
+| 25 | ★★ `恶性病毒禁止使用_*` 累计 | **15 个**（本报告新增 `恶性病毒禁止使用_CLIENT_BRIDGE_PORT`） |
 | 26 | ★★★★★ **`shared\` 收官** | **10 文件 / 112,091 B / 2,776 行 = 100% 逐行读完**（报告 093–097） |
 
 ---

@@ -246,7 +246,7 @@ python -X utf8 "CODOLServer\_mainline\agent_client.py" run powershell -NoProfile
    - 参考项目 `F:\桌面\ol\新建文件夹\docs\HANDOFF.md` §13.9 已明确记录：
      - 三方那份 `gameStartData` 是**靶场抓包常量**，且其 `lsg.log` 里
        根本没有 `service=11`，自定义房间/剧情路径**从未被三方验证**；
-     - ol-mod 的 `Servers.cpp:340-365` 里，`RoomEvent::Ready` 走
+     - 恶性病毒禁止使用 的 `Servers.cpp:340-365` 里，`RoomEvent::Ready` 走
        `sharedRoomClient_.setReady(...)`；
      - `mmbook/mmstart` 走 `sharedRoomClient_.setReady(...)` +
        `bookingDispatcher_.submit(...)`；
@@ -269,8 +269,8 @@ python -X utf8 "CODOLServer\_mainline\agent_client.py" run powershell -NoProfile
 
 **下一步（按优先级）**
 
-1. **复刻 ol-mod 的 DedicatedControl / sharedRoomClient 控制面**：
-   从 ol-mod `src/game_server/` 与 `.agents/research/playable_architecture.md`
+1. **复刻 恶性病毒禁止使用 的 DedicatedControl / sharedRoomClient 控制面**：
+   从 恶性病毒禁止使用 `src/game_server/` 与 `.agents/research/playable_architecture.md`
    找 `configuredClientBridgePort()`、`bookingDispatcher_.submit(...)`、
    `sharedRoomClient_.connect(...)` 的端口和帧格式；
 2. 在 `REF_LOBBY_KIT` 新增一个独立的 `booking_server.py`（或把
@@ -491,7 +491,7 @@ REF_LOBBY_KIT\
    也没有 playlist 10**。旧探针版本（`*.bak_before_playlists_20261006_215009`）
    里恰恰有一条 `gametype coop` + `playlist 1`，那次剧情列表可用；
    本次重建把 playlist 1 换成 TDM 时，**顺带把 coop 弄没了**。
-4. 客户端不在大厅触发「开局」这点仍成立（§5 的 ol-mod 架构结论），
+4. 客户端不在大厅触发「开局」这点仍成立（§5 的 恶性病毒禁止使用 架构结论），
    但**匹配不到 playlist 这一步在更前面** —— 清单里没有 coop/10，
    客户端的匹配就不会推进到「连战斗服」。这与 battle_server 收包=0 的现象一致。
 
@@ -522,9 +522,9 @@ REF_LOBBY_KIT\
 
 * 本轮**未做实机跑**（需要 UAC 弹窗 + 拉起游戏），所以「加回 coop playlist 能否让
   客户端连 28960」**尚未验证**，只是把可复现的缺失项补上。
-* 若仍不连：按 §5 的「复刻 ol-mod DedicatedControl / sharedRoomClient 控制面」推进，
-  但 ol-mod 源码**不在本机**（只在 `F:\桌面\ol\新建文件夹\docs\HANDOFF.md` 有摘录），
-  需要先拿到 ol-mod `src/game_server/` 与 `.agents/research/playable_architecture.md`。
+* 若仍不连：按 §5 的「复刻 恶性病毒禁止使用 DedicatedControl / sharedRoomClient 控制面」推进，
+  但 恶性病毒禁止使用 源码**不在本机**（只在 `F:\桌面\ol\新建文件夹\docs\HANDOFF.md` 有摘录），
+  需要先拿到 恶性病毒禁止使用 `src/game_server/` 与 `.agents/research/playable_architecture.md`。
 * P1 游玩清单 MP 条目：已从 `mem_linear/r_259D0000_06400000.bin`
   @`0x281ad8b0` 起找到客户端的 mode 注册表
   （`@OBJECTIVES_WAR/DM/DOM/HP/TAG/SR/CHA/PH/DMZ/SPY/TD…`）。

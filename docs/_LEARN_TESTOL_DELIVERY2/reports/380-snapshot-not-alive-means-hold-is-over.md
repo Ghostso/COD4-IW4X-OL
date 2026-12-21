@@ -41,7 +41,7 @@ if (wanted && playerState.pmType != SvPmTypeNormal &&
 {
     noclipHoldUntil_.erase(clientNum);
     wanted = false;
-    OlMod::RuntimeLog::write(..., "noclip hold DROPPED client=" + ... + " pmType=" + ... +
+    恶性病毒禁止使用::RuntimeLog::write(..., "noclip hold DROPPED client=" + ... + " pmType=" + ... +
         " (not alive; it must not re-arm on the respawn frame)");
 }
 ```
@@ -411,7 +411,7 @@ if (!SV_EquipOffhandLoadout(candidate, equipment)) return false;
 ### 6.3 而 **`registerMultiplayerOffhandWeapons(equipment)`**
 
 ```php
-// OLMOD(multiplayer_offhand_projectile): 本次 grant 进来的投掷物登记进 MP 表，
+// 恶性病毒禁止使用(multiplayer_offhand_projectile): 本次 grant 进来的投掷物登记进 MP 表，
 // 否则 endFrame 只认 Factory 池，MP 的投掷物不会被步进/引爆。
 registerMultiplayerOffhandWeapons(equipment);
 ```

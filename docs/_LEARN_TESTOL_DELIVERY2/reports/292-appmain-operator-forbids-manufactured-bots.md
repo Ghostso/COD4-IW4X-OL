@@ -8,7 +8,7 @@
 
 ```php
 logGameServer("BOTTRACE|name-pool count=" + names.size() + " source=" +
-    (value && value[0] ? "OLMOD_BOT_NAMES" : "official21") + " first=" + names.front());
+    (value && value[0] ? "恶性病毒禁止使用_BOT_NAMES" : "official21") + " first=" + names.front());
 return names;
 }();
 return pool[index % pool.size()];
@@ -18,7 +18,7 @@ return pool[index % pool.size()];
 
 ```text
 count      池大小
-source     OLMOD_BOT_NAMES 或 official21
+source     恶性病毒禁止使用_BOT_NAMES 或 official21
 first      第一个名字
 ```
 
@@ -30,23 +30,23 @@ first      第一个名字
 
 **⇒ 但 `pool` 至少有一个（因为 `kCodolOfficialBotNames` 是常数数组）。**
 
-**⇒ 除非 `OLMOD_BOT_NAMES` 提供了**空串** —— 但 `supplied.empty()` 时不覆盖池。** ✓
+**⇒ 除非 `恶性病毒禁止使用_BOT_NAMES` 提供了**空串** —— 但 `supplied.empty()` 时不覆盖池。** ✓
 
 ## 三、**"严禁自己造人机"**（本组最重要的一段）
 
 ### 3.1 那段操作者方向
 
 ```php
-// OLMOD(bot-fill-off-by-default): OFF UNLESS ASKED FOR -- OPERATOR DIRECTION, 2026-10-12.
+// 恶性病毒禁止使用(bot-fill-off-by-default): OFF UNLESS ASKED FOR -- OPERATOR DIRECTION, 2026-10-12.
 // Goal statement, same day: "严禁自己造人机。追求官方原生人机进房间再进图" and, in the
 // live message that moved this switch, "如果你的人机移动全是自己编的，取消，我们要走官方
 // bot，不是让你自己造". These clients ARE ours: createBotClient synthesises them, and the
 // official native bot AI is not in this retail engine (an in-memory scan of the client
 // engine for the native bot strings returned zero; it lives in codol_dedrun.exe). So a
-// manufactured 6v6 no longer appears by default -- an empty lobby does. OLMOD_BOT_FILL=<n>
+// manufactured 6v6 no longer appears by default -- an empty lobby does. 恶性病毒禁止使用_BOT_FILL=<n>
 // turns the fill back on for an experiment.
 // POLICY, not native data: 经典爆破 is 6v6, so the opt-in default target is 12
-// slots. OLMOD_BOTS keeps its historical job as a floor on the count.
+// slots. 恶性病毒禁止使用_BOTS keeps its historical job as a floor on the count.
 ```
 
 ### 3.2 六层
@@ -58,7 +58,7 @@ first      第一个名字
 4. 而**官方原生 bot AI 不在这个零售引擎里**
      （对客户端引擎做内存扫描找原生 bot 串**返回零**；它在 `codol_dedrun.exe` 里）
 5. ⇒ 一个**制造的 6v6 默认不再出现** —— 出现的是**一个空大厅**
-6. ⇒ `OLMOD_BOT_FILL=<n>` 为实验重新打开填充
+6. ⇒ `恶性病毒禁止使用_BOT_FILL=<n>` 为实验重新打开填充
 ```
 
 ### 3.3 **这是整个文件里最重要的一条"用户指令"记录**
@@ -97,15 +97,15 @@ codol_dedrun.exe                          有（但那是专用服程序，我�
 
 **⇒ 与 §291 的"11 个人机"矛盾？**
 
-**⇒ 不 —— §291 说"每局 11 次"是指**开了 `OLMOD_BOT_FILL` 时**。**
+**⇒ 不 —— §291 说"每局 11 次"是指**开了 `恶性病毒禁止使用_BOT_FILL` 时**。**
 
-## 四、`OLMOD_BOT_FILL` 的**三层**
+## 四、`恶性病毒禁止使用_BOT_FILL` 的**三层**
 
 ```php
 uint32 fillTarget = 12;
 bool fillEnabled = false;
 bool fillOverridden = false;
-if (const auto *const value = std::getenv("OLMOD_BOT_FILL"); value && value[0])
+if (const auto *const value = std::getenv("恶性病毒禁止使用_BOT_FILL"); value && value[0])
 {
     const auto parsed = (uint32)std::strtoul(value, nullptr, 10);
     fillEnabled = parsed != 0;
@@ -123,7 +123,7 @@ fillOverridden  false（默认）
 
 ### 4.2 而 `"0"` ⇒ `parsed == 0` ⇒ `fillEnabled = false`**
 
-**⇒ 所以 `OLMOD_BOT_FILL=0` 与不设置等价。**
+**⇒ 所以 `恶性病毒禁止使用_BOT_FILL=0` 与不设置等价。**
 
 **✓ 一个清晰的语义。**
 
@@ -133,17 +133,17 @@ fillOverridden  false（默认）
 
 **⇒ 无害。**
 
-## 五、`OLMOD_BOTS` 作为**下限**
+## 五、`恶性病毒禁止使用_BOTS` 作为**下限**
 
 ```php
-if (const auto *const value = std::getenv("OLMOD_BOTS"); value && value[0])
+if (const auto *const value = std::getenv("恶性病毒禁止使用_BOTS"); value && value[0])
 {
     const auto fromEnvironment = (uint32)std::strtoul(value, nullptr, 10);
     if (fromEnvironment > requested) requested = fromEnvironment;
 }
 ```
 
-**⇒ 与 §291 的"`OLMOD_BOTS` 保留它历史的下限作用"一致** ✓
+**⇒ 与 §291 的"`恶性病毒禁止使用_BOTS` 保留它历史的下限作用"一致** ✓
 
 ## 六、**"地图没到之前保持零"**
 
@@ -286,14 +286,14 @@ for (node) for (next : routing.neighbours(node))
 ### 8.1 那段实测
 
 ```php
-// OLMOD(bot-fill-mode): THE MATCH SIZE FOLLOWS THE MODE, not one fixed number.
+// 恶性病毒禁止使用(bot-fill-mode): THE MATCH SIZE FOLLOWS THE MODE, not one fixed number.
 // Measured 2026-10-12 11:15 (mp_nuked/cha): the booking asked for `3265 18`
 // and the client-side roster decoded count=18, yet only eleven bots were
 // created (host + 11 = 12 slots) because the default target was the 6v6
 // twelve -- the 9v9 room stayed six players short, and 甲方 sees an empty
 // charge match. 经典爆破 is 6v6 (12 slots) and 冲锋团队竞技 is 9v9 (18 slots);
 // both are the publisher's own mode sizes, and `perSide = fillTarget / 2`
-// below turns 18 into 9v9 for a 1-human lobby. OLMOD_BOT_FILL still wins
+// below turns 18 into 9v9 for a 1-human lobby. 恶性病毒禁止使用_BOT_FILL still wins
 // when an operator pins a count.
 if (fillEnabled && !fillOverridden && matchGameType == "cha")
     fillTarget = 18u;
@@ -337,7 +337,7 @@ fillEnabled
 matchGameType == "cha"
 ```
 
-**⇒ 所以 `OLMOD_BOT_FILL=12` 会覆盖 18。** ✓
+**⇒ 所以 `恶性病毒禁止使用_BOT_FILL=12` 会覆盖 18。** ✓
 
 ### 8.6 而**只处理 `cha`**
 
@@ -498,8 +498,8 @@ for (const auto &[xuid, member] : RegisteredSessionAssets.members())
 1. **操作者禁令"严禁自己造人机"⇒ bot 填充默认关闭**。
 2. **"官方原生 bot AI 不在零售引擎里"**（内存扫描零命中；在 `codol_dedrun.exe`）。
 3. **默认行为是一个空大厅**。
-4. **`OLMOD_BOT_FILL=0` 与不设置等价**。
-5. **`OLMOD_BOTS` 保留"下限"作用**。
+4. **`恶性病毒禁止使用_BOT_FILL=0` 与不设置等价**。
+5. **`恶性病毒禁止使用_BOTS` 保留"下限"作用**。
 6. **`Server.status()` 取锁 ⇒ 也是线程栅栏**。
 7. **导航图每地图一次，空图也发布**（"这张地图没有路点"是一个答案）。
 8. **`316 nodes / 956 entries`** ≈ 每节点 3 边。

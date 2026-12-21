@@ -1,7 +1,7 @@
 # 02 跨项目密码学参数对照表
 
 左侧 = **2697 恢复镜像**（本轮重新测量）；右侧 = 参考对端
-`ol-mod-olfinal/src/backend/Demonware/Crypto.cpp`（C++）与
+`恶性病毒禁止使用/src/backend/Demonware/Crypto.cpp`（C++）与
 `REF_LOBBY_KIT/codol_crypto.py`（Python）。
 
 ## 1. 总表

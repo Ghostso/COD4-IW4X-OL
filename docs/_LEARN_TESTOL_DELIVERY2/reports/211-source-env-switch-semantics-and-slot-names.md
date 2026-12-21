@@ -7,10 +7,10 @@
 ## 二、四个环境开关，**同一种严格语义**
 
 ```cpp
-bool dobjGeomDiagnosticsEnabled()  → OLMOD_DOBJ_GEOM_DIAGNOSTICS
-bool hitboxDiagnosticsEnabled()    → OLMOD_HITBOX_DIAGNOSTICS
-bool nativeCapsuleTraceEnabled()   → OLMOD_NATIVE_CAPSULE_TRACE
-bool nativeTraceComparisonEnabled()→ OLMOD_NATIVE_TRACE_COMPARISON
+bool dobjGeomDiagnosticsEnabled()  → 恶性病毒禁止使用_DOBJ_GEOM_DIAGNOSTICS
+bool hitboxDiagnosticsEnabled()    → 恶性病毒禁止使用_HITBOX_DIAGNOSTICS
+bool nativeCapsuleTraceEnabled()   → 恶性病毒禁止使用_NATIVE_CAPSULE_TRACE
+bool nativeTraceComparisonEnabled()→ 恶性病毒禁止使用_NATIVE_TRACE_COMPARISON
 ```
 
 **四个函数的实现逐字节相同**：
@@ -71,7 +71,7 @@ return value[0] != '0';
 ## 三、`nativeCapsuleTraceEnabled` 的一段重要说明
 
 ```cpp
-// OLMOD(capsule-entity-collision): section 74 kill switch. out.exe's
+// 恶性病毒禁止使用(capsule-entity-collision): section 74 kill switch. out.exe's
 // 0x0046E780 is the CLIENT general trace, and its entity half walks the
 // client's own centity array -- the array a dedicated server never
 // fills. Setting this to 1 restores that call for a bisect; anything

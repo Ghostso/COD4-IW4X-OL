@@ -436,6 +436,6 @@ titleId 1004      ←→  [ds_title_zone] stnd
 
 `payload\Ayria\Assets\` 还剩：
 - `1004\MarketplaceSkus.json`（2,578,582 B）
-- `OlMod\GameScripts\` 31 个 Lua（`common.lua` / 11 gametype / 19 map）
+- `恶性病毒禁止使用\GameScripts\` 31 个 Lua（`common.lua` / 11 gametype / 19 map）
 - `Platformwrapper\Platform.json`（已知）
-- `ol-mod-runtime-manifest.json`（28,209 B，来源标注）
+- `恶性病毒禁止使用-runtime-manifest.json`（28,209 B，来源标注）

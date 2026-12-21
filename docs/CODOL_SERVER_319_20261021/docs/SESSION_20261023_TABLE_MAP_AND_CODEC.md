@@ -155,14 +155,14 @@ Still missing:
 
 ---
 
-## 3. MAJOR CORRECTION: ol-mod 124B frame is NOT for 3.19
+## 3. MAJOR CORRECTION: 恶性病毒禁止使用 124B frame is NOT for 3.19
 
-File _e1_regression/ol-mod-olfinal/tools/runtime/CodolNetfieldDump.py header:
+File _e1_regression/恶性病毒禁止使用/tools/runtime/CodolNetfieldDump.py header:
 
     Dump the CODOL 3.3.3.3 playerstate netfield table from a live client.
     PLAYERSTATE_FIELD_COUNT = 235
 
-ol-mod targets 3.3.3.3 with 235 playerState fields.
+恶性病毒禁止使用 targets 3.3.3.3 with 235 playerState fields.
 Our target is 3.19 with 87 playerState fields (7-bit index, max 127).
 
 Therefore snapshot.c line 199 bw_index(219) CANNOT be represented in 3.19.
@@ -170,7 +170,7 @@ Therefore snapshot.c line 199 bw_index(219) CANNOT be represented in 3.19.
 
 This also explains why the 124-byte golden frame overflows the 87-field parser.
 
-CONCLUSION: stop using the ol-mod 124B frame as reference.
+CONCLUSION: stop using the 恶性病毒禁止使用 124B frame as reference.
 
 ---
 

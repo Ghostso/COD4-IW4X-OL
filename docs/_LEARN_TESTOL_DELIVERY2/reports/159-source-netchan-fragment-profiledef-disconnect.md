@@ -237,7 +237,7 @@ enum DisconnectWitnessResult {
 
 注释：
 
-> 在**客户端进程**里点名谁调了 `CL_Disconnect`。见 .cpp 说明为什么用钩子而不是更多静态读取。**除非 `OLMOD_DISCONNECT_WITNESS=1`，否则关闭。**
+> 在**客户端进程**里点名谁调了 `CL_Disconnect`。见 .cpp 说明为什么用钩子而不是更多静态读取。**除非 `恶性病毒禁止使用_DISCONNECT_WITNESS=1`，否则关闭。**
 
 `UnexpectedBytes` 是钩子的标准防线：**目标处的字节与预期不符就拒绝安装**，而不是硬跳过去把进程打崩。
 

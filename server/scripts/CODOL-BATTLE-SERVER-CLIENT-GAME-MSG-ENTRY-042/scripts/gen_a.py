@@ -152,7 +152,7 @@ W("01_EXECUTIVE_SUMMARY.md", """# 01_EXECUTIVE_SUMMARY — 客户端游戏业务
 
 ## 5. 明确声明
 
-未执行真实客户端 E2E;未启动游戏。**未宣布**与 OLD/2697/OL-mod/CoD4x/IW4x 任一协议相同。
+未执行真实客户端 E2E;未启动游戏。**未宣布**与 OLD/2697/恶性病毒禁止使用/CoD4x/IW4x 任一协议相同。
 """)
 
 print("wrote 00/01")

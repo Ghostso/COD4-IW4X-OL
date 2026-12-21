@@ -41,10 +41,10 @@
 | BIN-C-2697 | 2.6.9.7 客户端（打包） | 9,964,656 | `353754047dbbfe3afbf6c7d97de3faca785b3d5d5e34a9053c820ee78814d6e1` | 目标客户端，TenProtect 包装 |
 | BIN-C-2697-REC | aplib 静态恢复镜像 | 12,571,648 | `24b4ef2502d3661df178f557192534098c714353cf8c2a00a2ffb26af2bb97e4` | `.text` 与打包客户端逐字节一致（E-06）；**非运行时 dump** |
 | BIN-S-2697 | 2697 原生服务端 | 7,295,919 | `80816711946a5392abab81a625a516f24fb4d649e9b8008fc5a4e506be750ea1` | 唯一含 2697 协议层的服务端，**无源码** |
-| BIN-C-1113 | 1.1.1.13 客户端 | 20,918,752 | `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6` | 旧通道客户端 |
+| BIN-C-1113 | 恶性病毒禁止使用 客户端 | 20,918,752 | `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6` | 旧通道客户端 |
 | BIN-S-1113 | 1113 服务端 | 8,622,389 | `a96c5dfb5386f166a0e1d4262b8fdecf9835b856cf1a863f891ead4eda5cb6e9` | 与 OLD 同源 |
 | BIN-S-OLD | OLD 服务端 | 8,469,493 | `28366ae992310bfe41d3c8975ec8dbc36e4de202ce438c1266e1a09e335dd98a` | CoD4x fork（IW4OL） |
-| BIN-C-3333 | 3.3.3.3 QA 客户端 | 7,841,344 | `36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537` | ol-mod 目标 |
+| BIN-C-3333 | 3.3.3.3 QA 客户端 | 7,841,344 | `36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537` | 恶性病毒禁止使用 目标 |
 
 **核对结论：** 上述 7 个哈希与 `14_SERVER_KNOWLEDGE_ATLAS_001\00_SAMPLE_MATRIX.md` / `E14\01` 登记值**逐一吻合**（本任务独立重算）。注意工作区另存有 40+ 份**同名的 7,841,344 B 客户端副本**（`工具\EX*`、`run_codol_001\sandbox*` 等），全部为 `36997674…`（3.3.3.3），**不是** 2.6.9.7；引用时必须按 SHA-256 而非文件名判身份。
 
@@ -65,7 +65,7 @@
 | `codol_connect.c` | 3,564 | connectResponse 协议串 | `4e0de96c02584aa6…` |
 
 **关键限制（勿混同）：**
-- 该源码是 **OLD/1113（目标 1.1.1.13）** 的源码，**不是** 2697 源码。2697 的协议层只能反汇编。
+- 该源码是 **OLD/1113（目标 恶性病毒禁止使用）** 的源码，**不是** 2697 源码。2697 的协议层只能反汇编。
 - 依据 `REVISION_LOG` REV-017 / `E08\06`：本档案中**至少三次**发生过把 Capstone 的 **VA** 当作 **RVA** 查区段表的误读，导致伪结论。源码行号结论与二进制 RVA 结论**必须分开标注**。
 
 ---
@@ -96,9 +96,9 @@
 | EV-E19 | `E19_DEMONWARE_SESSION_OBJECT_DATAFLOW_001` | Demonware 会话状态机 | **0x6ABBC0 分帧器 PROVEN**；游戏绑定 BLOCKED |
 
 ### 4.3 其它二次产物
-- `EARLY_SERVER_ANALYSIS\`（含 `03_PROTOCOL`、`09_CLIENT_CONSUMER_001`；另有 `11..16` 原生 tap 设计与工具链系列）
+- `恶性病毒禁止使用\`（含 `03_PROTOCOL`、`09_CLIENT_CONSUMER_001`；另有 `11..16` 原生 tap 设计与工具链系列）
 - `11_CUSTOM_SERVER_FEASIBILITY_001`、`12_CODEC_MVP_001`、`CODOL-Combat-Server-v0.1`、`OfflineServer`
-- `CODOL_OLMOD_AUDIT_20261009_094312\AUDIT.md`（ol-mod 血统审计）
+- `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312\AUDIT.md`（恶性病毒禁止使用 血统审计）
 - `REVERSE_ENGINEERING_COMPLETE.md`（387 KB）、`DEV-REVIEW\MASTER-POST-LOBBY-FULL-HISTORY-001.md`（150 KB）等长文报告
 - 工作区根目录遗留的**中英混排叙述报告**（`T1_*`、`T2_*`、`ICH0xx_*`、`RESTORE*`、`ex0xx_*` 等）
 
@@ -128,7 +128,7 @@
 |---|---|---|---|
 | OSS-COD4X | `DEV-BOOKING\_lineage021\CoD4x_Server` | `ddd65fce1a1093017bad2dbb6840d75d11c0d56f` | 含源码；CODOL 之共同祖先 |
 | OSS-IW4X-A | `DEV-BOOKING\_lineage021\iw4x-client` | `d1b175da1a25d31043246de103a702b206269e5a` | **仅客户端**，无专用服务器源码 |
-| OSS-OLMOD | `_e1_regression\ol-mod-olfinal` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 目标 3.3.3.3；自述不基于 IW4x |
+| OSS-恶性病毒禁止使用 | `_e1_regression\恶性病毒禁止使用` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 目标 3.3.3.3；自述不基于 IW4x |
 
 **已知缺口：** IW4x 存在**第二个克隆**（`0699a7e5…`），两份差异清单未建立；`iw4x-rawfiles` 为空克隆。→ 引用"IW4x 的行为"必须带 HEAD。
 

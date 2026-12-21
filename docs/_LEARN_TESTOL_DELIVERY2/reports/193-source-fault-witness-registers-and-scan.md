@@ -104,7 +104,7 @@ if (!interesting || VectoredWitnessCount.fetch_add(1) >= 10)
 
 ### 6.1 那段关于 stage 的注释
 
-> **一个 RVA 说引擎死在哪里；它不说 ol-mod 的哪一次调用把它放到那里**，**而 clientThink 里的每一个 stage 都到达同一段共享 BG 代码**。
+> **一个 RVA 说引擎死在哪里；它不说 恶性病毒禁止使用 的哪一次调用把它放到那里**，**而 clientThink 里的每一个 stage 都到达同一段共享 BG 代码**。
 >
 > **这个面包屑每次原生调用只花一次原子存储，而它把 `0xC0000005 at 0x411310` 变成一个有名有姓的嫌疑人。**
 

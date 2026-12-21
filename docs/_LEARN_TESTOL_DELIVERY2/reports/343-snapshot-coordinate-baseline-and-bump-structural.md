@@ -112,7 +112,7 @@ codec = -77 ⇒ 6 ⇒ 不 ≤ 5 ✓（排除）
 // is why 237 of them ship with no coordinate on the wire and look correct.
 //
 // A script model is NOT immune -- its xmodel is placed BY the origin. MEASURED
-// from this server's own wire (OLMOD_SNAPSHOT_HEX, decoded with
+// from this server's own wire (恶性病毒禁止使用_SNAPSHOT_HEX, decoded with
 // Tools/demo-re/diff-sent-vs-baseline.py): with retail numbering on, 126 of
 // 132 script models sent NO position field at all, because their origin equals
 // their row's and the test above skipped it. Those are exactly the props that
@@ -136,7 +136,7 @@ codec = -77 ⇒ 6 ⇒ 不 ≤ 5 ✓（排除）
 4. ⇒ **画笔模型免疫**：内联画笔模型的几何已经在世界空间，所以一个归零的 origin 仍把它画在对的位置
 5. ⇒ **那就是为什么 237 个这样的模型一个坐标都不发而看起来正确**
 6. ⇒ **而一个 script model 【不免疫】—— 它的 xmodel 是【被 origin 放置】的**
-7. ⇒ **实测（从本服务器自己的线 `OLMOD_SNAPSHOT_HEX`，用 `Tools/demo-re/diff-sent-vs-baseline.py` 解码）：零售编号打开时，132 个 script model 里 126 个【一个位置字段都不发】**
+7. ⇒ **实测（从本服务器自己的线 `恶性病毒禁止使用_SNAPSHOT_HEX`，用 `Tools/demo-re/diff-sent-vs-baseline.py` 解码）：零售编号打开时，132 个 script model 里 126 个【一个位置字段都不发】**
 8. ⇒ **因为它们 origin 等于它们行的而上面的测试跳过了它**
 9. ⇒ **那些正是出来位置错的道具**
 10. ⇒ **而真发了的那个六个是电击臂，它们的 origin 与它们行不同**

@@ -210,10 +210,10 @@ add("C-033","开源可迁移","服务端引擎层（msg/huffman/cvar/cmd/sv_init
  "atlas 13",
  "—","OLD/1113 源码含同名实现","CoD4x**同一仓库**",
  "一致","PROVEN","I2","注意 AGPL/GPL 许可义务")
-add("C-034","开源可迁移","ol-mod 是 CODOL 3.3.3.3 专有链路源码重建，**不基于** IW4x；不能用于 2.6.9.7",
- "CODOL_OLMOD_AUDIT_AUDIT.md（EV-R-OlMod-NoIW4x）",
+add("C-034","开源可迁移","恶性病毒禁止使用 是 CODOL 3.3.3.3 专有链路源码重建，**不基于** IW4x；不能用于 2.6.9.7",
+ "CODOL_恶性病毒禁止使用_AUDIT_AUDIT.md（EV-R-恶性病毒禁止使用-NoIW4x）",
  "E-14 01 §3",
- "—","—","ol-mod-olfinal @2a75bdd8",
+ "—","—","恶性病毒禁止使用 @2a75bdd8",
  "一致","PROVEN","I2","不可迁移到 2.6.9.7")
 add("C-035","开源可迁移","IW4x 无专用服务器源码（仅客户端 DLL）",
  "E-14 01 §4；EV-R-IW4x-NoServer",

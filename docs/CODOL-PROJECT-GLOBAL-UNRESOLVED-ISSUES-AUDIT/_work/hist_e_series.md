@@ -55,7 +55,7 @@ as the canonical copy.
 | 29 | 0x81 reply bytes vs on-wire payload byte-exactness | `E25_HANDSHAKE_RESPONSE_SEND_PATH_001/E25_EXECUTIVE_SUMMARY.md` | INFERRED (strong) — chain PROVEN, bytes not | — |
 | 30 | Server has no Demonware consumer; opcode width 3-bit vs 8-bit conflict | `E26_SERVER_HANDSHAKE_PEER_CROSSWALK_001/E26_PROTOCOL_CONFLICTS_AND_BLOCKERS.md` (C-1) | CONFIRMED (conflict), sides incompatible | — |
 | 31 | 2697 Demonware server endpoint absent from all 2697 server modules | `E27_DEMONWARE_SERVER_PEER_DISCOVERY_001/E27_EXECUTIVE_SUMMARY.md` | CONFIRMED (absent) / blocked for interop | E26's "does not exist" narrowed to "not in codol_dedrun.exe" |
-| 32 | ol-mod / REF_LOBBY_KIT peer targets 1.1.1.13 / 3.3.3.3; its client addresses invalid in 2697 image | `E27.../E27_EXECUTIVE_SUMMARY.md` | REFUTED (for 2697 reuse) | — |
+| 32 | 恶性病毒禁止使用 / REF_LOBBY_KIT peer targets 恶性病毒禁止使用 / 3.3.3.3; its client addresses invalid in 2697 image | `E27.../E27_EXECUTIVE_SUMMARY.md` | REFUTED (for 2697 reuse) | — |
 | 33 | Client codec layer vs reference peer | `CLIENT-DEMONWARE-PEER-REUSE-AUDIT-001/05_REUSE_VERDICT.md` | REUSE-PARTIAL → REFUTED as gap | `CLIENT-DEMONWARE-CODEC-KEYFLOW-001` |
 | 34 | Codec store/load identity ⇒ `K_client,consumed = K_reference,derived` | `CLIENT-DEMONWARE-CODEC-KEYFLOW-001/05_FINAL_VERDICT.md` | KEYFLOW-EQUIVALENT (static only) / NOT-OBSERVED | — |
 | 35 | G2 gate — no independent algorithm-structure spec | `CODOL-KEYFLOW-SPEC-PROVENANCE-001/CODOL_KEYFLOW_G2_REASSESSMENT_001.md` | CONDITIONAL PASS / `NO-INDEPENDENT-SPEC-FOUND` | 维持 from INDEPENDENT-VERIFY-001 |
@@ -86,9 +86,9 @@ as the canonical copy.
 | 60 | Client OOB reply-branch bodies after token match | 035 `U-06` | UNKNOWN | — |
 | 61 | Server has never received a real client connection | `CODOL-BATTLE-SERVER-INTEGRATION-FREEZE-005/FREEZE-005_REPORT.md` §8 | NOT_EXECUTED (251/251 is server-only) | repeated in 002, 003, 037 |
 | 62 | 2697 snapshot sending disabled by default | `CODOL-BATTLE-SERVER-PROTOCOL-GAP-037/CURRENT_SERVER_CAPABILITIES.md` §2 | NOT_IMPLEMENTED (deliberate) | — |
-| 63 | ol-mod EngineBindings host gate: expects `SizeOfImage 0x0E5D6000`, actual `0x0E659000` | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-08) | BLOCKED (blocks 100% of ol-mod battle chain) | — |
+| 63 | 恶性病毒禁止使用 EngineBindings host gate: expects `SizeOfImage 0x0E5D6000`, actual `0x0E659000` | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-08) | BLOCKED (blocks 100% of 恶性病毒禁止使用 battle chain) | — |
 | 64 | 2697 record layer never observed with C-2697; COOKIE_ECHO 189 vs 219; AES192/Tiger192 vs AES128/SHA1 | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-01) | CONFLICTED / unobserved | — |
-| 65 | Lobby (REF_LOBBY_KIT) and ol-mod booking not wired together | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-06) | NOT_IMPLEMENTED | — |
+| 65 | Lobby (REF_LOBBY_KIT) and 恶性病毒禁止使用 booking not wired together | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-06) | NOT_IMPLEMENTED | — |
 | 66 | Match traffic goes to `101.67.36.18:10035`; `28960` seen 0 times | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md` (G-07) | OPEN / NOT_OBSERVED | — |
 | 67 | Server config map mismatch; SessionDescriptor hardcodes `127.0.0.1:28960` | `CODOL-BATTLE-SERVER-RECEIVE-LINK-050/00_FINDINGS.md` | NOT_IMPLEMENTED (recorded, not fixed) | — |
 | 68 | Fragment stride 1154 vs 1162 unresolved | `CODOL-BATTLE-SERVER-CLIENT-IMPORT-IDENTITY-045/07_SERVER_READINESS_ISSUE_LEDGER.tsv` (B-05) | UNKNOWN | — |
@@ -244,7 +244,7 @@ E26:
 > "它是**经典 iD-Tech（CoD）协议栈**，与客户端 E-21..E-25 追踪的 **Demonware 握手对象完全属于两条不同协议族**"
 Conflict C-1: client `cmp al,0x81/0x83/0x84/0x85` (8-bit) vs server `_MSG_ReadBits(msg,3)` + `cmp edi,4`.
 E27:
-> "上述 Demonware 对端**面向 `1.1.1.13`（`C1.exe`）/ `3.3.3.3`**，其 IDA 库与 `dw_wire.py` 引用的客户端地址…**在我们的 2697 恢复镜像中不成立**"
+> "上述 Demonware 对端**面向 `恶性病毒禁止使用`（`C1.exe`）/ `3.3.3.3`**，其 IDA 库与 `dw_wire.py` 引用的客户端地址…**在我们的 2697 恢复镜像中不成立**"
 Status: the *absence* from the 2697 server package is PROVEN (12511 files, 4 PE, 0 hits); the
 *existence* of a peer elsewhere is PROVEN; the *interoperability* is UNVERIFIED and E27 explicitly
 says the peer must be re-localized against the 2697 client before reuse.
@@ -302,7 +302,7 @@ must not be collapsed back into a latch defect.
 
 **C2 (rows 44, 45) — accepted channel and byte form.** 009:
 > "已排除直接 `call 0x632680`、普通虚调用、Base.dll 处理；`response channel = UNKNOWN`"
-and BLK-009-03 "ol-mod 存档断言为**带 u32 前缀**… 本项目 023 之后实现**去掉前缀**，疑为 REGRESSION" with
+and BLK-009-03 "恶性病毒禁止使用 存档断言为**带 u32 前缀**… 本项目 023 之后实现**去掉前缀**，疑为 REGRESSION" with
 "两者均未在目标客户端单变量复现."
 031 adds static confirmation of the gate string and comparison but leaves `arg5` INFERRED.
 Status UNRESOLVED (both sub-items).
@@ -370,7 +370,7 @@ report (002, 003, 034, 037, 050) restates `NOT_RUN` / `NOT-OBSERVED`.
 **E2 (row 62) — 2697 snapshot deliberately off.** `CURRENT_SERVER_CAPABILITIES.md`:
 > "`PumpSnapshot` 在 2697 模式且未开启实验时直接返回，日志写"不下发：2697 snapshot 帧边界/delta 基准仍是 BLOCKED"。"
 
-**E3 (row 63) — ol-mod host gate.** G-08:
+**E3 (row 63) — 恶性病毒禁止使用 host gate.** G-08:
 > "本机唯一客户端映像 `SizeOfImage=0x0E659000`（加壳零售件）≠ 期望；三次真实启动均 `engine binding failed`，**无 stage 日志**… **一条阻断 100% 战斗链**。"
 This is a hard architectural fact: the only client that exists locally is the wrong image size for
 the only server that implements booking. Related to #4 (same OLFinal-vs-local image confusion).
@@ -378,7 +378,7 @@ the only server that implements booking. Related to #4 (same OLFinal-vs-local im
 **E4 (row 64) — record layer conflicts.** G-01:
 > "**对 C-2697 从未观测**；`COOKIE_ECHO` 189 vs 219 冲突（CONFLICT-01/BQ-10）；记录层加密原语在旧源与 C# 间存在 AES192/Tiger192 vs AES128/SHA1 描述冲突（BQ-11）。"
 
-**E5 (rows 65, 66) — the two worlds.** G-06: "**两个世界未接线**——冻洁大厅基线（REF_LOBBY_KIT）不加载 ol-mod 插件".
+**E5 (rows 65, 66) — the two worlds.** G-06: "**两个世界未接线**——冻洁大厅基线（REF_LOBBY_KIT）不加载 恶性病毒禁止使用 插件".
 G-07: "实测客户端把对局流量送 **外部腾讯 `101.67.36.18:10035`**（`gcloudvoice.dll`），`28960` 出现 **0 次**".
 Note G-07 is an *observation* (`NOT_OBSERVED` for 28960), while G-06 is a *structural* fact
 (a code dependency that does not exist). Different statuses, recorded as separate items.

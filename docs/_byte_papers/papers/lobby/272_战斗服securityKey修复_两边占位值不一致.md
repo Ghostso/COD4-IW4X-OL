@@ -46,7 +46,7 @@ battle.c:155          codol_derive_transport_key(shared, b->security_key, a->tra
 ### 1.1 ★ 为什么「客户端确实用它」
 
 会话记录里那个字段是**从 CoD4X/IW4X 谱系的参考实现移植**来的
-（`codol_crypto.py:354-356` 注明出处 `ol-mod MatchmakingService.cpp:614-629` +
+（`codol_crypto.py:354-356` 注明出处 `恶性病毒禁止使用 MatchmakingService.cpp:614-629` +
 C# `LobbyServer/Services/MatchMaking.cs BuildSessionRecord()`），
 且 `codol_crypto.py:364` 明确写「可变项只有 3 个: roomId / map 名 / **16B securityKey**」——
 **一个专门的、逐次会话可变的字段**，只可能是给客户端消费的。
@@ -130,7 +130,7 @@ if mirror_bad: print("kit != protected mirror: ...", file=sys.stderr); return 3
    **是另一条通道**。拿大厅的 KDF 去否定战斗服的公式，可能是**范畴错误**。
 2. **163 卷把 `0xBA0D20` 记作「EC 秘密计算」很可能错**：本卷反汇编其函数体，
    **全是字符串/缓冲操作**（`0xC73800` 构造、`0xC73760` 赋值、`0xC737A0` 取 20 字节），**没有一处 EC 域运算**。
-3. **Python 侧那份 KDF 明确写着「照抄 ol-mod」**（`codol_crypto.py:571-573`），
+3. **Python 侧那份 KDF 明确写着「照抄 恶性病毒禁止使用」**（`codol_crypto.py:571-573`），
    这违反 AGENTS.md 的权威分级；而且它自己的 **2026-10-03 实测注记**记录：
    「用票据的全部 24B 窗口 × 12 种 transcript × 2 种 HMAC 参数序 × 2 种 label 序 = **5040 组穷举，
    与真实内存密钥全部不命中**」⇒ **该配方在我们的 build 上从未被验证过**。

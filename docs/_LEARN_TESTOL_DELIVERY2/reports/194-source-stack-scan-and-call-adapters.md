@@ -104,7 +104,7 @@ __except (captureNativeFault(GetExceptionInformation(), fault)) { return false; 
 ### 3.2 `tryWeaponLookup` / `tryWeaponResolve` —— 为什么要分开
 
 ```cpp
-// OLMOD(weapon-registry-stages): the lookup and the register live
+// 恶性病毒禁止使用(weapon-registry-stages): the lookup and the register live
 // inside ONE native resolver call, so a fault in either surfaced
 // identically. Calling the lookup separately first splits them: if this
 // faults the table is corrupt, and if only the resolver faults the

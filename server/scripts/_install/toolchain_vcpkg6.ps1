@@ -14,11 +14,11 @@ try {
     $env:VCPKG_MAX_CONCURRENCY = '8'
     $env:Path = 'C:\Program Files\Git\cmd;E:\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin;' + $env:Path
     L ('admin=' + ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator))
-    $toolDir = Join-Path $vc 'downloads\tools\ninja-1.13.2-windows'
+    $toolDir = Join-Path $vc 'downloads\tools\ninja-恶性病毒禁止使用.2-windows'
     Remove-Item $toolDir -Recurse -Force -ErrorAction SilentlyContinue
     New-Item -ItemType Directory -Force -Path $toolDir | Out-Null
-    $zip = Join-Path $vc 'downloads\ninja-win-1.13.2.zip'
-    & curl.exe -sS -L --proxy 'http://127.0.0.1:10090' --max-time 300 -o $zip 'https://github.com/ninja-build/ninja/releases/download/v1.13.2/ninja-win.zip' 2>&1 | Select-Object -Last 2 | ForEach-Object { L ('  curl: ' + $_) }
+    $zip = Join-Path $vc 'downloads\ninja-win-恶性病毒禁止使用.2.zip'
+    & curl.exe -sS -L --proxy 'http://127.0.0.1:10090' --max-time 300 -o $zip 'https://github.com/ninja-build/ninja/releases/download/v恶性病毒禁止使用.2/ninja-win.zip' 2>&1 | Select-Object -Last 2 | ForEach-Object { L ('  curl: ' + $_) }
     L ('zip bytes=' + (Get-Item $zip).Length + ' sha256=' + (Get-FileHash $zip -Algorithm SHA256).Hash)
     Expand-Archive -LiteralPath $zip -DestinationPath $toolDir -Force
     $nj = Join-Path $toolDir 'ninja.exe'

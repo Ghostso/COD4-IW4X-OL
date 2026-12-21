@@ -28,7 +28,7 @@ add("T-10","canonical successful sandbox (NOT executed this round)", r"run_codol
 add("T-11","canonical auth service script", r"CODOLServer\lobby_server\lobby_probe_server.py","python","-","fixed chain service @127.0.0.1:8443","CONFIRMED","fixed chain uses this, NOT fake_auth_tls.py")
 add("T-12","canonical lobby socket service script", r"CODOLServer\lobby_server\lobby_socket_server.py","python","-","fixed chain service @127.0.0.2:8444","CONFIRMED","fixed chain uses this, NOT lobby_server.py")
 add("T-13","hosts snapshot/restore tool", r"CODOLServer\_mainline\_z7_hosts.py","python","-","official snapshot/apply/restore tool","CONFIRMED","NOT used during this round - that omission is the root cause of INT-031-01")
-add("T-14","reference protocol source (same build)", r"_e1_regression\ol-mod-olfinal","source","-","build 1649370 (TimeDateStamp 0x6096930A)","REFERENCE","REFERENCE ONLY; every RVA re-derived from image_best.bin")
+add("T-14","reference protocol source (same build)", r"_e1_regression\恶性病毒禁止使用","source","-","build 1649370 (TimeDateStamp 0x6096930A)","REFERENCE","REFERENCE ONLY; every RVA re-derived from image_best.bin")
 rows.append("#")
 rows.append("# --- TASK-031 lab / evidence / integrity artifacts ---")
 for sub,tag in ((r"CODOL-TASK-031-ACCEPTED-LATCH-REGRESSION\evidence","EVD"),

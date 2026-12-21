@@ -244,7 +244,7 @@ std::int32_t modelIndexOffset = 0;
         // acting on noise puts props on other props' entity numbers.
         if (best != votes.end() && best->second * 10 >= voters * 9)
             modelIndexOffset = best->first;
-        OlMod::RuntimeLog::write(..., "model band offset=" + ... + " agreement=" + ... + " distinctOffsets=" + ...);
+        恶性病毒禁止使用::RuntimeLog::write(..., "model band offset=" + ... + " agreement=" + ... + " distinctOffsets=" + ...);
     }
 }
 ```
@@ -347,7 +347,7 @@ _b                                395 / 392   +3
 ### 3.8 而**`EQUAL -> NOT SENT` 与 `differs -> sent`**
 
 ```php
-OlMod::RuntimeLog::write(..., "script model model=" + definition.modelName +
+恶性病毒禁止使用::RuntimeLog::write(..., "script model model=" + definition.modelName +
     " ent=" + std::to_string(*retailEntityNum) +
     " ourIndex=" + std::to_string(definition.modelIndex) +
     " rowXmodel=" + std::to_string(row->xmodelIndex) +

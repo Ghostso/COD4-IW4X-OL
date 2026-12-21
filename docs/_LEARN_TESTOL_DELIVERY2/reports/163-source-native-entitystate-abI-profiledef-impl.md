@@ -45,7 +45,7 @@ add esp, 4
 
 **cdecl，一个参数**，entityState 走寄存器。这就是"帧只声明一个参数槽"的落地形式。
 
-`__try/__except(EXCEPTION_EXECUTE_HANDLER)` 包裹——注释说明这是 **ol-mod 的进程边界**，不改变原生转换器的寄存器 ABI 或状态所有权。
+`__try/__except(EXCEPTION_EXECUTE_HANDLER)` 包裹——注释说明这是 **恶性病毒禁止使用 的进程边界**，不改变原生转换器的寄存器 ABI 或状态所有权。
 
 ## 三、事务：先做候选副本
 

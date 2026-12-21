@@ -17,11 +17,11 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path(r"F:\桌面\ol\ol-mod-olfinal")
+ROOT = Path(r"F:\桌面\ol\恶性病毒禁止使用")
 RUNTIME = ROOT / "tools" / "runtime"
 STAGE = ROOT / "build" / "stage"
 GAME = Path(r"E:\CODOL_SANDBOX\RUN001")
-DCOPY = Path(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal")
+DCOPY = Path(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用")
 PY = sys.executable
 TZ = timezone(timedelta(hours=8))
 PORTS = (28960, 28961, 28962, 28970)

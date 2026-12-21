@@ -434,7 +434,7 @@ return lastFieldIndex == static_cast<std::int32_t>(lastChangedField) &&
 
 **⚠ 一个**真实的、尚未覆盖的风险**。**
 
-## 十、**`OLMOD_LOG_ENTITY_EVENTS` 的无偏计数**（本组第八重要）
+## 十、**`恶性病毒禁止使用_LOG_ENTITY_EVENTS` 的无偏计数**（本组第八重要）
 
 ### 10.1 那段
 
@@ -448,7 +448,7 @@ return lastFieldIndex == static_cast<std::int32_t>(lastChangedField) &&
 // EV_FIRE_WEAPON", and that conclusion was drawn from a sample
 // that could not contain one. This counts EVERY event this
 // writer emits and reports totals, so a zero here is a real
-// zero. SILENT UNLESS ASKED: OLMOD_LOG_ENTITY_EVENTS=1.
+// zero. SILENT UNLESS ASKED: 恶性病毒禁止使用_LOG_ENTITY_EVENTS=1.
 ```
 
 ### 10.2 九层
@@ -461,7 +461,7 @@ return lastFieldIndex == static_cast<std::int32_t>(lastChangedField) &&
 5. ⇒ **而那个结论是从一个【不可能包含一个】的样本上得出的**
 6. ⇒ **这个计数这个写入器发出的【每一个】事件并报告总数**
 7. ⇒ **所以这里的一个零是一个真正的零**
-8. ⇒ **除非被要求否则静默：`OLMOD_LOG_ENTITY_EVENTS=1`**
+8. ⇒ **除非被要求否则静默：`恶性病毒禁止使用_LOG_ENTITY_EVENTS=1`**
 ```
 
 ### 10.3 **"从一个不可能包含一个的样本得出结论"**
@@ -491,7 +491,7 @@ if (++sinceReport >= 200) {
         if (!eventHistogram[candidate]) continue;
         line += " " + std::to_string(candidate) + ":" + std::to_string(eventHistogram[candidate]);
     }
-    OlMod::RuntimeLog::write(OlMod::RuntimeLog::Channel::GameServer, line);
+    恶性病毒禁止使用::RuntimeLog::write(恶性病毒禁止使用::RuntimeLog::Channel::GameServer, line);
 }
 ```
 
@@ -904,7 +904,7 @@ for (const auto &[recipient, generation] : frame.factoryTravelerGenerations) {
 13. **"损坏 `player +0xEC` 并在 `CG_EntityVisibleToPass` 里崩溃"** —— 一个完整的因果链。
 14. **⭐ 终局守卫 `lastFieldIndex == lastChangedField && !overflowed()`** —— 结构性保证。
 15. **四种不同强度的 `lastChangedField` 保证**（bump+守卫 / bump / bump+注释 / 普通赋值）—— **一个清晰的强度谱**。
-16. **`OLMOD_LOG_ENTITY_EVENTS` 的无偏计数** —— 因为 `playerstate->entitystate inputs` **被限制在 64 条**。
+16. **`恶性病毒禁止使用_LOG_ENTITY_EVENTS` 的无偏计数** —— 因为 `playerstate->entitystate inputs` **被限制在 64 条**。
 17. **"从一个不可能包含一个的样本得出结论"** —— **采样偏差**，与"定向的负面"互为反面。
 18. **⭐ "客户端的基线 xmodel 不是文件的 xmodel"** —— 客户端在地图加载时**重新解析进自己的 configstring 带**。
 19. **三个样本都是 `+3`**（390/387、410/407、388/385）—— 极强的一致性。

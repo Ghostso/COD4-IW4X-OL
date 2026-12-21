@@ -6,13 +6,13 @@
 
 ---
 
-## 一、★★★ `OLMOD_LSG_SECRETS` 的完整契约（逐串 + 偏移）
+## 一、★★★ `恶性病毒禁止使用_LSG_SECRETS` 的完整契约（逐串 + 偏移）
 
 ```
 偏移        长度  内容
 0x3B4514    19   "Matchmaking::Update"
 0x3B4528    22   "Matchmaking::Terminate"
-0x3B4540    17   "OLMOD_LSG_SECRETS"          ← ★★★ 变量名
+0x3B4540    17   "恶性病毒禁止使用_LSG_SECRETS"          ← ★★★ 变量名
 0x3B4554    11   "secrets.txt"                ← ★★★ 默认文件名
 0x3B4560     9   "challenge"                  ← ★★★ 键 1
 0x3B456C     7   "aes_out"                    ← ★★★ 键 2
@@ -58,7 +58,7 @@ hmac_in      (0x3B4588)
 ★★★ **⇒ 完全一致。`nt10.py` 写这 5 个键，`Alwaysoffline` 读这 5 个键。**
 
 ★ **默认路径 `secrets.txt`（相对路径）** ——
-**`OLMOD_LSG_SECRETS` 未设时用 `secrets.txt`。**
+**`恶性病毒禁止使用_LSG_SECRETS` 未设时用 `secrets.txt`。**
 
 ### ★★ 三条校验失败日志链
 
@@ -116,7 +116,7 @@ hmac_in      (0x3B4588)
 0x3B2F50  10  "SGamingSH0X"          ← ★★★ 就在这里！
 0x3B2F5C   3  "0x"
 0x3B2F60   3  "0X"
-0x3B2F64  21  "OLMOD_PLATFORM_USER_ID"
+0x3B2F64  21  "恶性病毒禁止使用_PLATFORM_USER_ID"
 0x3B2F84   8  "generic"
 0x3B2F8C   7  "system"
 ```
@@ -130,7 +130,7 @@ hmac_in      (0x3B4588)
 ★★★ **`SGamingSH0X` = 10 字节，与 `IdentityConfig.hpp:85` 的
 `inline constexpr std::string_view DefaultUsername = "SGamingSH0X";` 完全一致。**
 
-★★ **它就在 `"Authenticated user "` 和 `"OLMOD_PLATFORM_USER_ID"` 之间** ——
+★★ **它就在 `"Authenticated user "` 和 `"恶性病毒禁止使用_PLATFORM_USER_ID"` 之间** ——
 **说明它是"认证成功日志"的默认用户名，或 `resolveDisplayName` 的兜底值。**
 
 ★★★ **⇒ 交付的二进制**已经**是 `SGamingSH0X` 版本。**
@@ -169,20 +169,20 @@ Sunl1ght               0 次
 
 ---
 
-## 三、★★★ `OLMOD_EXTERNAL_AUTH3` / `EXTERNAL_STUN` / `CLAIM_LOBBY` 的完整语义
+## 三、★★★ `恶性病毒禁止使用_EXTERNAL_AUTH3` / `EXTERNAL_STUN` / `CLAIM_LOBBY` 的完整语义
 
 ### 上下文（`0x3BA528` 附近连读）
 
 ```
-...ready...<invalid>:......OLMOD_CLAIM_LOBBY...
+...ready...<invalid>:......恶性病毒禁止使用_CLAIM_LOBBY...
    lobby.codol.localhost...
    qq.com..demonware.net...stun1-..stun....
-   OLMOD_EXTERNAL_STUN.
+   恶性病毒禁止使用_EXTERNAL_STUN.
    stun2-..umbrella....
-   STUN claim skipped (OLMOD_EXTERNAL_STUN=1) for .
+   STUN claim skipped (恶性病毒禁止使用_EXTERNAL_STUN=1) for .
    uno.....auth3...auth....
-   OLMOD_EXTERNAL_AUTH3....
-   cs..OLMOD_CLAIM_LEGACY_AUTH.
+   恶性病毒禁止使用_EXTERNAL_AUTH3....
+   cs..恶性病毒禁止使用_CLAIM_LEGACY_AUTH.
    lobby...lsg.....Auth3/UNO HTTP..
    STUN....content server..legacy Auth.unclaimed...
    LSG/lobby...STUN dequeued response=.
@@ -192,14 +192,14 @@ Sunl1ght               0 次
 
 | 服务 | 主机名/标识 | 让出开关 |
 |---|---|---|
-| **lobby** | `lobby.codol.localhost` | `OLMOD_CLAIM_LOBBY` |
-| **auth3** | `qq.com` / `auth` | `OLMOD_EXTERNAL_AUTH3` |
-| **stun** | `stun1-` / `stun2-` | **`OLMOD_EXTERNAL_STUN`** |
+| **lobby** | `lobby.codol.localhost` | `恶性病毒禁止使用_CLAIM_LOBBY` |
+| **auth3** | `qq.com` / `auth` | `恶性病毒禁止使用_EXTERNAL_AUTH3` |
+| **stun** | `stun1-` / `stun2-` | **`恶性病毒禁止使用_EXTERNAL_STUN`** |
 | **uno** | `umbrella` / `uno` | （同 AUTH3？） |
-| **legacy Auth** | `cs` (content server?) | `OLMOD_CLAIM_LEGACY_AUTH` |
+| **legacy Auth** | `cs` (content server?) | `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` |
 | **content server** | — | — |
 
-★★★ **`STUN claim skipped (OLMOD_EXTERNAL_STUN=1) for .`** ——
+★★★ **`STUN claim skipped (恶性病毒禁止使用_EXTERNAL_STUN=1) for .`** ——
 **这是日志格式串，`for ` 后面接具体主机名。**
 
 ### ★ 卸载的服务列表（"unclaimed"）
@@ -210,22 +210,22 @@ Sunl1ght               0 次
 
 ★ **`Alwaysoffline` 有一套"服务认领/让出"机制**，覆盖 6 类服务。
 
-★★ **⇒ 这是**细粒度的**架构，比 `OLMOD_SKIP_AUX` 精确得多。**
+★★ **⇒ 这是**细粒度的**架构，比 `恶性病毒禁止使用_SKIP_AUX` 精确得多。**
 
 ---
 
-## 四、★★★ `OLMOD_GAME_ENDPOINT` 的完整契约
+## 四、★★★ `恶性病毒禁止使用_GAME_ENDPOINT` 的完整契约
 
 ### 上下文（`0x3B5170` 附近）
 
 ```
 ...l.n.e.t.3.2.....CODOL_GameServerConfigureSession....
    CODOL_GameServerSetEnabled..
-   OLMOD_GAME_ENDPOINT.
+   恶性病毒禁止使用_GAME_ENDPOINT.
    %u.%u.%u.%u%n...
-   Matchmaking external game server (OLMOD_GAME_ENDPOINT)=.
+   Matchmaking external game server (恶性病毒禁止使用_GAME_ENDPOINT)=.
    CODOL_GameServerGetTransportStatus..
-   OLMOD_GAME_S...
+   恶性病毒禁止使用_GAME_S...
 ```
 
 ### ★★★ 逐字节解析
@@ -233,23 +233,23 @@ Sunl1ght               0 次
 ```
 0x3B51xx  "CODOL_GameServerConfigureSession"     ← ★ 调战斗服的导出
 0x3B51xx  "CODOL_GameServerSetEnabled"           ← ★ 调战斗服的导出
-0x3B5170  "OLMOD_GAME_ENDPOINT"                  ← 变量名
+0x3B5170  "恶性病毒禁止使用_GAME_ENDPOINT"                  ← 变量名
 0x3B5186  "%u.%u.%u.%u%n"                        ← ★★★ 格式串
-0x3B5194  "Matchmaking external game server (OLMOD_GAME_ENDPOINT)="   ← 日志
+0x3B5194  "Matchmaking external game server (恶性病毒禁止使用_GAME_ENDPOINT)="   ← 日志
 0x3B51C6  "CODOL_GameServerGetTransportStatus"
 ```
 
 ★★★ **`"%u.%u.%u.%u%n"`** ——
 **这**只是**解析 IPv4 地址**（`%n` 返回消耗的字符数，用于找端口分隔符）。
 
-★★ **⇒ `OLMOD_GAME_ENDPOINT` 的格式是 `IP:PORT`**，
+★★ **⇒ `恶性病毒禁止使用_GAME_ENDPOINT` 的格式是 `IP:PORT`**，
 **用 `sscanf("%u.%u.%u.%u%n")` 解析 IP，再用 `%n` 找 `:` 之后是端口。**
 
 ★★★ **这是"Alwaysoffline 调 CodolGameServer"的直接证据**：
 ```
 Alwaysoffline
-   │ 读 OLMOD_GAME_ENDPOINT (如 "127.0.0.1:28960")
-   │ 日志 "Matchmaking external game server (OLMOD_GAME_ENDPOINT)=..."
+   │ 读 恶性病毒禁止使用_GAME_ENDPOINT (如 "127.0.0.1:28960")
+   │ 日志 "Matchmaking external game server (恶性病毒禁止使用_GAME_ENDPOINT)=..."
    │ GetProcAddress(hCodolGameServer, "CODOL_GameServerConfigureSession")
    │ GetProcAddress(hCodolGameServer, "CODOL_GameServerSetEnabled")
    │ GetProcAddress(hCodolGameServer, "CODOL_GameServerGetTransportStatus")
@@ -265,7 +265,7 @@ CodolGameServer
 
 ---
 
-## 五、★★ `OLMOD_PLATFORM_USER_ID` 的身份链路
+## 五、★★ `恶性病毒禁止使用_PLATFORM_USER_ID` 的身份链路
 
 ### 上下文（`0x3B2F64`）
 
@@ -277,7 +277,7 @@ CodolGameServer
 0x3B2F50  "SGamingSH0X"               ← ★★★ 默认名
 0x3B2F5C  "0x"
 0x3B2F60  "0X"
-0x3B2F64  "OLMOD_PLATFORM_USER_ID"    ← 变量
+0x3B2F64  "恶性病毒禁止使用_PLATFORM_USER_ID"    ← 变量
 0x3B2F84  "generic"
 0x3B2F8C  "system"
 0x3B2F94  "invalid stoull argument"   ← ★ 字符串转无符号整数
@@ -288,7 +288,7 @@ CodolGameServer
 ★★ **`"ABCDEFabcdef"` + `stoull`** ——
 **这是 `std::stoull(s, nullptr, 16)` 的辅助字符串**（或错误消息）。
 
-★★ **⇒ `OLMOD_PLATFORM_USER_ID` 是**十六进制字符串**解析成 `uint64`。**
+★★ **⇒ `恶性病毒禁止使用_PLATFORM_USER_ID` 是**十六进制字符串**解析成 `uint64`。**
 
 ★ **与 `Platform.json` 的 `"01100001DEADC0DE"`（ASCII 十六进制串）完全对应** ✓
 （报告 017 已证）
@@ -299,19 +299,19 @@ CodolGameServer
 
 | # | 偏移 | 内容 | 结论 |
 |---|---|---|---|
-| 1 | `0x3B4540` | `OLMOD_LSG_SECRETS` | 变量名 |
+| 1 | `0x3B4540` | `恶性病毒禁止使用_LSG_SECRETS` | 变量名 |
 | 2 | `0x3B4554` | `secrets.txt` | ★ 默认路径 |
 | 3 | `0x3B4560`-`0x3B4588` | 5 个键名 | ★★★ 与 `nt10.py` 完全一致 |
 | 4 | `0x3B45D8` | `lobby frame HMAC mismatch` | 密钥错的表现 |
 | 5 | `0x3B466C` | `expected 0xC8 client header ACK` | ★ 客户端→服务端 ACK 类型 |
 | 6 | `0x3B46C8` | `expected 0xAB82 client auth` | auth 帧类型 |
 | 7 | `0x3B2F50` | **`SGamingSH0X`** | ★★★ 二进制默认名（铁证） |
-| 8 | `0x3B2F64` | `OLMOD_PLATFORM_USER_ID` | 十六进制平台 ID |
-| 9 | `0x3BA528` | `OLMOD_CLAIM_LOBBY` + `lobby.codol.localhost` | 认领表 |
-| 10 | `0x3BA57C` | `OLMOD_EXTERNAL_STUN` | ★ 让出 STUN |
-| 11 | `0x3BA5EC` | `OLMOD_EXTERNAL_AUTH3` | ★ 让出 auth3 |
-| 12 | `0x3BA608` | `OLMOD_CLAIM_LEGACY_AUTH` | 让出 legacy auth |
-| 13 | `0x3B5170` | `OLMOD_GAME_ENDPOINT` + `%u.%u.%u.%u%n` | ★★ IP:PORT 格式 |
+| 8 | `0x3B2F64` | `恶性病毒禁止使用_PLATFORM_USER_ID` | 十六进制平台 ID |
+| 9 | `0x3BA528` | `恶性病毒禁止使用_CLAIM_LOBBY` + `lobby.codol.localhost` | 认领表 |
+| 10 | `0x3BA57C` | `恶性病毒禁止使用_EXTERNAL_STUN` | ★ 让出 STUN |
+| 11 | `0x3BA5EC` | `恶性病毒禁止使用_EXTERNAL_AUTH3` | ★ 让出 auth3 |
+| 12 | `0x3BA608` | `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` | 让出 legacy auth |
+| 13 | `0x3B5170` | `恶性病毒禁止使用_GAME_ENDPOINT` + `%u.%u.%u.%u%n` | ★★ IP:PORT 格式 |
 | 14 | `0x3B51xx` | `CODOL_GameServerConfigureSession/SetEnabled` | ★★ 跨插件调用 |
 | 15 | — | `Easily_` / `AdministraClient` / `Sunl1ght` | ★★★ 全部 **0 次** |
 
@@ -335,7 +335,7 @@ launch_chain.py     "Easily_"       ✗  ← 唯一不匹配的一处
 ```
 nt10.py 写：challenge / aes_out / aes_in / hmac_out / hmac_in
 Alwaysoffline 读：同样的 5 个键（二进制里 @0x3B4560..0x3B4588）
-路径：OLMOD_LSG_SECRETS，默认 "secrets.txt"
+路径：恶性病毒禁止使用_LSG_SECRETS，默认 "secrets.txt"
 ```
 
 ★★★ **⇒ 这是"不 hook 也能喂密钥"的**现成接口**。**
@@ -349,10 +349,10 @@ Alwaysoffline 读：同样的 5 个键（二进制里 @0x3B4560..0x3B4588）
     自己实现一个"读客户端内存 → 写 secrets.txt"的工具
         （纯 ReadProcessMemory，与 force_display_name.py 同一技术）
         ↓
-    OLMOD_LSG_SECRETS=<path>
+    恶性病毒禁止使用_LSG_SECRETS=<path>
         ↓
-    OLMOD_EXTERNAL_AUTH3=1 + OLMOD_EXTERNAL_STUN=1  （让出 auth3/STUN）
-    OLMOD_CLAIM_LOBBY / OLMOD_LOBBY_LISTEN 按需
+    恶性病毒禁止使用_EXTERNAL_AUTH3=1 + 恶性病毒禁止使用_EXTERNAL_STUN=1  （让出 auth3/STUN）
+    恶性病毒禁止使用_CLAIM_LOBBY / 恶性病毒禁止使用_LOBBY_LISTEN 按需
         ↓
     ★ 无 Winsock hook 冲突
 ```
@@ -361,13 +361,13 @@ Alwaysoffline 读：同样的 5 个键（二进制里 @0x3B4560..0x3B4588）
 
 ★ **前提**：**我们的 `lobby_server.py` 与 `Alwaysoffline` 内部 lobby 的取舍要明确。**
 **既然 `Localnetworking` 的 hook 关不掉，那"我们的 lobby"就必须让位**
-**（用 `OLMOD_CLAIM_LOBBY` / `OLMOD_LOBBY_LISTEN` 让 `Alwaysoffline` 接管大厅）。**
+**（用 `恶性病毒禁止使用_CLAIM_LOBBY` / `恶性病毒禁止使用_LOBBY_LISTEN` 让 `Alwaysoffline` 接管大厅）。**
 
 ★★★ **⇒ 换战斗服的正确方案是**：
 ```
 保留外部包的完整链（auth3 + STUN + lobby + Localnetworking）
 只把 CodolGameServer.Localnet32 换成我们的实现
-用 OLMOD_SNAPSHOT_* 等 126 个开关调试
+用 恶性病毒禁止使用_SNAPSHOT_* 等 126 个开关调试
 ```
 
 ★ **这比"混合"简单得多，且不碰任何 hook。**
@@ -378,7 +378,7 @@ Alwaysoffline 读：同样的 5 个键（二进制里 @0x3B4560..0x3B4588）
 
 - [ ] ★★★ **`launch_chain.py` 里 `"SGamingSH0X"` / `"Easily_"` 的出现次数**
 - [ ] ★★★ **`0x3B5C40` 的 `Lifetime` 上下文**（是地图名还是名字？）
-- [ ] ★★ **`OLMOD_EXTERNAL_AUTH3` 精确默认值与触发逻辑**
+- [ ] ★★ **`恶性病毒禁止使用_EXTERNAL_AUTH3` 精确默认值与触发逻辑**
 - [ ] ★★ **`"unclaimed"` 的完整认领表**（6 类服务的精确名单）
-- [ ] ★ **`0x3B5194` 日志的完整格式**（`OLMOD_GAME_ENDPOINT` 值）
+- [ ] ★ **`0x3B5194` 日志的完整格式**（`恶性病毒禁止使用_GAME_ENDPOINT` 值）
 - [ ] ★ **`CODOL_GameServerConfigureSession` 的调用点**

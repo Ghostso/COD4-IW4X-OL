@@ -157,7 +157,7 @@ taskkill /PID <pid> /T /F
 
 ### R4：`.runtime/frida` 残留
 
-可选清理：删除 `F:\桌面\ol\ol-mod-olfinal\.runtime\frida`，或运行 `tools/runtime/CleanupRuntimeTemp.py`。该目录已被 gitignore 覆盖，不影响仓库状态。
+可选清理：删除 `F:\桌面\ol\恶性病毒禁止使用\.runtime\frida`，或运行 `tools/runtime/CleanupRuntimeTemp.py`。该目录已被 gitignore 覆盖，不影响仓库状态。
 
 ### R5：仓库与部署目录
 

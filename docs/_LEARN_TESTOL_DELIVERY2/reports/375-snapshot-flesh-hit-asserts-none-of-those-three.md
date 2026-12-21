@@ -62,7 +62,7 @@ if (line != lastDamageRefusal) { lastDamageRefusal = line; write(...); }
 ### 3.1 那段
 
 ```php
-// OLMOD(entity-damage-transaction): copying the complete
+// 恶性病毒禁止使用(entity-damage-transaction): copying the complete
 // destructible damage table for every movement-only usercmd made this
 // source transaction scale with map damageables even when ClientEvents
 // staged no entity mutation. Preserve the same atomic table swap only
@@ -360,7 +360,7 @@ default:                   return reject(...);
 ### 7.1 而**"声音与 FX 解析器更早运行；原始资产名【永不】到达这个命令事务"**
 
 ```php
-// OLMOD(entity-damage-presentation-plan): translate validated handler
+// 恶性病毒禁止使用(entity-damage-presentation-plan): translate validated handler
 // output into temp-entity requests before reserving any entity slot.
 // Sound and FX resolvers run earlier; raw asset names never reach this
 // command transaction.

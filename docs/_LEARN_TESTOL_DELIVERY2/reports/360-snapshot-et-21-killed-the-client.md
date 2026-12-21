@@ -377,7 +377,7 @@ entity.networkState.actorAttachModelIndex0 = outfit.head;
 
 **⇒ 所以装扮选择**按轮次过滤**。**
 
-**✅ 与注释的"`OLMOD(zm-round-colors)`：按轮次过滤的匹配身体/头对"**一致 ✓**
+**✅ 与注释的"`恶性病毒禁止使用(zm-round-colors)`：按轮次过滤的匹配身体/头对"**一致 ✓**
 
 ## 八、**"动画时钟现在开始"**
 

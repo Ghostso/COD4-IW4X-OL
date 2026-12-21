@@ -25,7 +25,7 @@
 
 | Evidence ID | 类型 | 路径 | 定位 | 能证明 | 不能证明 |
 |---|---|---|---|---|---|
-| EV-0077-01 | source | `—` | — | ol-mod 插件线 | — |
+| EV-0077-01 | source | `—` | — | 恶性病毒禁止使用 插件线 | — |
 | EV-0077-02 | location | `COMBAT_SERVER_RECOVERY_BASELINE.md` | — |  | — |
 
 > 完整哈希与存在性见 `EVIDENCE_INDEX.json`；本表只列与该 Issue 直接相关的条目。

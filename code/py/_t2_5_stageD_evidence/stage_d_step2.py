@@ -70,9 +70,9 @@ def main() -> int:
     doc["pre"] = {"codol": codol(ps_rows()), "ports": port_rows(), "at": iso(time.time())}
 
     env = os.environ.copy()
-    env.update({"OLMOD_PROCESS_ROLE": "combined", "OLMOD_DEDICATED_CONTROL_PORT": "28961",
-                "OLMOD_CLIENT_BRIDGE_PORT": "28962", "OLMOD_ROOM_OWNER_PORT": "28970",
-                "OLMOD_CONSOLE_LOG": "1", "OLMOD_CLAIM_LOBBY": "1", "OLMOD_CLIENT_INSTANCE": "1"})
+    env.update({"恶性病毒禁止使用_PROCESS_ROLE": "combined", "恶性病毒禁止使用_DEDICATED_CONTROL_PORT": "28961",
+                "恶性病毒禁止使用_CLIENT_BRIDGE_PORT": "28962", "恶性病毒禁止使用_ROOM_OWNER_PORT": "28970",
+                "恶性病毒禁止使用_CONSOLE_LOG": "1", "恶性病毒禁止使用_CLAIM_LOBBY": "1", "恶性病毒禁止使用_CLIENT_INSTANCE": "1"})
     argv = [str(INJECTOR), str(TARGET)]
     doc["argv"] = argv
     started = time.time()

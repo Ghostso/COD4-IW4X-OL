@@ -108,7 +108,7 @@ clientInfo 的                ?
 // the mistake exactly ([[a-decompiled-constant-is-a-hypothesis]]).
 //
 // RISING EDGES ONLY, so a held key prints once instead of every frame,
-// and capped. OLMOD_LOG_BUTTONS=1.
+// and capped. 恶性病毒禁止使用_LOG_BUTTONS=1.
 ```
 
 ### 3.2 十三层
@@ -126,7 +126,7 @@ clientInfo 的                ?
 10. ⇒ **只报告上升沿**
 11. ⇒ **所以一个按住的键打印一次而不是每帧**
 12. ⇒ **并封顶**
-13. ⇒ **`OLMOD_LOG_BUTTONS=1`**
+13. ⇒ **`恶性病毒禁止使用_LOG_BUTTONS=1`**
 ```
 
 ### 3.3 ⭐⭐ **"从反编译读出的常数是一个假设"**
@@ -339,7 +339,7 @@ if (altSlot < pendingAltToggle_.size() && pendingAltToggle_[altSlot]) {
 // AND AN UNATTENDED DRIVER, because nobody can press a key in a
 // cycle that runs with no one at the machine. A three-second square
 // wave produces a switch and a switch back, which exercises the
-// toggle as well as the switch. OLMOD_ALT_FORCE_TEST=1 to arm; off,
+// toggle as well as the switch. 恶性病毒禁止使用_ALT_FORCE_TEST=1 to arm; off,
 // it costs one static bool.
 if (altForceTest) {
     static std::array<bool, 64> lastForced{};
@@ -355,12 +355,12 @@ if (altForceTest) {
 2. ⇒ **因为在一个无人在机器旁的循环里没人能按键**
 3. ⇒ **一个三秒方波产生一次切换与一次切回**
 4. ⇒ **既锻炼切换也锻炼往返**
-5. ⇒ **`OLMOD_ALT_FORCE_TEST=1` 武装**
+5. ⇒ **`恶性病毒禁止使用_ALT_FORCE_TEST=1` 武装**
 6. ⇒ **关闭时它花一个 `static bool`**
 7. ⇒ **`wave = (commandTime / 3000) & 1`**
 ```
 
-**✅ 与 §349 的"`OLMOD_PLAYER_VOCALS=0`"**同族（**第六次环境变量旋钮**）。
+**✅ 与 §349 的"`恶性病毒禁止使用_PLAYER_VOCALS=0`"**同族（**第六次环境变量旋钮**）。
 
 **⚠ 而"关闭时花一个 `static bool`"⇒ **一个成本陈述**。**
 
@@ -636,7 +636,7 @@ if (altWeaponTraceEnabled && altTraceSlot < altTraceFrames.size()) {
 10. **⭐⭐ 真正的触发器是可靠命令 `n 89`**（**十次按键十条命令，精确数量匹配**）。
 11. **"菜单把它命名为 'Weapon Attachments' 并放在 4-7 的连杀旁边，而那些不是 `+` 绑定"`** —— 从 UI 布局推导机制。
 12. **`pendingAltToggle_` 的一次性消费**与 §349 的 `= true`（非异或）**完整闭合**。
-13. **`OLMOD_ALT_FORCE_TEST` 的三秒方波**（"无人值守的驱动"）—— 第六次环境变量旋钮。
+13. **`恶性病毒禁止使用_ALT_FORCE_TEST` 的三秒方波**（"无人值守的驱动"）—— 第六次环境变量旋钮。
 14. **⭐ `altPair` 的"记住两端而以 alt 为键"`** —— 所以**陈旧对自动不匹配并重新解析**（第二次陈旧检测）。
 15. **⭐ "向一个被按地址键的原生缓冲区包含的结构加一个字段正是让死亡动画坏了两次的东西"`** —— **第六次"不能增长按地址键的缓冲区"**。
 16. **"alt 的 `+3720` 是零而 `+12` 命名基础武器 ⇒ 回去的路必须被记住而不是被查"`**。

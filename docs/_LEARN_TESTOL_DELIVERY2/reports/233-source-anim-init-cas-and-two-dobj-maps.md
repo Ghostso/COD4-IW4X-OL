@@ -71,7 +71,7 @@ serverLoadAnimStorage_.fill(std::byte{});
 auto* serverContext = serverAnimConditionStorage_.data();
 *(int32*)(serverContext + AnimUserOffset) = 0;              // 0xAF314
 
-const auto* deathFxOptIn = getenv("OLMOD_FACTORY_DEATH_FX");
+const auto* deathFxOptIn = getenv("恶性病毒禁止使用_FACTORY_DEATH_FX");
 const bool loadActorHitTree = mapName == "zm_factory_sh" &&
     deathFxOptIn && string_view(deathFxOptIn) == "1";
 
@@ -96,7 +96,7 @@ ServerGetDObjCallbackOffset       = 0xAF334  ← 换成我们的 adapter
 ### 4.2 `AnimTreeMaskOffset = 8` 的条件
 
 ```cpp
-mapName == "zm_factory_sh" && OLMOD_FACTORY_DEATH_FX == "1"
+mapName == "zm_factory_sh" && 恶性病毒禁止使用_FACTORY_DEATH_FX == "1"
 ```
 
 **"Family3 是原生演员客户端里的 `generic_human`。FFA 保持 mask0 不变。"**

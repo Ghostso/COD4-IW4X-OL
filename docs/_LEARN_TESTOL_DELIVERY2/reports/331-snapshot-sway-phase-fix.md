@@ -1,4 +1,4 @@
-# 331 · **`OLMOD_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**、`3.0` 的两次推进、`2.5` 的甲方折中
+# 331 · **`恶性病毒禁止使用_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**、`3.0` 的两次推进、`2.5` 的甲方折中
 
 ## 一、范围
 
@@ -21,7 +21,7 @@ const auto lastChangedFieldIndex = lastChangedField ? lastChangedField - 1 : 0; 
 
 **✅ 与 §325/§330 的 1-based 编码一致。**
 
-## 三、**`OLMOD_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**（本组最重要的一段）
+## 三、**`恶性病毒禁止使用_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**（本组最重要的一段）
 
 ### 3.1 那段八层
 
@@ -34,7 +34,7 @@ const auto lastChangedFieldIndex = lastChangedField ? lastChangedField - 1 : 0; 
 //   ⇒ 摆动按快照率锯齿化 = 拉回/抽搐。这里给它一个**连续推进**的值：
 //     每 client 记 `{lastCommandTime, phase}`；commandTime 回退 ⇒ 重播种为 commandTime；
 //     dt∈(0,1000] 时 phase += dt × speed（speed 暂 1.0，武器 def 的 sway 字段未核实，不搬对方数字）。
-//   开关 `OLMOD_SWAY_PHASE`，`=0` 恢复"原样直发"（A/B 判据：抽搐应复现）。
+//   开关 `恶性病毒禁止使用_SWAY_PHASE`，`=0` 恢复"原样直发"（A/B 判据：抽搐应复现）。
 ```
 
 ### 3.2 八层
@@ -50,7 +50,7 @@ const auto lastChangedFieldIndex = lastChangedField ? lastChangedField - 1 : 0; 
      · 每 client 记 `{lastCommandTime, phase}`
      · `commandTime` 回退 ⇒ **重播种为 `commandTime`**
      · `dt ∈ (0, 1000]` ⇒ `phase += dt × speed`
-8. ⇒ 开关 `OLMOD_SWAY_PHASE`，`=0` 恢复"原样直发"（**A/B 判据：抽搐应复现**）
+8. ⇒ 开关 `恶性病毒禁止使用_SWAY_PHASE`，`=0` 恢复"原样直发"（**A/B 判据：抽搐应复现**）
 ```
 
 ### 3.3 **"field 4 是客户端 sway 相位种子"**
@@ -105,7 +105,7 @@ native 往返校验路径    ⇒ 【内部一致性】检查
 static const auto produceSwayPhase = [](const auto &st) -> uint32
 {
     static const bool enabled = [] {
-        const auto *value = std::getenv("OLMOD_SWAY_PHASE");
+        const auto *value = std::getenv("恶性病毒禁止使用_SWAY_PHASE");
         return !(value && std::string_view(value) == "0");
     }();
     if (!enabled) return st.unk04A4Time;              // ← 【原样直发】
@@ -404,7 +404,7 @@ if (viewAngleChanged[0]) { ... writeAngle16(message, state.viewAngles[0]); }   /
 ## 十二、关键结论
 
 1. **`lastChangedField` 的 1-based 写与 0-based 内部用量。**
-2. **⭐ `OLMOD_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**：field 4 是 sway 相位种子。
+2. **⭐ `恶性病毒禁止使用_SWAY_PHASE` —— "狙击镜抽搐"的真正修复**：field 4 是 sway 相位种子。
 3. **"零生产者 ⇒ 每快照被种 0 ⇒ 按快照率锯齿化 = 拉回/抽搐"**。
 4. **"改在 native 往返校验路径导致 P0 无法出生"** —— 一次已回滚的错误落点。
 5. **"正确落点是这里：这是发给客户端的字段，不参与 native 往返比对"** —— 一个层次区分。

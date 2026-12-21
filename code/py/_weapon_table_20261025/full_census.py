@@ -32,7 +32,7 @@ def zh_of(key):
 
 
 # ---- marketplace: itemId -> (skus, prices, days) ----
-MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json'
+MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json'
 j = json.load(open(MK, encoding='utf-8'))
 prod_item = {}
 for p in j['products']:

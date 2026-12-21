@@ -62,7 +62,7 @@ def wr(h, a, data):
 
 def main():
     # 1. 起链
-    env = dict(os.environ, OLMOD_GAME_ROOT=GAME)
+    env = dict(os.environ, 恶性病毒禁止使用_GAME_ROOT=GAME)
     log = open(os.path.join(ROOT, "_verify_chain.log"), "w")
     p = subprocess.Popen([PY, "-u", "run_all.py", "--secs", "120", "--retries", "1",
                           "--out", "_V.txt"], cwd=ROOT, env=env,

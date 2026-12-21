@@ -74,7 +74,7 @@ static_assert(SvBattleChatterParameter(Tf, true,  AttackFlashbang)   == 1674, "u
 >
 > 所以下面的默认是 `EveryoneIncludingSpeaker`，它是**一个有署名的产品决定**，不是 bug 也不是遗留调试开关。**在该决定被重审之前不要重审。**
 
-忠实路径仍然只差一个谓词：`OLMOD_BATTLECHATTER_TEAM=1`，功能其余部分不变。
+忠实路径仍然只差一个谓词：`恶性病毒禁止使用_BATTLECHATTER_TEAM=1`，功能其余部分不变。
 
 ### 5.3 为什么投递必须是"每客户端 `p`"而不是世界音实体
 

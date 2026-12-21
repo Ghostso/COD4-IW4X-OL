@@ -103,8 +103,8 @@ def main() -> int:
         return 2
     print(f"Seeded isolated CODOL test account: {target}")
     print(
-        "Launch identity: OLMOD_CLIENT_INSTANCE=2 "
-        f"OLMOD_PLATFORM_USER_ID={normalize_user_id(args.target_user_id)}"
+        "Launch identity: 恶性病毒禁止使用_CLIENT_INSTANCE=2 "
+        f"恶性病毒禁止使用_PLATFORM_USER_ID={normalize_user_id(args.target_user_id)}"
     )
     return 0
 

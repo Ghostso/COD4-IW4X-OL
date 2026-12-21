@@ -266,7 +266,7 @@ entity.weaponAssetIndex <= MaxCurrentWeaponAssetIndex &&
  // centity+15C (ES+68); parent=0 skips optional tag selection at
  // 520273 but still builds the weapon DObj at 5202B4. Renderer
  // 5222B5 accepts null parent and reaches ordinary draw5231EE.
- // OLMOD(factory_weapon_display_admission): admit only the
+ // 恶性病毒禁止使用(factory_weapon_display_admission): admit only the
  // non-solid, model-less standalone shape our producer owns.
  // Retain the attached-weapon guard and reject partial links.
  (entity.weaponAssetIndex != 0 && entity.scriptMoverParentNumPlusOne == 0 &&

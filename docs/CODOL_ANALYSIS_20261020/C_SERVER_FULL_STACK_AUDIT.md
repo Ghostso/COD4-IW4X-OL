@@ -2,7 +2,7 @@
 
 日期：2026-10-21（Asia/Shanghai）
 
-范围：CODOL 服务器系统本身，不限于战斗进程或某一份 C# 原型。包括 3.19.26.22 / Build 1649370 客户端提供的协议与行为证据、1.1.1.13 旧 C 服、3.3.3.3 ol-mod、2.6.9.7 / 2697 原生服务端、v0.1 与 047 两套独立实现、启动控制面、Auth/Lobby/IIPS/TCLS/booking、管理面、资产生产链、逆向产物、构建与运行证据。本文件不引用 CoD4x 或 IW4X 的结论；两者将在独立审计完成后进入交叉验证。
+范围：CODOL 服务器系统本身，不限于战斗进程或某一份 C# 原型。包括 3.19.26.22 / Build 1649370 客户端提供的协议与行为证据、恶性病毒禁止使用 旧 C 服、3.3.3.3 恶性病毒禁止使用、2.6.9.7 / 2697 原生服务端、v0.1 与 047 两套独立实现、启动控制面、Auth/Lobby/IIPS/TCLS/booking、管理面、资产生产链、逆向产物、构建与运行证据。本文件不引用 CoD4x 或 IW4X 的结论；两者将在独立审计完成后进入交叉验证。
 
 ## 0. 审计状态与结论先行
 
@@ -14,9 +14,9 @@
 |---|---|---|---|
 | C# 实验服 v0.1 | `CODOL-Combat-Server-v0.1` | 25 个有效 `.cs`，9,702 行；另有构建、日志、备份 | 协议与线格式实验参考，未证明真实 3.19 客户端互通 |
 | C# 基础实现 047 | `CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047` | 独立 .NET 8 工程，27 个有效 `.cs`，31 项离线测试 | 强制协议隔离与生命周期骨架；最终 CODOL 解码器显式未实现 |
-| 旧 C 服 | `EARLY_SERVER_ANALYSIS/13_NATIVE_TAP_BUILD_001/experiment_copy` | CoD4x fork C/C++ 源码 + EXE | 1.1.1.13 历史参考，不能直接当 3.19 |
-| ol-mod 游戏服 | `_e1_regression/ol-mod-olfinal/src/game_server` | 82 `.cpp` + 91 `.hpp`，含专用服补丁、网络、物理、快照和模式 | 3.3.3.3 QA，版本不对口 |
-| ol-mod 控制面 | `_e1_regression/ol-mod-olfinal/src/{backend,shared,client_bridge,localnetworking,platformwrapper}` | 房间、booking、Dedicated 控制、后端、LocalNet 钩子和平台适配 | 3.3.3.3 控制面参考，不能替 3.19 线格式 |
+| 旧 C 服 | `恶性病毒禁止使用/恶性病毒禁止使用/experiment_copy` | CoD4x fork C/C++ 源码 + EXE | 恶性病毒禁止使用 历史参考，不能直接当 3.19 |
+| 恶性病毒禁止使用 游戏服 | `_e1_regression/恶性病毒禁止使用/src/game_server` | 82 `.cpp` + 91 `.hpp`，含专用服补丁、网络、物理、快照和模式 | 3.3.3.3 QA，版本不对口 |
+| 恶性病毒禁止使用 控制面 | `_e1_regression/恶性病毒禁止使用/src/{backend,shared,client_bridge,localnetworking,platformwrapper}` | 房间、booking、Dedicated 控制、后端、LocalNet 钩子和平台适配 | 3.3.3.3 控制面参考，不能替 3.19 线格式 |
 | 2697 原生服 | `codol_dedrun.exe`（当前原路径在本机不可见） | PE32 无源码 | 2.6.9.7 协议事实源，需逆向 |
 | 3.19 客户端 | `COD OL/codoMP_client_shipRetail.exe` 等 | PE32 加壳客户端 | 最终目标行为，消费链不完整 |
 | Python 控制面 | `REF_LOBBY_KIT` | Auth/Lobby/battle、抓包、内存扫描与运行产物 | 3.3.3.3 真实握手与启动链证据，不等于 3.19 |
@@ -34,29 +34,29 @@
 
 | 域 | 状态 | 现有证据与边界 |
 |---|---|---|
-| A 身份与构建 | 部分完成 | C#、旧 C、ol-mod、2697、3.19 客户端均已识别；3.19 的唯一完整运行镜像缺失 |
-| B 入口与生命周期 | 部分完成 | C# ServerHost 有阶段机；ol-mod 有引擎绑定门禁；2697 仅有二进制入口 |
-| C 帧循环与线程 | 部分完成 | C# 主循环存在；ol-mod 有双客户端历史窗口与 active=2 记录，缺长时稳定性与目标版本帧率 |
+| A 身份与构建 | 部分完成 | C#、旧 C、恶性病毒禁止使用、2697、3.19 客户端均已识别；3.19 的唯一完整运行镜像缺失 |
+| B 入口与生命周期 | 部分完成 | C# ServerHost 有阶段机；恶性病毒禁止使用 有引擎绑定门禁；2697 仅有二进制入口 |
+| C 帧循环与线程 | 部分完成 | C# 主循环存在；恶性病毒禁止使用 有双客户端历史窗口与 active=2 记录，缺长时稳定性与目标版本帧率 |
 | D 网络基础层 | 部分完成 | 28960/UDP、NAT/INIT/COOKIE/DATA 已知；3.19 端点采纳未闭合 |
 | E 连接状态机 | 部分完成 | C# 有 Free/Cookie/Transport/Connected/Active；真实客户端未连上 |
 | F 消息与传输 | 部分完成 | CODOL netchan 常量、分片、XOR、可靠命令格式已定位；ACK/重传与客户端分派未闭合 |
 | G 地图与资产 | 部分完成 | FF 文件存在；CLIPMAP_MP/MAP_ENTS/COMWORLD 未解出 |
-| H 世界与碰撞 | 缺失 | 当前 C# 没有真实 BSP/clip/trace；ol-mod 有 3.3.3.3 碰撞代码但不能直接套 |
-| I 移动与控制 | 部分完成 | C# 仅水平积分；ol-mod 有 NativePmove 与双端 1 秒前进窗口；2697 state layout/pmove 未验证 |
+| H 世界与碰撞 | 缺失 | 当前 C# 没有真实 BSP/clip/trace；恶性病毒禁止使用 有 3.3.3.3 碰撞代码但不能直接套 |
+| I 移动与控制 | 部分完成 | C# 仅水平积分；恶性病毒禁止使用 有 NativePmove 与双端 1 秒前进窗口；2697 state layout/pmove 未验证 |
 | J 实体与状态 | 部分完成 | C# 有最小 PlayerState；2697 写入字段局部已知；完整字段范围缺失 |
-| K 快照与复制 | 部分完成 | C# 有 124B/72B 位级快照；ol-mod 有双端 snapshots=2972 历史窗口；2697 writer 与目标消费链未闭 |
+| K 快照与复制 | 部分完成 | C# 有 124B/72B 位级快照；恶性病毒禁止使用 有双端 snapshots=2972 历史窗口；2697 writer 与目标消费链未闭 |
 | L 游戏逻辑 | 缺失 | 当前没有可玩的伤害、命中、死亡、复活、计分、回合与结果闭环 |
 | M 脚本与规则 | 部分完成 | 2697 scripts 1,341 文件；加载器与执行语义未闭合 |
-| N 配置与管理面 | 部分完成 | C# 配置/命令有；ol-mod DedicatedControl 有；RCON/管理面未全审 |
+| N 配置与管理面 | 部分完成 | C# 配置/命令有；恶性病毒禁止使用 DedicatedControl 有；RCON/管理面未全审 |
 | O 认证与安全 | 部分完成 | C# 握手与加密原语；3.19/2697 记录层原语仍有冲突 |
-| P 插件与平台 | 部分完成 | ol-mod 插件边界、DedicatedControl、REF_LOBBY_KIT 分属不同层 |
+| P 插件与平台 | 部分完成 | 恶性病毒禁止使用 插件边界、DedicatedControl、REF_LOBBY_KIT 分属不同层 |
 | Q 外部服务 | 部分完成 | TCLS/IIPS/Auth/Lobby/booking 已知；对局端点下发来源 conflicted |
-| R 构建与验证 | 部分完成 | C# 可构建自测；旧 C/ol-mod 有大量离线与历史实机证据；缺同构建长时和目标端到端 |
+| R 构建与验证 | 部分完成 | C# 可构建自测；旧 C/恶性病毒禁止使用 有大量离线与历史实机证据；缺同构建长时和目标端到端 |
 | S 缺口与版本适用性 | 进行中 | 缺口清单见后；待逆向统一补齐 |
 
 ## 0.2 Gate A 架构边界
 
-ol-mod 的 3.3.3.3 QA 客户端审计得到负向 Gate A：客户端保留 `CL_CheckForResend`、OOB 响应消费和 gamestate 解析等完整消费侧，但没有找到 `SV_Init`、`SV_Frame`、`SV_SpawnServer`、server gamestate/snapshot builder 或 server GSC 执行簇的等价可唤醒实现。
+恶性病毒禁止使用 的 3.3.3.3 QA 客户端审计得到负向 Gate A：客户端保留 `CL_CheckForResend`、OOB 响应消费和 gamestate 解析等完整消费侧，但没有找到 `SV_Init`、`SV_Frame`、`SV_SpawnServer`、server gamestate/snapshot builder 或 server GSC 执行簇的等价可唤醒实现。
 
 因此新服务器必须拥有真实权威状态；不能把客户端注入、伪造 matchmaking 成功或合成包当成战斗服务器。控制面可以独立恢复，gameplay data plane 必须另建。
 
@@ -152,7 +152,7 @@ application
 - C# `ClientSession` 保存会话、身份、握手、netchan、输入基线、PlayerState；
 - C# `MotionSnapshot` 有位级 writer 和 index-skip；
 - 2697 snapshot 写入链可定位到 `_CODOL2697_WriteSnapshot` / `_WriteSnapshotReached`；
-- 3.3.3.3 的 ol-mod 有 entity、snapshot、weapon、damage、spawn、scoreboard 等源码，但版本不对口。
+- 3.3.3.3 的 恶性病毒禁止使用 有 entity、snapshot、weapon、damage、spawn、scoreboard 等源码，但版本不对口。
 
 尚缺：
 
@@ -163,7 +163,7 @@ application
 
 ## 5. 各服务器对象复用判定
 
-| 模块 | C# 实验服 | 旧 1.1.1.13 C | ol-mod 3.3.3.3 | 2697 二进制 |
+| 模块 | C# 实验服 | 旧 恶性病毒禁止使用 C | 恶性病毒禁止使用 3.3.3.3 | 2697 二进制 |
 |---|---|---|---|---|
 | UDP/session | 可运行原型 | 历史参考 | 完整插件参考 | 服务端事实源 |
 | 握手/密码 | 有实现 | 源码参考 | 版本不对口 | 需要反汇编 |
@@ -204,8 +204,8 @@ selftest 全绿 != 客户端兼容
 
 1. 同版本 3.19 客户端真实字节与运行时行为；
 2. 2697 原生服务端二进制中可复核的写链、字段与结构；
-3. 3.3.3.3 ol-mod 的完整源码，仅作算法与工程结构参考；
-4. 1.1.1.13 旧 C 源码，仅作历史与架构参考；
+3. 3.3.3.3 恶性病毒禁止使用 的完整源码，仅作算法与工程结构参考；
+4. 恶性病毒禁止使用 旧 C 源码，仅作历史与架构参考；
 5. 当前 C# 实验服，仅作可运行原型与测试框架。
 
 任何低优先级证据不得覆盖高优先级证据；版本差异必须显式记录。
@@ -282,8 +282,8 @@ P2：
 当前可重构底座不是“某一个完整服务器”，而是多个版本的证据集合：
 
 - C# 服提供可运行的最小实验框架；
-- 旧 1.1.1.13 C 源码提供历史算法与消息模型；
-- ol-mod 提供最完整的 3.3.3.3 服务器参考；
+- 旧 恶性病毒禁止使用 C 源码提供历史算法与消息模型；
+- 恶性病毒禁止使用 提供最完整的 3.3.3.3 服务器参考；
 - 2697 二进制约提供唯一可用的 2.6.9.7 协议事实；
 - 3.19 客户端提供最终目标行为，但消费链尚未闭合。
 
@@ -298,6 +298,6 @@ P2：
 | netchan | 目标存在 1154/分片候选与序列掩码 | netchanProcess、分片绑定、ACK/重传 |
 | gamestate/configstring | 0x6D000 解析族与调用骨架 | opcode 入口、字段顺序/位宽、表容量 |
 | snapshot/delta | 类型分派器与 314/136 表结构 | 帧边界、基线、实体增删、字段语义、EOF |
-| 地图/碰撞 | 13 个 FF 容器、旧 C/ol-mod 碰撞代码 | 目标 clipMap/MapEnts/physics 导出、AABB/trace |
-| 控制面 | ol-mod Auth/LSG/Profiles/房间/`mmbook` 历史实机链 | 3.19 同版本、真实外部 dedicated 匹配与持久化 |
-| 外部战斗服 | 旧 C/ol-mod/C# 实现和部分双端历史窗口 | 3.19 真实客户端连接、地图加载、长时权威对局 |
+| 地图/碰撞 | 13 个 FF 容器、旧 C/恶性病毒禁止使用 碰撞代码 | 目标 clipMap/MapEnts/physics 导出、AABB/trace |
+| 控制面 | 恶性病毒禁止使用 Auth/LSG/Profiles/房间/`mmbook` 历史实机链 | 3.19 同版本、真实外部 dedicated 匹配与持久化 |
+| 外部战斗服 | 旧 C/恶性病毒禁止使用/C# 实现和部分双端历史窗口 | 3.19 真实客户端连接、地图加载、长时权威对局 |

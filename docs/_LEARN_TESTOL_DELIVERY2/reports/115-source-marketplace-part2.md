@@ -159,9 +159,9 @@ bool MarketplaceService::ensureEntitlements(
 ★★★ ⇒ 所以缺件**不是拒绝,而是自动补齐**
 ```
 
-★ **⇒ 这与报告 114 的 `OLMOD_UNLOCK_ALL=1` 是**两个不同的机制**：**
+★ **⇒ 这与报告 114 的 `恶性病毒禁止使用_UNLOCK_ALL=1` 是**两个不同的机制**：**
 ```
-`OLMOD_UNLOCK_ALL` ⇒ **改所有权判断**（`sub_5E3760` 的谓词）
+`恶性病毒禁止使用_UNLOCK_ALL` ⇒ **改所有权判断**（`sub_5E3760` 的谓词）
 `ensureEntitlements` ⇒ **改库存数据**（自动补种）
         ↓
 ★★★ ⇒ 两条路都能让"客户端认为有",但机制不同
@@ -542,7 +542,7 @@ input.readString(storeVersion)
 | 5 | ★★ 去重 | `loadInventory` **同 id 只保留第一个**（不合并数量） |
 | 6 | ★★★★★ **`ensureEntitlements` 自动补种** | 缺件 ⇒ **`seedInventoryItems`** ⇒ **再复检**；只有补写失败或补后仍不过才拒 |
 | 7 | ★★★★★ **甲方指令** | "**客户端是全解锁的，它装得上的任何件都不该被 booking 拦下**" |
-| 8 | ★★★ 与 `OLMOD_UNLOCK_ALL` 的区别 | 前者**改库存数据**,后者**改所有权判断** |
+| 8 | ★★★ 与 `恶性病毒禁止使用_UNLOCK_ALL` 的区别 | 前者**改库存数据**,后者**改所有权判断** |
 | 9 | ★★★ 两条跳过 | `itemId == 0` / ★ **`isDefaultEntitlement`（43 个默认权益）** |
 | 10 | ★★★★ **"拉直"逻辑** | 已存在但过期/零量 ⇒ `quantity` 0→**1**、`expireDateTime` → **`UINT32_MAX`**、`expiryDuration` → **`INT64_MAX`** |
 | 11 | ★★ 换行 | `Inventory.json` 用 **CRLF** |

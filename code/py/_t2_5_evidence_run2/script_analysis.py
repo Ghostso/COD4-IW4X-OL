@@ -16,7 +16,7 @@ from pathlib import Path
 from types import SimpleNamespace
 from unittest import mock
 
-RUNTIME_DIR = Path(r"F:\桌面\ol\ol-mod-olfinal\tools\runtime")
+RUNTIME_DIR = Path(r"F:\桌面\ol\恶性病毒禁止使用\tools\runtime")
 EVIDENCE = Path(__file__).resolve().parent
 sys.path.insert(0, str(RUNTIME_DIR))
 

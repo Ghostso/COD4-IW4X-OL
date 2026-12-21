@@ -6,7 +6,7 @@ phase 2 unmodified generated control script -> detach. The client is never termi
 
 CodolGame.py's own launch form fails at the injector (ERROR_FILE_NOT_FOUND) before any
 client exists; that is recorded as a Stage D finding. The launch form used here is the one
-shipped in E:\CODOL_SANDBOX\RUN001\Launch_OLMod.bat.
+shipped in E:\CODOL_SANDBOX\RUN001\Launch_恶性病毒禁止使用.bat.
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-RUNTIME = Path("F:/桌面/ol/ol-mod-olfinal/tools/runtime")
+RUNTIME = Path("F:/桌面/ol/恶性病毒禁止使用/tools/runtime")
 CONTROL_SOURCE = Path("D:/BaiduNetdiskDownload/使命召唤OL/_t2_5_evidence_run2/generated_control_script.js")
 PROBE_SOURCE = EVIDENCE / "t25_export_probe.js"
 GAME = Path("E:/CODOL_SANDBOX/RUN001")
@@ -91,9 +91,9 @@ def main() -> int:
           "$p=[System.Diagnostics.Process]::Start($si); $p.WaitForExit(); "
           "Write-Output ('injector-exit=' + $p.ExitCode)")
     env = os.environ.copy()
-    env.update({"OLMOD_PROCESS_ROLE": "combined", "OLMOD_DEDICATED_CONTROL_PORT": "28961",
-                "OLMOD_CLIENT_BRIDGE_PORT": "28962", "OLMOD_ROOM_OWNER_PORT": "28970",
-                "OLMOD_CONSOLE_LOG": "1", "OLMOD_CLAIM_LOBBY": "1", "OLMOD_CLIENT_INSTANCE": "1"})
+    env.update({"恶性病毒禁止使用_PROCESS_ROLE": "combined", "恶性病毒禁止使用_DEDICATED_CONTROL_PORT": "28961",
+                "恶性病毒禁止使用_CLIENT_BRIDGE_PORT": "28962", "恶性病毒禁止使用_ROOM_OWNER_PORT": "28970",
+                "恶性病毒禁止使用_CONSOLE_LOG": "1", "恶性病毒禁止使用_CLAIM_LOBBY": "1", "恶性病毒禁止使用_CLIENT_INSTANCE": "1"})
     launched = subprocess.run(["powershell", "-NoProfile", "-Command", ps], cwd=str(GAME),
                               capture_output=True, text=True, encoding="utf-8", errors="replace",
                               timeout=120, env=env, check=False)

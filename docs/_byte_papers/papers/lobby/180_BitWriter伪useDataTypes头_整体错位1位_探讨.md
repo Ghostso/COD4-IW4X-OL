@@ -105,7 +105,7 @@ if use_data_types:
 
 房间类已经找到**三个致命 bug**（都是"服务端按错误模型生成字节"）：
 
-1. `ROOM_READY_BATCH` 16 字节常量（ol-mod 3.3.3.3 的抓包）
+1. `ROOM_READY_BATCH` 16 字节常量（恶性病毒禁止使用 3.3.3.3 的抓包）
 2. `_is_ready_bitstream` 判据恒 False（漏了 4 字节长度前缀）
 3. **`BitWriter` 伪 1 位头（整体错位）**
 

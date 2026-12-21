@@ -1,7 +1,7 @@
 # NETWORK_UNLOAD_LIFECYCLE_REVIEW — DLL 卸载前停止网络传输的生命周期审查
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**
 **本阶段性质**：**只读审查 + 建议。未修改任何源码，未新增导出，未改动 ABI/启动链。**
 **审查对象**：全局 `Network` · `DLL_PROCESS_DETACH` 路径 · `Network.stop()` · `SvUdpTransport` 资源所有权
 
@@ -43,8 +43,8 @@
         {
             const auto error = socket_.lastError();
             status_.lastSocketError = error;
-            OlMod::RuntimeLog::write(
-                OlMod::RuntimeLog::Channel::GameServer,
+            恶性病毒禁止使用::RuntimeLog::write(
+                恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
                 std::string("udp transport stop failed op=close error=") +
                     std::to_string(error));
             return false;

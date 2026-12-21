@@ -43,7 +43,7 @@ game_server  =  数据面（地图、实体、快照）
 ### ★★★ 当前的迁移拓扑（第 7 行）
 
 ```markdown
-当前仍是迁移拓扑：`OLMOD_PROCESS_ROLE=client` 时 backend 继续依附客户端进程内的
+当前仍是迁移拓扑：`恶性病毒禁止使用_PROCESS_ROLE=client` 时 backend 继续依附客户端进程内的
 Localnetworking socket bridge，`combined` 保留旧单进程兼容。
 它尚未成为独立网络 daemon；在客户端只保留 endpoint redirect、backend 能独立接受连接之前，
 不能宣称控制面已移出客户端。
@@ -377,7 +377,7 @@ room 有一般化容量限制，成员按 XUID 稳定排序，
 只有当前全部成员 ready 才能按非零 booking generation 冻结 roster；
 同一 generation 的重复 freeze 永远返回首次快照，不随之后重连或离开漂移。
 该 owner 已线程安全，并通过独立 `ol_room_owner.exe` 在 loopback 端口
-（默认 `28970`，`OLMOD_ROOM_OWNER_PORT` 可覆盖）提供有界 connect/disconnect/ready/freeze IPC；
+（默认 `28970`，`恶性病毒禁止使用_ROOM_OWNER_PORT` 可覆盖）提供有界 connect/disconnect/ready/freeze IPC；
 ```
 
 ### ★★★★★ `SharedRoomSessionOwner` 的六个设计
@@ -460,7 +460,7 @@ user ID 目录下的 profile、inventory、wallet 与 identity 是 backend 可�
 | 16 | ★★★ **`SharedRoomSessionOwner`** | 按 **XUID** + **connection token** + **全部 ready 才 freeze** |
 | 17 | ★★★ token 机制 | 重连 ⇒ 新 token；**旧事件不能修改新登录** |
 | 18 | ★ 幂等 | 同一 generation 重复 freeze ⇒ **首次快照** |
-| 19 | 端口 | **`28970`**（`OLMOD_ROOM_OWNER_PORT`） |
+| 19 | 端口 | **`28970`**（`恶性病毒禁止使用_ROOM_OWNER_PORT`） |
 | 20 | ★★ 五类资产 | 不可变 publisher / catalog / 可变状态 / 迁移种子 / 客户端插件 |
 
 ---

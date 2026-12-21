@@ -28,7 +28,7 @@ char name[]
 
 ## 不能直接套用的地方
 
-1.1.1.13 参考实现中，name 后固定跟着：
+恶性病毒禁止使用 参考实现中，name 后固定跟着：
 
 ```text
 count * 12 bytes {u32 offset, u32 type, u32 value}
@@ -87,7 +87,7 @@ asset_offset + 0x28
 +12 char name[]
 ```
 
-当前未闭合的是 name 后的 override payload 编码；不能再按 1.1.1.13 的 12B tuple 解释。
+当前未闭合的是 name 后的 override payload 编码；不能再按 恶性病毒禁止使用 的 12B tuple 解释。
 
 ## 关键发现：type43 payload 是“编码后的字段流”，不是 12B tuple
 
@@ -102,7 +102,7 @@ asset_offset + 0x28
 因此：
 
 - 目录中的 type 43 资产的 12B header 是 `{name_ref,count,entries_ref}`
-- 名字后不是 1.1.1.13 的 12B tuple 数组，而是 3.19 自有的变长字段流
+- 名字后不是 恶性病毒禁止使用 的 12B tuple 数组，而是 3.19 自有的变长字段流
 - 可变字段流最终被编码/序列化为附件数据；当前观察到 `07 08/06/03 ...`、`00 04 ...`、`0A 03 ...`、`0E 03 ...` 等稳定 opcode
 
 这解释了不同附件 `count` 与尾部长度不成 12 倍关系。

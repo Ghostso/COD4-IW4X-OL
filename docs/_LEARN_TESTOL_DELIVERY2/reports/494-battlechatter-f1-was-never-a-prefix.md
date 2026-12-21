@@ -289,16 +289,16 @@ SvBattleChatterSpeakerHoldMs      = 2000      （timeHack 的 wait(2.0)）
 
 **⇒ 十层**：
 ```cpp
-// The faithful path stays one predicate away - `OLMOD_BATTLECHATTER_TEAM=1`
+// The faithful path stays one predicate away - `恶性病毒禁止使用_BATTLECHATTER_TEAM=1`
 // - and nothing else about the feature changes with it.
 ```
 ```text
-`OLMOD_BATTLECHATTER_TEAM=1` ⇒ **⇒ 一个**环境变量【恢复零售**
+`恶性病毒禁止使用_BATTLECHATTER_TEAM=1` ⇒ **⇒ 一个**环境变量【恢复零售**
 ⇒ **⇒ 而【那个特性【别的什么都不变**】
 ⇒ **⇒ 所以【那个**default【是【可以被【一行**切换的
 ```
 
-**✅ ⭐⭐⭐ **"那个 default 是可以被一行切换的"** —— 与 §470 的 `OLMOD_PERF_BASELINE`**同族**（**第三次"一个**环境变量【的开关**"**）。
+**✅ ⭐⭐⭐ **"那个 default 是可以被一行切换的"** —— 与 §470 的 `恶性病毒禁止使用_PERF_BASELINE`**同族**（**第三次"一个**环境变量【的开关**"**）。
 
 **⚠ 而那个**为什么不【用一个 world entity**】**。**
 
@@ -561,7 +561,7 @@ if (listener.clientNum == speakerClientNum &&
 3. **⭐⭐⭐ "八个里只有八个：`inform_casualty_generic` 不存在，所以那个 `casualty` 触发没有东西可说，而它**在下面缺席而不是用一个意思是别的的行替换**"`** —— 与 §468 的"没有见证的值故意缺席"**同族**。
 4. **⭐⭐⭐ `1400`/`1000`/`2000` 三个数各有出处**：`1400` 是那个 alias 记录的 `maxdist`（**独立验证 `988 − 9 × 108 = 16` 字节的头**）；`1000` 是那个 GSC 的 `distSq = 1000 * 1000`（**"丢弃而不是排队 —— chatter 是氛围；两个人互相喊比沉默更坏"**）；`2000` 是那个 `timeHack` 的 `wait(2.0)`（**"一个说话者持有那个地板两秒，无论那个片段的真实长度"**）。
 5. **⭐⭐⭐ `EveryoneIncludingSpeaker` 的完整病历**：**"它在 `Everyone` 上发布为了被测试，而那个玩家保留了它 —— 然后更进一步保留了听到他们自己的喊话，在一场打的比赛里听到它之后：『它按你说的那样工作。让我们保留自我试听，挺酷的。』所以下面的默认是 `EveryoneIncludingSpeaker`，而它是**一个有名字的产品决定**，而不是一个 bug 或一个遗留的调试开关。当那个决定被重新考虑时再回访，不那之前"`** —— 与 §462 的"那是一个发现，不是那个写的一个缺陷"**同族**。
-6. **⭐⭐⭐ "那个忠实的路径只差一个谓词 —— `OLMOD_BATTLECHATTER_TEAM=1` —— 而那个特性别的什么都不变"`** ⇒ **"那个 default 是可以被一行切换的"**（与 §470 的 `OLMOD_PERF_BASELINE` 同族）。
+6. **⭐⭐⭐ "那个忠实的路径只差一个谓词 —— `恶性病毒禁止使用_BATTLECHATTER_TEAM=1` —— 而那个特性别的什么都不变"`** ⇒ **"那个 default 是可以被一行切换的"**（与 §470 的 `恶性病毒禁止使用_PERF_BASELINE` 同族）。
 7. **⭐⭐⭐ "为什么投递是一个按客户端的 `p` 而不是一个 world sound 实体：一个实体**会是位置性的但会到达每一个客户端**，因为 `shouldArchiveWorldEntity` 没有一个按客户端的可见性阶段（而它自己的 TODO 说那个专用的从未被恢复）。所以『仅队伍』会是一个**未构建的子系统**而不是一个谓词，而『假设队伍工作』会是假设未测试的代码"`** ⇒ **"'假设队伍工作'会是假设未测试的代码"**（一个极强的工程判断）。
 8. **⭐⭐⭐ "那个代价，被明说：`p` 是一个**本地**声音，所以它没有方向、没有衰减 —— 它**是全音量或什么都没有**。上面那个半径在服务端被应用，来代替那个客户端本会做的衰减"`** ⇒ **"全音量或什么都没有"**（一个极诚实的代价）。
 9. **⭐⭐⭐ `SV_BattleChatterFemaleFromModelName` 的"最后一个胜"**：**"`fpa_cowprestigea_sc_m_00_hrt` 有那个性别在两个变量 token 之前，而一个主语里恰好含一个孤立字母的名字不能压过那个真正的"`** ⇒ 与 §467 的 `SvMapEntity::value` 的 `rbegin()` **同族**（**而 §467 的 `byPlace` 是那个例外**）；而那个测量：**两个玩家（`fpa_raider_sc_m` 与 `fpa_pingoles_sc_f`）都解析成男声，因为 `SvCharacterCustomization::female` 对那个女性角色是 `false`**；而 **"`presentation.female = characterDefinition[2] != 0` 显然读的是别的什么东西，而修正那个超出范围 —— `female` 被写进 `clientInfo` 而客户端可能从它选一个身体，所以改它会拿渲染路径冒险去修一个声音"`**；而 **`456` 个 `fpa_` 身体模型 ⇒ `279` 男 / `173` 女 / `4` 未解析（独立验证 `279 + 173 + 4 = 456` ✓），而那四个是 `fpa_tightjeans_*`（裤子被错槽成一个身体）**。
@@ -605,6 +605,6 @@ fpa_ 456 个身体模型：279 男 / 173 女 / 4 未解析
 ## 十一、未闭合点
 
 - `SvBattleChatterLine::Count` 之外是否还有别的台词（那八个 IW4 的 `bcSounds`）。
-- `OLMOD_BATTLECHATTER_EXCLUDE_SELF` 与 `TEAM` 两个开关的默认组合。
+- `恶性病毒禁止使用_BATTLECHATTER_EXCLUDE_SELF` 与 `TEAM` 两个开关的默认组合。
 - `SvBattleChatterAudience::Everyone`（不含 speaker）与 `EveryoneIncludingSpeaker` 的调用点。
 - 下一个文件：`sv_destructible_mp.cpp`（`11,241` 字节）或 `sv_playlist_mp.cpp`（`10,509` 字节）。

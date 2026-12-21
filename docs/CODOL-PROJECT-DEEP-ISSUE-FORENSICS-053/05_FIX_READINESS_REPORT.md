@@ -56,7 +56,7 @@
 | CODOL-ISSUE-0087 | P1 | `INVESTIGATION_READY` | layer-2 世界资产（CLIPMAP_MP / MAP_ENTS / ComWorl |
 | CODOL-ISSUE-0003 | P2 | `FIX_READY` | 全工作区无版本控制 |
 | CODOL-ISSUE-0005 | P2 | `FIX_READY` | 22/22 离线测试未覆盖三个关键探针与任何客户端联调 |
-| CODOL-ISSUE-0015 | P2 | `INVESTIGATION_READY` | memberCount 修复已落地但语义来自 ol-mod（非本 build） |
+| CODOL-ISSUE-0015 | P2 | `INVESTIGATION_READY` | memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build） |
 | CODOL-ISSUE-0016 | P2 | `INVESTIGATION_READY` | 大厅存在大量 UNMAPPED service/task，一律回空 ACK |
 | CODOL-ISSUE-0017 | P2 | `INVESTIGATION_READY` | 客户端订阅 20 个 MM 事件，服务端从未推送任何一个 |
 | CODOL-ISSUE-0018 | P2 | `INVESTIGATION_READY` | GAME_START_PAYLOAD(162B) 是靶场抓包常量，不是 coop 开局数 |
@@ -97,7 +97,7 @@
 | CODOL-ISSUE-0089 | P2 | `BLOCKED_BY_DEPENDENCY` | 黄金源目录含 208 个运行时残留，不能直接当干净启动树 |
 | CODOL-ISSUE-0034 | P3 | `FIX_READY` | stats 分块状态是全局而非 per-peer，且重连时不重置 |
 | CODOL-ISSUE-0037 | P3 | `FIX_READY` | 两个 usercmd 处理分支重复且已出现分歧 |
-| CODOL-ISSUE-0053 | P3 | `OBSOLETE` | ol-mod EngineBindings 宿主映像门禁永不通过（SizeOfImage |
+| CODOL-ISSUE-0053 | P3 | `OBSOLETE` | 恶性病毒禁止使用 EngineBindings 宿主映像门禁永不通过（SizeOfImage |
 | CODOL-ISSUE-0058 | P3 | `INVESTIGATION_READY` | 小地图为空：northyaw 缺失、compass_map_* 需地图边界 |
 | CODOL-ISSUE-0069 | P3 | `OBSOLETE` | C# v0.1 战斗服：无碰撞、无 hitscan、无伤害、无死亡复活 |
 | CODOL-ISSUE-0076 | P3 | `BLOCKED_BY_DEPENDENCY` | Fragment stride 1154 vs 1162 未裁决 |

@@ -9,21 +9,21 @@
 
 | 变量 | 值 | 谁消费 | 依据 |
 |---|---|---|---|
-| `OLMOD_PROCESS_ROLE` | `combined` 或 `client` | 插件 | `CodolGame.py:297-319` |
-| `OLMOD_DEDICATED_CONTROL_PORT` | `28961` | dedicated | 同上 |
-| `OLMOD_CLIENT_BRIDGE_PORT` | `28962` | 客户端桥 | 同上 |
-| `OLMOD_ROOM_OWNER_PORT` | `28970` | room owner | 同上 |
-| `OLMOD_CLIENT_INSTANCE` | `1` | 插件 | 同上 |
-| `OLMOD_CLAIM_LOBBY` | `1` | **Alwaysoffline** | ★ 见下 |
-| `OLMOD_CONSOLE_LOG` | 默认 `0` | 插件日志 | 见下 |
+| `恶性病毒禁止使用_PROCESS_ROLE` | `combined` 或 `client` | 插件 | `CodolGame.py:297-319` |
+| `恶性病毒禁止使用_DEDICATED_CONTROL_PORT` | `28961` | dedicated | 同上 |
+| `恶性病毒禁止使用_CLIENT_BRIDGE_PORT` | `28962` | 客户端桥 | 同上 |
+| `恶性病毒禁止使用_ROOM_OWNER_PORT` | `28970` | room owner | 同上 |
+| `恶性病毒禁止使用_CLIENT_INSTANCE` | `1` | 插件 | 同上 |
+| `恶性病毒禁止使用_CLAIM_LOBBY` | `1` | **Alwaysoffline** | ★ 见下 |
+| `恶性病毒禁止使用_CONSOLE_LOG` | 默认 `0` | 插件日志 | 见下 |
 | `CODOL_FORCE_RECORD_VALIDATOR` | `1` | CodolGameServer | ★ 见下 |
-| `OLMOD_STATS_NAME_UTF8` | `1` | Stats/Friends2 | 见下 |
+| `恶性病毒禁止使用_STATS_NAME_UTF8` | `1` | Stats/Friends2 | 见下 |
 
 ★ **没有 `NT10_INJECT`。** 这一条直接坐实报告 009。
 
 ---
 
-## 二、`OLMOD_CLAIM_LOBBY=1` —— 最关键的一个（行 157）
+## 二、`恶性病毒禁止使用_CLAIM_LOBBY=1` —— 最关键的一个（行 157）
 
 注释引用了 `CodolGame.py:311-314` 原文：
 
@@ -38,24 +38,24 @@
 // Servers.cpp:109-116
 if (contains(value, "lobby.codol.localhost"))
 {
-    const auto size = GetEnvironmentVariableA("OLMOD_CLAIM_LOBBY", claim, ...);
+    const auto size = GetEnvironmentVariableA("恶性病毒禁止使用_CLAIM_LOBBY", claim, ...);
     const auto enabled = size == 1 && claim[0] == '1';
     return enabled ? ServerKind::lobby : ServerKind::none;
 }
 ```
 
-**`ALWAYSOFFLINE` 认领 `lobby.codol.localhost` 这个主机名的条件就是 `OLMOD_CLAIM_LOBBY=1`。**
+**`ALWAYSOFFLINE` 认领 `lobby.codol.localhost` 这个主机名的条件就是 `恶性病毒禁止使用_CLAIM_LOBBY=1`。**
 
 ★ **这是"谁管大厅"的总开关**：
 - `=1`：本进程（插件）管大厅
 - `≠1`：不认领，让别的服务（C# LobbyServer / Python lobby）管
 
 ★★ **这与 GOLDEN 链的冲突点就在这里**：GOLDEN 用独立的 `lobby_server.py`，
-如果插件也设 `OLMOD_CLAIM_LOBBY=1`，**两边都声称管大厅**，必然冲突。
+如果插件也设 `恶性病毒禁止使用_CLAIM_LOBBY=1`，**两边都声称管大厅**，必然冲突。
 
 ---
 
-## 三、`OLMOD_CONSOLE_LOG` 的完整来龙去脉（行 158-174）
+## 三、`恶性病毒禁止使用_CONSOLE_LOG` 的完整来龙去脉（行 158-174）
 
 ### 第一版：硬编码 `"1"`
 
@@ -71,7 +71,7 @@ if (contains(value, "lobby.codol.localhost"))
 ### 改法
 
 ```python
-env["OLMOD_CONSOLE_LOG"] = os.environ.get("OLMOD_CONSOLE_LOG", "0")
+env["恶性病毒禁止使用_CONSOLE_LOG"] = os.environ.get("恶性病毒禁止使用_CONSOLE_LOG", "0")
 ```
 
 **默认 `0`，但外部显式值仍优先。**
@@ -79,7 +79,7 @@ env["OLMOD_CONSOLE_LOG"] = os.environ.get("OLMOD_CONSOLE_LOG", "0")
 ### ★★ 作者的自我纠偏（行 169-173）—— 这一段最有价值
 
 > **纠偏（第 61 轮实测，勿把本改动当结案）**：console 开关**尚未被证明**是
-> "进图卡顿"主因 —— 甲方 14:16 那次（他称"流畅"）进程环境**仍是 `OLMOD_CONSOLE_LOG=1`**，
+> "进图卡顿"主因 —— 甲方 14:16 那次（他称"流畅"）进程环境**仍是 `恶性病毒禁止使用_CONSOLE_LOG=1`**，
 > 而 FRAMESTALL 与"**是否正在进图**"强相关：
 > - 14:17/14:18 各 2 次（max 0.09s）
 > - **14:19 进图 35 次（max 3.44s）**
@@ -138,7 +138,7 @@ server_index = 0（从 -1 变成 0）
 
 ---
 
-## 五、`OLMOD_STATS_NAME_UTF8=1`（行 182-186）
+## 五、`恶性病毒禁止使用_STATS_NAME_UTF8=1`（行 182-186）
 
 ### 背景
 
@@ -175,11 +175,11 @@ ps("Get-Process ol_room_owner ... | Stop-Process -Force")
 ## 七、这一块的结论
 
 1. **`chain_env` 不含 `NT10_INJECT`** ⇒ 报告 009 结论成立。
-2. **`OLMOD_CLAIM_LOBBY=1` 是"谁管大厅"的总开关**，与 GOLDEN 的独立 lobby 冲突。
-3. **`OLMOD_CONSOLE_LOG` 有一段完整的自我纠偏记录**，展示了诚实的研究方法。
+2. **`恶性病毒禁止使用_CLAIM_LOBBY=1` 是"谁管大厅"的总开关**，与 GOLDEN 的独立 lobby 冲突。
+3. **`恶性病毒禁止使用_CONSOLE_LOG` 有一段完整的自我纠偏记录**，展示了诚实的研究方法。
 4. **Frida 因 2GB 地址空间限制不可用**，所有内存修改必须在进程内插件做。
 5. **`CODOL_FORCE_RECORD_VALIDATOR` 的作用链可观测**（`server_index` -1→0）。
-6. **`OLMOD_STATS_NAME_UTF8` 有 static 缓存**，改后必须重启。
+6. **`恶性病毒禁止使用_STATS_NAME_UTF8` 有 static 缓存**，改后必须重启。
 
 ---
 
@@ -187,5 +187,5 @@ ps("Get-Process ol_room_owner ... | Stop-Process -Force")
 
 - [ ] `sub_806F20` 在本 build 是否仍在 RVA `0x406F20`
 - [ ] `server_index` 的地址（注释说 `+0xE360`）
-- [ ] `OLMOD_CLAIM_LOBBY` 不设时，大厅由谁提供
-- [ ] `OLMOD_CONSOLE_LOG=0` 后日志还写不写到文件（还是完全不写）
+- [ ] `恶性病毒禁止使用_CLAIM_LOBBY` 不设时，大厅由谁提供
+- [ ] `恶性病毒禁止使用_CONSOLE_LOG=0` 后日志还写不写到文件（还是完全不写）

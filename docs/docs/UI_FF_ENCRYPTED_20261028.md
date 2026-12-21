@@ -45,7 +45,7 @@ Ready          出现 0 次
 
 ## 三、对照：已知的 `ui_mp.txt` 清单
 
-`EARLY_SERVER_ANALYSIS/13_NATIVE_TAP_BUILD_001/experiment_copy/docs/zone_assets/ui_mp.txt`
+`恶性病毒禁止使用/恶性病毒禁止使用/experiment_copy/docs/zone_assets/ui_mp.txt`
 （2599 行）内容形如：
 
 ```

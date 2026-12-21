@@ -1,7 +1,7 @@
 # T2_1_G2_RESULT_CLASSIFICATION_REPORT — 区分附加失败与插件拒绝
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`）
 **修复范围**：`tools/runtime/CodolGameServerControl.py`、`tools/runtime/CodolGame.py` 及对应测试
 **结论**：**G2 已修复**。工具与调用方均以四态结构化结果表达，附加失败不再伪装成插件拒绝，工具异常不再伪装成停止成功。
 

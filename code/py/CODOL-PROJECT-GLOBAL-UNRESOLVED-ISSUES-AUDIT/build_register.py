@@ -308,12 +308,12 @@ add(id="CODOL-ISSUE-0014", title="闸门 B（dvar 3291）设计上不可由服�
     fix_direction="不再投入。若将来需要打开它，正规途径只有 GSC setdvar（在加密 .ff 内）。",
     depends_on=[], acceptance="—", complexity="S", order="不处理")
 
-add(id="CODOL-ISSUE-0015", title="memberCount 修复已落地但语义来自 ol-mod（非本 build）",
+add(id="CODOL-ISSUE-0015", title="memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build）",
     system="lobby", status="PARTIALLY_RESOLVED", priority="P2", severity="medium",
     first_seen_date="2026-10-27", first_seen_source="docs/LOBBY_TRAFFIC_GAP_20261027.md",
     symptom="11/13 createRoom 应答 [u64 roomId][u32 memberCount][u32 18][u64 secondId]… 中 memberCount 原为 0，改 1 后 dwRoomMatchUber 首次出现。",
     expected="字段语义应有本 build 的证据。",
-    actual="该结构注明来自 ol-mod Unknown0BService（3.3.3.3），按项目规范不能直接采信；但 A/B 实测证明改 1 确实改变了客户端行为。",
+    actual="该结构注明来自 恶性病毒禁止使用 Unknown0BService（3.3.3.3），按项目规范不能直接采信；但 A/B 实测证明改 1 确实改变了客户端行为。",
     trigger="每次 createRoom。",
     impact="'为什么是 1 而不是 2 或成员数'没有依据。",
     evidence=["docs/LOBBY_TRAFFIC_GAP_20261027.md", "docs/AB_MEMBERCOUNT_RESULT_20261027.md",
@@ -323,7 +323,7 @@ add(id="CODOL-ISSUE-0015", title="memberCount 修复已落地但语义来自 ol-
     confidence="行为相关性确定；语义未证",
     missing_evidence="本 build 客户端读 memberCount 的代码点。",
     minimal_test="再试 memberCount=2，看对象是否仍创建、状态机是否更前进。",
-    fix_direction="以行为为准；同时把'来自 ol-mod'的出处标注保留在代码注释里。",
+    fix_direction="以行为为准；同时把'来自 恶性病毒禁止使用'的出处标注保留在代码注释里。",
     depends_on=[], acceptance="本 build 中该字段的读取点被静态定位，或 A/B 证明 1 是唯一有效值。",
     complexity="S", order="可并行")
 
@@ -995,22 +995,22 @@ add(id="CODOL-ISSUE-0052", title="多项'已解决'结论只有离线或自测�
 # =====================================================================
 
 # ---- 战斗 / 快照 / 状态机 ----
-add(id="CODOL-ISSUE-0053", title="ol-mod EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）",
+add(id="CODOL-ISSUE-0053", title="恶性病毒禁止使用 EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）",
     system="combat", status="BLOCKED", priority="P3", severity="medium",
     first_seen_date="2026-10-14", first_seen_source="COMBAT_SERVER_BLOCKERS.md §0（hist_combat #1）",
     symptom="EngineBindings::bind() 要求 SizeOfImage==0x0E5D6000 且 TimeDateStamp==0x6096930A；实测客户端为 0x0E659000。三次实机运行只打印 'engine binding failed'，无阶段日志。",
-    expected="ol-mod 插件线能挂上宿主。",
+    expected="恶性病毒禁止使用 插件线能挂上宿主。",
     actual="门禁在第一项就失败；且与 Signature 同处一个短路 || 的 if，不记录是哪一项。",
-    trigger="加载 ol-mod 插件。",
-    impact="ol-mod 路线整体不可用；但不影响我们自研战斗服。",
+    trigger="加载 恶性病毒禁止使用 插件。",
+    impact="恶性病毒禁止使用 路线整体不可用；但不影响我们自研战斗服。",
     evidence=["COMBAT_SERVER_BLOCKERS.md", "COMBAT_P0_ENGINE_BINDING_ANALYSIS.md",
               "CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/05_SERVER_IMPLEMENTATION_GAP.md (G-08)"],
     evidence_level="E0-runtime-verified",
-    history="已知且未变；按 AGENTS.md ol-mod 本就不是权威参照。",
+    history="已知且未变；按 AGENTS.md 恶性病毒禁止使用 本就不是权威参照。",
     confidence="确定",
     missing_evidence="未收集 E-2（运行时 PE 头）与 E-3（0x0FEA20 / 0x8371A 运行期字节）。",
     minimal_test="读运行时 PE 头确认 SizeOfImage，已知会失败；因此该线价值低。",
-    fix_direction="不修 ol-mod；只把它当同类参考。",
+    fix_direction="不修 恶性病毒禁止使用；只把它当同类参考。",
     depends_on=[], acceptance="—", complexity="L", order="不处理（P3）")
 
 add(id="CODOL-ISSUE-0054", title="mmbook accepted 必须回显客户端自己的 (A,B)，预留槽填充者未定位",
@@ -1344,7 +1344,7 @@ add(id="CODOL-ISSUE-0077", title="插件边界 31,953 行零测试；部署制�
     first_seen_date="2026-10-14", first_seen_source="COMBAT_SERVER_RECOVERY_BASELINE.md §4.2（hist_combat #9/#5）",
     symptom="9 个插件专属文件（31,953 行）无测试；部署的插件 build DBA7273A… ≠ 部署 6D493B82…，'改源码后直接跑'的验证无效。",
     expected="源码与部署一致且有测试。", actual="不一致。",
-    trigger="ol-mod 插件线。", impact="该线结论不可信（但已非主线）。",
+    trigger="恶性病毒禁止使用 插件线。", impact="该线结论不可信（但已非主线）。",
     evidence=["COMBAT_SERVER_RECOVERY_BASELINE.md", "COMBAT_SERVER_BLOCKERS.md §4.2"],
     evidence_level="hash-verified", history="—", confidence="确定",
     missing_evidence="—", minimal_test="—", fix_direction="该线不投入。", depends_on=[],
@@ -1477,7 +1477,7 @@ add(id="CODOL-ISSUE-0085", title="本地原生链被镜像识别拒绝（unknown
     expected="本地原生链接管客户端。",
     actual="被拒。",
     trigger="走 Localnetworking/AlwaysofflineRe 路线。",
-    impact="该路线不可用（与 ol-mod 线同源的门禁）。",
+    impact="该路线不可用（与 恶性病毒禁止使用 线同源的门禁）。",
     evidence=["TAKEOVER_STATUS_20261019.md", "XVAL-02_IMAGE_INTEGRITY_AND_REGISTER_AUDIT"],
     evidence_level="E0-runtime", history="—", confidence="确定",
     missing_evidence="—", minimal_test="—",

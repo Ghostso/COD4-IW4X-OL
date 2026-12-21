@@ -91,7 +91,7 @@ Lua 期望 DLL 实现 method:isbot
 ★★★ **⇒ 新增错误串：`"unknown builtin"`。**
 
 ★ **⇒ 这是**交付包内 Lua 与插件必须版本匹配**的直接证据。**
-**（Lua 在 `payload\Ayria\Assets\OlMod\`，插件在 `payload\Ayria\Plugins\`）**
+**（Lua 在 `payload\Ayria\Assets\恶性病毒禁止使用\`，插件在 `payload\Ayria\Plugins\`）**
 
 ★★ **⇒ 如果 `CodolGameServer.Localnet32` 是旧版，`cha.lua` 只会在第一次击杀时打印一次警告。**
 

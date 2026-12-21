@@ -11,7 +11,7 @@
 ### 1.1 ★★★★★ 完整理由（第 131–140 行，逐字）
 
 ```cpp
-// OLMOD(silent-death-witness): **__try is not enough**. The dedicated
+// 恶性病毒禁止使用(silent-death-witness): **__try is not enough**. The dedicated
 // process **died inside BG_AnimParseAnimScript with NOTHING in the log** -
 // **no exception code, no stage** - which a __try **cannot produce and so
 // cannot explain**. A **vectored handler runs BEFORE any SEH frame** and
@@ -62,7 +62,7 @@ code == EXCEPTION_INT_DIVIDE_BY_ZERO
 
 ```
 "**WHICH NATIVE STAGE.** An RVA says **where** the engine died; it **does not say
- which of ol-mod's calls put it there**, and **every stage in clientThink reaches
+ which of 恶性病毒禁止使用's calls put it there**, and **every stage in clientThink reaches
  the same shared BG code**. The breadcrumb costs **one atomic store per native call**
  and turns **"0xC0000005 at 0x411310" into a named suspect**."
 ```
@@ -989,7 +989,7 @@ static_assert(encodeCharacterItemId(545u, 0x7ECE6C71u).present == 1u);
 ```cpp
 // **THIS MARSHALLING WAS 3.3.3.3's AND FOUR OF EIGHT ARGUMENTS WERE WRONG.**
 //
-// The whole function was **byte-identical to ..\ol-mod-ffa**. On 1649370 the target
+// The whole function was **byte-identical to ..\恶性病毒禁止使用-ffa**. On 1649370 the target
 // is
 //     **void __usercall sub_46E780(
 //         float *end@<ecx>, Bounds *bounds@<edx>,
@@ -1316,7 +1316,7 @@ CharacterRecordToSelectionNamesPrefix 16
 ```cpp
 // `push ebp; mov ebp,esp; and esp,-8; sub esp,364h`. **Byte-identical to 3.3.3.3's
 // DObjTraceline at 0x00645DD0 for the whole prologue.**
-// OLMOD(section-84): and **READ BACK off out.exe at VA 0x007825F0**
+// 恶性病毒禁止使用(section-84): and **READ BACK off out.exe at VA 0x007825F0**
 // (DObjTracelineRva 0x3825F0) -- **same nine bytes, same 0x364 frame**.
 // **The guard is what enforces it; this line records that it was looked at on the
 // host and not only inherited.**

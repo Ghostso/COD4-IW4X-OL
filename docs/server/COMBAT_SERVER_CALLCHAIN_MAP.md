@@ -17,7 +17,7 @@
 
 ### 0.1 两线对照
 
-| | **L1：ol-mod 线** | **L2：协议逆向线** |
+| | **L1：恶性病毒禁止使用 线** | **L2：协议逆向线** |
 |---|---|---|
 | 实现 | `src/game_server` → `CodolGameServer.Localnet32`（C++，进程内 DLL） | `REF_LOBBY_KIT/battle_server.py`（Python，UDP 28960 独立进程） |
 | 大厅 | 经 Ayria 注入；**未证明到达大厅** | `GOLDEN-LOBBY-001` 冻结基线，**已到达大厅** |
@@ -29,19 +29,19 @@
 
 默认模板为 `大厅 → 战斗创建入口 → 战斗服务器初始化 → 引擎绑定 → 帧循环 → 网络会话 → 客户端进图 → 对局`。**证据支持的修正**：
 
-1. **"引擎绑定"不是全局第二步，而是 ol-mod 线专有的第二步**。L2 没有 `EngineBindings` 这个概念，它的"服务器初始化"= 绑定 UDP 28960 + DTLS/ECDH 会话。
+1. **"引擎绑定"不是全局第二步，而是 恶性病毒禁止使用 线专有的第二步**。L2 没有 `EngineBindings` 这个概念，它的"服务器初始化"= 绑定 UDP 28960 + DTLS/ECDH 会话。
 2. **"网络监听"在两线上的因果相反**：L1 中监听是**后端 ConfigureSession 的结果**（不是入口）；L2 中监听是**服务器启动即绑定**。
 3. **"战斗创建入口"在两线上位置不同**：L1 未定位；L2 已定位到 `6/14` booking。
 4. **帧循环**：L1 依赖 hook 宿主 `Com_Frame`；L2 是自有 `snap_hz`（默认 = tick 128 Hz）循环。二者不可互推。
 
 ---
 
-## 1. L1（ol-mod 线）依赖图
+## 1. L1（恶性病毒禁止使用 线）依赖图
 
 ```
 [现有大厅基线]
    |   x UNKNOWN：GOLDEN-LOBBY-001 冻结链（nt10.py）中从未加载过 CodolGameServer.Localnet32
-   |             已有的 Ayria 加载证据来自 Launch_OLMod.bat 路径，而该路径未证明到达大厅
+   |             已有的 Ayria 加载证据来自 Launch_恶性病毒禁止使用.bat 路径，而该路径未证明到达大厅
    v
 [注入/加载] Localnetworking 枚举 *.Localnet32 -> LoadLibraryW -> GetProcAddress("Createserver")
    |  状态：OK [真实运行] 2026-10-10 三次；Localnetworking.log「Loaded ... CodolGameServer.Localnet32.」
@@ -97,7 +97,7 @@
   DllMain(DLL_PROCESS_ATTACH)                     Appmain.cpp:9511-9519
     +- initialize()                               Appmain.cpp:7012
         +- StartupMutex / Installed 早退           :7012-7017
-        +- role = OlMod::processRole()             :7017      <- OLMOD_PROCESS_ROLE
+        +- role = 恶性病毒禁止使用::processRole()             :7017      <- 恶性病毒禁止使用_PROCESS_ROLE
         +- installUnsignedFastfilePatch()          :7022-7035
         +- [Dedicated] installDedicatedProcessPatches() :7111-7132
         +- Bindings.bind()                         :7133      *** 失败点 ***
@@ -206,7 +206,7 @@
 
 ## 3. 节点状态汇总表
 
-| 节点 | L1（ol-mod） | L2（协议逆向线） |
+| 节点 | L1（恶性病毒禁止使用） | L2（协议逆向线） |
 |---|---|---|
 | 现有大厅基线 | X **UNKNOWN**（战斗服务器从未在该基线中加载过） | OK **真实运行**（2026-10-05 冻结） |
 | 战斗创建入口 | X [缺失]（仅静态猜到 `0x6E4A20` 等候选，未证明） | 部分 OK（`15/5`/`21/5`/`6/14` 已观察） |
@@ -267,7 +267,7 @@
 | U-2 | 原版引擎"战斗/会话创建"函数（`Createserver` 之外） | L1 战斗创建入口 |
 | U-3 | `0x6E4A20` 等客户端候选与战斗服的真实关系 | L1 战斗创建入口 |
 | U-4 | 后端 `ConfigureSession` 的真实描述符字节 | L1 开服 |
-| U-5 | ol-mod 线与协议逆向线的接口关系 | 全图 |
+| U-5 | 恶性病毒禁止使用 线与协议逆向线的接口关系 | 全图 |
 | U-6 | `6/14` booking 应答帧格式 | L2 booking |
 | U-7 | "对局地址"的真实下发来源 | L2 地址路由 |
 | U-8 | 运行时映像 O-4 的 PE 头与 RVA 字节 | L1 引擎绑定 |

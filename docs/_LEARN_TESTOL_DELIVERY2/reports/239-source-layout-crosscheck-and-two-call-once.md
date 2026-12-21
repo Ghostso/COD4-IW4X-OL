@@ -65,14 +65,14 @@ resolveProfileLayout() 走 def 读它们，所以 def 变了它们就跟着动�
 
 ## 四、两个 `call_once`
 
-### 4.1 第一个：`OLMOD_UNLOCK_ALL`
+### 4.1 第一个：`恶性病毒禁止使用_UNLOCK_ALL`
 
 ```cpp
 static std::once_flag checked;
 std::call_once(checked, [this] {
     char* value = nullptr;
     size_t size = 0;
-    if (_dupenv_s(&value, &size, "OLMOD_UNLOCK_ALL") != 0 || !value) return;
+    if (_dupenv_s(&value, &size, "恶性病毒禁止使用_UNLOCK_ALL") != 0 || !value) return;
     const bool wanted = value[0] == '1';
     free(value);
     if (wanted) reportUnlockAllCoverage();
@@ -102,7 +102,7 @@ std::call_once(checked, [this] {
 
 **"这个函数是客户端自己的 profile 读取"** —— 所以放在这里。
 
-### 4.2 第二个：`OLMOD_AUDIT_ITEM_NAMES` 的**独立线程**
+### 4.2 第二个：`恶性病毒禁止使用_AUDIT_ITEM_NAMES` 的**独立线程**
 
 ```cpp
 static std::once_flag swept;
@@ -342,7 +342,7 @@ if (weaponId(secondary)) classes[classIndex].weapons[1].itemId = *secondary;
 
 1. **六项对照日志** 是 §188 里"按名 walk + 交叉校验"的落地。
 2. **`CharacterItemCount` 与 `CharacterProfileSlotCount` 是两个不同数组**，只是宽度接近。
-3. **`OLMOD_UNLOCK_ALL` 必须放在客户端进程的路径上** —— 否则探针在没有玩家的进程里跑。
+3. **`恶性病毒禁止使用_UNLOCK_ALL` 必须放在客户端进程的路径上** —— 否则探针在没有玩家的进程里跑。
 4. **`auditItemNames` 必须独立线程** —— 60,249 次查找阻塞 bridge 线程 ⇒ 加载屏。
 5. **"一个让游戏停下的诊断比没有诊断更糟"**。
 6. **两种混淆**：物品记录三操作数、profile 字段两操作数。

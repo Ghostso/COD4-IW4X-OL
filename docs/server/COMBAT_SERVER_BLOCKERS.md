@@ -42,8 +42,8 @@
 | `ComFrameRva = 0x0FEA20` | `EngineBindings.hpp:440` | 同上 | 已读取源码行，一致 |
 | 当前客户端 `SizeOfImage = 0x0E659000` | O-3 磁盘 PE 实测 | **加壳零售件**（`.tp3`×6+`.tvm0`） | 已读取 `_combat_baseline/pe_identity.log`，一致 |
 | 客户端 `TimeDateStamp = 0x6096930A` | 同上 | 同上 | 一致 |
-| **146 个 RVA** | `CODOL_SERVER_PROGRESS_20261009.md:184`；`COMBAT_SERVER_RECOVERY_BASELINE.md:25` | ol-mod（F 树） | **本轮实测（D 树）：`static constexpr … *Rva =` 得 145；宽口径去重标识符得 146；另有报告记 170。见 §6 冲突** |
-| **82 条守卫** | `CODOL_SERVER_PROGRESS_20261009.md:185`；`COMBAT_SERVER_RECOVERY_BASELINE.md:25` | ol-mod（F 树） | **本轮实测（D 树）：`std::equal(` = 82，一致**；另有报告记 66 / 78–79 |
+| **146 个 RVA** | `CODOL_SERVER_PROGRESS_20261009.md:184`；`COMBAT_SERVER_RECOVERY_BASELINE.md:25` | 恶性病毒禁止使用（F 树） | **本轮实测（D 树）：`static constexpr … *Rva =` 得 145；宽口径去重标识符得 146；另有报告记 170。见 §6 冲突** |
+| **82 条守卫** | `CODOL_SERVER_PROGRESS_20261009.md:185`；`COMBAT_SERVER_RECOVERY_BASELINE.md:25` | 恶性病毒禁止使用（F 树） | **本轮实测（D 树）：`std::equal(` = 82，一致**；另有报告记 66 / 78–79 |
 
 ### 1.3 相关代码与历史验证结果
 
@@ -69,7 +69,7 @@
 
 - 三次文本**完全一致**；仅 `LOGSTALL` 的 `fileUs`（913 / 359 / 386）与 `consoleDebugUs`（143018 / 141923 / 138151）微差。
 - 同刻 `AlwaysofflineRe.Localnet32.log` 各 1 条 `Refused to apply CODOL startup patches to an unknown executable image.`。
-- **角色 = `combined`**（日志前缀 + 启动器 `Launch_OLMod.bat` 未设 `OLMOD_PROCESS_ROLE`、未传参数）。
+- **角色 = `combined`**（日志前缀 + 启动器 `Launch_恶性病毒禁止使用.bat` 未设 `恶性病毒禁止使用_PROCESS_ROLE`、未传参数）。
 
 ### 1.5 本轮独立推导出的强约束（**推断，附反证条件**）
 
@@ -156,7 +156,7 @@
 | 次数 | **3** |
 | 时间 | 15:47:48 / 15:48:28 / 15:50:14（间隔约 40 s、106 s） |
 | 运行目标 | `E:\CODOL_SANDBOX\RUN001\codoMP_client_shipRetail.exe`（7,841,344 B，`36997674…B537`，FileVersion 1649370） |
-| 执行动作 | 照搬出货启动器 `Launch_OLMod.bat` 的调用形式：`Injector32.exe "codoMP_client_shipRetail.exe"`，**无参数、不设 `OLMOD_PROCESS_ROLE`** ⇒ `combined` |
+| 执行动作 | 照搬出货启动器 `Launch_恶性病毒禁止使用.bat` 的调用形式：`Injector32.exe "codoMP_client_shipRetail.exe"`，**无参数、不设 `恶性病毒禁止使用_PROCESS_ROLE`** ⇒ `combined` |
 | 观测结果 | 三次均为 `[combined/game-server] engine binding failed`；插件被加载；`Alwaysoffline` 三次均拒绝打补丁；`Bootstrapper32` 加载 2 个 `.Ayria32` 插件 |
 | 差异 | **仅 `LOGSTALL` 的两个微秒计数值**（`fileUs` 913/359/386；`consoleDebugUs` 143018/141923/138151）；其余文本逐字相同 |
 | **共同点** | 同一客户端、同一插件（deployed `6D493B82…`）、同一角色（combined）、同一失败点（`bind()`）、同一"无 stage 日志"形态 |
@@ -198,7 +198,7 @@
 
 ### 4.3 部署清单
 
-`E:\CODOL_SANDBOX\RUN001\ol-mod-runtime-manifest.json`（28,209 B，mtime 2026-10-09 17:01:08）：`schemaVersion=1`、`titleId=1004`、`architecture=x86`、`gameExecutable = codoMP_client_shipRetail.exe`。
+`E:\CODOL_SANDBOX\RUN001\恶性病毒禁止使用-runtime-manifest.json`（28,209 B，mtime 2026-10-09 17:01:08）：`schemaVersion=1`、`titleId=1004`、`architecture=x86`、`gameExecutable = codoMP_client_shipRetail.exe`。
 
 ### 4.4 本轮约束与未知
 
@@ -214,7 +214,7 @@
 | # | 事实 | 状态 | 证据 |
 |---|---|---|---|
 | B1 | 进程注入唯一入口 `Ayria\Injector32.exe`；`CodolGame.py:291` 注明不可加参数 | **BLOCKED（需单独授权）** | `CODOL_RUNTIME_BLOCKER_CLEARANCE_20261009.md` §5 B1 |
-| B2 | `CodolGame.py launch --game-dir E:\CODOL_SANDBOX\RUN001` → `Injector exited with code 1`（命令 exit 3）；改照搬 `Launch_OLMod.bat` 才产出日志 | FAILED（辅助启动器问题，已登记） | `_t2_5_stageD_evidence/stageD_launch.log`；`COMBAT_SERVER_RECOVERY_BASELINE.md` §1.6 |
+| B2 | `CodolGame.py launch --game-dir E:\CODOL_SANDBOX\RUN001` → `Injector exited with code 1`（命令 exit 3）；改照搬 `Launch_恶性病毒禁止使用.bat` 才产出日志 | FAILED（辅助启动器问题，已登记） | `_t2_5_stageD_evidence/stageD_launch.log`；`COMBAT_SERVER_RECOVERY_BASELINE.md` §1.6 |
 | B3 | `CODOLLauncher.log` / `T25_launcher_direct.log` = `Could not create process. Error: 2` | FAILED（工具） | 沙箱 `Ayria\Logs\` |
 | B4 | 首次战斗服务器运行日志（2026-10-10 ×3）= `engine binding failed` | 硬阻塞 | §1.4 |
 | B5 | 插件**确实被加载** | CONFIRMED | §2.1 |
@@ -255,14 +255,14 @@
 | U1 | 加壳映像**运行时**在 `0x0FEA20` / `0x8371A` 等 RVA 处的字节是否等于目录期望 | 决定 R-A / R-B，是 P0 核心未知 | E-3（运行时 RVA 字节） |
 | U2 | `out.exe` 本体是否存在（本机/授权根 0 命中；全盘未独立复核） | 决定 R-A 可行性 | 用户提供本体或来源说明 + 完整 SHA-256 |
 | U3 | 全加密客户端 EXE 的导出表 | 逆向完整性 | 静态分析 |
-| U4 | 生产是否设置 `OLMOD_PROCESS_ROLE=dedicated` / `OLMOD_HOST_ADDRESS` | 影响对局形态（listen-server vs dedicated） | 启动脚本/配置证据 |
+| U4 | 生产是否设置 `恶性病毒禁止使用_PROCESS_ROLE=dedicated` / `恶性病毒禁止使用_HOST_ADDRESS` | 影响对局形态（listen-server vs dedicated） | 启动脚本/配置证据 |
 | U5 | 后端下发 `ConfigureSession` 的真实 Demonware 描述符字节（含 16 B 会话密钥） | **阻断 28960 监听** | 真实环境样本 |
 | U6 | 沙箱 `Alwaysoffline` 的 44 项 overlay 是否与当前源码一致 | 后端行为 | 逐项比对 |
 | U7 | Frida 为何无法注入该客户端 | 影响"读运行时映像"手段可行性 | 独立诊断（**不在本轮范围**） |
 | U8 | 原版引擎独立的"战斗/会话创建"函数；原版 `NET_Frame`；原版 gametype 初始化入口 | L1 战斗创建入口判定 | 静态逆向 |
 | U9 | `6/14 mmbook/mmstart` booking 应答帧格式；DedicatedControl 客户端桥端口与帧格式 | L2 的 Lobby→Battle | 原始字节样本 / 源码 |
 | U10 | 客户端"对局流量地址"的真实来源（`101.67.36.18:10035` 由谁下发） | L2 路由 | 追 `gcloudvoice.dll` 地址来源 |
-| U11 | ol-mod 线与协议逆向线的接口关系 | 路线选择 | 需用户裁定 + 交叉证据 |
+| U11 | 恶性病毒禁止使用 线与协议逆向线的接口关系 | 路线选择 | 需用户裁定 + 交叉证据 |
 | U12 | `E3823FD6…F37B` 归属 | 可接受制品集合 | 用户裁定 |
 | U13 | `ICH059` PRCL `.tls` scheduler | 协议逆向线 | `NOT_LOCATED` |
 | U14 | `Appmain.cpp` 十处多行导出的精确符号名 | 插件 ABI 完整性 | 反汇编 `.exp` |

@@ -10,7 +10,7 @@
 
 ## 1. 首要结论（必须先读）
 
-1. **存在一份与目标版本直接绑定的协议证据源：** `_e1_regression\ol-mod-olfinal`（分支 `OLfinal-live`）在源码中以 `CODREF(1649370)` / `CODDIFF(1649370)` 标注，且其引擎绑定常量为
+1. **存在一份与目标版本直接绑定的协议证据源：** `_e1_regression\恶性病毒禁止使用`（分支 `OLfinal-live`）在源码中以 `CODREF(1649370)` / `CODDIFF(1649370)` 标注，且其引擎绑定常量为
    `ExpectedTimestamp = 0x6096930A`、`ExpectedImageSize = 0x0E5D6000` —— 与本轮目标 EXE 的 PE 时间戳 `0x6096930A` 相同，属**同一构建（1649370）**。
    其 `references\client_probe\CodolJoinTrace.py` 注释明确写出「**Current 3.19.26.22 IDB**」。
 2. **三层协议可以分别给出函数级边界**，且全部落在目标 EXE 映像内（`SizeOfImage 0x0E659000`）：
@@ -47,8 +47,8 @@
 | E4 | 客户端反汇编/数据流工程 | `COD OL\scripts\*` | 目标 DLL | CONFIRMED |
 | E5 | 模块加载记录 | `COD OL\ICH042_stdout.txt` | 目标 EXE+DLL | CONFIRMED |
 | E6 | 真实抓包 | `run_codol_001\runs\*\pktmon.pcapng` | 目标族 | CONFIRMED（族级） |
-| E7 | **1649370 绑定协议源码** | `_e1_regression\ol-mod-olfinal`（`OLfinal-live`） | 同构建（`0x6096930A`） | 参照系（须标 REFERENCE） |
-| E8 | **3.19.26.22 客户端探针** | `ol-mod-olfinal\references\client_probe\{CodolJoinTrace,CodolNetchanTrace,CodolFrameTrace,CodolCgameState,CodolStartGame}.py` | 目标 EXE（EXE-relative RVA） | 强（脚本注释标注版本） |
+| E7 | **1649370 绑定协议源码** | `_e1_regression\恶性病毒禁止使用`（`OLfinal-live`） | 同构建（`0x6096930A`） | 参照系（须标 REFERENCE） |
+| E8 | **3.19.26.22 客户端探针** | `恶性病毒禁止使用\references\client_probe\{CodolJoinTrace,CodolNetchanTrace,CodolFrameTrace,CodolCgameState,CodolStartGame}.py` | 目标 EXE（EXE-relative RVA） | 强（脚本注释标注版本） |
 | E9 | 预约/交接链规格 | `DEV-BOOKING\*.md`（001–030） | 目标 EXE | CONFIRMED（静态） |
 | E10 | 变体 6 字节差 | 本目录 `VERSION_AND_HASH_MANIFEST.tsv` | 目标 DLL | CONFIRMED |
 
@@ -202,5 +202,5 @@
 - **已确认链路**：目标 EXE 身份；战斗接收/分派顺序与 netchan 常量；DTLS 握手分组形状；服务端命令 `0..5`；大厅服务/任务与 `mmbook` payload 形状；`accepted` 字节与解析器地址。
 - **未确认边界**：snapshot 逐字段位宽与 delta baseline；`accepted` 的调用者与传输通道；战斗端点（地址/端口）来源；`[matching+0x288]` 为何未置 1。
 - **对本地最终版战斗服务器的直接影响**：可据此实现/校正**战斗入口（DTLS + netchan + 命令分派）**，但**必须**同时解决 C 层闩锁，否则客户端不会发出任何战斗首包。
-- **下一项最小任务**：**单变量回归实验 031** —— 以 ol-mod 存档形态的 `accepted` blob（带 u32 前缀）重放，观察 `[matching+0x288]` 是否 0→1 且客户端是否构造/发送 `mmstart`。这是唯一能解锁 B 层实测的最小验证。
+- **下一项最小任务**：**单变量回归实验 031** —— 以 恶性病毒禁止使用 存档形态的 `accepted` blob（带 u32 前缀）重放，观察 `[matching+0x288]` 是否 0→1 且客户端是否构造/发送 `mmstart`。这是唯一能解锁 B 层实测的最小验证。
 - 未达证据条件时不进入协议实现、不修改冻结基线。

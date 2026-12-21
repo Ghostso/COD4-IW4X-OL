@@ -11,15 +11,15 @@
 ```python
 def chain_env(role):
     env = os.environ.copy()
-    env["OLMOD_PROCESS_ROLE"] = role
-    env["OLMOD_DEDICATED_CONTROL_PORT"] = str(DEDICATED_PORT)   # 28961
-    env["OLMOD_CLIENT_BRIDGE_PORT"] = str(BRIDGE_PORT)          # 28962
-    env["OLMOD_ROOM_OWNER_PORT"] = str(ROOM_PORT)               # 28970
-    env["OLMOD_CLIENT_INSTANCE"] = "1"
-    env["OLMOD_CLAIM_LOBBY"] = "1"
-    env["OLMOD_CONSOLE_LOG"] = os.environ.get("OLMOD_CONSOLE_LOG", "0")
+    env["恶性病毒禁止使用_PROCESS_ROLE"] = role
+    env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = str(DEDICATED_PORT)   # 28961
+    env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = str(BRIDGE_PORT)          # 28962
+    env["恶性病毒禁止使用_ROOM_OWNER_PORT"] = str(ROOM_PORT)               # 28970
+    env["恶性病毒禁止使用_CLIENT_INSTANCE"] = "1"
+    env["恶性病毒禁止使用_CLAIM_LOBBY"] = "1"
+    env["恶性病毒禁止使用_CONSOLE_LOG"] = os.environ.get("恶性病毒禁止使用_CONSOLE_LOG", "0")
     env["CODOL_FORCE_RECORD_VALIDATOR"] = "1"
-    env["OLMOD_STATS_NAME_UTF8"] = "1"
+    env["恶性病毒禁止使用_STATS_NAME_UTF8"] = "1"
     return env
 ```
 
@@ -27,29 +27,29 @@ def chain_env(role):
 
 | # | 变量 | 值 | 可被外部覆盖 |
 |---|---|---|---|
-| 1 | `OLMOD_PROCESS_ROLE` | `role` 参数（`client` / `combined`） | ✗ |
-| 2 | `OLMOD_DEDICATED_CONTROL_PORT` | `28961` | ✗ |
-| 3 | `OLMOD_CLIENT_BRIDGE_PORT` | `28962` | ✗ |
-| 4 | `OLMOD_ROOM_OWNER_PORT` | `28970` | ✗ |
-| 5 | `OLMOD_CLIENT_INSTANCE` | `1` | ✗ |
-| 6 | **`OLMOD_CLAIM_LOBBY`** | **`1`** | ✗ ★★★ |
-| 7 | `OLMOD_CONSOLE_LOG` | 默认 `0` | ★ **✓ 唯一可覆盖** |
+| 1 | `恶性病毒禁止使用_PROCESS_ROLE` | `role` 参数（`client` / `combined`） | ✗ |
+| 2 | `恶性病毒禁止使用_DEDICATED_CONTROL_PORT` | `28961` | ✗ |
+| 3 | `恶性病毒禁止使用_CLIENT_BRIDGE_PORT` | `28962` | ✗ |
+| 4 | `恶性病毒禁止使用_ROOM_OWNER_PORT` | `28970` | ✗ |
+| 5 | `恶性病毒禁止使用_CLIENT_INSTANCE` | `1` | ✗ |
+| 6 | **`恶性病毒禁止使用_CLAIM_LOBBY`** | **`1`** | ✗ ★★★ |
+| 7 | `恶性病毒禁止使用_CONSOLE_LOG` | 默认 `0` | ★ **✓ 唯一可覆盖** |
 | 8 | `CODOL_FORCE_RECORD_VALIDATOR` | `1` | ✗ |
-| 9 | `OLMOD_STATS_NAME_UTF8` | `1` | ✗ |
+| 9 | `恶性病毒禁止使用_STATS_NAME_UTF8` | `1` | ✗ |
 
-★★★ **⇒ **只有 `OLMOD_CONSOLE_LOG` 可被外部覆盖**（`os.environ.get(..., "0")`），**
+★★★ **⇒ **只有 `恶性病毒禁止使用_CONSOLE_LOG` 可被外部覆盖**（`os.environ.get(..., "0")`），**
 **其余八个是硬编码。**
 
 ★★★ **⇒ **没有 `NT10_INJECT`** —— 这是上一轮报告 009 的核心结论（`nt10.py` 因此不注入）。**
 
 ---
 
-## 二、★★★★ `OLMOD_CONSOLE_LOG` 的**四段完整踩坑史**（第 158–174 行，逐字）
+## 二、★★★★ `恶性病毒禁止使用_CONSOLE_LOG` 的**四段完整踩坑史**（第 158–174 行，逐字）
 
 ### 2.1 第一段：来源（第 158–159 行）
 
 ```python
-# CodolLauncher.cs:380-397 sets OLMOD_CONSOLE_LOG=1 for the room owner and
+# CodolLauncher.cs:380-397 sets 恶性病毒禁止使用_CONSOLE_LOG=1 for the room owner and
 # the dedicated, so match the proven configuration.
 ```
 
@@ -58,7 +58,7 @@ def chain_env(role):
 ### 2.2 第二段：★★★ 实测的阻塞证据（第 160–165 行）
 
 ```python
-# OLMOD(console-log-configurable) 2026-10-12: the hard "1" made every game-server log
+# 恶性病毒禁止使用(console-log-configurable) 2026-10-12: the hard "1" made every game-server log
 # line a synchronous write to CONOUT$, and CodolGameServer.log measured those writes
 # itself -- LOGSTALL consoleDebugUs=28710 and consoleDebugUs=90836, i.e. 28.7-90.8 ms
 # PER LINE. At ~18 lines/s the frame thread spent most of each frame blocked in
@@ -92,9 +92,9 @@ FRAMESTALL 的 wallUs 远大于 threadCpuUs
 ### 2.3 第三段：★★★ 甲方指令与默认值变更（第 166–168 行）
 
 ```python
-# OLMOD(S8a console-default-off) 2026-10-12 甲方令「调0吧」：默认 '1' -> '0'。
+# 恶性病毒禁止使用(S8a console-default-off) 2026-10-12 甲方令「调0吧」：默认 '1' -> '0'。
 # 理由：桌面快捷方式（restart_chain.ps1）从不导出这个变量，于是默认 '1' 一直生效；
-# 显式外部值仍然优先（`$env:OLMOD_CONSOLE_LOG='1'` 可做带控制台的诊断运行）。
+# 显式外部值仍然优先（`$env:恶性病毒禁止使用_CONSOLE_LOG='1'` 可做带控制台的诊断运行）。
 ```
 
 ★★★ **⇒ 三条信息：**
@@ -109,7 +109,7 @@ FRAMESTALL 的 wallUs 远大于 threadCpuUs
 
 ```python
 # ★ 纠偏（第 61 轮实测，勿把本改动当结案）：console 开关**尚未被证明**是"进图卡顿"主因 ——
-#   甲方 14:16 那次（他称"流畅"）进程环境仍是 OLMOD_CONSOLE_LOG=1，而 FRAMESTALL 与
+#   甲方 14:16 那次（他称"流畅"）进程环境仍是 恶性病毒禁止使用_CONSOLE_LOG=1，而 FRAMESTALL 与
 #   "是否正在进图"强相关：14:17/14:18 各 2 次（max 0.09s）/ 14:19 进图 35 次（max 3.44s）/
 #   14:20 32 次（max 1.74s）。本改动只是"让干净对照成为默认"。
 #   判据与两条分支见 01-docs\30-topics\findings\交付-进图内存转储两进程3.43GB与console定因自我更正-20261012-73000.md §4
@@ -117,7 +117,7 @@ FRAMESTALL 的 wallUs 远大于 threadCpuUs
 
 ★★★★★ **⇒ 这是一段**极其罕见的、完整的自我否证**：**
 
-| 时间 | `OLMOD_CONSOLE_LOG` | FRAMESTALL 次数 | max |
+| 时间 | `恶性病毒禁止使用_CONSOLE_LOG` | FRAMESTALL 次数 | max |
 |---|---|---|---|
 | **14:16**（甲方称"流畅"） | **仍是 `1`** | — | — |
 | 14:17 | — | 2 | 0.09 s |
@@ -200,14 +200,14 @@ frida 注入需要额外内存 + 映射 ⇒ 进不去
 
 ---
 
-## 四、★★★ `OLMOD_STATS_NAME_UTF8`（第 182–186 行）
+## 四、★★★ `恶性病毒禁止使用_STATS_NAME_UTF8`（第 182–186 行）
 
 ```python
 # ★★ 2026-10-07 15:2x -- 排行榜/好友名字编码切换到 **UTF-8**（单变量测试）。
 #   实测：GBK 的 `Lifetime丷`（81 52）在大厅生涯榜渲染成「▮R」= 逐字节回退 ⇒ 该渲染管线
 #   不是 GBK 解码。假设它按 UTF-8 解：UTF-8 的 丷（E4 B8 B7）应显示正确。
 #   （StatsService/Friends2Service 读这个键，进程内 static 缓存，重启才生效。）
-env["OLMOD_STATS_NAME_UTF8"] = "1"
+env["恶性病毒禁止使用_STATS_NAME_UTF8"] = "1"
 ```
 
 ★★★ **⇒ 完整的编码判定证据：**
@@ -292,7 +292,7 @@ ap.add_argument("--stop", action="store_true")
 ap.add_argument("--no-dedicated", action="store_true",
                 help="skip step 3 (client reaches the lobby by itself)")
 ap.add_argument("--combined", action="store_true",
-                help="run the client as OLMOD_PROCESS_ROLE=combined (game server in-process)")
+                help="run the client as 恶性病毒禁止使用_PROCESS_ROLE=combined (game server in-process)")
 ap.add_argument("--tag", default=time.strftime("%Y%m%d-%H%M%S"))
 ```
 
@@ -352,7 +352,7 @@ after serving exactly one frame (`71/4`)
 #   默认 `combined` 保留旧部署；`client` 只安装最小 `Com_Frame` hook 服务 session capture，
 #   **不运行 gameplay server**；`dedicated` 安装 gameplay hook、监听控制端口并在游戏线程
 #   消费 `SessionStart`
-# So under `OLMOD_PROCESS_ROLE=client` -- what our chain has been using -- the CLIENT PROCESS
+# So under `恶性病毒禁止使用_PROCESS_ROLE=client` -- what our chain has been using -- the CLIENT PROCESS
 # RUNS NO GAME SERVER AT ALL.  The game server lives only in the second (dedicated) process,
 # which this client never talks to.
 ```
@@ -366,7 +366,7 @@ after serving exactly one frame (`71/4`)
 | **`dedicated`** | 安装 gameplay hook、监听控制端口并在游戏线程消费 `SessionStart` |
 
 ★★★ **⇒ 结论（逐字）：**
-> So under `OLMOD_PROCESS_ROLE=client` -- **what our chain has been using** --
+> So under `恶性病毒禁止使用_PROCESS_ROLE=client` -- **what our chain has been using** --
 > the **CLIENT PROCESS RUNS NO GAME SERVER AT ALL**.
 > The game server lives **only in the second (dedicated) process**,
 > **which this client never talks to.**
@@ -466,7 +466,7 @@ for p, what in ((INJ, "Injector32"), (TGT, "client exe"), (ROOM, "ol_room_owner"
 | # | 项 | 值 |
 |---|---|---|
 | 1 | `chain_env` 变量数 | **9 个** |
-| 2 | ★★★ 唯一可覆盖 | **`OLMOD_CONSOLE_LOG`** |
+| 2 | ★★★ 唯一可覆盖 | **`恶性病毒禁止使用_CONSOLE_LOG`** |
 | 3 | ★★★ **无 `NT10_INJECT`** | 确认（报告 009 结论） |
 | 4 | ★★★ console 实测 | **28.7–90.8 ms/行**，18 行/秒 |
 | 5 | ★★★ FRAMESTALL | **wallUs 50,697–95,377** vs **threadCpuUs 0–46,875** |
@@ -518,7 +518,7 @@ role = client
 
 ### 3. ★★★★ `chain_env` 里有**四段完整的踩坑史**，质量极高
 
-★ **尤其 `OLMOD_CONSOLE_LOG` 那段**自我纠偏**（14:16 流畅那轮 console 仍是 1），**
+★ **尤其 `恶性病毒禁止使用_CONSOLE_LOG` 那段**自我纠偏**（14:16 流畅那轮 console 仍是 1），**
 **是"假设→实测→否证"的典范。**
 
 ### 4. ★★★ **frida 不可用**是架构级约束（32 位进程 ~2 GB）

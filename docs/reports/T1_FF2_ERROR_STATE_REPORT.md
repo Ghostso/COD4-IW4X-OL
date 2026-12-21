@@ -1,7 +1,7 @@
 # T1_FF2_ERROR_STATE_REPORT — FF-2 `lastSocketError` 契约实施
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**
 **授权范围**：先加回归断言并复现问题，再实施最小源码修改。
 **结果**：**已实施 · 修复前 `checks=124 failures=2` (exit 1) · 修复后 `checks=124 failures=0` (exit 0)**
 

@@ -38,10 +38,10 @@ F["01_REPOSITORY_AND_VERSION_INVENTORY.md"]=r"""# 01 — 仓库与版本清单 /
 
 | 对象 | 位置 | 形态 | 备注 |
 |---|---|---|---|
-| OLD 服务端源码 | 仅见 `EARLY_SERVER_ANALYSIS\13_NATIVE_TAP_BUILD_001\experiment_copy\src` | 源码（含 `codol\` 子树） | 标 `IW4OL, a fork of CoD4x` |
+| OLD 服务端源码 | 仅见 `恶性病毒禁止使用\恶性病毒禁止使用\experiment_copy\src` | 源码（含 `codol\` 子树） | 标 `IW4OL, a fork of CoD4x` |
 | 1113 服务端源码 | 同族（历史报告：82/83 `.c` 与 OLD 字节相同） | 源码 | 冻结记录见 `14_SERVER_KNOWLEDGE_ATLAS_001\13_...` |
 | 2697 服务端 | `...\bin2697\codol_dedrun.exe` | 二进制 | 无源码 |
-| OL-mod / ol-final | `_e1_regression\ol-mod-olfinal`（含 `.git`）；审计 `CODOL_OLMOD_AUDIT_20261009_094312\AUDIT.md` | 源码 + 审计 | 自述**不基于 IW4x** |
+| 恶性病毒禁止使用 / ol-final | `_e1_regression\恶性病毒禁止使用`（含 `.git`）；审计 `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312\AUDIT.md` | 源码 + 审计 | 自述**不基于 IW4x** |
 | 最终版 CODOL 客户端 | 见 §1 | 二进制 | E-01..E-13 证据 |
 
 ## 4. 本轮未取到的对象
@@ -79,7 +79,7 @@ F["02_SOURCE_LINEAGE_AND_FORK_MATRIX.md"]=r"""# 02 — 源码血统与分叉矩�
         ▼
       2697 服务端
 
-   独立：ol-mod（自述不基于 IW4x）；C# codec（自研）
+   独立：恶性病毒禁止使用（自述不基于 IW4x）；C# codec（自研）
 ```
 
 ## 2. 逐对照裁定
@@ -92,7 +92,7 @@ F["02_SOURCE_LINEAGE_AND_FORK_MATRIX.md"]=r"""# 02 — 源码血统与分叉矩�
 | OLD/1113 ↔ 2697 | **同源已证实**（同族延续 + 常量级） | 同 EntryPoint/节区/工具链；传输常量 `0x489`/`0x24500`/`0x70cc729` 对应 |
 | CoD4x ↔ IW4X（netchan） | **同源已证实**（共享 Quake3 祖先） | `netchan_t` 1:1 相同 |
 | IW4X ↔ CODOL 客户端 | **无法对应** | 无源码血统证据；仅架构类比 |
-| ol-mod ↔ IW4X | **机制相同、实现不同** | `AUDIT.md` 明示不基于 IW4x |
+| 恶性病毒禁止使用 ↔ IW4X | **机制相同、实现不同** | `AUDIT.md` 明示不基于 IW4x |
 | CODOL 握手/加密 ↔ CoD4x/IW4x | **存在差异** | CoD4x/IW4x 无 cookie+ECDH |
 
 ## 3. 分叉差异矩阵（网络/消息相关文件）
@@ -130,7 +130,7 @@ F["02_SOURCE_LINEAGE_AND_FORK_MATRIX.md"]=r"""# 02 — 源码血统与分叉矩�
 | OLD ≡ 1113 | **同源已证实** |
 | 2697 = Old/1113 同族 + 2697 层 | **同源已证实** |
 | CoD4x/IW4X 共享 Quake3 netchan | **同源已证实** |
-| ol-mod 独立于 IW4x | **同源已证实（否定关系）** |
+| 恶性病毒禁止使用 独立于 IW4x | **同源已证实（否定关系）** |
 | IW4X ↔ CODOL 客户端血统 | **无法对应** |
 """
 
@@ -726,7 +726,7 @@ F["10_E14_VERDICT.md"]=r"""# 10 — E-14 总裁定 / VERDICT
 - OLD ≡ 1113（82/83 字节相同）→ **同源已证实**
 - 2697 = Old/1113 同族 + 2697 层（符号 + 常量级）→ **同源已证实**
 - CoD4x ↔ IW4X 共享 Quake3 netchan（`netchan_t` 1:1）→ **同源已证实**
-- ol-mod 独立于 IW4X → **同源已证实（否定关系）**
+- 恶性病毒禁止使用 独立于 IW4X → **同源已证实（否定关系）**
 
 **Q2. 哪些只是架构相似，不能直接移植？**
 - OLD/1113 ↔ 2697 的**客户端分派逻辑**：架构类比，不可移植

@@ -4,7 +4,7 @@
 **目标版本**：CODOL 3.9.9.7 / 2.6.9.7（本地逆向事实源不变；本轮未引入任何未验证的 2697 字段）
 **日期**：2026-10-13（Asia/Shanghai）
 **工程基准**：`CODOL-Combat-Server-v0.1`（未另起工程）
-**冻结基线**：未触碰（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/ol-mod-olfinal`、`tests/golden_*.hex`、`config/firingrange-gamestate.bin` 原文全未改；原始游戏文件未改）
+**冻结基线**：未触碰（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/恶性病毒禁止使用`、`tests/golden_*.hex`、`config/firingrange-gamestate.bin` 原文全未改；原始游戏文件未改）
 
 ---
 
@@ -20,7 +20,7 @@
 | `CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001/02_BATTLE_ENTRY_AND_INITIALIZATION.md` | 步骤 5（身份 CONFIRMED@3.3.3.3）/ 步骤 8（断线重连语义 UNKNOWN/BQ-09）；本轮沿用其身份门控结论 |
 | `CODOL-COMBAT-LIFECYCLE-001`、`CODOL-COMBAT-RECONNECT-STATE-001` | 上一轮已交付的生命周期与重连状态管理（本轮在其之上做实体化） |
 
-**未**把其他版本（CoD4x/IW4x/1.1.1.13/3.3.3.3）的字段或规则当作 2697 已确认结论使用。
+**未**把其他版本（CoD4x/IW4x/恶性病毒禁止使用/3.3.3.3）的字段或规则当作 2697 已确认结论使用。
 
 ---
 
@@ -103,7 +103,7 @@
 - `NOT_RUN` — 真实 CODOL 客户端端到端兼容：本服仍从未被真实客户端连接（`收包=0`）。本轮全部结论均为**服务端自证**，**不构成**任何"客户端可互通"主张。
 - `NOT_RUN` — 2697 客户端侧 `0x02/0x04/0x06` 消费链、snapshot 帧边界/delta 基准（T-01/T-02/T-03/T-04）、2697 战斗通道真实字节（T-05）。
 - `NOT_RUN` — 交互式 Ctrl+C 停机（本机非控制台会话无法投递控制事件；`Shutdown()` 由 §11/F 与 §10/J4 直接覆盖）。
-- `NOT_RUN` — ol-mod（L1）插件线与 booking/DedicatedControl 接线。
+- `NOT_RUN` — 恶性病毒禁止使用（L1）插件线与 booking/DedicatedControl 接线。
 
 ---
 
@@ -125,7 +125,7 @@
 
 1. **实体表接入快照实体枚举**（本工程）：`PumpSnapshot` 目前只编码"本会话玩家"。改为遍历 `GameWorld.Entities` 生成他方实体条目，使快照引用稳定实体编号（为 M6 世界同步铺路）。
 2. **`--run --max-seconds N`**（本工程，约 10 行）：把本轮 R-1 的人工 kill 变成可自动化、可断言的"启动→清理"用例。
-3. **booking/DedicatedControl 最小接线**（副本工程，T-07）：源码已在 `_e1_regression/ol-mod-olfinal/src/backend`，在本服侧实现 booking 六步离线回归并消费 `SessionExporter` 的端点/密钥（不动 Golden）。
+3. **booking/DedicatedControl 最小接线**（副本工程，T-07）：源码已在 `_e1_regression/恶性病毒禁止使用/src/backend`，在本服侧实现 booking 六步离线回归并消费 `SessionExporter` 的端点/密钥（不动 Golden）。
 
 ---
 

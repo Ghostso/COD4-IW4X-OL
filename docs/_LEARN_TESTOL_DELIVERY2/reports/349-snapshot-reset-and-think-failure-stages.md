@@ -120,7 +120,7 @@
 ```cpp
 void SvWorld::setZmReconstructedFeedbackEnabled(const bool enabled)
 {
-    // OLMOD(reconstructed-zm-feedback): default off, reset across maps.
+    // 恶性病毒禁止使用(reconstructed-zm-feedback): default off, reset across maps.
     // Clear presentation state on policy changes; combat state is untouched.
     if (zmReconstructedFeedbackEnabled_ != enabled) {
         for (auto &[owner, numbers] : zombieDamageNumbers_)
@@ -362,10 +362,10 @@ void SvServerWorld::requestAltWeaponToggle(const std::uint32_t clientNum)
 ### 7.1 那段
 
 ```php
-// OFF WITH OLMOD_PLAYER_VOCALS=0. A pain grunt is the loudest thing in
+// OFF WITH 恶性病毒禁止使用_PLAYER_VOCALS=0. A pain grunt is the loudest thing in
 // this pass and the cheapest to silence if it is wrong.
 static const bool vocalsEnabled = [] {
-    const char *const value = std::getenv("OLMOD_PLAYER_VOCALS");
+    const char *const value = std::getenv("恶性病毒禁止使用_PLAYER_VOCALS");
     return !(value && value[0] == '0' && !value[1]);
 }();
 if (!vocalsEnabled) return;
@@ -392,7 +392,7 @@ constexpr std::uint32_t PlayerVocalCooldownMilliseconds = 500;
 ### 7.2 十三层
 
 ```text
-1. **用 `OLMOD_PLAYER_VOCALS=0` 关闭**
+1. **用 `恶性病毒禁止使用_PLAYER_VOCALS=0` 关闭**
 2. ⇒ **一声痛呼是这一遍里最响的东西，而错了的话也是最便宜静音的**
 3. ⇒ **塌缩一个爆发，不是一场战斗**
 4. ⇒ **第一版对【每个伤害载荷】起一声痛呼**
@@ -424,7 +424,7 @@ constexpr std::uint32_t PlayerVocalCooldownMilliseconds = 500;
 
 **✅ 一个**用户验收测试**被引用为证据。**
 
-**⇒ 与 §331 的"`OLMOD_SWAY_PHASE` 的算子调优 1.0→3.0→2.0→2.5"**同族（**第二次"以玩家观感为终审"**）。**
+**⇒ 与 §331 的"`恶性病毒禁止使用_SWAY_PHASE` 的算子调优 1.0→3.0→2.0→2.5"**同族（**第二次"以玩家观感为终审"**）。**
 
 ### 7.5 而 **500ms 的 12.5 倍缩减**
 
@@ -561,5 +561,5 @@ void setClientImpactsDispatcher(const SvClientImpactCallbackOrder callbackOrder,
 - `zmPresentationRound_` 从 1 开始的理由。
 - 原生 pmove 的"安装/恢复"具体安装了什么（处理器 + 动画条件）。
 - `SvClientImpactCallbackOrder` 的取值。
-- `OLMOD_PLAYER_VOCALS` 的默认（代码是 `!(value && value[0]=='0' && !value[1])` ⇒ **默认为开**）。
+- `恶性病毒禁止使用_PLAYER_VOCALS` 的默认（代码是 `!(value && value[0]=='0' && !value[1])` ⇒ **默认为开**）。
 - `sv_snapshot_mp.cpp` 11600 行之后未读取（27,016 行，进度 43%）。

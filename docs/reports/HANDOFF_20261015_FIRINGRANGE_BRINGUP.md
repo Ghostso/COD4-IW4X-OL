@@ -140,7 +140,7 @@ memlinear.on          保持存在（启用）
 | O-3 `codoMP_client_shipRetail.exe` | `COD OL\` | ✅ **实际运行目标**，但磁盘上是 .tp3 加壳，不可直接反汇编 |
 | 解壳运行时映像 `image_best.bin` | `CODOLServer\_mainline\_dyn100_run_20260925_182324\live\` | ✅ SHA256 `17cef6e0…2fd045`，与 048 报告 S-IMG 一致，**代码段完整可反汇编** |
 | 官方录像 demo（31 份） | 见 §6 备份 | ✅ 关服前官方下行字节，**唯一客观物证**（但走回放路径，不经过网络入场门） |
-| ol-mod / CODOL-AlphaBuild（含 C 源码） | `_e1_regression\`、`EARLY_SERVER_ANALYSIS\` | ⚠️ **仅学原理** |
+| 恶性病毒禁止使用 / CODOL-AlphaBuild（含 C 源码） | `_e1_regression\`、`恶性病毒禁止使用\` | ⚠️ **仅学原理** |
 | 2697 服务端 `codol_dedrun.exe` | `CODOL_2697_Launcher\` | ⚠️ **仅学原理**（版本跨度过大，多次重构级变革） |
 | COD4x / IW4x | `DEV-BOOKING\_lineage021\` | ⚠️ 仅参照（血缘更近旧版，非 3.19） |
 

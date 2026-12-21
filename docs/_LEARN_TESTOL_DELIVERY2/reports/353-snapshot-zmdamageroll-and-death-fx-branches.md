@@ -41,7 +41,7 @@ bool SvServerWorld::zmGoalRoutable(const std::array<float, 3> &goal) const
 ### 3.1 那段
 
 ```php
-// OLMOD(window-spawn-eligibility): align selection with map/demo-owned entrance.
+// 恶性病毒禁止使用(window-spawn-eligibility): align selection with map/demo-owned entrance.
 // Eligibility must honor the same entrance ownership as stepZombieActors.
 // In particular auto414 is explicitly mapped to pf683 from retail demo
 // evidence. A plain shortest path can bypass that entrance and formerly
@@ -604,7 +604,7 @@ if ((torso || arm) && !state.bodyDamaged && zmDeathFx_.torso && valid(outfit.low
 ## 八、`stepZmDeathFx` 的**两个发布顺序约束**（本组第六重要）
 
 ```php
-// OLMOD(death_fx_lifetime): publish models before their bone events, bound
+// 恶性病毒禁止使用(death_fx_lifetime): publish models before their bone events, bound
 // emissions and headless damage ticks, and retain native corpse ownership.
 if (zmDeathFx_.bo1Derived) {
     if (state.pendingHead && now >= state.headDue) applyZmHeadLoss(state, now);

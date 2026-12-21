@@ -1,6 +1,6 @@
 # XVAL01_OPEN_SOURCE_TRANSFERABILITY — 开源实现可迁移性审计
 
-> 任务书 §五.F 要求对 OLD/1113、2697、CoD4x、IW4x、ol-mod **逐项**标注：可直接复用 / 需适配 / 已知不兼容 / 未验证假设 / 不能仅凭源码相似性推出的结论。
+> 任务书 §五.F 要求对 OLD/1113、2697、CoD4x、IW4x、恶性病毒禁止使用 **逐项**标注：可直接复用 / 需适配 / 已知不兼容 / 未验证假设 / 不能仅凭源码相似性推出的结论。
 > 纪律：**相似度只能作线索，不能单独证明协议兼容**；所有引用绑定仓库、提交与文件。
 > 地址/文件来源：本地副本 git HEAD 经本任务活体确认（见 `_data\INDEPENDENT_VERIFICATION_LOG.md` V-06）。
 
@@ -11,11 +11,11 @@
 | 代号 | 本地路径 | 类型 | HEAD / 版本 | 许可 |
 |---|---|---|---|---|
 | OLD | `...\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\` | 服务端源码 + 二进制 | `codol_dedrun.exe` = `28366ae9…` | 源码 SPDX `AGPL-3.0-or-later` |
-| 1113 | `...\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\` | 服务端源码（+二进制） | `codol_dedrun.exe` = `a96c5dfb…` | 同上 |
+| 1113 | `...\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\` | 服务端源码（+二进制） | `codol_dedrun.exe` = `a96c5dfb…` | 同上 |
 | 2697 | `...\server2697\native\bin2697\codol_dedrun.exe` | 服务端**仅二进制** | `80816711…` | 专有 |
 | CoD4x | `DEV-BOOKING\_lineage021\CoD4x_Server` | AGPL 服务端源码 | git `ddd65fce1a1093017bad2dbb6840d75d11c0d56f` | AGPL-3.0 |
 | IW4x | `DEV-BOOKING\_lineage021\iw4x-client` | 客户端源码（无服务端） | git `d1b175da1a25d31043246de103a702b206269e5a` | 见仓库 |
-| ol-mod | `_e1_regression\ol-mod-olfinal` | CODOL 链路重建（注入式） | git `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 见仓库 |
+| 恶性病毒禁止使用 | `_e1_regression\恶性病毒禁止使用` | CODOL 链路重建（注入式） | git `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 见仓库 |
 
 > **注意：** 本任务未取 CoD4x 提交历史/线上 HEAD，引用一律以本地 `ddd65fce` 为准。
 
@@ -38,7 +38,7 @@
 |---|---|---|
 | CoD4x 服务端事件循环 / 槽位 / 超时 / 快照复制分离 | 结构模板 | CoD4x 战斗通道**无 cookie+ECDH**，不能照抄协议 |
 | CoD4x `netchan.c`（`PACKET_HEADER 10`、`MAX_MSGLEN 0x20000`） | 须替换为 CODOL 常量（1162×128、掩码 0x1fffffff） | 见 §3（不兼容） |
-| ol-mod 插件/注入框架 | 形态参考 | 目标 **3.3.3.3**，非 2.6.9.7 |
+| 恶性病毒禁止使用 插件/注入框架 | 形态参考 | 目标 **3.3.3.3**，非 2.6.9.7 |
 | 2697 注册门控配置路径（`_CODOL2697_ReadRegistration` 0xA3EA0、双门控 +0x78F4/+0x6408） | 机制已确认 | 5 字段业务语义与合法激活路径未闭合 |
 | C# 战斗服 / Codec MVP（`CODOL-Combat-Server-v0.1`、`12_CODEC_MVP_001`） | 离线传输/密码原语/会话描述符 | 字段须与真实客户端对齐；向量为 CONSTRUCTED |
 
@@ -51,7 +51,7 @@
 | CODOL 握手（cookie + P-224 ECDH）无开源对应 | CoD4x/IW4x 均仅 XOR/无 | 必须自研 |
 | `0x6ABBC0` Demonware 类型码 1/2 ≠ 游戏 opcode 0x01..0x04 | E-19 | 不可把 Demonware 分帧当游戏协议 |
 | IW4x 无专用服务器源码 | 仓库仅客户端 DLL | 不可作服务器方案 |
-| ol-mod 不基于 IW4x，且目标是 3.3.3.3 | AUDIT.md（EV-R-OlMod-NoIW4x） | 不可迁移到 2.6.9.7 |
+| 恶性病毒禁止使用 不基于 IW4x，且目标是 3.3.3.3 | AUDIT.md（EV-R-恶性病毒禁止使用-NoIW4x） | 不可迁移到 2.6.9.7 |
 
 ## 4. 尚未验证的假设（UNVERIFIED ASSUMPTIONS）
 
@@ -59,14 +59,14 @@
 |---|---|---|
 | 2697 二进制中的 CODOL netchan 常量 ↔ OLD 源码：**同源** | 常量精确匹配（R-17），但为符号级推断 | 已在 C-003/C-036 标 PROVEN（常量级）；**实现级**仍属推断 |
 | OLD 源码行号 ↔ OLD 二进制函数：**可对应** | **无 PDB/MAP**（CONFLICT-08） | 需签名匹配或 MAP/PDB |
-| ol-mod 自述"双客户端 Nuketown FFA 通过" | `.runtime/natural-match` 本地**不存在** | 需本机可复现证据 |
+| 恶性病毒禁止使用 自述"双客户端 Nuketown FFA 通过" | `.runtime/natural-match` 本地**不存在** | 需本机可复现证据 |
 | C# Codec ↔ 2697 服务端 | 自测通过，但字段定义与 E1–E3 反汇编**同源** → **不独立** | 需真实字节或独立来源向量 |
 
 ## 5. 不能仅凭源码相似性推出的结论（禁止升级）
 
 1. ❌ 由"CoD4x 有 `netchan_t` 且 CODOL 也有分片"推出"netchan 兼容"——**已证不兼容**。
 2. ❌ 由"OLD 是 CoD4x fork"推出"2697 协议 = CoD4x 协议"——2697 叠加了独立 2697 层（新 opcode、门控、常量）。
-3. ❌ 由"ol-mod 也实现 CODOL 链路"推出"ol-mod 可用于 2.6.9.7"——目标版本不同（3.3.3.3）。
+3. ❌ 由"恶性病毒禁止使用 也实现 CODOL 链路"推出"恶性病毒禁止使用 可用于 2.6.9.7"——目标版本不同（3.3.3.3）。
 4. ❌ 由"Jaccard 高"推出"函数行为逐位相同"——相似度只作线索（E-13/E-16 已记录同源代码实际行为不同的案例）。
 5. ❌ 由"IW4x 有客户端网络代码"推出"可作服务器"——IW4x 无服务器源码。
 
@@ -78,7 +78,7 @@
 | 2697 二进制 | 常量、字段序、门控机制 | — | 无源码可编译 | 客户端侧全链路 |
 | CoD4x | 引擎骨架、Huffman、cvar/cmd | netchan 常量层 | 战斗握手/加密 | 线上提交差异 |
 | IW4x | 无（无服务器源码） | OOB/发现/认证信封参考 | 网络栈、TLS 缺失 | 双克隆差异 |
-| ol-mod | 插件/注入框架 | — | 目标版本 3.3.3.3 | 双客户端实测复现 |
+| 恶性病毒禁止使用 | 插件/注入框架 | — | 目标版本 3.3.3.3 | 双客户端实测复现 |
 
 ---
 

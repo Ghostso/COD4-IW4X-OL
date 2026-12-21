@@ -118,7 +118,7 @@ nt10.py 的补丁：
 
 ★★★ **⇒ `nt10.py` 的补丁是**让客户端接受自签名 auth**（配合 `fake_auth_tls.py` 的本地 CA）。**
 
-★★ **这与外部包的 `OLMOD_ALLOW_UNSIGNED_FASTFILES` 补丁（强制返回 1）**是不同目的**：
+★★ **这与外部包的 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES` 补丁（强制返回 1）**是不同目的**：
 ```
 nt10.py        → 接受自签名 **认证**（TLS/auth）
 外部包的补丁    → 接受未签名的 **FastFile 资源**（.ff/.ifs）
@@ -144,7 +144,7 @@ nt10.py        → 接受自签名 **认证**（TLS/auth）
 
 3. 默认状态
    nt10.py 补丁: 默认不注入（报告 009）⇒ 不执行
-   外部包补丁:   OLMOD_ALLOW_UNSIGNED_FASTFILES 默认不设 ⇒ 不执行
+   外部包补丁:   恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES 默认不设 ⇒ 不执行
 ```
 
 ★★★ **⇒ 换 `CodolGameServer.Localnet32` 与这两套补丁都**无关**。**

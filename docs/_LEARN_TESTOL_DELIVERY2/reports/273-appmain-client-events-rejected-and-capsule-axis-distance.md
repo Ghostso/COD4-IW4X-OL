@@ -130,7 +130,7 @@ if (executionStatus.traced)
 ## 六、**`SV_EncodePlayerSolid` 的 70/50/30**（本组第二重要）
 
 ```php
-// OLMOD(locational-hit-diagnostics): report the hit against the pose the
+// 恶性病毒禁止使用(locational-hit-diagnostics): report the hit against the pose the
 // trace ACTUALLY saw. The control-socket readout joins the target's
 // origin from whichever frame it happens to sample and records no
 // stance at all, so a hit skeleton that is one stance low and a target
@@ -243,7 +243,7 @@ axisDist        ← 【宽相距离】
 ## 八、**"一次穿透而过的射击与一次从未开火的射击无法区分"**
 
 ```php
-// OLMOD(locational-miss-diagnostics): a MISS has to be visible too.
+// 恶性病毒禁止使用(locational-miss-diagnostics): a MISS has to be visible too.
 // Logging only entity hits made a shot that passed straight through a
 // player indistinguishable from a shot never fired: after the script
 // model sponge was removed, the post-respawn magazine produced no lines

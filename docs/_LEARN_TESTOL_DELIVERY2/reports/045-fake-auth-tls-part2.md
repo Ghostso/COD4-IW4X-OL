@@ -220,7 +220,7 @@ def _get_str(body, key):
 # 老外的设计里这条应答由他的 `legacyAuth`（`PendingStreamServer`，明文流）产生，名字取自
 # `PlayerIdentityStore`（`backend.md`：Auth3 ticket/response、LSG、房间成员与大厅显示
 # 均使用 backend 档案中的名字）。但那个明文流服务器与本客户端的 TLS 不兼容
-# （`Servers.cpp:153-181` 那个 `OLMOD_CLAIM_LEGACY_AUTH` 门就是为此加的），
+# （`Servers.cpp:153-181` 那个 `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` 门就是为此加的），
 # 所以这条 TLS 应答由本 shim 出 —— **那就必须把名字接到同一个权威档案上**。
 ```
 
@@ -238,7 +238,7 @@ def _get_str(body, key):
 ★★★ 那就必须把名字**接到同一个权威档案**上
 ```
 
-★★ **⇒ 这与报告 033 的 `OLMOD_CLAIM_LEGACY_AUTH`**完全呼应**。**
+★★ **⇒ 这与报告 033 的 `恶性病毒禁止使用_CLAIM_LEGACY_AUTH`**完全呼应**。**
 
 ### 4.3 ★★★ 三级回退（第 196–202 行，逐字）
 
@@ -339,7 +339,7 @@ build_ticket →  17 **字节**（协议层）
 | 9 | ★★ `_get_str` | **手写 JSON 解析**（处理 `\` 转义，不依赖 `json` 库） |
 | 10 | ★★★★★ **名字的真实来源** | **认证应答的 `profile.name`**（不是 LSG） |
 | 11 | ★★★ 老外的 legacyAuth | **明文流**，与客户端 TLS **不兼容** |
-| 12 | ★★ `OLMOD_CLAIM_LEGACY_AUTH` | 为此而加的让出门 |
+| 12 | ★★ `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` | 为此而加的让出门 |
 | 13 | ★★★ 三级回退 | `1004\<UID>\Identity.json` → 根种子 → **`"Client青"`** |
 | 14 | ★★ `<UID>` 来源 | `platformUserId` **`lstrip("0")`** ⇒ 15 位 |
 | 15 | ★★★ 实际落点 | **`1004\` 无 `<UID>` 目录 ⇒ 走第 ② 步 ⇒ `Alwaysoffline`** |

@@ -954,11 +954,11 @@ firingrange-booking-push.enabled -> .OFF_CONFIRMED_CRASH   （推送关闭）
 ```
 PvE booking 的成功应答应该长什么样？
   · 三方的 lsg.log 里没有 service=11 / 没有 PvE booking 样本
-  · ol-mod 源码不在本机（它可能有）
+  · 恶性病毒禁止使用 源码不在本机（它可能有）
   · 我方手上只有"靶场 booking"这一种信封，而它发给 PvE 必然断连
 
 可选路线：
-A) 拿到 ol-mod 的 src/game_server/（它有完整的 booking 子系统）
+A) 拿到 恶性病毒禁止使用 的 src/game_server/（它有完整的 booking 子系统）
    —— 这是唯一有"标准答案"的路
 B) 继续盲试 PvE booking 应答格式
    —— 每次错都会断连/闪退，效率低且消耗用户耐心

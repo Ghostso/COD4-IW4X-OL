@@ -120,7 +120,7 @@ FPS 命令包括 `fps`、`fps-uncap`、`fps-restore`、`fps-set-<n>`；任意值
 - booking 有有效 rotation index 才填入，否则保留默认 booking；
 - refusal 字符串区分 `NO_LOADOUT`、`NO_BOOKING_SELECTION`、`ROTATION_INDEX_NEGATIVE`，且仅在变化时打印。
 
-另有 `OLMOD_CLIENT_UI_DVAR_REPAIR`（默认开）和延迟毫秒配置：客户端若不加载 `ui_mp`，g_gametype dvar cache 可能为空；等待默认 30 s 后调用原生 `sub_4E8990`，同时保留“引擎自己是否后来填充”的可观测性。
+另有 `恶性病毒禁止使用_CLIENT_UI_DVAR_REPAIR`（默认开）和延迟毫秒配置：客户端若不加载 `ui_mp`，g_gametype dvar cache 可能为空；等待默认 30 s 后调用原生 `sub_4E8990`，同时保留“引擎自己是否后来填充”的可观测性。
 
 ## 六、Dedicated 控制协议与会话消费
 
@@ -136,7 +136,7 @@ FPS 命令包括 `fps`、`fps-uncap`、`fps-restore`、`fps-set-<n>`；任意值
 | `SessionStart` | 解码、入队，地图资源准备后消费 |
 | `UpdateLoadout` | u64 userId + LoadoutRequest，入队到游戏线程 |
 | `PlayAnnouncer` | 验证 announcer 参数范围后入队 |
-| `SendRawCommand` | 只有 `OLMOD_ALLOW_RAW_COMMAND=1` 才接受 |
+| `SendRawCommand` | 只有 `恶性病毒禁止使用_ALLOW_RAW_COMMAND=1` 才接受 |
 | `Booking` | 检查长度，入队后由导出函数配置 |
 | 其他 | `UnsupportedMessage` |
 
@@ -185,7 +185,7 @@ noclip 同一 IP 多客户端时可能取最低活动槽，并在日志标明 sh
 
 OLfinal 缺少旧 `CharacterSelectionResolve` 体系时，代码允许继续：viewmodel 先给合法占位 1，selectionIds[0]=1，角色 item 和12项记录从客户端上传复制。日志 `BOTTRACE|human-presentation` 同时打输入项数、非零输入、输出非零项和具体槽，区分“客户端没上传”“服务端没复制”“客户端没呈现”。
 
-`OLMOD_CHARACTER_ITEM` 或 `Ayria\Logs\olmod-character.txt` 可覆盖角色；覆盖时清空其他 11 项，让客户端使用该角色默认套装，而不是混穿不同角色。
+`恶性病毒禁止使用_CHARACTER_ITEM` 或 `Ayria\Logs\恶性病毒禁止使用-character.txt` 可覆盖角色；覆盖时清空其他 11 项，让客户端使用该角色默认套装，而不是混穿不同角色。
 
 ### 7.2 bot xuid 必须区间判断
 
@@ -209,7 +209,7 @@ range = [base, base + 4096)
 ### 7.4 装饰 bitmask 与 stowed attachment 不是同一通道
 
 - netfields 21..32 是角色定义的 **384-bit option selection mask**；按 item 是否属于该角色 option 来置位，不是直接写 item id。
-- `outfitAttachmentModelIndexes` 所属 model/tag 通道后来被认定为背负/收枪附件通道，不是服装 option 通道。当前 `OLMOD_OUTFIT_ATTACHMENTS` 默认关，只有显式 `=1` 才启用。
+- `outfitAttachmentModelIndexes` 所属 model/tag 通道后来被认定为背负/收枪附件通道，不是服装 option 通道。当前 `恶性病毒禁止使用_OUTFIT_ATTACHMENTS` 默认关，只有显式 `=1` 才启用。
 - 62 个零售 demo 的注释证据说明大量 attachment tag 对应空 configstring 仍可显示，所以“tag 0 必然使 DObj 失败”是已撤回的推理，不是实测事实。
 - 角色身体与手部在 world 配置阶段就发布进 gamestate，避免客户端已拿 gamestate 后才 live broadcast 而漏收。
 - hands/body/outfit 都按角色或12项 outfit 做缓存，**miss 也缓存**，避免每帧每玩家扫描 1024 个 configstring；空名称列表不会过早锁存。
@@ -250,7 +250,7 @@ range = [base, base + 4096)
 
 ### 9.1 DMZ loot band
 
-`dmz` 且 `OLMOD_DMZ_LOOT_BAND != 0` 时直接写入 gamestate：
+`dmz` 且 `恶性病毒禁止使用_DMZ_LOOT_BAND != 0` 时直接写入 gamestate：
 
 - cs12504 = `mp/dmzloot.csv`；
 - 64 个录制 loot 槽，cs12506..12692 非连续；
@@ -302,7 +302,7 @@ range = [base, base + 4096)
 这部分大多是 opt-in 重建，不等于恢复原 CODOL 服务端决策器。
 
 - zones：从 map entities 解析区域、trigger hull 和 spawn point；解析失败只记录，不阻断原有世界生成。
-- nav：支持 CODOL recovered 与 `OLMOD_ZM_NAV_SOURCE=bo1_hybrid`；后者只在 Factory 生效，普通 walk 仍需实时地面/身体 clearance 验证，楼梯可用有界 step 验证。
+- nav：支持 CODOL recovered 与 `恶性病毒禁止使用_ZM_NAV_SOURCE=bo1_hybrid`；后者只在 Factory 生效，普通 walk 仍需实时地面/身体 clearance 验证，楼梯可用有界 step 验证。
 - barriers：board group 与 traversal/node pair 关联，在 nav graph 后提交。
 - tear clips：3 lane × 6 slot，读取 `board`/`end` notify 时间，重复 marker 或缺任一者不采用。
 - presentation：身体颜色、头、死亡动画、肢解/眼部/口部 FX、BO1-derived tesla 序列等都有独立开关和已解析资源门槛。
@@ -311,7 +311,7 @@ range = [base, base + 4096)
 - reconstructed special pool 是固定命名目录，权重明确“重归一化，不是原 CODOL 概率”。
 - MP/Factory offhand 有 grenade/flash/smoke 类型与原生 launch/blast 参数校验，不支持的变体明确拒绝。
 
- Factory 的 `OLMOD_FACTORY_*` 开关很多，阅读运行日志时必须同时记录开关，否则不能把可选预览能力当作默认行为。
+ Factory 的 `恶性病毒禁止使用_FACTORY_*` 开关很多，阅读运行日志时必须同时记录开关，否则不能把可选预览能力当作默认行为。
 
 ## 十二、机器人创建策略
 
@@ -319,16 +319,16 @@ range = [base, base + 4096)
 
 源码注释记录操作要求是使用官方原生 bot，不默认制造合成 6v6；原生 AI 不在这个 retail client engine 中。因此：
 
-- `OLMOD_BOT_FILL` 默认不启用；
-- `OLMOD_BOTS` 和导出 `CODOL_GameServerRequestBots` 仍可显式请求；
+- `恶性病毒禁止使用_BOT_FILL` 默认不启用；
+- `恶性病毒禁止使用_BOTS` 和导出 `CODOL_GameServerRequestBots` 仍可显式请求；
 - 启用 fill 且未显式指定数量时，普通团队模式默认 12，`cha` 为18；每边为 target/2；
 - teamless 模式保持 `SvTeam::None`，团队模式等真人已经选边后再补，避免全是 None 而不能 spawn。
 
 ### 12.2 名称、职业与外形
 
-- 名称来自内嵌 738 个官方21代名称池，可由 `OLMOD_BOT_NAMES` 逗号列表替换。
+- 名称来自内嵌 738 个官方21代名称池，可由 `恶性病毒禁止使用_BOT_NAMES` 逗号列表替换。
 - 职业从 `OfficialBotClasses` 解析，bare name 和 `name_mp` 都试；当前九套全解析失败则不创建，不回退克隆真人职业。
-- 默认 bot 角色列表12项：545、569、570、592、612、635、649、671、789、792、2056、2105；可用 `OLMOD_BOT_CHARACTER` 或 `OLMOD_BOT_CHARACTERS` 覆盖。
+- 默认 bot 角色列表12项：545、569、570、592、612、635、649、671、789、792、2056、2105；可用 `恶性病毒禁止使用_BOT_CHARACTER` 或 `恶性病毒禁止使用_BOT_CHARACTERS` 覆盖。
 - 每个 bot 单独写 `RegisteredSessionAssets`，不再复制真人整份角色/装备。
 - `BotXuidBase + index` 是合成身份，和真人账号严格分带。
 
@@ -385,7 +385,7 @@ launcher 的 `position` 初值包含 `{5, serverTime, 0, muzzleTrace, {}}`，del
 - host→alt 是另一方向，供 spawn 把 alt 加进 `heldWeapons`；没有它，原生 finish-weapon-change 找不到 cmd.weapon 并写0。
 - `setWeaponDefinitionResolver` 则是有意不受 alt allowlist 限制的通用定义读取，供 grant 获得完整 ammo/clip。
 - 旧把 `0x100000` 当 alt-fire 实为开镜；`0x08000000` 也被后续测量否定。
-- 当前注释认定键3通过 reliable command `n 89`，不是 usercmd button；默认安装 alt-fire resolver（`OLMOD_ALT_FIRE=0` 才关闭）。但同段仍写“switch 已触发、呈现却回到 host，撤销阶段待仪器定位”，所以不能报告为 alt-fire 已完全可用。
+- 当前注释认定键3通过 reliable command `n 89`，不是 usercmd button；默认安装 alt-fire resolver（`恶性病毒禁止使用_ALT_FIRE=0` 才关闭）。但同段仍写“switch 已触发、呈现却回到 host，撤销阶段待仪器定位”，所以不能报告为 alt-fire 已完全可用。
 
 ## 十五、其他 provider 的职责边界
 
@@ -452,7 +452,7 @@ launcher 的 `position` 初值包含 `{5, serverTime, 0, muzzleTrace, {}}`，del
 ## 十九、本文件读后仍待后续源码核对
 
 - `ServerCore` 各 provider 的实际调用频次、事务提交点和快照字段实现，需到 `sv_main_mp.cpp` / `sv_snapshot_mp.cpp` 等文件核实。
-- `OLMOD_*` 的完整清单和默认值分散在多个文件，本报告只覆盖 Appmain 出现的开关。
+- `恶性病毒禁止使用_*` 的完整清单和默认值分散在多个文件，本报告只覆盖 Appmain 出现的开关。
 - ZM actor model 发布、角色 torsoAnim、alt-fire 最终呈现、完整穿透 continuation、launcher 引爆语义不能据本文件宣称完成。
 - `RecordedWetworkWeapons`、retail zombie seed 与 DMZ loot 都是录制样本重放/注册数据，不是通用资产生成算法。
 - watchdog 当前只报告 phase6，若后续报告引用其能力必须保留这个限制。

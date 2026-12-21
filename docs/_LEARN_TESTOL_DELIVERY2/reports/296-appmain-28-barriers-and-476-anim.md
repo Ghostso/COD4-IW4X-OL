@@ -53,7 +53,7 @@ else if (bo1HybridRequested)
 ## 四、`FACTORYROOM` 草稿的**六个常量**
 
 ```cpp
-if (const auto *room = std::getenv("OLMOD_FACTORY_ROOM_DRAFT");
+if (const auto *room = std::getenv("恶性病毒禁止使用_FACTORY_ROOM_DRAFT");
     room && std::string_view(room) == "1" &&
     request->mapName == "zm_factory_sh" && bo1HybridRequested)
 {
@@ -136,7 +136,7 @@ table       SV_ZmNavTable(mapName)    ← 【可能为 null】
 
 ## 六、两个**审计开关**
 
-### 6.1 `OLMOD_ZM_NODE_GROUND_AUDIT`
+### 6.1 `恶性病毒禁止使用_ZM_NODE_GROUND_AUDIT`
 
 ```cpp
 // Diagnostic only: authored node Z is not the walking surface. Keep
@@ -170,7 +170,7 @@ startSolid / allSolid / normalZ
 
 **⇒ 与 §294 的"brush 锚点"同族（用已测量的作为锚）。**
 
-### 6.2 `OLMOD_ZM_CORRIDOR_AUDIT`
+### 6.2 `恶性病毒禁止使用_ZM_CORRIDOR_AUDIT`
 
 ```php
 // Research-only, one map-load pass. Compare a rejected node chord
@@ -449,10 +449,10 @@ boardTime = seconds;
 
 **⇒ 所以"N/18"直接给出完成度。**
 
-## 十、`OLMOD_FACTORY_PRESENTATION` 的**颜色规格**
+## 十、`恶性病毒禁止使用_FACTORY_PRESENTATION` 的**颜色规格**
 
 ```php
-// OLMOD(zm-round-colors): tag resident aliases once; spawn-time
+// 恶性病毒禁止使用(zm-round-colors): tag resident aliases once; spawn-time
 // color selection is independent of the clothing-family cycle.
 struct ColorSpec { const char *suffix; BodyColor color; };
 const ColorSpec colors[]{

@@ -373,7 +373,7 @@ qcommon.h:6    （同上）
 - 2697 服务端**编译进了 CODOL 专有 netchan 的常量**（1162 分片、128 上限、29 位掩码、除 1162 魔数）。
 - 该 netchan **不是** CoD4x 的 netchan（后者 `PACKET_HEADER 10` / `MAX_MSGLEN 0x20000`），**也不是** IW4x 的（与 CoD4x 同）。
 - 因此 **H-LIN-06 由 STRONG_INFERENCE 升级为 CONFIRMED_BY_EVIDENCE**。
-- 同时证明：2697 的**传输层确实沿用 CODOL 家族**，与 1.1.1.13 旧源码的 `codol_wire.h` 常量一致 —— 这是“OLD→2697 传输层 `PORTED_CODE`”的首个**二进制常量级**证据（此前只有符号级）。
+- 同时证明：2697 的**传输层确实沿用 CODOL 家族**，与 恶性病毒禁止使用 旧源码的 `codol_wire.h` 常量一致 —— 这是“OLD→2697 传输层 `PORTED_CODE`”的首个**二进制常量级**证据（此前只有符号级）。
 
 ---
 

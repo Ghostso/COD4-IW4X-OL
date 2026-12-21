@@ -15,7 +15,7 @@
 
 ### 2.1 密钥派生（两侧一致）
 
-**C++**（`ol-mod-olfinal\src\backend\Demonware\Crypto.cpp`）：
+**C++**（`恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp`）：
 
 ```cpp
 const auto transcriptHash = sha1(transcript);
@@ -71,7 +71,7 @@ u8  hmac8[8]       ( = HMAC-SHA1(key, frame[:-8])[:8] )
 | 检查 | 结果 |
 |---|---|
 | 对端实现引用的客户端地址 `0x9CE310`（`bdLobbyConnection::getMessageToDispatch`）在 **2697 恢复镜像** | **不匹配**：RVA `0x5CE310` 处为数据（`3B 11 12 13…`），非该函数 |
-| `dw_wire.py` 依据的 `C1.exe.i64` | 面向 **1.1.1.13 / 3.3.3.3**，非 2.6.9.7 |
+| `dw_wire.py` 依据的 `C1.exe.i64` | 面向 **恶性病毒禁止使用 / 3.3.3.3**，非 2.6.9.7 |
 | 2697 客户端是否 Demonware 客户端 | **是**：`bdLobby`(2)、`dwLobby`(1)、`dwRoom`(38)、`CLIENTCHAL`(1)、`BDDATA`(1) |
 | 2697 客户端是否 IW4 谱系 | **是**：`iw4\code_source`(3)、`com_memory.cpp`(1)、`codoMP_client_shipRetail.pdb`(1)、`IWffs100`(1) |
 | 2697 客户端 `0xDEADBEEF` | 存在，但为 **写入**（`0x686210 mov [ecx],0xDEADBEEF`），非 `getMessageToDispatch` 的读取比较 |
@@ -79,9 +79,9 @@ u8  hmac8[8]       ( = HMAC-SHA1(key, frame[:-8])[:8] )
 ## 5. 分层架构结论（本轮最重要产出）
 
 ```text
-CODOL 客户端（2.6.9.7 与 1.1.1.13 均适用）
+CODOL 客户端（2.6.9.7 与 恶性病毒禁止使用 均适用）
   ├── Demonware 控制面（大厅/认证）: TCP, 0xAB85 帧, AES-128-CBC + HMAC-SHA1,
-  │     CLIENTCHAL / BDDATA 密钥派生        ← 对端在生态外（ol-mod / REF_LOBBY_KIT）
+  │     CLIENTCHAL / BDDATA 密钥派生        ← 对端在生态外（恶性病毒禁止使用 / REF_LOBBY_KIT）
   └── iD-Tech 对局面: UDP 17733, 3 位 clc opcode,
         challengeResponse / 7F000001         ← 对端在 codol_dedrun.exe（E-26 已析）
 ```
@@ -111,4 +111,4 @@ decrypt     = 71120733ba54e6ff13ded72c69deca7f
 encrypt     = b1adf0f2663cde670df4f20fbe37fc2e
 ```
 
-**限定**：该 KAT 的两份实现（C++ 与 Python）**同源于 `ol-mod` 项目**，因此它证明的是**两套实现彼此一致 + 派生公式内部自洽**（`INFERRED（强）`），**不是**对原版 Demonware 服务端的独立测量。要提升为 `PROVEN`（客户端↔服务端独立交叉验证），需把该派生在 **2697 客户端**内定位并比特级比对（见 E27-NEXT-GATE 第 2 步）。
+**限定**：该 KAT 的两份实现（C++ 与 Python）**同源于 `恶性病毒禁止使用` 项目**，因此它证明的是**两套实现彼此一致 + 派生公式内部自洽**（`INFERRED（强）`），**不是**对原版 Demonware 服务端的独立测量。要提升为 `PROVEN`（客户端↔服务端独立交叉验证），需把该派生在 **2697 客户端**内定位并比特级比对（见 E27-NEXT-GATE 第 2 步）。

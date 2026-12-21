@@ -99,22 +99,6 @@ python -X utf8 tests\gen_session_golden.py
 
 长度不符时生成器**拒绝写出**（防止悄悄漂移）。
 
-## 2697 协议模式（新增，默认关闭）
-
-```powershell
-.\build\bin\CODOLCombatServer.exe --run +set protocol_mode codol2697 +set port 28960
-```
-
-该模式已实现本地 2697 服务端证据支持的部分：
-
-- netchan：4B 服务端头 / 6B 客户端头，29-bit sequence mask，1162×128 分片，ACK 位与重放窗口拒绝；
-- XOR body：服务端消息前 4B reliableAck 明文，其余按 `challenge ^ outgoingSequence` 和最后客户端命令变换；
-- 客户端消息：`serverId(u8) + messageAck(u32) + reliableAck(u32) + XOR body`；
-- 可靠命令：`0x01|long|NUL-string` 与 `0x02|long|short|data`；
-- gamestate/configstring：按 2697 写入链输出 `0x03 ... 0x04 count1(2B) A1 A2(11-bit count) A3(10/7/4/n×12) 0x06 ... 0x06`。
-
-**明确缺口**：2697 实时客户端消费者、`0x04`/`0x06` 的值级读取、snapshot 帧边界与 delta 基准仍未闭合；因此 `codol2697` 模式默认不发送 snapshot，避免用 legacy 位流冒充目标格式。legacy 模式保持默认，继续用于已有真实抓包链路。
-
 ## 当前能力边界（务必阅读）
 
 **已实现且自证**：协议握手全链、会话生命周期、玩家命令解析、权威运动学帧循环、
@@ -136,7 +120,7 @@ session_descriptor_firingrange/。其 mission 地址块现在使用配置的真�
 启动前会校验会话地图与实际地图一致。导出的 session_record.bin 长度随地图名变化，
 只有恰好 258B 时才写 session_record_258.bin 兼容别名。
 
-已在工作区发现另一套 _e1_regression/ol-mod-olfinal 原生工程，包含游戏服务器、
+已在工作区发现另一套 _e1_regression/恶性病毒禁止使用 原生工程，包含游戏服务器、
 SharedRoomClient 与 DedicatedBookingDispatcher。该工程针对 QA 客户端，而本目录以
 COD OL/codoMP_client_shipRetail.exe 的零售构建及靶场抓包为依据；两套协议和构建产物
 需要分别验证，不能直接互换。大厅冻结基线仍使用 REF_LOBBY_KIT，未接入本次新导出目录。

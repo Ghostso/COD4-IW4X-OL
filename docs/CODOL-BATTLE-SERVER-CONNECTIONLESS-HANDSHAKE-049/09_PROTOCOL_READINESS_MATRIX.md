@@ -100,7 +100,7 @@ socket recv → 队列/缓冲 → 消费循环 → 消息解析/opcode 读取
 
 ### 代码层固化
 
-`Analysis\ProtocolModuleReadiness` 已更新 3 条 verdict 的 `MinimumMissingFact`:
+`Analysis\Protoc恶性病毒禁止使用uleReadiness` 已更新 3 条 verdict 的 `MinimumMissingFact`:
 - Handshake → 列明 8 项未证实面;
 - OpcodeDispatch → 指向 049 的 P5 读字节证据与"缓冲未追溯";
 - ReliableCommandsAndAck → 记录出队 RVA 修正。

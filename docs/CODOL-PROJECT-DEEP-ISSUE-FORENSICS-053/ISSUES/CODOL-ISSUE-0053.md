@@ -1,4 +1,4 @@
-# CODOL-ISSUE-0053 — ol-mod EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）
+# CODOL-ISSUE-0053 — 恶性病毒禁止使用 EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）
 
 > 深度取证档案 · 2026-10-29 · `CODOL-PROJECT-DEEP-ISSUE-FORENSICS-053`
 
@@ -25,7 +25,7 @@ EngineBindings::bind() 要求 SizeOfImage==0x0E5D6000 且 TimeDateStamp==0x60969
 
 | Evidence ID | 类型 | 路径 | 定位 | 能证明 | 不能证明 |
 |---|---|---|---|---|---|
-| EV-0053-01 | source | `—` | — | ol-mod 插件（外部） | — |
+| EV-0053-01 | source | `—` | — | 恶性病毒禁止使用 插件（外部） | — |
 | EV-0053-02 | location | `COMBAT_SERVER_BLOCKERS.md` | — |  | — |
 | EV-0053-03 | location | `COMBAT_P0_ENGINE_BINDING_ANALYSIS.md` | — |  | — |
 
@@ -53,7 +53,7 @@ EngineBindings::bind() 要求 SizeOfImage==0x0E5D6000 且 TimeDateStamp==0x60969
 ## 9. 完整数据流
 
 ```
-ol-mod 插件 → bind() 门禁 → 失败
+恶性病毒禁止使用 插件 → bind() 门禁 → 失败
 ```
 
 ## 10. 第一条未闭合调用边
@@ -83,7 +83,7 @@ ol-mod 插件 → bind() 门禁 → 失败
 
 ## 16. 最小复现条件
 
-加载 ol-mod 插件。
+加载 恶性病毒禁止使用 插件。
 
 ## 17. 最小验证实验
 
@@ -98,13 +98,13 @@ ol-mod 插件 → bind() 门禁 → 失败
 
 ## 18. 条件式修复方案
 
-**方案A：不修 ol-mod；只把它当同类参考。**
+**方案A：不修 恶性病毒禁止使用；只把它当同类参考。**
 
 **方案B：—**
 
 ## 19. 修改影响分析
 
-ol-mod 路线整体不可用；不影响自研战斗服。
+恶性病毒禁止使用 路线整体不可用；不影响自研战斗服。
 
 ## 20. 可测量的验收标准
 
@@ -118,7 +118,7 @@ ol-mod 路线整体不可用；不影响自研战斗服。
 
 **OBSOLETE**
 
-- **下一步**：不处理（AGENTS.md 规定 ol-mod 非权威）。
+- **下一步**：不处理（AGENTS.md 规定 恶性病毒禁止使用 非权威）。
 - **上游依赖**：无
 
 ---

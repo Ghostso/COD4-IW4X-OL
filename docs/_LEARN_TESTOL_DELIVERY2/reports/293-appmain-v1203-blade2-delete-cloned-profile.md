@@ -374,12 +374,12 @@ constexpr uint16_t VerifiedDefaults[] = {
 
 **✓ 补齐了 §243 的空白。**
 
-### 6.7 而 `OLMOD_BOT_CHARACTER` 与 `OLMOD_BOT_CHARACTERS`
+### 6.7 而 `恶性病毒禁止使用_BOT_CHARACTER` 与 `恶性病毒禁止使用_BOT_CHARACTERS`
 
 ```php
-if (const auto *const single = std::getenv("OLMOD_BOT_CHARACTER"); single && single[0])
+if (const auto *const single = std::getenv("恶性病毒禁止使用_BOT_CHARACTER"); single && single[0])
     pushList(single);           // 向后兼容：单一角色，全 bot 同一个
-else if (const auto *const many = std::getenv("OLMOD_BOT_CHARACTERS"); many && many[0])
+else if (const auto *const many = std::getenv("恶性病毒禁止使用_BOT_CHARACTERS"); many && many[0])
     pushList(many);
 if (list.empty())
     list.assign(begin(VerifiedDefaults), end(VerifiedDefaults));
@@ -388,8 +388,8 @@ if (list.empty())
 ### 6.8 三层
 
 ```text
-`OLMOD_BOT_CHARACTER`（单数）优先 ⇒ 【向后兼容】
-否则 `OLMOD_BOT_CHARACTERS`（复数）
+`恶性病毒禁止使用_BOT_CHARACTER`（单数）优先 ⇒ 【向后兼容】
+否则 `恶性病毒禁止使用_BOT_CHARACTERS`（复数）
 否则 `VerifiedDefaults`
 ```
 
@@ -460,7 +460,7 @@ const auto side = index < plan.size() ? plan[index] : CodolGameServer::SvTeam::N
 11. **12 个官方 `cha_*` 角色 id**，而**踢掉了 `10362 cha_zombiehunter`**（默认/玩家同款）。
 12. **"index 0 与 8 拿到 10362"** —— 一个极精确的观测。
 13. **`item-names.csv` 有 39,324 行** ⇒ 60,249 个 id 里 65% 有名字（补齐 §243 的空白）。
-14. **`OLMOD_BOT_CHARACTER`（单数）优先于 `OLMOD_BOT_CHARACTERS`（复数）** —— 向后兼容。
+14. **`恶性病毒禁止使用_BOT_CHARACTER`（单数）优先于 `恶性病毒禁止使用_BOT_CHARACTERS`（复数）** —— 向后兼容。
 15. **`pushList` 用 `find(',')` 而 §291 用逐字符** —— 两处不同的 CSV 解析。
 
 ## 九、未闭合点

@@ -168,7 +168,7 @@ hudElems       9              12
 ### 3.6 而 `sub_671E60` vs `sub_671D80`
 
 ```php
-// OLMOD(section-84): that function is `sub_671E60` in OL.exe and
+// 恶性病毒禁止使用(section-84): that function is `sub_671E60` in OL.exe and
 // **`sub_671D80` in out.exe** -- same body, 98.6% byte-identical, and the
 // residue is the moved data operands.
 ```
@@ -204,7 +204,7 @@ hudElems       9              12
 ### 4.1 那段
 
 ```php
-// OLMOD(section-84): THE ADDRESSES IN re/demo-re/netfields-ol/ ARE OL.exe's,
+// 恶性病毒禁止使用(section-84): THE ADDRESSES IN re/demo-re/netfields-ol/ ARE OL.exe's,
 // build 1608541 -- `dump-ol-netfields.py` says so on its first line and the
 // filenames kept it. OL.exe is the same game as the host and is REFERENCE
 // ONLY. Both facts were measured, and they do not behave the same way:

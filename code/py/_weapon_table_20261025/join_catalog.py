@@ -17,8 +17,8 @@ print('item rows', len(items))
 # Catalog.Item is the marketplace "item id" (10001-style), not our string IDs.
 print('catalog Item id range', min(e['Item'] for e in cat), '..', max(e['Item'] for e in cat))
 
-# marketplace skus json (ol-mod assets) maps itemId -> name
-skus_path = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json'
+# marketplace skus json (恶性病毒禁止使用 assets) maps itemId -> name
+skus_path = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json'
 mk = json.load(open(skus_path, encoding='utf-8'))
 prod = {}
 for p in mk['products']:

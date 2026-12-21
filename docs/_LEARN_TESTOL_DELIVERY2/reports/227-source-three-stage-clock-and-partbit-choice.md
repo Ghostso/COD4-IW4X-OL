@@ -212,7 +212,7 @@ head shots.
 
 ```cpp
 const auto reportEmptyPartBits = [&](const std::array<uint32,8>& bits) {
-    // OLMOD(player-dobj-lifecycle-diagnostics): a live player whose
+    // 恶性病毒禁止使用(player-dobj-lifecycle-diagnostics): a live player whose
     // DObj yields no traceline bones is invisible to the bone test
     // while remaining a perfect broadphase candidate, and
     // prepareNativeServerDObjPose returns true without posing or

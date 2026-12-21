@@ -64,8 +64,8 @@ game_server.md 说：role=client 不运行 gameplay server
 |---|---|
 | 客户端本体、`.ff/.ifs/.iwd/.d3dbsp` | `source\` 内 **0 个** |
 | `ACE-DRV32.dll`（真身/桩） | 属客户端保护组件 |
-| **独立专服（sh1x / `codol_dedrun`）** | **走客户端权威** |
-| 玩家存档 `Assets\Alwaysoffline\1004\<UID>\*`、`Keystreams`、`Cloud\iotd-*`、`Launch_OLMod.bat` | **打包时已排除**（`payload\` 内 0 个） |
+| **独立专服（恶性病毒禁止使用 / `codol_dedrun`）** | **走客户端权威** |
+| 玩家存档 `Assets\Alwaysoffline\1004\<UID>\*`、`Keystreams`、`Cloud\iotd-*`、`Launch_恶性病毒禁止使用.bat` | **打包时已排除**（`payload\` 内 0 个） |
 | 腾讯/游戏密钥 | 无 |
 
 ★★ **"玩家存档 `1004\<UID>\*` 打包时已排除"** ——
@@ -123,8 +123,8 @@ call :need "%PAYLOAD%\Plugins\Alwaysoffline.Localnet32"   "payload backend plugi
 ## 三、`run.cmd` 的游戏根定位（行 25-39）★★ 报告 015 缺口 4 已解决
 
 ```cmd
-if defined OLMOD_GAME_ROOT (
-  set "GAME=%OLMOD_GAME_ROOT%"
+if defined 恶性病毒禁止使用_GAME_ROOT (
+  set "GAME=%恶性病毒禁止使用_GAME_ROOT%"
   goto :game_ready
 )
 if exist "%HERE%\codoMP_client_shipRetail.exe" (
@@ -142,10 +142,10 @@ exit /b 2
 ### ★★★ 关键：`run.cmd:99-102` **显式设置环境变量**
 
 ```cmd
-set "OLMOD_GAME_ROOT=%GAME%"
-set "OLMOD_BASE=%BUNDLE%"
-set "OLMOD_BASE_TOOLS=%BUNDLE%"
-set "OLMOD_STUN=%BUNDLE%\stun_local.py"
+set "恶性病毒禁止使用_GAME_ROOT=%GAME%"
+set "恶性病毒禁止使用_BASE=%BUNDLE%"
+set "恶性病毒禁止使用_BASE_TOOLS=%BUNDLE%"
+set "恶性病毒禁止使用_STUN=%BUNDLE%\stun_local.py"
 ```
 
 ★★ **所以 `launch_chain.py:69` 的默认值 `D:\repo\03-live\client\TESTOL` 永远不会被用到**（双击路径）。
@@ -155,9 +155,9 @@ set "OLMOD_STUN=%BUNDLE%\stun_local.py"
 ### ★ 但 `launch_chain.py` 单独跑仍会 `SystemExit`
 
 ```python
-GAME = os.environ.get("OLMOD_GAME_ROOT") or r"D:\repo\03-live\client\TESTOL"
+GAME = os.environ.get("恶性病毒禁止使用_GAME_ROOT") or r"D:\repo\03-live\client\TESTOL"
 if not os.path.isdir(GAME):
-    raise SystemExit("set OLMOD_GAME_ROOT to the client root (got %r)" % GAME)
+    raise SystemExit("set 恶性病毒禁止使用_GAME_ROOT to the client root (got %r)" % GAME)
 ```
 
 ★ **`python launch_chain.py --help` 在这个位置就崩了** —— 因为它 `raise SystemExit` 在 `argparse` 之前。
@@ -321,7 +321,7 @@ exit 0
 
 ```
 run.cmd 找 GAME
-    ├─ OLMOD_GAME_ROOT 未设
+    ├─ 恶性病毒禁止使用_GAME_ROOT 未设
     ├─ 包里没有 codoMP_client_shipRetail.exe
     └─ 父目录也没有
         ⇒ [BLOCK] cannot find codoMP_client_shipRetail.exe
@@ -331,10 +331,10 @@ run.cmd 找 GAME
 ★★★ **交付包本身就是 `F:\桌面\ol\TESTOL 完整交付版`，
 里面没有客户端 exe ⇒ 双击 `2-启动.cmd` 立刻失败，连检查清单都不会执行。**
 
-★ **README 行 38 明说了**："Put this folder in the client root, or set OLMOD_GAME_ROOT first." ——
+★ **README 行 38 明说了**："Put this folder in the client root, or set 恶性病毒禁止使用_GAME_ROOT first." ——
 **但我上次读 README 时没注意这条**（它藏在 run.cmd 里）。
 
-### 假设 `OLMOD_GAME_ROOT` 设对了
+### 假设 `恶性病毒禁止使用_GAME_ROOT` 设对了
 
 ```
 run.cmd 的 11 项检查
@@ -396,14 +396,14 @@ launch_chain.py main()
 
 | # | 报告 015 的判断 | 修订 |
 |---|---|---|
-| 缺口 4（`OLMOD_GAME_ROOT`） | 会 `SystemExit` | ★ **双击路径已解决**（`run.cmd:99` 显式设置）；**单独跑仍会崩** |
+| 缺口 4（`恶性病毒禁止使用_GAME_ROOT`） | 会 `SystemExit` | ★ **双击路径已解决**（`run.cmd:99` 显式设置）；**单独跑仍会崩** |
 | 缺口 3（`start_dedicated.ps1`） | 步骤 3 必然失败 | ★ **双击用 `--no-dedicated`，不会执行到** |
 | `lstrip("0")` 是隐藏 bug | ★ **不是 bug**，是刻意的（测试夹具 `1100001DEADC0DE` 用的就是这个值） |
 
 ### 新的关键发现
 
 1. ★★★ **交付包双击的第一步就失败** —— 包内没有客户端 exe，
-   且 `run.cmd` 要求"包放在客户端根目录"或设 `OLMOD_GAME_ROOT`。
+   且 `run.cmd` 要求"包放在客户端根目录"或设 `恶性病毒禁止使用_GAME_ROOT`。
 2. ★★ **`run.cmd` 检查 11 项，漏了 `_rsa.txt` / `_leaf2.key` / `_leaf2_chain.pem`** ——
    而这三项是 `fake_auth_tls.py` 的**真实**依赖。
 3. ★★ **README 说"进程内战斗服"，`game_server.md` 说"`client` role 不装 gameplay hook"** ——

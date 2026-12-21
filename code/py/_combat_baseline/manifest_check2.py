@@ -1,7 +1,7 @@
 import json, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
-d = json.loads(Path("E:/CODOL_SANDBOX/RUN001/ol-mod-runtime-manifest.json").read_text(encoding="utf-8-sig"))
+d = json.loads(Path("E:/CODOL_SANDBOX/RUN001/恶性病毒禁止使用-runtime-manifest.json").read_text(encoding="utf-8-sig"))
 files = d.get("files", [])
 print("=== plugin / exe entries ===")
 for f in files:

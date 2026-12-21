@@ -269,8 +269,8 @@ if (hitEntityChanged) lastChangedField = EventEntityHitEntityField;
 // -- `obituary ARCHIVED` proves that much -- and it still has
 // to survive validEntity and this writer to reach a client. Six
 // lines per kill and none at any other time.
-OlMod::RuntimeLog::write(
-    OlMod::RuntimeLog::Channel::GameServer,
+恶性病毒禁止使用::RuntimeLog::write(
+    恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
     "obituary WIRE num=" + std::to_string(entity.number) +
         " victim=" + std::to_string(entity.otherEntityNum) +
         " attacker=" + std::to_string(entity.groundEntityNum) +

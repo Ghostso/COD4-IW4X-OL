@@ -537,7 +537,7 @@ observeUavWeaponChanges(pending);
 7.  `scriptRuntime_.advance(serverTime)`
 8.  `dispatchPendingWorldEvents()`          ← **spawn/killed 的延迟通知**
 9.  `driveBotClients()`                     ← **bot 的命令在这里入队**
-10. killcam 档案（`OLMOD_KILLCAM_ARCHIVE`）
+10. killcam 档案（`恶性病毒禁止使用_KILLCAM_ARCHIVE`）
 11. **client-think 循环**（`thinkBudget`）：
       · `SV_KillcamArchiveRecord`
       · `dispatchNextPendingUserCmd`
@@ -799,7 +799,7 @@ if (SV_UpdateMatchTimeLimit(matchStatus_, matchGameType_, status_.serverTime,
 **⇒ 三层**：
 ```text
 §402  `PMFLAGS|`：**不改任何状态**
-§410  `olmod-kill-feed`：**默认关**
+§410  `恶性病毒禁止使用-kill-feed`：**默认关**
 §413  `match complete ...`：**只加字段**
 ⇒ **⇒ 三条零风险取证**
 ```
@@ -1045,7 +1045,7 @@ frameTotalTiming_.record(...);           // 全程
 
 **十二个关键常量域**：
 ```text
-帧率        SvFrameMilliseconds / OLmodSvFrameMs
+帧率        SvFrameMilliseconds / 恶性病毒禁止使用SvFrameMs
 think       SV_ClientThinkBudgetMilliseconds / PendingUserCmdCapacity
 匹配末      OutroScreen 11100 / OutroSlowMotion 14000,15500 / OutroKillCamEnd 16900
             OutroVision 17000 / PodiumScreen 17400 / OutroFinalScores 31500

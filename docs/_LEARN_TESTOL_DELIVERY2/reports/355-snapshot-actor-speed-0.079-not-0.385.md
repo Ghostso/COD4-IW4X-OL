@@ -249,7 +249,7 @@ if (zmDeathFx_.refined && electrical && death.electrical && SV_ZmHasDeathSequenc
         entity.networkState.actorAnimIndex = death.loopAnimation;
         if (zmDeathFx_.shock && state.outfit.shockBone < 255)
             state.emissions[2] = { zmDeathFx_.shock, state.outfit.shockBone, now + 50 };
-        OlMod::RuntimeLog::write(..., "ZMFX loop entity=... animation=... down=... holdMs=...");
+        恶性病毒禁止使用::RuntimeLog::write(..., "ZMFX loop entity=... animation=... down=... holdMs=...");
     }
 ```
 

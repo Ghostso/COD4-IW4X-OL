@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Continue'
 $ws = 'D:\BaiduNetdiskDownload\使命召唤OL'
 $log = Join-Path $ws '_stage_final.log'
 $done = Join-Path $ws '_stage_final.done'
-$repo = 'F:\桌面\ol\ol-mod-olfinal'
+$repo = 'F:\桌面\ol\恶性病毒禁止使用'
 Remove-Item $done -ErrorAction SilentlyContinue
 Set-Content -LiteralPath $log -Value '=== BUILD ol_room_owner + STAGE ===' -Encoding UTF8
 function L($m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }
@@ -21,7 +21,7 @@ L '=== staging ==='
 L ('stage exit=' + $LASTEXITCODE)
 $stage = Join-Path $repo 'build\stage\codol'
 L '=== staged tree verification ==='
-foreach ($f in @('Ayria\Injector32.exe','Ayria\Bootstrapper32.dll','Ayria\Plugins\Localnetworking.Ayria32','Ayria\Plugins\Platformwrapper.Ayria32','Ayria\Plugins\Alwaysoffline.Localnet32','Ayria\Plugins\CodolGameServer.Localnet32','Ayria\ol_room_owner.exe','Ayria\Assets\Platformwrapper\Platform.json','Ayria\Assets\Alwaysoffline\Identity.json','Ayria\Assets\OlMod\GameScripts\common.lua','Ayria\Assets\OlMod\GameScripts\gametypes\sd.lua','Ayria\Assets\OlMod\GameScripts\maps\mp_crash_tropical.lua','Ayria\ol-mod-runtime-manifest.json','Launch_OLMod.bat')) {
+foreach ($f in @('Ayria\Injector32.exe','Ayria\Bootstrapper32.dll','Ayria\Plugins\Localnetworking.Ayria32','Ayria\Plugins\Platformwrapper.Ayria32','Ayria\Plugins\Alwaysoffline.Localnet32','Ayria\Plugins\CodolGameServer.Localnet32','Ayria\ol_room_owner.exe','Ayria\Assets\Platformwrapper\Platform.json','Ayria\Assets\Alwaysoffline\Identity.json','Ayria\Assets\恶性病毒禁止使用\GameScripts\common.lua','Ayria\Assets\恶性病毒禁止使用\GameScripts\gametypes\sd.lua','Ayria\Assets\恶性病毒禁止使用\GameScripts\maps\mp_crash_tropical.lua','Ayria\恶性病毒禁止使用-runtime-manifest.json','Launch_恶性病毒禁止使用.bat')) {
     L ('  {0,-58} {1}' -f $f, (Test-Path (Join-Path $stage $f)))
 }
 L '=== staged plugin hashes ==='

@@ -169,7 +169,7 @@ std::unordered_map<std::uint32_t, std::string> spawnRefusalReasons_;
 client.pendingUserCmds.push_back(command);
 while (client.pendingUserCmds.size() > PendingUserCmdCapacity)
 {
-    // OLMOD(pending-usercmd-queue): unlike Ghosts, game-side execution
+    // 恶性病毒禁止使用(pending-usercmd-queue): unlike Ghosts, game-side execution
     // can fail transactionally after dispatch. Never let later packet
     // ingress evict that exact queue front before commit or an explicit
     // recovery discard resolves its ownership.
@@ -180,7 +180,7 @@ while (client.pendingUserCmds.size() > PendingUserCmdCapacity)
             client.lastDispatchedUserCmd->commandTime > client.lastExecutedUserCmd->commandTime);
     if (dispatchedFrontPending)
     {
-        // OLMOD(pending-usercmd-latest-tail): preserve the exact
+        // 恶性病毒禁止使用(pending-usercmd-latest-tail): preserve the exact
         // in-flight front, but keep Ghosts' low-latency newest-command
         // policy for every uncommitted slot behind it.
         const auto oldestUndispatched = std::next(client.pendingUserCmds.begin());
@@ -313,7 +313,7 @@ if (playerState.otherFlags & 0x1000u)
 ⇒ **⇒ 所以【客户端【看到一次持续的释放**】】
 ```
 
-**✅ 与 §427 的"`OLMOD(section-86)` 的『改变不是非零』"**同族（**第五次"基线的正确性**）。
+**✅ 与 §427 的"`恶性病毒禁止使用(section-86)` 的『改变不是非零』"**同族（**第五次"基线的正确性**）。
 
 **⇒ 三层**：
 ```text
@@ -357,7 +357,7 @@ if (playerState.otherFlags & 0x1000u)
 ⇒ **⇒ 所以【这是一个"全部未知位设为 `1`**"的选择**】
 ```
 
-**✅ 与 §427 的"`OLMOD(section-86)` 说 `11` 位 vs `10` 位"**配合。
+**✅ 与 §427 的"`恶性病毒禁止使用(section-86)` 说 `11` 位 vs `10` 位"**配合。
 
 **⇒ 三层**：
 ```text
@@ -424,7 +424,7 @@ if (!loadoutSequence || selectedLoadout.empty() || xuid == 0)
 ### 6.1 那段
 
 ```php
-// OLMOD(bot-client-p7b session-adoption): MAKE THE BOT A SESSION MEMBER, not merely a
+// 恶性病毒禁止使用(bot-client-p7b session-adoption): MAKE THE BOT A SESSION MEMBER, not merely a
 // server-made slot. Measured before this change, in a live room (2026-10-12 12:39):
 // every bot slot read `session_generation=0 generation_active=0` while the one real
 // player read `=1`, and commitSessionRoster logged `rosterMembers=[<real player only>]`.
@@ -576,10 +576,10 @@ NetchanProcessKind（Accepted/Rejected/Duplicate/FragmentPending/FragmentAcknowl
 
 **十一个环境变量**：
 ```text
-OLMOD_USERCMD_SAMPLE / OLMOD_SCOREBOARD_TRACE / OLMOD_LOG_CLIENT_COMMANDS
-OLMOD_LOG_NAME_BYTES / OLMOD_AUTO_LOADOUT / OLMOD_AUTO_LOADOUT_GRACE_MS
-OLMOD_CLIENT_TIMEOUT_MS / OLMOD_CONNECT_TIMEOUT_MS / OLMOD_VERBOSE_LOG
-OLMOD_SNAPSHOT_ENTITY_BASELINES / OLMOD_SNAPSHOT_ENTRY_FLAG
+恶性病毒禁止使用_USERCMD_SAMPLE / 恶性病毒禁止使用_SCOREBOARD_TRACE / 恶性病毒禁止使用_LOG_CLIENT_COMMANDS
+恶性病毒禁止使用_LOG_NAME_BYTES / 恶性病毒禁止使用_AUTO_LOADOUT / 恶性病毒禁止使用_AUTO_LOADOUT_GRACE_MS
+恶性病毒禁止使用_CLIENT_TIMEOUT_MS / 恶性病毒禁止使用_CONNECT_TIMEOUT_MS / 恶性病毒禁止使用_VERBOSE_LOG
+恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES / 恶性病毒禁止使用_SNAPSHOT_ENTRY_FLAG
 ```
 
 ## 十、未闭合点

@@ -79,5 +79,5 @@ python _weapon_table_20261025\build_final_index.py
   **动态武器索引 = configstring 索引 − 5960**（实测 `7184 − 5960 = 1224`
   = `firstDynamicWeapon`），`** <base> <v8> <v9> <附件...>` 里的 `<base>`
   就是本表的索引（41 个 base 中 40 个能对上真枪名）。
-- 旧文档里的 CS_WEAPONS 窗口表（CS 5363..5537，来自 1.1.1.13）**不适用本 build**：
+- 旧文档里的 CS_WEAPONS 窗口表（CS 5363..5537，来自 恶性病毒禁止使用）**不适用本 build**：
   3.19 的 `code_post_gfx_mp.ff` 里 `constconfig` 零命中。

@@ -89,7 +89,7 @@ CODOL 的**函数指针用"槽位地址"作为键**：存储的值是 `f ^ key(a
 
 ```cpp
 // The engine's SET accessor replaced ps+0x10 with its encoded form, and that is
-// the dword ol-mod reads otherFlags from. Leaving it there made the server's own
+// the dword 恶性病毒禁止使用 reads otherFlags from. Leaving it there made the server's own
 // otherFlags a different random number every frame -- which the snapshot frame
 // validator then refused (`playerstate domain refused otherFlags=...`),
 // so no snapshot ever reached the client.
@@ -99,7 +99,7 @@ CODOL 的**函数指针用"槽位地址"作为键**：存储的值是 `f ^ key(a
 
 ```text
 引擎 SET 访问器把 ps+0x10 换成编码形式
-  → ol-mod 从那里读 otherFlags，读到的是编码后的随机数
+  → 恶性病毒禁止使用 从那里读 otherFlags，读到的是编码后的随机数
   → 快照帧校验器拒绝（playerstate domain refused otherFlags=...）
   → 【没有任何快照到达客户端】
 ```

@@ -4,7 +4,7 @@ game_dir = r"E:\CODOL_SANDBOX\RUN001"
 injector = os.path.join(game_dir, "Ayria", "Injector32.exe")
 target = os.path.join(game_dir, "codoMP_client_shipRetail.exe")
 
-# Quote target as [char]34 in Launch_OLMod.bat
+# Quote target as [char]34 in Launch_恶性病毒禁止使用.bat
 quoted_target = f'"{target}"'
 print("Running:", injector, quoted_target)
 

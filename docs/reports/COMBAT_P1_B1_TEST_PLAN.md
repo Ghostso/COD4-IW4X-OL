@@ -62,7 +62,7 @@
 |---|---|---|
 | T-C1 | 备份沙箱现有插件与 6 个日志（改名，不删除） | 备份存在且有哈希 |
 | T-C2 | 用替代流程（**非** `ol_deploy`）把 T-B5 的新插件放入 `<E>\Ayria\Plugins\` | 落盘后 SHA-256 == T-B5 |
-| T-C3 | 记录部署清单是否需要同步 | `ol-mod-runtime-manifest.json` **不修改**（避免覆盖历史证据） |
+| T-C3 | 记录部署清单是否需要同步 | `恶性病毒禁止使用-runtime-manifest.json` **不修改**（避免覆盖历史证据） |
 | T-C4 | 核对客户端 exe 未变 | SHA-256 == `36997674…B537` |
 
 ---
@@ -73,13 +73,13 @@
 
 | ID | 开关 | 目的 | 期望日志（`Ayria\Logs\CodolGameServer.log`） | 判据 |
 |---|---|---|---|---|
-| T-D1 | `OLMOD_COMBAT_P0_SAMPLE=1` | 取得宿主运行时映像事实 | 出现 `image-sample v=1 sampler=combat-p1-b1 pid=… path="…codoMP_client_shipRetail.exe"` | 路径匹配沙箱客户端 |
+| T-D1 | `恶性病毒禁止使用_COMBAT_P0_SAMPLE=1` | 取得宿主运行时映像事实 | 出现 `image-sample v=1 sampler=combat-p1-b1 pid=… path="…codoMP_client_shipRetail.exe"` | 路径匹配沙箱客户端 |
 | T-D2 | 同上 | 取得 PE 事实 | 出现 `pe signature=0x00004550 machine=0x014C sections=… timestamp=0x…… sizeofimage=0x…… gate_expected_sizeofimage=0x0E5D6000 gate_sizeofimage_equal=0/1` | 字段齐全 |
 | T-D3 | 同上 | 取得 RVA `0x0FEA20` 字节 | `rva=0x000FEA20 len=5 expected=55 8B EC 56 57 effective=… match=0/1` | 字段齐全 |
 | T-D4 | 同上 | 取得 RVA `0x8371A` 字节 | `rva=0x0008371A len=8 expected=83 7C 24 08 01 0F 94 C0 effective=… match=0/1` | 字段齐全 |
 | T-D5 | 同上 | 采样是否走了异常分支 | 不得出现 `stage=read_faulted` | 若出现 ⇒ 记录并停止 |
 | T-D6 | 同上 | 门禁与守卫的既有行为是否保留 | 仍出现 `engine binding failed`（若门禁仍失败）或 `game server frame hook installed`（若通过） | 二者之一，不得两缺 |
-| T-D7 | **`OLMOD_COMBAT_P0_SAMPLE` 未设** | **负对照**：默认路径 | 日志中**不得出现**任何 `image-sample` 行；其余行与 T-D1 的对应运行**逐行一致**（除时间戳） | 出现 `image-sample` ⇒ FAIL |
+| T-D7 | **`恶性病毒禁止使用_COMBAT_P0_SAMPLE` 未设** | **负对照**：默认路径 | 日志中**不得出现**任何 `image-sample` 行；其余行与 T-D1 的对应运行**逐行一致**（除时间戳） | 出现 `image-sample` ⇒ FAIL |
 | T-D8 | — | 证据固化 | 复制日志为只读证据副本并计算 SHA-256 | 四元组齐全（客户端/插件/证据副本/时间） |
 
 **停止条件（任一命中即停止，不进入下一阶段）**

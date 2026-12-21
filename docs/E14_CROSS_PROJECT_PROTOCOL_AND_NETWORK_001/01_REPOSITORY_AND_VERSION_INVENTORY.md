@@ -34,10 +34,10 @@
 
 | 对象 | 位置 | 形态 | 备注 |
 |---|---|---|---|
-| OLD 服务端源码 | 仅见 `EARLY_SERVER_ANALYSIS\13_NATIVE_TAP_BUILD_001\experiment_copy\src` | 源码（含 `codol\` 子树） | 标 `IW4OL, a fork of CoD4x` |
+| OLD 服务端源码 | 仅见 `恶性病毒禁止使用\恶性病毒禁止使用\experiment_copy\src` | 源码（含 `codol\` 子树） | 标 `IW4OL, a fork of CoD4x` |
 | 1113 服务端源码 | 同族（历史报告：82/83 `.c` 与 OLD 字节相同） | 源码 | 冻结记录见 `14_SERVER_KNOWLEDGE_ATLAS_001\13_...` |
 | 2697 服务端 | `...\bin2697\codol_dedrun.exe` | 二进制 | 无源码 |
-| OL-mod / ol-final | `_e1_regression\ol-mod-olfinal`（含 `.git`）；审计 `CODOL_OLMOD_AUDIT_20261009_094312\AUDIT.md` | 源码 + 审计 | 自述**不基于 IW4x** |
+| 恶性病毒禁止使用 / ol-final | `_e1_regression\恶性病毒禁止使用`（含 `.git`）；审计 `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312\AUDIT.md` | 源码 + 审计 | 自述**不基于 IW4x** |
 | 最终版 CODOL 客户端 | 见 §1 | 二进制 | E-01..E-13 证据 |
 
 ## 4. 本轮未取到的对象

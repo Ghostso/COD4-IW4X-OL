@@ -9,7 +9,7 @@
 ### 2.1 那段（第一半：测量）
 
 ```php
-// 50 STILL, AND 100 IS PROVEN -- OLMOD_SV_FRAME_MS=100. See the block below.
+// 50 STILL, AND 100 IS PROVEN -- 恶性病毒禁止使用_SV_FRAME_MS=100. See the block below.
 //
 // Retail's cadence IS 100 ms -- measured 2026-09-05 by decoding both sides with the
 // same tool: retail 6160 snapshots / 621.4 s = 9.9/s against ours at 19.9/s, exactly
@@ -30,7 +30,7 @@
 ### 2.2 十八层
 
 ```text
-1. **50 仍然是默认，而 100 已被证明**（`OLMOD_SV_FRAME_MS=100`）
+1. **50 仍然是默认，而 100 已被证明**（`恶性病毒禁止使用_SV_FRAME_MS=100`）
 2. ⇒ **零售的节拍【就是 100ms】**
 3. ⇒ **2026-09-05 用【同一个工具】解码双方测得**：
      · **零售 `6160` 个快照 / `621.4` 秒 = `9.9/s`**
@@ -275,7 +275,7 @@
 
 **⚠ 而"同一个玩家、同一个测试"⇒ **所以对照有效**。**
 
-**✅ 与 §355 的"`OLMOD_SWAY_PHASE` 的算子调优"**同族（**第二次"同一玩家对照"）。**
+**✅ 与 §355 的"`恶性病毒禁止使用_SWAY_PHASE` 的算子调优"**同族（**第二次"同一玩家对照"）。**
 
 ## 四、**"为什么默认仍是 50"**（本组第三重要）
 
@@ -293,7 +293,7 @@
 // middle of a live match.
 //
 // Until then 100 is a one-variable decision and it is fully measured:
-//     OLMOD_SV_FRAME_MS=100   set INSIDE the elevated process that runs
+//     恶性病毒禁止使用_SV_FRAME_MS=100   set INSIDE the elevated process that runs
 //                             host-nuked.ps1, never in a caller of it.
 ```
 
@@ -313,7 +313,7 @@
 8. ⇒ **那个清扫是它自己的一块工作**
 9. ⇒ **【故意】不在一个实机比赛的中途做**
 10. ⇒ **在那之前 100 是一个【单变量决定】而它被【完整测量】了**
-11. ⇒ **`OLMOD_SV_FRAME_MS=100` 设在【运行 `host-nuked.ps1` 的那个提权进程【之内】】
+11. ⇒ **`恶性病毒禁止使用_SV_FRAME_MS=100` 设在【运行 `host-nuked.ps1` 的那个提权进程【之内】】
 12. ⇒ **绝不在它的一个调用方里**
 ```
 
@@ -337,7 +337,7 @@
 
 ### 4.4 而**"设在运行 `host-nuked.ps1` 的那个提权进程【之内】，绝不在它的一个调用方里"**
 
-**✅ 与 §371 的"`OLMOD_PLAYER_VOCALS`"**同族（**第八次环境变量旋钮）。**
+**✅ 与 §371 的"`恶性病毒禁止使用_PLAYER_VOCALS`"**同族（**第八次环境变量旋钮）。**
 
 **⚠ 而"之内 vs 调用方"⇒ **一个进程环境的精确性**。**
 
@@ -348,7 +348,7 @@
 ⇒ **所以必须在【那个进程之内】设置**
 ```
 
-**✅ 与 §354 的"`OLMOD_FACTORY_POWER_MOTION`"**配合。
+**✅ 与 §354 的"`恶性病毒禁止使用_FACTORY_POWER_MOTION`"**配合。
 
 ## 五、**`SV_ClientThinkBudgetMilliseconds` 的默认 0**（本组第四重要）
 
@@ -406,7 +406,7 @@ if (residualMilliseconds_ < frameMilliseconds_) return 0;
 // 0x1401FA4B0 fold all complete 50 ms residual slices into the target
 // level time, then wake the server exactly once. BO1 0x007159E0 is the
 // older branch that waits/runs once per residual slice in one call.
-// CODDIFF(sv_frame): ol-mod currently has no independent server thread,
+// CODDIFF(sv_frame): 恶性病毒禁止使用 currently has no independent server thread,
 // so retain the residual but execute at most one complete world frame
 // per host callback. This prevents a slow frame from recursively
 // multiplying gameplay, native mirror and snapshot work while keeping
@@ -425,7 +425,7 @@ return 1;
 4. ⇒ **`BO2 SV_FrameInternal 0x006F91C0` 与 `Ghosts 0x1401FA4B0` 把所有完整的 50ms 残余片折进目标 level time**
 5. ⇒ **然后【精确地唤醒服务器一次】**
 6. ⇒ **`BO1 0x007159E0` 是【更老的分支】**：在一次调用里等/跑每个残余片
-7. ⇒ **ol-mod 当前【没有独立的服务器线程】**
+7. ⇒ **恶性病毒禁止使用 当前【没有独立的服务器线程】**
 8. ⇒ **所以保留残余但【每个宿主回调最多执行一个完整世界帧】**
 9. ⇒ **这防止一个慢帧【递归地乘】gameplay、原生镜像与快照工作**
 10. ⇒ **同时保持每一个权威的 50ms 步对之后的回调【可用】**
@@ -470,7 +470,7 @@ return 1;
 // below. A client that connected before it lands keeps sending on a slot that no longer
 // exists, and the only symptom is "netchan packet has no connected client slot" with
 // nothing to say the server threw the slot away. Say it.
-OlMod::RuntimeLog::write(..., std::string("server enabled ") + (status_.enabled ? "true" : "false") +
+恶性病毒禁止使用::RuntimeLog::write(..., std::string("server enabled ") + (status_.enabled ? "true" : "false") +
     " -> " + (enabled ? "true" : "false") +
     "; RESETTING every connected client, connectedClients was " + std::to_string(status_.connectedClients));
 ```
@@ -552,8 +552,8 @@ announcer_ = {};
 ```php
 // Headless bring-up: pick a class for anyone who has not, so a test cycle can
 // reach a spawned player with nobody at the keyboard. No-op unless
-// OLMOD_AUTO_LOADOUT=1; see SvClientSystem::autoSelectMissingLoadouts.
-// OLMOD(factory-class-confirmation): the retail Factory join requests
+// 恶性病毒禁止使用_AUTO_LOADOUT=1; see SvClientSystem::autoSelectMissingLoadouts.
+// 恶性病毒禁止使用(factory-class-confirmation): the retail Factory join requests
 // changeclass_marines before Playing. Never let the diagnostic automatic
 // class pick bypass that confirmation, even if the host sets AUTO_LOADOUT.
 if (!factoryEntryEnabled_)
@@ -565,7 +565,7 @@ if (!factoryEntryEnabled_)
 ```text
 1. **无人值守的 bring-up：给任何还没选的人挑一个职业**
 2. ⇒ **所以一个测试周期能在【没人在键盘旁】的情况下到达一个已出生的玩家**
-3. ⇒ **除非 `OLMOD_AUTO_LOADOUT=1` 否则 no-op**
+3. ⇒ **除非 `恶性病毒禁止使用_AUTO_LOADOUT=1` 否则 no-op**
 4. ⇒ **零售的 Factory 加入在 Playing 之前请求 `changeclass_marines`**
 5. ⇒ **绝不让那个诊断性的自动职业选择【绕过那个确认】**
 6. ⇒ **即使宿主设了 `AUTO_LOADOUT`**
@@ -590,7 +590,7 @@ if (!factoryEntryEnabled_)
 9. **⭐ "而只有那时才问：这比我上次体验的好"`** —— **同一个玩家、同一个测试**。
 10. **⭐⭐ "为什么默认仍是 50？因为测试套件编码了一条 50ms 的【时间线】，不只是那个常数"`** —— 而 **"一次修一个失败正是让测试【停止测量它所命名之物】的方式"`**。
 11. **"那个清扫是它自己的一块工作，故意不在一个实机比赛的中途做"`** —— 第三次"故意不做"。
-12. **"`OLMOD_SV_FRAME_MS=100` 设在运行 `host-nuked.ps1` 的那个提权进程【之内】，绝不在它的一个调用方里"`** —— 第八次环境变量旋钮，而**进程环境传播的精确性**。
+12. **"`恶性病毒禁止使用_SV_FRAME_MS=100` 设在运行 `host-nuked.ps1` 的那个提权进程【之内】，绝不在它的一个调用方里"`** —— 第八次环境变量旋钮，而**进程环境传播的精确性**。
 13. **⭐ `SV_ClientThinkBudgetMilliseconds` 的默认 0** —— **"CODOL 没有独立的 think 预算；队列硬界在 32 条命令，所以在这一帧里排空收到的爆发"`**。
 14. **"0 是有意义的"`** —— 第三次"零有语义"。
 15. **⭐ `FixedFrameScheduler::advance` 的"最多一个世界帧"`** —— 而 **"保留残余但最多跑一个"**：**"防止一个慢帧递归地乘 gameplay、原生镜像与快照工作，同时保持每一个权威的 50ms 步对之后的回调可用"`**。

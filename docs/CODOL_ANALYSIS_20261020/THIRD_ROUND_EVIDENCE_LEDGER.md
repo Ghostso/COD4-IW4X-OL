@@ -20,8 +20,8 @@
 | 对象 | 证据入口 | 等级 | 不允许用途 |
 |---|---|---|---|
 | 2697 | CODOL_2697_SERVER_STATIC_ANALYSIS_20261011 | E2/static | 不能作 3.19 wire golden |
-| 3.3.3.3 ol-mod | _e1_regression/ol-mod-olfinal | E2/source | 不能直接套字段或资产 |
-| 1.1.1.13 | 旧 C 服实验副本 | E2/history | 只保留历史条目 |
+| 3.3.3.3 恶性病毒禁止使用 | _e1_regression/恶性病毒禁止使用 | E2/source | 不能直接套字段或资产 |
+| 恶性病毒禁止使用 | 旧 C 服实验副本 | E2/history | 只保留历史条目 |
 
 ## 3. 外部架构参考
 

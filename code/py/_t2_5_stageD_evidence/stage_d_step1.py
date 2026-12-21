@@ -12,7 +12,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-RUNTIME = Path("F:/桌面/ol/ol-mod-olfinal/tools/runtime")
+RUNTIME = Path("F:/桌面/ol/恶性病毒禁止使用/tools/runtime")
 GAME = Path("E:/CODOL_SANDBOX/RUN001")
 PY = sys.executable
 TZ = timezone(timedelta(hours=8))
@@ -106,7 +106,7 @@ def main() -> int:
     print("POST codol processes:", json.dumps(doc["post"]["codolProcesses"], ensure_ascii=False)[:900])
     print("POST ports:", json.dumps(doc["post"]["ports"], ensure_ascii=False))
 
-    ps_path = GAME / "Ayria" / "ol-mod-process-state.json"
+    ps_path = GAME / "Ayria" / "恶性病毒禁止使用-process-state.json"
     for cand in sorted((GAME / "Ayria").glob("*process*")):
         if cand.is_file():
             ps_path = cand

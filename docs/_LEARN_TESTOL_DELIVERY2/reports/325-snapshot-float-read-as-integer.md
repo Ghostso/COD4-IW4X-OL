@@ -69,7 +69,7 @@ const auto pulse = [](const SvHudElem &value) {
 // aliased so SvHudElem, and therefore the address-sensitive
 // native WorldClientState node, does not grow. Project every
 // view by type so a transition also clears the former view.
-// OLMOD(factory-entry): fadeTime identifies an ordinary native
+// 恶性病毒禁止使用(factory-entry): fadeTime identifies an ordinary native
 // color fade. A birth timestamp alone must not turn it into
 // an outcome pulse; native Factory rows use fadeStart+fadeTime.
 ```

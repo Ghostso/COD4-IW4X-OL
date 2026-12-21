@@ -239,7 +239,7 @@ DA 65 FC        fisub dword ptr [ebp-4]   ← ★ 浮点减
 
 ### 3. ★★★ 对换战斗服的影响：**零**
 
-★★ **这个补丁属于 `OLMOD_ALLOW_UNSIGNED_FASTFILES`（可选增强），
+★★ **这个补丁属于 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES`（可选增强），
 与战斗服核心功能无关。**
 
 ★★★ **⇒ 换战斗服**完全不需要**碰这一段。**

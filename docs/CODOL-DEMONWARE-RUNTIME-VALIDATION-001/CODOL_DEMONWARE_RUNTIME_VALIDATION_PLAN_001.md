@@ -102,10 +102,10 @@ D:\BaiduNetdiskDownload\使命召唤OL\CODOL-DEMONWARE-RUNTIME-VALIDATION-001\
 
 | 实现 | 路径 | SHA-256 |
 |---|---|---|
-| C++ `Crypto.cpp`（`deriveSessionKeys`） | `_e1_regression/ol-mod-olfinal/src/backend/Demonware/Crypto.cpp` | `4fa5f8f6a3b6fd25fa69783ef46cf586a8f9fbf605066429008af5a5b596ef9b` |
-| C++ 头 | `_e1_regression/ol-mod-olfinal/src/backend/Demonware/Crypto.hpp` | `68181027499b414991eb413095644bda7c6ba945be4c0c3759cd4e02b4e13408` |
-| C++ 大厅协议 | `_e1_regression/ol-mod-olfinal/src/backend/Demonware/LobbyProtocol.cpp` | `8ace124d7f8e2edf230d2c6618cd447c3eddf37fc5c4bd9fd6b89a2a05485dc9` |
-| KAT / 抓包测试 | `_e1_regression/ol-mod-olfinal/tests/backend/DemonwareTests.cpp` | `230853f08f049ed7532f3e9cf180fd3e4490b25f891b101b14a0003c524e9e2f` |
+| C++ `Crypto.cpp`（`deriveSessionKeys`） | `_e1_regression/恶性病毒禁止使用/src/backend/Demonware/Crypto.cpp` | `4fa5f8f6a3b6fd25fa69783ef46cf586a8f9fbf605066429008af5a5b596ef9b` |
+| C++ 头 | `_e1_regression/恶性病毒禁止使用/src/backend/Demonware/Crypto.hpp` | `68181027499b414991eb413095644bda7c6ba945be4c0c3759cd4e02b4e13408` |
+| C++ 大厅协议 | `_e1_regression/恶性病毒禁止使用/src/backend/Demonware/LobbyProtocol.cpp` | `8ace124d7f8e2edf230d2c6618cd447c3eddf37fc5c4bd9fd6b89a2a05485dc9` |
+| KAT / 抓包测试 | `_e1_regression/恶性病毒禁止使用/tests/backend/DemonwareTests.cpp` | `230853f08f049ed7532f3e9cf180fd3e4490b25f891b101b14a0003c524e9e2f` |
 | Python `codol_crypto.py` | `REF_LOBBY_KIT/codol_crypto.py` | `e836c63af75dd82ef6f3b07ef63fae48b044b3b5047336127093c92b07644607` |
 | C# `CodolLocalLobbyServer.cs` | `REF_LOBBY_KIT/_ref/CodolLocalLobbyServer.cs` | `7116b5052839d55054f8b5e3443dce913c8318d10e8e2455cc33ab3afb60d58c` |
 
@@ -211,7 +211,7 @@ C++ 与 Python 共用 `DemonwareTests.cpp` 的**同一组 KAT**。因此它们**
 | B-2 | 无运行时密钥/帧样本 | 授权隔离环境内的运行时抓取或内存转储（含哈希与采集脚本） | G3→G4 |
 | B-3 | 无真实原始服务器样本 | 2.6.9.7 原版 Demonware 服务端的原始帧样本或服务端二进制 | G4→G5 |
 | B-4 | 2697 服务端生态不含 Demonware 组件 | 面向 2.6.9.7 的 Demonware 会话服务端二进制（生态内/外） | G5 |
-| B-5 | 参考对端面向 1.1.1.13/3.3.3.3，地址口径不匹配 | 在 2697 恢复镜像上重新定位对端引用的客户端地址并逐项比对 | G2/G5 |
+| B-5 | 参考对端面向 恶性病毒禁止使用/3.3.3.3，地址口径不匹配 | 在 2697 恢复镜像上重新定位对端引用的客户端地址并逐项比对 | G2/G5 |
 | B-6 | `.tvm0` 完整语义未还原 | `.tvm0` 解码后的逐指令语义（仅在需要更强命题时） | G1 加强（非当前阻塞） |
 | B-7 | 回绕与异常帧处置未定性 | TC-27 / TC-20-TC-23 / TC-28-TC-32 实测结果 | G3 |
 | B-8 | 运行时测试环境未授权 | 负责人对本地/隔离测试环境的书面授权 + 环境清单 | G4 |
@@ -221,7 +221,7 @@ C++ 与 Python 共用 `DemonwareTests.cpp` 的**同一组 KAT**。因此它们**
 **优先任务：补足 G2 的独立性 —— 引入一份与被测客户端无派生关系的独立实现，并对 KDF/Codec 固定向量做逐字节比对（执行 TC-01…TC-11）。**
 
 理由：G1（静态）已通过，G2 是"静态结论"迈向"可验证一致性"的第一道**可本地执行**门槛，
-且当前唯一硬伤是**参考实现同源**（`ol-mod` C++ / Python / C# 互为派生）。在不接触授权运行环境的前提下，
+且当前唯一硬伤是**参考实现同源**（`恶性病毒禁止使用` C++ / Python / C# 互为派生）。在不接触授权运行环境的前提下，
 这一步即可大幅降低"自洽即正确"的风险，并直接决定 `KEYFLOW-EQUIVALENT` 能否从"静态 bit-exact"升级为"独立工具一致"。
 
 **不作为本轮之后的优先项**：G3 的帧/序列号行为测试（可紧随 G2）、G4/G5 的运行时互通（依赖 B-2..B-4/B-8 授权与样本，须在 G2/G3 之后）。

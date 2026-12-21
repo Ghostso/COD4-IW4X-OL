@@ -7,7 +7,7 @@
 **工程基准**：`CODOL-Combat-Server-v0.1`（可 `csc` 构建的最小战斗服底座，唯一工程主线）
 **上游依据**：`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001`（M3/M4/M5；G-10/G-11/G-12/G-18）、`CODOL-COMBAT-LIFECYCLE-001`（G-23）、`CODOL-COMBAT-RECONNECT-STATE-001`
 **主要证据源**：`REF_LOBBY_KIT/battle_server.py`（唯一有真实大厅→战斗握手抓包的参考实现）+ `CODOL-Combat-Server-v0.1/src/Codol/MotionSnapshot.cs`（位级快照，已与 Python 基准逐字节对齐）
-**冻结基线**：未触碰任何冻结物（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/ol-mod-olfinal`、`tests/golden_*.hex` 原文全未修改）
+**冻结基线**：未触碰任何冻结物（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/恶性病毒禁止使用`、`tests/golden_*.hex` 原文全未修改）
 
 ---
 
@@ -103,7 +103,7 @@
 |---|---|---|---|
 | **BLK-COLLISION** | 水平碰撞、视线 | `GameWorld.Initialize`→`RegisterAssetFile` 只把 `.ff` 文件名**登记**进 `_maps`，**从不解析** BSP/Clip 几何；`GameWorld` 无 AABB/凸体/射线；`IntegrateVertical` 只能以 `_cfg.Spawn[2]` 兜底（已注释为"占位"）。 | 碰撞规则（Brush/Clip 语义、玩家包围盒尺寸）在本地文档中标 UNKNOWN；没有可复算的几何就没有可验证的规则。 |
 | **BLK-HITSCAN** | 命中判定（射线/命中盒） | `Equipment.Step` 只产出**本地**武器事件（0x24 开火），不产生任何弹道/射线；工程内无 `bullet_process`/`client_impacts` 等价物，也无骨骼/命中盒数据。 | 命中盒与弹道需要引擎战斗实体表；猜测的射线会让"命中"变成错觉。 |
-| **BLK-DAMAGE** | 伤害公式（`G_Damage`） | 工程无伤害函数、无伤害表、无护甲/命中部位字段；`battle_server.py` **也没有**伤害实现（它同样只有握手+运动+武器状态）。参考的 ol-mod `g_damage` 属 **3.3.3.3** 且自述缺 9 个依赖 —— **不可**当 2697 实现。 | 审计 `05_SERVER_IMPLEMENTATION_GAP.md` G-11 记为需"补 9 依赖"；规则未闭合。 |
+| **BLK-DAMAGE** | 伤害公式（`G_Damage`） | 工程无伤害函数、无伤害表、无护甲/命中部位字段；`battle_server.py` **也没有**伤害实现（它同样只有握手+运动+武器状态）。参考的 恶性病毒禁止使用 `g_damage` 属 **3.3.3.3** 且自述缺 9 个依赖 —— **不可**当 2697 实现。 | 审计 `05_SERVER_IMPLEMENTATION_GAP.md` G-11 记为需"补 9 依赖"；规则未闭合。 |
 | **BLK-DEATH-RESPAWN** | 死亡 / 复活 | `PlayerState` **无** Health/Alive 字段；工程无 `player_die`/respawn 状态机；复活计时与模式（SD/FFA/Factory）规则未指定（审计 B-7）。 | 没有伤害就没有死亡触发，没有模式裁定就没有复活语义。 |
 | **BLK-PERINPUT-TIMING** | 运动应用时机 | `ClientLogic.HandleNetchan` 对武器/瞄准用 usercmd 的 `elapsed`，而水平位移在 `GameWorld.Frame` 按**服务端 tick** 用最近输入积分（参考实现是**按输入**积分）。稳态输入下总位移一致，差异只在输入间隔内。 | 这是"服务端 tick 驱动 vs 输入驱动"的工程选择；本轮**未**用未证假设替换，仅如实记录。 |
 

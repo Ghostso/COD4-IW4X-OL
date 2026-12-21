@@ -1,6 +1,6 @@
 import subprocess, time, os
 
-server_bin_dir = r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\dedicated\bin"
+server_bin_dir = r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\dedicated\bin"
 exe = os.path.join(server_bin_dir, "codol_dedrun_next.exe")
 game_root = r"D:\BaiduNetdiskDownload\使命召唤OL\run_codol_001\sandbox_datafix_20260929"
 home_dir = os.path.join(server_bin_dir, "home")

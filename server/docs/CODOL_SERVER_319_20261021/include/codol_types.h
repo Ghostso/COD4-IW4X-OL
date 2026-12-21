@@ -123,7 +123,7 @@ typedef struct codol_message {
 
 /* ---- CODOL 3.19 客户端分片(FAT)布局 --------------------------------------
  * 与 CoD4x(IW3) 的 "qport + fragmentStart(4) + fragmentLength(2)" 老布局
- * **不同**。真实布局由 ol-mod 的 net_chan_mp.cpp 给出(其 CODREF 指向
+ * **不同**。真实布局由 恶性病毒禁止使用 的 net_chan_mp.cpp 给出(其 CODREF 指向
  * CODOL Netchan_Process 0x005A5960):
  *
  *   head u32 LE : 序号(29 位, mask 0x1FFFFFFF) | 标志

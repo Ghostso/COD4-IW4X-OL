@@ -2,7 +2,7 @@
 """TASK-034 : which RVAs in the probe file are real for THIS image? read-only."""
 import hashlib, re, struct, capstone
 IMG = r"D:\BaiduNetdiskDownload\使命召唤OL\CODOLServer\_mainline\_dyn100_run_20260925_182324\live\image_best.bin"
-PROBE = r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\references\client_probe\CodolNetchanTrace.py"
+PROBE = r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\references\client_probe\CodolNetchanTrace.py"
 d=open(IMG,'rb').read(); BASE=0x400000
 md=capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
 def pro(r):

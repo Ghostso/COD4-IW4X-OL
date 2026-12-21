@@ -207,7 +207,7 @@ if (!playerState.health || !playerState.maxHealth ||
     // Lua side cannot tell a bad field from a full-health bar: it only sees
     // error code 4. A target that was already dead when the hit landed is
     // the common case on a burst, and it is NOT an invalid payload.
-    OlMod::RuntimeLog::write(OlMod::RuntimeLog::Level::Warn,
+    恶性病毒禁止使用::RuntimeLog::write(恶性病毒禁止使用::RuntimeLog::Level::Warn,
         ..., "damage REFUSED target=" + ... + " reason=health-state health=" + ... +
         " maxHealth=" + ... + " pmType=" + ... + " dmg=" + ...);
     return FinishPlayerDamageResult::InvalidPayload;

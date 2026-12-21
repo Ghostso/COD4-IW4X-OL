@@ -5,14 +5,14 @@ injector = os.path.join(game_dir, "Ayria", "Injector32.exe")
 target = os.path.join(game_dir, "codoMP_client_shipRetail.exe")
 
 env = os.environ.copy()
-env["OLMOD_PROCESS_ROLE"] = "dedicated"
-env["OLMOD_DEDICATED_CONTROL_PORT"] = "28961"
-env["OLMOD_CLIENT_BRIDGE_PORT"] = "28962"
-env["OLMOD_ROOM_OWNER_PORT"] = "28970"
-env["OLMOD_CONSOLE_LOG"] = "1"
-env["OLMOD_CLAIM_LOBBY"] = "1"
+env["恶性病毒禁止使用_PROCESS_ROLE"] = "dedicated"
+env["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = "28961"
+env["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = "28962"
+env["恶性病毒禁止使用_ROOM_OWNER_PORT"] = "28970"
+env["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
+env["恶性病毒禁止使用_CLAIM_LOBBY"] = "1"
 
-# Prepare powershell command matching Launch_OLMod.bat
+# Prepare powershell command matching Launch_恶性病毒禁止使用.bat
 ps_cmd = f"$ErrorActionPreference='Stop'; $s=[System.Diagnostics.ProcessStartInfo]::new(); $s.FileName='{injector}'; $s.Arguments='\"{target}\" -qa'; $s.WorkingDirectory='{game_dir}'; $s.UseShellExecute=$false; $p=[System.Diagnostics.Process]::Start($s);"
 
 print("Starting Dedicated Server via PowerShell ProcessStartInfo...")

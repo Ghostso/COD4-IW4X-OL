@@ -43,7 +43,7 @@
 
 | 项 | 值 | 等级 | 证据 |
 |---|---|---|---|
-| 阶段状态机 | `clientHeader → clientAuth → established` | REFERENCE→CONFIRMED（结构） | `ol-mod\src\backend\Demonware\LobbyProtocol.hpp`（`enum class LobbyPhase`） |
+| 阶段状态机 | `clientHeader → clientAuth → established` | REFERENCE→CONFIRMED（结构） | `恶性病毒禁止使用\src\backend\Demonware\LobbyProtocol.hpp`（`enum class LobbyPhase`） |
 | 加密大厅消息类型 | `0x86`（默认 `encodeEncryptedLobbyMessage(..., messageType=0x86)`） | REFERENCE | 同上（`LobbyProtocol.hpp`） |
 | 帧结构 | AES 加密载荷 + HMAC + `u32 sequence` + `u8 messageType` | REFERENCE | 同上（`DecodedLobbyMessage{sequence,messageType,payload}`） |
 | 接收入口 | `LobbyProtocol::receive()` → `processFrame` → `processClientHeader/processClientAuth/processServiceMessage` | REFERENCE | 同上 |
@@ -66,13 +66,13 @@
 ```
 0a <u64 SessionId> 13 08 <len 0x1d> <u32 25> "mmbook 796 ..." 00
 ```
-与 ol-mod `InstantMessageService.cpp:56-76` 的解析一致 ⇒ `service 0x06 / task 14` 承载预约消息 = **CONFIRMED（形状）**。
+与 恶性病毒禁止使用 `InstantMessageService.cpp:56-76` 的解析一致 ⇒ `service 0x06 / task 14` 承载预约消息 = **CONFIRMED（形状）**。
 
 ### 4.1 `mmbook` 预约请求（大厅发出）
 
 | 项 | 值 | 等级 | 证据 |
 |---|---|---|---|
-| `mmbook` 字符串 | VA `0xDC6724`，引用点 `0x0062F7E1`（构造）/ `0x007F1540`、`0x7F1400`（`strncmp`） | CONFIRMED | `DEV-BOOKING\OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030.md` §3 |
+| `mmbook` 字符串 | VA `0xDC6724`，引用点 `0x0062F7E1`（构造）/ `0x007F1540`、`0x7F1400`（`strncmp`） | CONFIRMED | `DEV-BOOKING\恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030.md` §3 |
 | 请求构造器 | `0x0062F7E0` | CONFIRMED | `BOOKING_PROTOCOL_SPEC-002.md` §9 |
 | A/B 读取（写入请求） | `0x0062F7F9` / `0x0062F809` | CONFIRMED | 同上 |
 | A/B 真实写入 | `0x0062F6F0`（`A=[edi+0x168] → [esi+0x3A048]`，`B=[edi+0x16C] → [esi+0x3A04C]`） | CONFIRMED | 同上 §2.3 |
@@ -84,7 +84,7 @@
 
 | 项 | 值 | 等级 | 证据 |
 |---|---|---|---|
-| 应答字节（ol-mod 存档） | `13 08 | 13 00 00 00 | 0f 00 00 00 | "mmbook accepted"` | CONFIRMED（ol-mod 单测逐字节断言） | `DemonwareTests.cpp:1602-1606` |
+| 应答字节（恶性病毒禁止使用 存档） | `13 08 | 13 00 00 00 | 0f 00 00 00 | "mmbook accepted"` | CONFIRMED（恶性病毒禁止使用 单测逐字节断言） | `DemonwareTests.cpp:1602-1606` |
 | 保存形态 | 外层 `u32(15)` 前缀 + 15B 文本（**无 NUL**） | 见 `LOBBY_BATTLE_BRIDGE.md` §3（与 023 冲突） | 同上 |
 | 解析器 | `0x00632680`（`ret 0x14`，5 参数） | CONFIRMED | `BOOKING_PROTOCOL_SPEC-002.md` §6 |
 | 入口守卫 | `0x0063268D cmp byte [esi+0x278],0` / `je 0x006328EB` | CONFIRMED | 同上 §1 |

@@ -1,0 +1,5 @@
+d=open(r"build\bin\codol_dedi.exe","rb").read()
+print("file size",len(d),hex(len(d)))
+print("image VA max ~= 0x%X"%(0x400000+len(d)))
+print("decoded ebx = 0x%X"%((0xE740CB32)^(0xFBB2C97A)))
+print("ebx is outside image:", ((0xE740CB32)^(0xFBB2C97A)) > (0x400000+len(d)))

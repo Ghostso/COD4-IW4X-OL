@@ -234,7 +234,7 @@ keys_ = deriveSessionKeys(sessionKey_, transcript_);       // :660
 注释原文（行 70-75）：
 
 > Deriving the keys from this backend's AuthSession instead was the whole [100] bug:
-> with `OLMOD_CLAIM_LOBBY=1` this backend **owns the lobby** while the **C# AuthServer owns
+> with `恶性病毒禁止使用_CLAIM_LOBBY=1` this backend **owns the lobby** while the **C# AuthServer owns
 > auth**, so that AuthSession is **empty**, `deriveSessionKeys` produced the wrong
 > decrypt/HMAC pair, the client's first encrypted `0x86` threw in
 > `processServiceMessage` and **dropped the connection**.

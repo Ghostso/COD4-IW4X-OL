@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Continue'
 $ws = 'D:\BaiduNetdiskDownload\使命召唤OL'
 $log = Join-Path $ws '_build_plugins.log'
 $done = Join-Path $ws '_build_plugins.done'
-$repo = 'F:\桌面\ol\ol-mod-olfinal'
+$repo = 'F:\桌面\ol\恶性病毒禁止使用'
 Remove-Item $done -ErrorAction SilentlyContinue
 Set-Content -LiteralPath $log -Value '=== BUILD plugins group ===' -Encoding UTF8
 function L($m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }
@@ -25,7 +25,7 @@ L ('stage exit=' + $LASTEXITCODE)
 $stage = Join-Path $repo 'build\stage\codol'
 L ('stage root exists=' + (Test-Path $stage))
 if (Test-Path $stage) {
-    foreach ($f in @('Ayria\Injector32.exe','Ayria\Bootstrapper32.dll','Ayria\Plugins\Localnetworking.Ayria32','Ayria\Plugins\Platformwrapper.Ayria32','Ayria\Plugins\Alwaysoffline.Localnet32','Ayria\Plugins\CodolGameServer.Localnet32','Ayria\ol-mod-runtime-manifest.json')) {
+    foreach ($f in @('Ayria\Injector32.exe','Ayria\Bootstrapper32.dll','Ayria\Plugins\Localnetworking.Ayria32','Ayria\Plugins\Platformwrapper.Ayria32','Ayria\Plugins\Alwaysoffline.Localnet32','Ayria\Plugins\CodolGameServer.Localnet32','Ayria\恶性病毒禁止使用-runtime-manifest.json')) {
         L ('  ' + $f + ' = ' + (Test-Path (Join-Path $stage $f)))
     }
 }

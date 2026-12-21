@@ -330,7 +330,7 @@ MAP_ENTRY                  = NOT_TESTED
 3. transport manager 的 connect 是 Lobby 主连接（非 battle）；
 4. 最大阻塞 = PvE coop 的 "mmbook accepted" 应答格式未知（靶场信封已否证）。
 
-下一步唯一最短路径：拿到 **PvE coop 真实 booking 应答样本**（官方 pcap / ol-mod 源码），
+下一步唯一最短路径：拿到 **PvE coop 真实 booking 应答样本**（官方 pcap / 恶性病毒禁止使用 源码），
 否则客户端不会触发 battle 连接。在此之前继续静态追「客户端 booking→battle 专属消费者」，
 但不能替代真实应答样本。
 ```

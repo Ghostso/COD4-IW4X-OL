@@ -3,7 +3,7 @@ root = r"D:\BaiduNetdiskDownload\使命召唤OL\CODOL-TASK-031-ACCEPTED-LATCH-RE
 def hx(b): return "".join("%02x"%x for x in b)
 FR_NUL=b"mmbook accepted\x00"; TEXT15=b"mmbook accepted"
 variants=[("A","current_kit_post023","Current REF_LOBBY_KIT_CAP009 definition (lobby_server.py:385). Inner blob has NO u32 prefix; the 13 08 tag + u32 length are supplied by the envelope.",FR_NUL),
-          ("B","olmod_archived_candidate","009 / OLMod DemonwareTests.cpp:1602-1606 archived form. The inner blob carries an ADDITIONAL u32(15) prefix inside the envelope's own length.",(15).to_bytes(4,"little")+TEXT15),
+          ("B","恶性病毒禁止使用_archived_candidate","009 / 恶性病毒禁止使用 DemonwareTests.cpp:1602-1606 archived form. The inner blob carries an ADDITIONAL u32(15) prefix inside the envelope's own length.",(15).to_bytes(4,"little")+TEXT15),
           ("C","pre023_double_prefix","023 pre-fix regression form: an inner u32(16) prefix inside the envelope's own length.",(16).to_bytes(4,"little")+FR_NUL)]
 hdr=["variant_id","name","description","inner_len_bytes","inner_hex",
      "envelope_blob_field_len_bytes","envelope_blob_field_hex",

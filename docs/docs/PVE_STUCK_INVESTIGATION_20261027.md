@@ -46,7 +46,7 @@ ESTABLISHED（连通了），但卡点完全没变。
 102/5 (10B):   08 02000000 03 01 03 02 00
 ```
 
-**字段表来源**：`_e1_regression\ol-mod-olfinal\tests\game_server\Fixtures\
+**字段表来源**：`_e1_regression\恶性病毒禁止使用\tests\game_server\Fixtures\
 mp_playerdata.def.1649370.bin`（build 1649370 = 我们的目标版本，22,940 B，153 个字段名）。
 
 **关键字段索引**：

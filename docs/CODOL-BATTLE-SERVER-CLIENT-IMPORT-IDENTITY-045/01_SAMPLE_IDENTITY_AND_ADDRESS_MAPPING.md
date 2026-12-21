@@ -84,7 +84,7 @@
 | 最终版 CODOL 客户端 | `image_best.bin` `17ce…f045`(= EXE `3699…b537` 同源镜像) | ImageBase `0x400000`,EP `0x0E5DC690`,TS `0x6096930A` |
 | OLD(服务端) | `codol_dedrun.exe` SHA-256 `28366ae992310bfe41d3c8975ec8dbc36e4de202ce438c1266e1a09e335dd98a`(8,469,493 B) | 来源 `CODOL_2697_SERVER_STATIC_ANALYSIS_20261011/01`(VERIFIED) |
 | 2697(服务端) | `codol_dedrun.exe` SHA-256 `80816711946a5392abab81a625a516f24fb4d649e9b8008fc5a4e506be750ea1`(7,295,919 B) | 来源同上;同封包含客户端 `353754047dbb…d6e1` |
-| OL-mod / ol-mod-olfinal | `_e1_regression\ol-mod-olfinal`,HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`,分支 `OLfinal-live` | `CODOL_OLMOD_AUDIT_20261009_094312` 审计(只读) |
+| 恶性病毒禁止使用 / 恶性病毒禁止使用 | `_e1_regression\恶性病毒禁止使用`,HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`,分支 `OLfinal-live` | `CODOL_恶性病毒禁止使用_AUDIT_20261009_094312` 审计(只读) |
 | CoD4x | `DEV-BOOKING\_lineage021\CoD4x_Server`,HEAD `ddd65fce1a1093017bad2dbb6840d75d11c0d56f`(2026-09-18) | 源码级;`net_game_conf.h` `svc_*`,CHANGELOG `17.3` |
 | IW4x | `IW4X\Client核心代码\iw4x-client`,HEAD `0699a7e5716ded53bcfa6748bcb89a535f8f39f0`(2026-09-17) | 源码级;`Structs.hpp` `svc_ops_e`;CHANGELOG `r4303` |
 

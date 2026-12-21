@@ -148,7 +148,7 @@ _inject = (os.environ.get("NT10_INJECT") == "1") or os.path.exists(
 
 ### ★★ 第 56 行：固定 `--no-dedicated`
 
-> **不含也不启动独立专服**（`codol_dedrun` / `third_party/sh1x`）——本包固定 `--no-dedicated`。
+> **不含也不启动独立专服**（`codol_dedrun` / `third_party/恶性病毒禁止使用`）——本包固定 `--no-dedicated`。
 
 ★★ **⇒ 与 `run.cmd:106` 的硬编码 `--no-dedicated` 一致 ✓**
 
@@ -168,8 +168,8 @@ role = client   ⇒  ★ 按 game_server.md:197「不运行 gameplay server」
 | 1 | 客户端本体、`.ff/.ifs/.iwd/.d3dbsp` | `source\` 内 **0 个** | ✓ |
 | 1b | `.exe/.dll` **仅 2 个** | ★ **不符**（见下） | ★★ |
 | 2 | `ACE-DRV32.dll`（真身/桩） | 未在包内 | ✓ |
-| 3 | 独立专服（sh1x / `codol_dedrun`） | ✓ | ✓ |
-| 4 | 玩家存档 / `Keystreams` / `Cloud\iotd-*` / `Launch_OLMod.bat` | `payload\` 内 **0 个** | ✓（报告 005 已验） |
+| 3 | 独立专服（恶性病毒禁止使用 / `codol_dedrun`） | ✓ | ✓ |
+| 4 | 玩家存档 / `Keystreams` / `Cloud\iotd-*` / `Launch_恶性病毒禁止使用.bat` | `payload\` 内 **0 个** | ✓（报告 005 已验） |
 | 5 | 腾讯/游戏密钥 | 包内 3 个证书文件 | ★ **实为 5 个**（见下） |
 | 6 | `source\build\` / `.runtime\` / `.xmake\` / `*.log` | ★ **`build\` 和 `.xmake\` 实际在** | ★★★ |
 
@@ -267,7 +267,7 @@ certutil -hashfile payload\Ayria\Plugins\CodolGameServer.Localnet32 SHA256
 
 ★★★ **⇒ 第 2 条是**严重的**：README 说"不依赖 D:\repo"，
 但 `launch_chain.py:69` 的默认 `GAME` 就是它。**
-**只有 `run.cmd:99` 设了 `OLMOD_GAME_ROOT` 才绕开。**
+**只有 `run.cmd:99` 设了 `恶性病毒禁止使用_GAME_ROOT` 才绕开。**
 
 ★ **⇒ 这与上一轮报告 016 的发现一致（缺口 4 在双击路径被绕过，单独跑会崩）。**
 

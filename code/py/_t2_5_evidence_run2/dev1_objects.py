@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path("F:/桌面/ol/ol-mod-olfinal")
+ROOT = Path("F:/桌面/ol/恶性病毒禁止使用")
 META = ROOT / "build/deps/release/ol_transport_lifecycle_tests/windows/x86/release/ol_transport_lifecycle_tests.exe.d"
 TZ = timezone(timedelta(hours=8))
 BUILD_START = datetime(2026, 10, 10, 14, 49, 33, tzinfo=TZ).timestamp()

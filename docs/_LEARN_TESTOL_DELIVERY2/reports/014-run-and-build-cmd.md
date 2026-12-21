@@ -71,8 +71,8 @@ set "PRE=%HERE%\preflight.ps1"
 ## 三、★★★★ 游戏根定位（第 25–39 行）—— **三重回退**
 
 ```cmd
-if defined OLMOD_GAME_ROOT (
-  set "GAME=%OLMOD_GAME_ROOT%"
+if defined 恶性病毒禁止使用_GAME_ROOT (
+  set "GAME=%恶性病毒禁止使用_GAME_ROOT%"
   goto :game_ready
 )
 if exist "%HERE%\codoMP_client_shipRetail.exe" (
@@ -84,14 +84,14 @@ if exist "%HERE%\..\codoMP_client_shipRetail.exe" (
   goto :game_ready
 )
 echo [BLOCK] cannot find codoMP_client_shipRetail.exe near "%HERE%".
-echo         Put this folder in the client root, or set OLMOD_GAME_ROOT first.
+echo         Put this folder in the client root, or set 恶性病毒禁止使用_GAME_ROOT first.
 exit /b 2
 ```
 
 ### ★★★ 三种定位策略（优先级递减）
 
 ```
-① 环境变量 OLMOD_GAME_ROOT         （显式指定）
+① 环境变量 恶性病毒禁止使用_GAME_ROOT         （显式指定）
 ② 包就放在客户端根目录下            （%HERE% 里有 codoMP_client_shipRetail.exe）
 ③ 包在客户端根的**子目录**里        （%HERE%\.. 里有）
 ```
@@ -104,15 +104,15 @@ exit /b 2
 ### ★★★ 第 99 行：把定位结果回写环境变量
 
 ```cmd
-set "OLMOD_GAME_ROOT=%GAME%"
-set "OLMOD_BASE=%BUNDLE%"
-set "OLMOD_BASE_TOOLS=%BUNDLE%"
-set "OLMOD_STUN=%BUNDLE%\stun_local.py"
+set "恶性病毒禁止使用_GAME_ROOT=%GAME%"
+set "恶性病毒禁止使用_BASE=%BUNDLE%"
+set "恶性病毒禁止使用_BASE_TOOLS=%BUNDLE%"
+set "恶性病毒禁止使用_STUN=%BUNDLE%\stun_local.py"
 ```
 
 ★★★ **⇒ 这是**关键的一步**：**
 **`launch_chain.py:69` 的默认 `GAME = D:\repo\03-live\client\TESTOL` 会抛 `SystemExit`，**
-**但 `run.cmd:99` 先设了 `OLMOD_GAME_ROOT` ⇒ 绕开。**
+**但 `run.cmd:99` 先设了 `恶性病毒禁止使用_GAME_ROOT` ⇒ 绕开。**
 
 ★★ **⇒ 所以**双击路径能跑，单独跑 `launch_chain.py` 会崩**（上一轮报告 016 已记录）。**
 
@@ -302,10 +302,10 @@ start "TESTOL chain" cmd /k ""%PY%" -u "%LC%" --no-dedicated --tag m%RANDOM%"
 ### ★★★ 环境变量在这一行之前已设好（第 99–102 行）
 
 ```cmd
-set "OLMOD_GAME_ROOT=%GAME%"
-set "OLMOD_BASE=%BUNDLE%"
-set "OLMOD_BASE_TOOLS=%BUNDLE%"
-set "OLMOD_STUN=%BUNDLE%\stun_local.py"
+set "恶性病毒禁止使用_GAME_ROOT=%GAME%"
+set "恶性病毒禁止使用_BASE=%BUNDLE%"
+set "恶性病毒禁止使用_BASE_TOOLS=%BUNDLE%"
+set "恶性病毒禁止使用_STUN=%BUNDLE%\stun_local.py"
 ```
 
 ★★★ **⇒ 这 4 个变量通过 `setlocal` 的作用域传给 `start` 启动的子进程。**
@@ -357,7 +357,7 @@ bundle\stun_local.out.log
 | 14 | 启动命令 | `start "TESTOL chain" cmd /k "..."` |
 | 15 | `--no-dedicated` | ★★★ **硬编码** |
 | 16 | `--tag m%RANDOM%` | 日志名随机 |
-| 17 | 环境变量 | 4 个（`OLMOD_GAME_ROOT` / `_BASE` / `_BASE_TOOLS` / `_STUN`） |
+| 17 | 环境变量 | 4 个（`恶性病毒禁止使用_GAME_ROOT` / `_BASE` / `_BASE_TOOLS` / `_STUN`） |
 | 18 | 收尾 | `timeout /t 6` + `exit /b 0` |
 
 ---

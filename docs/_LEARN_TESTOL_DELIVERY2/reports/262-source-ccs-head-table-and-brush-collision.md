@@ -7,7 +7,7 @@
 ## 二、`0x077D8188` 的**逐指令对照**（本组最重要的一段）
 
 ```cpp
-// OLMOD(section-84): the two VAs here were 3.3.3.3's and this code calls
+// 恶性病毒禁止使用(section-84): the two VAs here were 3.3.3.3's and this code calls
 // out.exe. CCSGetConstantStringRva 0x261C50 puts the function at VA
 // 0x00661C50, whose body is instruction-for-instruction 3.3.3.3's
 // 0x005851F0 with ONE operand changed: `mov eax, [eax*8 + 0x77D8188]`

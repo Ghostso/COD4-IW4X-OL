@@ -66,10 +66,10 @@ def main():
             try: os.remove(lp)
             except: pass
             
-    os.environ["OLMOD_PROCESS_ROLE"] = "dedicated"
-    os.environ["OLMOD_DEDICATED_CONTROL_PORT"] = "28961"
-    os.environ["OLMOD_CLIENT_BRIDGE_PORT"] = "28962"
-    os.environ["OLMOD_CONSOLE_LOG"] = "1"
+    os.environ["恶性病毒禁止使用_PROCESS_ROLE"] = "dedicated"
+    os.environ["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"] = "28961"
+    os.environ["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"] = "28962"
+    os.environ["恶性病毒禁止使用_CONSOLE_LOG"] = "1"
     
     si = STARTUPINFOW()
     si.cb = ctypes.sizeof(STARTUPINFOW)

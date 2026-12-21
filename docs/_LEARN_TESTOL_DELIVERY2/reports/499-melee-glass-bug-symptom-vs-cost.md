@@ -310,7 +310,7 @@ SvMeleeAttackResult SV_ExecuteMeleeAttack(
 
 **⇒ 三层**：
 ```text
-§471  **`OLMOD(bullet-execution-compatibility): source-only convenience entry for callers that intentionally have no registered non-player damage targets`**
+§471  **`恶性病毒禁止使用(bullet-execution-compatibility): source-only convenience entry for callers that intentionally have no registered non-player damage targets`**
 §499  **同一个模式**
 ⇒ **⇒ 两次【同一个**便捷重载**】
 ```

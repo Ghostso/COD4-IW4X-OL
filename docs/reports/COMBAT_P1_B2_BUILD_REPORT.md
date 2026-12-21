@@ -42,7 +42,7 @@
 ## 2. 阶段二：唯一授权的编译命令
 
 ```
-工作目录 : F:\桌面\ol\ol-mod-olfinal
+工作目录 : F:\桌面\ol\恶性病毒禁止使用
 命令     : xmake build ol_game_server
 工具链   : xmake v3.1.1+HEAD.3ba37a0d4
 配置     : windows | x86 | release   (xmake.lua:7-9)
@@ -65,8 +65,8 @@
 
 ```
 [ 85%]: <ol_game_server> compiling.release src\game_server\EngineBindings.cpp
-F:\桌面\ol\ol-mod-olfinal\src\game_server\EngineBindings.hpp(2029): warning C4324: “CodolGameServer::EngineBindings”: 由于对齐说明符，结构被填充
-F:\桌面\ol\ol-mod-olfinal\src\game_server\EngineBindings.hpp(2050): warning C4324: “CodolGameServer::EngineBindings”: 由于对齐说明符，结构被填充
+F:\桌面\ol\恶性病毒禁止使用\src\game_server\EngineBindings.hpp(2029): warning C4324: “CodolGameServer::EngineBindings”: 由于对齐说明符，结构被填充
+F:\桌面\ol\恶性病毒禁止使用\src\game_server\EngineBindings.hpp(2050): warning C4324: “CodolGameServer::EngineBindings”: 由于对齐说明符，结构被填充
 src\game_server\EngineBindings.cpp(267): warning C4456: “record”的声明隐藏了上一个本地声明
 src\game_server\EngineBindings.cpp(197): note: 参见“record”的声明
 src\game_server\EngineBindings.cpp(279): warning C4456: “record”的声明隐藏了上一个本地声明

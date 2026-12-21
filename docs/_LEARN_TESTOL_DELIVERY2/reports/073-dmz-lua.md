@@ -17,7 +17,7 @@
 -- WHAT IS ACTUALLY MISSING IS SMALLER THAN IT LOOKS. The ASSETS survived the
 -- strip -- mp_battlecity's model band publishes the whole pickup set, the
 -- parachute, the care-package pod and the play-area cylinder (dumped with
--- OLMOD_DUMP_MODEL_BAND=1, 283 entries). Only the script that places them is
+-- 恶性病毒禁止使用_DUMP_MODEL_BAND=1, 283 entries). Only the script that places them is
 -- gone. This is step one of putting it back: loot you can walk up to and see.
 ```
 
@@ -43,13 +43,13 @@ which is why the mode played as **deathmatch**."**
    ② 降落伞（parachute）
    ③ 空投舱（care-package pod）
    ④ 游戏区圆柱（play-area cylinder）
- ★ 导出于 `OLMOD_DUMP_MODEL_BAND=1`，**283 条**
+ ★ 导出于 `恶性病毒禁止使用_DUMP_MODEL_BAND=1`，**283 条**
  -- **Only the script that places them is gone.**"
         ↓
 ★★★ ⇒ 资产全在，**只有放置它们的脚本被删了**
 ```
 
-★ **⇒ 精确的导出方法与条目数：`OLMOD_DUMP_MODEL_BAND=1` ⇒ **283 条**。**
+★ **⇒ 精确的导出方法与条目数：`恶性病毒禁止使用_DUMP_MODEL_BAND=1` ⇒ **283 条**。**
 
 ---
 
@@ -544,7 +544,7 @@ not testable."**
 |---|---|---|
 | 1 | ★★★ 三层身份 | 登记名 **`dmz`** / **BattleCity** / **Brave Games 大逃杀** |
 | 2 | ★★★ 被剥离真相 | **资产全在，只有放置脚本被删** |
-| 3 | ★★ 资产导出 | `OLMOD_DUMP_MODEL_BAND=1` ⇒ **283 条** |
+| 3 | ★★ 资产导出 | `恶性病毒禁止使用_DUMP_MODEL_BAND=1` ⇒ **283 条** |
 | 4 | ★ 旧状态 | `dmz.lua` **曾逐字节等于 `dm.lua`** |
 | 5 | ★★★★★ **拾取方式** | **按键使用（press-use）**，不是走过即拾 |
 | 6 | ★★ 证据 | `cursorHint` **0→1** + **`cursorHintEntIndex`** 指向箱子 |

@@ -191,18 +191,18 @@
 
 ---
 
-### CC-7：ol-mod 与 IW4x 无代码血统
+### CC-7：恶性病毒禁止使用 与 IW4x 无代码血统
 
 **结论等级：** `CONFIRMED_BY_EVIDENCE`
 
 ```
 ◆ CC-7 (CONFIRMED)
  ├─ ✔ ○ 仓库自述不基于 IW4x
- │    └─ ■ EV-R-OlMod-NoIW4x（AUDIT.md）
+ │    └─ ■ EV-R-恶性病毒禁止使用-NoIW4x（AUDIT.md）
  ├─ ✔ ○ 形态为注入+hook 原生 CODOL 引擎
- │    └─ ■ EV-R-OlMod（Injector32/Bootstrapper32/plugin ABI）
+ │    └─ ■ EV-R-恶性病毒禁止使用（Injector32/Bootstrapper32/plugin ABI）
  └─ ⚠ ○ IW4/BO1/BO2 内容仅为反编译参照
-      └─ ■ EV-R-OlMod-NoIW4x（CODREF/CODDIFF）
+      └─ ■ EV-R-恶性病毒禁止使用-NoIW4x（CODREF/CODDIFF）
 ```
 
 ---
@@ -237,7 +237,7 @@
 | 4 | CC-6 上游 accepted 门 | 1 | STRONG |
 | 5 | CC-3 未用标准 DTLS | 0 | CONFIRMED |
 | 6 | CC-4 双通道并存 | 0 | CONFIRMED |
-| 7 | CC-7 ol-mod vs IW4x | 0 | CONFIRMED |
+| 7 | CC-7 恶性病毒禁止使用 vs IW4x | 0 | CONFIRMED |
 | 8 | CC-8 镜像等价性未建立 | 0 | CONFIRMED |
 
 ---
@@ -274,7 +274,7 @@
 | CC-4 双通道并存 | ✔（S-2697 vs S-1113） | — | ✗ | **否**（无客户端） |
 | CC-5 `0x06` | ✔（服务端） | ✗ | ✗ | **否** |
 | CC-6 accepted 门 | — | ✔（RT-07） | ✔（RT-07） | **是**（观察级） |
-| CC-7 ol-mod vs IW4x | ✔（源码/AUDIT） | — | — | **是**（源码级） |
+| CC-7 恶性病毒禁止使用 vs IW4x | ✔（源码/AUDIT） | — | — | **是**（源码级） |
 | CC-8 镜像等价性 | — | ✔（recovery 证据） | ✗ | **否** |
 
 ---

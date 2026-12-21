@@ -1,7 +1,7 @@
 # FULL_ENCRYPTED_CLIENT_TARGET_ADJUDICATION — 目标纠偏与运行路线重裁定
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（唯一活动基准；D 只读冻结）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（唯一活动基准；D 只读冻结）
 **本轮性质**：只读源码/文档/Git 溯源 + 只读制品核验。**未构建、未运行、未启动客户端、未注入、未改源码、未提交 Git。**
 **目的**：纠正"把学习文档中的去壳 `out.exe` 当作项目级强制输入"这一目标模型错误，重新划分阻断项，并给出以**真实全加密客户端**为目标的实施路线。
 
@@ -34,12 +34,12 @@ CLIENT LAUNCH / INJECTION: NOT EXECUTED; SEPARATE AUTHORIZATION REQUIRED
 [下游] 地图 .ff、工具链、构建、测试、Golden Copy、对局
 ```
 
-该模型的表述可见于 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §11 Q2/Q5：
+该模型的表述可见于 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §11 Q2/Q5：
 
 > Q2 … **批准的目标客户端二进制**（`E3823FD6...`，**或**明确批准的 OLFinal `out.exe` + 其 SHA-256）… 它是**唯一的根依赖**。
 > Q5 … 在它到手之前，任何构建、抓包、Golden 或运行时验证都无法产生可信证据。
 
-以及 [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A / §E：
+以及 [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A / §E：
 
 > **需要**：OLFinal **unpacked** `out.exe`（或其明确来源 + 完整 SHA-256）。
 > 交付清单（最小集）… 1. OLFinal unpacked `out.exe` **或其来源 + 完整 SHA-256**
@@ -48,7 +48,7 @@ CLIENT LAUNCH / INJECTION: NOT EXECUTED; SEPARATE AUTHORIZATION REQUIRED
 
 1. **对象错位**：把一个"逆向来源样本"当成了"运行前置文件"。`out.exe` 是推导 RVA/前缀时所用的**分析对象**；运行时真正被判定的是**进程内映像**。
 2. **范围放大**：把"绑定门禁无法通过"扩大成"所有服务端工作都被阻断"。事实上服务端绝大多数代码、协议、测试与客户端身份**无关**（见 §5）。
-3. **自相矛盾**：仓库自己的启动链 [CodolGame.py](<F:/桌面/ol/ol-mod-olfinal/tools/runtime/CodolGame.py>) 第 28 行默认目标就是 `codoMP_client_shipRetail.exe`，而 [Auth3ClientPatches.cpp](<F:/桌面/ol/ol-mod-olfinal/src/backend/Demonware/Auth3ClientPatches.cpp>) 第 138-139 行已经把 `out.exe` **和** `codoMP_client_shipRetail.exe` 并列接受为合法宿主映像。
+3. **自相矛盾**：仓库自己的启动链 [CodolGame.py](<F:/桌面/ol/恶性病毒禁止使用/tools/runtime/CodolGame.py>) 第 28 行默认目标就是 `codoMP_client_shipRetail.exe`，而 [Auth3ClientPatches.cpp](<F:/桌面/ol/恶性病毒禁止使用/src/backend/Demonware/Auth3ClientPatches.cpp>) 第 138-139 行已经把 `out.exe` **和** `codoMP_client_shipRetail.exe` 并列接受为合法宿主映像。
 
 ### 1.2 新模型（修正后）
 
@@ -107,7 +107,7 @@ O-3 与 O-1 **很可能属于同一构建（1649370）**——两者 `FileVersio
 
 ### 2.3 仓库内已有的一次同类纠错（先例，不是我的新提案）
 
-[Auth3ClientPatches.cpp](<F:/桌面/ol/ol-mod-olfinal/src/backend/Demonware/Auth3ClientPatches.cpp>) 第 103-119 行**已经完整记录过一次同型错误及其修正**：
+[Auth3ClientPatches.cpp](<F:/桌面/ol/恶性病毒禁止使用/src/backend/Demonware/Auth3ClientPatches.cpp>) 第 103-119 行**已经完整记录过一次同型错误及其修正**：
 
 > `// WHY THERE IS NO PROCESS-NAME GATE HERE ANY MORE -- handoff §§191g.`
 > `// This used to refuse any image not named codoMP_client_shipRetail.exe, copied from the`
@@ -162,7 +162,7 @@ O-3 与 O-1 **很可能属于同一构建（1649370）**——两者 `FileVersio
 | **G-B1** | 后端客户端补丁身份：`TimeDateStamp==0x57611E31 && SizeOfImage==0x0C72A000` + 文件名 `codoMP_client_shipRetail.exe` | `CodolClientPatches.cpp:610-616`（名字检查 :598） | O-4 | **已知会拒 O-1 与 O-3**（该文件自身注释说其 8 个 RVA 是 3.3.3.3 的、未移植到 1649370）。**这是有意的降级，不是缺陷** |
 | **G-C1** | `Auth3` 客户端补丁：i386 + 三处签名**唯一定位**（**无名字门禁**） | `Auth3ClientPatches.cpp:142-158` | O-4 | 已按正确方向修正；其**在该映像上是否定位成功**仍 UNVERIFIED |
 | **G-D1** | 插件加载与调用约定：`Injector32.exe` → `Bootstrapper32.dll` → `onStartup`/`onInitialized` | `CodolGame.py:368-382`；沙箱 `E:\CODOL_SANDBOX\RUN001\Ayria\` | O-4 进程 | **UNVERIFIED**（无加载日志） |
-| **G-E1** | 真实网络对局链路（connect / gamestate / snapshot / 双客户端） | 见 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 | 双客户端进程 | **UNVERIFIED** |
+| **G-E1** | 真实网络对局链路（connect / gamestate / snapshot / 双客户端） | 见 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 | 双客户端进程 | **UNVERIFIED** |
 
 ### 4.2 为什么这些门禁必须保留
 
@@ -235,7 +235,7 @@ O-3 与 O-1 **很可能属于同一构建（1649370）**——两者 `FileVersio
 
 ### 5.3 一个被低估的重要事实：协议证据来自**我们实际运行的客户端**
 
-[SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 记录：
+[SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 记录：
 
 > DTLS 与 getchallenge 为**捕获字节 CONFIRMED**
 > 首个包 XOR 布局与 **EOF=5（3.3.3.3 为 6）** 已由捕获字节 CONFIRMED
@@ -255,7 +255,7 @@ git `55fcdbf` 与 `CodolClientPatches.cpp:41-44` 引用了两个**不在本树**
 | `Tools/olfinal/import-signature.py` | `CodolClientPatches.cpp:41` | **不存在**（同上） |
 | `Tools/olfinal/check-auth3-patches.py` | `Auth3ClientPatches.cpp:110` | **不存在**（同上） |
 
-按 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §9 第 6 项，它们属于**不在本机**的 `CODOL-main` 交接仓库。这构成 **C-6** 的动机。
+按 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §9 第 6 项，它们属于**不在本机**的 `CODOL-main` 交接仓库。这构成 **C-6** 的动机。
 
 ---
 
@@ -331,14 +331,14 @@ git `55fcdbf` 与 `CodolClientPatches.cpp:41-44` 引用了两个**不在本树**
 
 | # | 文件:行 | 原文（摘录） | 证据 | 建议修订（最小） |
 | --- | --- | --- | --- | --- |
-| **D-1** | [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A 第 9 行 | `**需要**：OLFinal **unpacked** \`out.exe\`（或其明确来源 + 完整 SHA-256）。` | 启动链默认目标是 `codoMP_client_shipRetail.exe`（`CodolGame.py:28`）；`Auth3ClientPatches.cpp:138-139` 已并列接受两者 | 改为："**A. 历史逆向来源对象（非运行前置）**"；并在文件开头加一句"本文件描述**离线逆向复核**所需工件，**不**构成本项目运行全加密客户端的强制输入" |
+| **D-1** | [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A 第 9 行 | `**需要**：OLFinal **unpacked** \`out.exe\`（或其明确来源 + 完整 SHA-256）。` | 启动链默认目标是 `codoMP_client_shipRetail.exe`（`CodolGame.py:28`）；`Auth3ClientPatches.cpp:138-139` 已并列接受两者 | 改为："**A. 历史逆向来源对象（非运行前置）**"；并在文件开头加一句"本文件描述**离线逆向复核**所需工件，**不**构成本项目运行全加密客户端的强制输入" |
 | **D-2** | 同上 §E 第 109 行 | `1. OLFinal unpacked \`out.exe\` **或其来源 + 完整 SHA-256**` | 同上 | 把该条从"最小集**必需**"移到"可选（仅当使用 O-1 派生的 RVA/前缀时）" |
-| **D-3** | [GOLDEN_COPY_SPEC.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/GOLDEN_COPY_SPEC.md>) G1 第 29 行 | `G1. 客户端 EXE SHA-256 == E3823FD6…（或明确记录为另一构建并同时记录该构建哈希）。` | 该哈希归属三方互斥（§2.1 O-5）；同文件第 48 行又把 `out.exe` 单列 | 把 G1 拆成两条：**G1a 文件身份**（"本次运行实际加载的客户端文件 SHA-256，实测记录"）、**G1b 运行时映像身份**（"进程内 PE 头 + 关键 RVA 字节"）。**不修改** `E3823FD6…` 字符串本身 |
-| **D-4** | [artifact_provenance.json](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/artifact_provenance.json>) `requiredArtifacts[0]` 第 7-13 行 | `"id": "A", "artifact": "OLFinal unpacked out.exe", "status": "NOT_FOUND"` | 同上 | 把 `"id": "A"` 的语义从 `requiredArtifact` 改为 `researchSample`（或新增 `"class": "reverse-engineering-source"` 字段）。**不改 `status`**（它确实 NOT_FOUND） |
-| **D-5** | [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §11 Q2 / Q5 | `它是**唯一的根依赖**` / `在它到手之前，任何构建、抓包、Golden 或运行时验证都无法产生可信证据` | §5.1 的 10 个测试目标均与客户端身份无关；§5.3 协议常量来自实机抓包 | 改为："它是**引擎绑定层**的根依赖，**不是**服务端开发或离线测试的根依赖"；Q5 改为"唯一最高优先级 = 取得 O-4 运行时证据（或授权离线解壳）" |
-| **D-6** | [EngineBindings.hpp](<F:/桌面/ol/ol-mod-olfinal/src/game_server/EngineBindings.hpp>) 第 434-435 行 | `// OLMOD(engine-binding-catalog): fixed identity and DB/qcommon/CCS` `// entry points for the 0x57611E31, 0x0C72A000 CODOL executable only.` | `0x57611E31`/`0x0C72A000` 是 **O-2（3.3.3.3）** 的常量，定义在 `backend/Demonware/CodolClientPatches.cpp:45-46`；本文件自己的常量在 `:438-439` 是 `0x6096930A`/`0x0E5D6000` | 更正注释为 `for the 0x6096930A, 0x0E5D6000 (build 1649370) host`，并注明旧值属 3.3.3.3。**只改注释，不动常量** |
-| **D-7** | [CodolGame.py](<F:/桌面/ol/ol-mod-olfinal/tools/runtime/CodolGame.py>) 第 22-27 行 | `3.3.3.3 ships codoMP_client_shipRetail.exe, and the OLfinal bring-up runs out.exe (build 1649370)…` | **本机实测**：名为 `codoMP_client_shipRetail.exe` 的文件其 `FileVersion=1649370`、`TimeDateStamp=0x6096930A`（= O-1 的期望值） | 加一段"**实测更正**"：本机该文件名为零售名、但携带 1649370 的身份标记；"文件名 ≠ 构建"已在本仓库被证明过一次（`Auth3ClientPatches.cpp:103-119`）。**不改 `TARGET_NAME` 默认值**（会破坏 3.3.3.3 调用的字节同一性） |
-| **D-8** | [codol-preflight.ps1](<F:/桌面/ol/ol-mod-olfinal/codol-preflight.ps1>) 第 20 行 | `[string] $ExpectedClientSha256 = ""` | 脚本本身**没有**硬编码 `E3823FD6…`（好设计） | 在参数帮助中写明：该参数是"**你实际运行的那个客户端**的已批准 SHA-256"，**不是**隐含 `out.exe`。无需改逻辑 |
+| **D-3** | [GOLDEN_COPY_SPEC.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/GOLDEN_COPY_SPEC.md>) G1 第 29 行 | `G1. 客户端 EXE SHA-256 == E3823FD6…（或明确记录为另一构建并同时记录该构建哈希）。` | 该哈希归属三方互斥（§2.1 O-5）；同文件第 48 行又把 `out.exe` 单列 | 把 G1 拆成两条：**G1a 文件身份**（"本次运行实际加载的客户端文件 SHA-256，实测记录"）、**G1b 运行时映像身份**（"进程内 PE 头 + 关键 RVA 字节"）。**不修改** `E3823FD6…` 字符串本身 |
+| **D-4** | [artifact_provenance.json](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/artifact_provenance.json>) `requiredArtifacts[0]` 第 7-13 行 | `"id": "A", "artifact": "OLFinal unpacked out.exe", "status": "NOT_FOUND"` | 同上 | 把 `"id": "A"` 的语义从 `requiredArtifact` 改为 `researchSample`（或新增 `"class": "reverse-engineering-source"` 字段）。**不改 `status`**（它确实 NOT_FOUND） |
+| **D-5** | [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §11 Q2 / Q5 | `它是**唯一的根依赖**` / `在它到手之前，任何构建、抓包、Golden 或运行时验证都无法产生可信证据` | §5.1 的 10 个测试目标均与客户端身份无关；§5.3 协议常量来自实机抓包 | 改为："它是**引擎绑定层**的根依赖，**不是**服务端开发或离线测试的根依赖"；Q5 改为"唯一最高优先级 = 取得 O-4 运行时证据（或授权离线解壳）" |
+| **D-6** | [EngineBindings.hpp](<F:/桌面/ol/恶性病毒禁止使用/src/game_server/EngineBindings.hpp>) 第 434-435 行 | `// 恶性病毒禁止使用(engine-binding-catalog): fixed identity and DB/qcommon/CCS` `// entry points for the 0x57611E31, 0x0C72A000 CODOL executable only.` | `0x57611E31`/`0x0C72A000` 是 **O-2（3.3.3.3）** 的常量，定义在 `backend/Demonware/CodolClientPatches.cpp:45-46`；本文件自己的常量在 `:438-439` 是 `0x6096930A`/`0x0E5D6000` | 更正注释为 `for the 0x6096930A, 0x0E5D6000 (build 1649370) host`，并注明旧值属 3.3.3.3。**只改注释，不动常量** |
+| **D-7** | [CodolGame.py](<F:/桌面/ol/恶性病毒禁止使用/tools/runtime/CodolGame.py>) 第 22-27 行 | `3.3.3.3 ships codoMP_client_shipRetail.exe, and the OLfinal bring-up runs out.exe (build 1649370)…` | **本机实测**：名为 `codoMP_client_shipRetail.exe` 的文件其 `FileVersion=1649370`、`TimeDateStamp=0x6096930A`（= O-1 的期望值） | 加一段"**实测更正**"：本机该文件名为零售名、但携带 1649370 的身份标记；"文件名 ≠ 构建"已在本仓库被证明过一次（`Auth3ClientPatches.cpp:103-119`）。**不改 `TARGET_NAME` 默认值**（会破坏 3.3.3.3 调用的字节同一性） |
+| **D-8** | [codol-preflight.ps1](<F:/桌面/ol/恶性病毒禁止使用/codol-preflight.ps1>) 第 20 行 | `[string] $ExpectedClientSha256 = ""` | 脚本本身**没有**硬编码 `E3823FD6…`（好设计） | 在参数帮助中写明：该参数是"**你实际运行的那个客户端**的已批准 SHA-256"，**不是**隐含 `out.exe`。无需改逻辑 |
 
 **本轮不改写任何文件**；上表是待批准的修订方案。
 

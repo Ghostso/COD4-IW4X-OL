@@ -66,7 +66,7 @@
 | CONFLICT-04 | COOKIE_ACK/INIT_ACK 命名不同但结构一致 | 仍成立 | SOURCE-CONFLICT（双述） |
 | CONFLICT-05 | 3.3.3.3 vs 2.6.9.7 版本混淆 | 本任务 V-01 再次确认二者 SHA 不同 | RESOLVED（身份隔离） |
 | CONFLICT-06 | IW4x 双克隆 HEAD 不同 | 仍成立（本任务确认 A=`d1b175da`） | BLOCKED |
-| CONFLICT-07 | "优先复用 IW4x/ol-mod" 假设 | REFUTED（IW4x 无服务端；ol-mod 非 IW4x） | RESOLVED |
+| CONFLICT-07 | "优先复用 IW4x/恶性病毒禁止使用" 假设 | REFUTED（IW4x 无服务端；恶性病毒禁止使用 非 IW4x） | RESOLVED |
 | CONFLICT-08 | OLD 源码 ↔ 二进制对应 | **无 PDB/MAP**；本任务维持不能互证 | BLOCKED |
 | CONFLICT-09 | 2697 "含源码" | 仅源文件名；`grep 2697`=0 | RESOLVED（无源码） |
 | CONFLICT-10 | 两个大厅服务端（自研 vs REF_LOBBY_KIT） | 命名陷阱；REF_LOBBY_KIT 才是实机进大厅者 | RESOLVED |

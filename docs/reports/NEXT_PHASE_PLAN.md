@@ -1,7 +1,7 @@
 # NEXT_PHASE_PLAN — 后续工作路线（按优先级与授权边界排列）
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（唯一活动基准；D 只读冻结）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（唯一活动基准；D 只读冻结）
 **上游裁定**：[FULL_ENCRYPTED_CLIENT_TARGET_ADJUDICATION.md](FULL_ENCRYPTED_CLIENT_TARGET_ADJUDICATION.md)
 **本文件性质**：**计划**。除明确标注"已落地"者外，本文件中没有任何一项在本轮被执行。
 
@@ -33,7 +33,7 @@
 
 | ID | 旧表述 | 为什么不再是项目级前置条件 | 最小修订建议 |
 | --- | --- | --- | --- |
-| **A-1** | "必须先取得学习文档的 `out.exe` 才能继续整个项目" | 启动链默认目标是 `codoMP_client_shipRetail.exe`（`CodolGame.py:28`）；10 个离线测试目标与客户端身份无关；协议常量部分来自实机抓包 | 修订 [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A/§E（见主报告 D-1/D-2） |
+| **A-1** | "必须先取得学习文档的 `out.exe` 才能继续整个项目" | 启动链默认目标是 `codoMP_client_shipRetail.exe`（`CodolGame.py:28`）；10 个离线测试目标与客户端身份无关；协议常量部分来自实机抓包 | 修订 [ARTIFACT_REQUIREMENTS.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/ARTIFACT_REQUIREMENTS.md>) §A/§E（见主报告 D-1/D-2） |
 | **A-2** | "`044c396c…257f9` 未对本体复核"作为项目级门禁 | 该哈希是 O-1 的登记项；只在"使用 O-1 派生的 RVA/前缀"时才是必要条件 | 降级为 O-1 登记项 |
 | **A-3** | "`TimeDateStamp`/`SizeOfImage` 与该 SHA-256 无交叉证据" | 同上；且**不得**用它去判 O-3 | 降级为 O-1 登记项 |
 | **A-4** | 磁盘 `SizeOfImage=0x0E659000 ≠ 0x0E5D6000` ⇒ 身份不匹配 | **对象错位**：门禁读的是运行时映像，不是磁盘加壳文件 | 在主报告中更正该推论（已做） |
@@ -48,7 +48,7 @@
 | **B-4** | `Auth3ClientPatches` 的三处签名唯一定位 | `Auth3ClientPatches.cpp:142-158` | UNVERIFIED（真实玩家登录路径） |
 | **B-5** | `E3823FD6…F37B` 的归属冲突 | 三方文档互斥 | **未裁定**；不采用、不重写 |
 | **B-6** | 插件加载与调用约定 | `CodolGame.py:368-382` | UNVERIFIED（沙箱无 `Logs` 目录） |
-| **B-7** | 真实网络对局链路 | 见 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/ol-mod-olfinal/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 | UNVERIFIED |
+| **B-7** | 真实网络对局链路 | 见 [SOURCE_FEASIBILITY_2026-10-09.md](<F:/桌面/ol/恶性病毒禁止使用/.agents/audits/2026-10-09/SOURCE_FEASIBILITY_2026-10-09.md>) §3 | UNVERIFIED |
 
 ### C. 可独立继续的开发任务
 
@@ -133,7 +133,7 @@
 
 | 序 | 操作 | 为什么需要单独授权 | 授权边界（若获批） |
 | --- | --- | --- | --- |
-| **P4-1** | **启动全加密客户端 + Injector32 注入** | 任务 §七 明确禁止；且历史上有过一次"返回 TRUE 却没打补丁"造成的真实故障（`Auth3ClientPatches.cpp:112-116`） | 单进程最小挂载；`OLMOD_PROCESS_ROLE=dedicated`；**不抓包、不调试、不读内存、不改配置**；只读 `Ayria\Logs\*.log` |
+| **P4-1** | **启动全加密客户端 + Injector32 注入** | 任务 §七 明确禁止；且历史上有过一次"返回 TRUE 却没打补丁"造成的真实故障（`Auth3ClientPatches.cpp:112-116`） | 单进程最小挂载；`恶性病毒禁止使用_PROCESS_ROLE=dedicated`；**不抓包、不调试、不读内存、不改配置**；只读 `Ayria\Logs\*.log` |
 | **P4-2** | **读取游戏进程内存 / 附加调试器** | 任务 §七 明确禁止 | 不在本路线内；如需，必须独立授权并说明为何"插件内只读自身模块"不足 |
 | **P4-3** | **修改 RVA / 机器码前缀 / ABI / 协议常量 / 启动链 / S2-S3 默认值** | 任务 §七 明确禁止；会破坏正式基线 | 仅在 P3-1/P3-2 取得证据**之后**，按 §4.2 的顺序提出方案并再次授权 |
 | **P4-4** | **运行 `ol_deploy` / 部署到游戏目录 / 下载或替换客户端制品** | 任务 §七 明确禁止 | 不在本路线内 |

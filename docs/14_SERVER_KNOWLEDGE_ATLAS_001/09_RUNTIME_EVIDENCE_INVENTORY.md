@@ -20,7 +20,7 @@
 | RT-12 | 客户端共享内存标记 | 未在游戏内存发现 `CODOLBLOCK1-MARKER`（t+6s） | — | VERIFIED（未发现） |
 | RT-13 | 客户端句柄枚举 | 未出现 `TCLS_TASMEMORY_<pid>` / `TCLS_SHELLMEMORY_<pid>` | — | VERIFIED（未出现） |
 | RT-14 | 反作弊 | ~10s 后内存读取失效（ACE） | — | VERIFIED |
-| RT-15 | ol-mod | 自述 two-real-client Nuketown FFA / Factory 通过 | 2026-09/10 | [文档声明] —— `.runtime/natural-match` 目录本地不存在 |
+| RT-15 | 恶性病毒禁止使用 | 自述 two-real-client Nuketown FFA / Factory 通过 | 2026-09/10 | [文档声明] —— `.runtime/natural-match` 目录本地不存在 |
 | RT-16 | C# 战斗服 | `--selftest` 通过 111 / 失败 3（临时目录权限） | 2026-10-10 | VERIFIED |
 | RT-17 | Codec MVP | `--codec-selftest` | 2026-10-10 | VERIFIED |
 | RT-18 | 合成加密对等体 | 握手 INIT/COOKIE 往返 | — | VERIFIED（合成） / 真实 C1 UNKNOWN |

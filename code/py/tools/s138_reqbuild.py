@@ -34,4 +34,4 @@ for i in range(TL - VA, TH - VA - 16):
         c1 = seg.count(b"\x6a\x01")
         c8 = seg.count(b"\x6a\x08")
         if c1 >= 1:
-            print("  @VA 0x%08X bytes=%s push1x%d push8x%d" % (VA + i, seq.hex(), c1, c8))
+            print("  @VA 0x%08X bytes=%s pu恶性病毒禁止使用%d push8x%d" % (VA + i, seq.hex(), c1, c8))

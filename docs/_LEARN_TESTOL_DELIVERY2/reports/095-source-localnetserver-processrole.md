@@ -76,7 +76,7 @@ struct IServer
 "Exact Localnetworking plugin ABI used by the **archived 2019 Ayria runtime**."
         ↓
 ★★★ ⇒ 这个 ABI 是**2019 年那个 Ayria 运行时**的精确 ABI
-   ⇒ 即：**ol-mod 必须与 2019 年的插件 ABI 二进制兼容**
+   ⇒ 即：**恶性病毒禁止使用 必须与 2019 年的插件 ABI 二进制兼容**
         ↓
 ★ 与报告 082 的 `Localnetworking.Ayria32`（PE 时间戳被我覆盖）/
   报告 083 的 `kind: rebuilt` 呼应
@@ -153,7 +153,7 @@ inline ProcessRole processRole()
 {
     char *configured{};
     std::size_t configuredSize{};
-    if (_dupenv_s(&configured, &configuredSize, "OLMOD_PROCESS_ROLE") != 0 ||
+    if (_dupenv_s(&configured, &configuredSize, "恶性病毒禁止使用_PROCESS_ROLE") != 0 ||
         !configured)
     {
         return ProcessRole::Combined;      // ★ 未设 ⇒ Combined
@@ -182,7 +182,7 @@ inline bool runsGameServer(const ProcessRole role)
 
 ### ★★★★★ 完整的角色矩阵
 
-| `OLMOD_PROCESS_ROLE` | `ProcessRole` | **`runsBackend`** | **`runsGameServer`** |
+| `恶性病毒禁止使用_PROCESS_ROLE` | `ProcessRole` | **`runsBackend`** | **`runsGameServer`** |
 |---|---|---|---|
 | **未设置** | **`Combined`** | ★ **true** | ★ **true** |
 | **`"client"`**（不区分大小写） | **`Client`** | ★ **true** | ★★ **false** |
@@ -213,25 +213,25 @@ inline bool runsGameServer(const ProcessRole role)
 ① ★ **`_dupenv_s` 而非 `getenv`** ⇒ MSVC 的安全版本,会**分配内存**（所以有 `std::free`）
 ② ★★ **`std::tolower` 逐字符** ⇒ 环境变量**不区分大小写**（`"CLIENT"` / `"Client"` 都行）
 ③ ★★★ **无法识别的值 ⇒ `Combined`（不是报错）**
-   ⇒ 与 `OLMOD_HOST_ADDRESS` 的"未设即回环"**同一哲学**（宽容默认）
+   ⇒ 与 `恶性病毒禁止使用_HOST_ADDRESS` 的"未设即回环"**同一哲学**（宽容默认）
 ```
 
-### ★★★ `OLMOD_*` 环境变量累计
+### ★★★ `恶性病毒禁止使用_*` 环境变量累计
 
 | 变量 | 来源 | 默认 |
 |---|---|---|
-| **`OLMOD_PROCESS_ROLE`** | 本文件 | ★ **`Combined`** |
-| **`OLMOD_HOST_ADDRESS`** | 094 | ★ **`127.0.0.1`** |
-| **`OLMOD_DEDICATED_CONTROL_PORT`** | 094 | 28961 |
-| **`OLMOD_ALLOW_RAW_COMMAND`** | 094 | ★ **拒** |
-| `OLMOD_CONSOLE_LOG` | 017–019 | — |
-| `OLMOD_UNLOCK_ALL` | 020–043 | — |
-| `OLMOD_SYNTHETIC_DNS` | memory | — |
-| `OLMOD_ZM_COOP_SPAWN_ZONES` | 067 | — |
-| `OLMOD_DUMP_MODEL_BAND` | 073 | — |
+| **`恶性病毒禁止使用_PROCESS_ROLE`** | 本文件 | ★ **`Combined`** |
+| **`恶性病毒禁止使用_HOST_ADDRESS`** | 094 | ★ **`127.0.0.1`** |
+| **`恶性病毒禁止使用_DEDICATED_CONTROL_PORT`** | 094 | 28961 |
+| **`恶性病毒禁止使用_ALLOW_RAW_COMMAND`** | 094 | ★ **拒** |
+| `恶性病毒禁止使用_CONSOLE_LOG` | 017–019 | — |
+| `恶性病毒禁止使用_UNLOCK_ALL` | 020–043 | — |
+| `恶性病毒禁止使用_SYNTHETIC_DNS` | memory | — |
+| `恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES` | 067 | — |
+| `恶性病毒禁止使用_DUMP_MODEL_BAND` | 073 | — |
 | `NT10_INJECT` | 020–043 | ★ **false** |
 
-★★★ **⇒ 已确认 **10 个** `OLMOD_*` / `NT10_*` 环境变量。**
+★★★ **⇒ 已确认 **10 个** `恶性病毒禁止使用_*` / `NT10_*` 环境变量。**
 **⇒ 且其中 **4 个**遵循"**未设即安全默认**"的同一模式**（`PROCESS_ROLE` / `HOST_ADDRESS` / `ALLOW_RAW_COMMAND` / `NT10_INJECT`）。****
 
 ---
@@ -254,9 +254,9 @@ inline bool runsGameServer(const ProcessRole role)
 | 12 | ★★★ **与 `launch_chain.py` 吻合** | `Combined` ⇔ `--combined`；`Client` ⇔ `--no-dedicated` |
 | 13 | ★★ `_dupenv_s` | MSVC 安全版（会分配内存 ⇒ 需 `std::free`） |
 | 14 | ★★ **不区分大小写** | `std::tolower` 逐字符 ⇒ `"CLIENT"` / `"Client"` 都行 |
-| 15 | ★★★ **宽容默认** | 无法识别 ⇒ `Combined`（不报错）⇒ 与 `OLMOD_HOST_ADDRESS` 同一哲学 |
-| 16 | ★★ `OLMOD_*` 累计 | **10 个**（本文件 1 + 094 的 3 + 其他 6） |
-| 17 | ★★ 四个"未设即安全默认" | `OLMOD_PROCESS_ROLE` / `OLMOD_HOST_ADDRESS` / `OLMOD_ALLOW_RAW_COMMAND` / `NT10_INJECT` |
+| 15 | ★★★ **宽容默认** | 无法识别 ⇒ `Combined`（不报错）⇒ 与 `恶性病毒禁止使用_HOST_ADDRESS` 同一哲学 |
+| 16 | ★★ `恶性病毒禁止使用_*` 累计 | **10 个**（本文件 1 + 094 的 3 + 其他 6） |
+| 17 | ★★ 四个"未设即安全默认" | `恶性病毒禁止使用_PROCESS_ROLE` / `恶性病毒禁止使用_HOST_ADDRESS` / `恶性病毒禁止使用_ALLOW_RAW_COMMAND` / `NT10_INJECT` |
 
 ---
 
@@ -285,7 +285,7 @@ inline bool runsGameServer(const ProcessRole role)
 **`dedicated` ⇒ 只 game server**                ⇔ 双客户端专服路线
 ```
 
-### 4. ★★★ **`OLMOD_*` 环境变量已达 10 个,其中 4 个遵循"未设即安全默认"**
+### 4. ★★★ **`恶性病毒禁止使用_*` 环境变量已达 10 个,其中 4 个遵循"未设即安全默认"**
 
 ### 5. ★★ **两处"宽容默认"**（无法识别的值不报错,退到安全默认）
 

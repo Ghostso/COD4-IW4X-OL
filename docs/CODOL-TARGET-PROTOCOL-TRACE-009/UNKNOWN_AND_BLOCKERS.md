@@ -29,7 +29,7 @@
 ### BLK-009-01 — 闩锁未完成（P0，首要）
 
 - 事实：`[matching+0x288]` 的唯一消费者 `0x00634402` 驱动 `mmstart`；但 019/023/024/025/029 全部运行中 `this288` **从未为 1**。
-- 证据：`DEV-BOOKING\OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030.md` §8/§16。
+- 证据：`DEV-BOOKING\恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030.md` §8/§16。
 - 影响：`mmstart` 从未构造/发送 ⇒ 战斗首包从未出现。
 - 最小解除证据：见 §3（单变量回归 031）。
 
@@ -37,12 +37,12 @@
 
 - 事实：已排除直接 `call 0x632680`、普通虚调用、Base.dll 处理；`response channel = UNKNOWN`。
 - 证据：`BOOKING_PROTOCOL_SPEC-002.md` §4/§8。
-- 注意：`0x85` 通道属 **2.6.9.7** 证据；ol-mod 的 `DedicatedControl` / `ClientSessionBridge` 是**自建桥**，不得当作客户端事实。
+- 注意：`0x85` 通道属 **2.6.9.7** 证据；恶性病毒禁止使用 的 `DedicatedControl` / `ClientSessionBridge` 是**自建桥**，不得当作客户端事实。
 - 最小解除证据：定位 `0x803830` 返回对象的网络抽象类型，确定 TCP/UDP/IPC/共享内存之一。
 
 ### BLK-009-03 — accepted 字节形态冲突（P0）
 
-- 事实：ol-mod 存档断言为**带 u32 前缀**（`13 08 | 13 00 00 00 | 0f 00 00 00 | "mmbook accepted"`）；本项目 023 之后实现**去掉前缀**，疑为 REGRESSION。
+- 事实：恶性病毒禁止使用 存档断言为**带 u32 前缀**（`13 08 | 13 00 00 00 | 0f 00 00 00 | "mmbook accepted"`）；本项目 023 之后实现**去掉前缀**，疑为 REGRESSION。
 - 未裁定：两者均未在目标客户端单变量复现。
 - 最小解除证据：§3 实验。
 
@@ -86,7 +86,7 @@
 
 ### BLK-009-12 — 版本归属核验（P1）
 
-- 事实：`_e1_regression\ol-mod-olfinal` 的 `AGENTS.md` 自称目标为「3.3.3.3 QA」，但其 `EngineBindings` 常量与 `client_probe` 注释指向 **1649370 / 3.19.26.22**。
+- 事实：`_e1_regression\恶性病毒禁止使用` 的 `AGENTS.md` 自称目标为「3.3.3.3 QA」，但其 `EngineBindings` 常量与 `client_probe` 注释指向 **1649370 / 3.19.26.22**。
 - 纪律：本轮对 E7 结论一律要求「目标 EXE 内独立命中同一 RVA」才升级；其余标 `REFERENCE`。
 
 ---
@@ -98,7 +98,7 @@
 **目的：** 判定 `accepted` blob 形态是否为 `[matching+0x288]` 不置 1 的原因。
 
 **步骤（仅两变量）：**
-1. 把 `accepted` blob 恢复为 ol-mod 存档形态的**精确字节**：
+1. 把 `accepted` blob 恢复为 恶性病毒禁止使用 存档形态的**精确字节**：
    ```
    13 08 | 13 00 00 00 | 0f 00 00 00 | 6d6d626f6f6b206163636570746564
    ```

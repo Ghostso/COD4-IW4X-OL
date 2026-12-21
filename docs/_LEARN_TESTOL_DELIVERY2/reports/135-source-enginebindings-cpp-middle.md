@@ -56,7 +56,7 @@
 ### ★★★★★ **`animMap=0 srvMap=278` 的完整故障**（第 7760–7790 行，逐字）
 
 ```cpp
-// OLMOD(server-dobj-lookup-boundary): **the get-DObj slot must resolve through the
+// 恶性病毒禁止使用(server-dobj-lookup-boundary): **the get-DObj slot must resolve through the
 // SERVER map, and CODOL's own function for this slot does not.**
 //
 // **One 0xCC-stride DObj pool at VA 0x02E8E850 is reached through two independent maps.**
@@ -135,17 +135,17 @@ logStage("failure_globals_restore_complete");
 ★★★ **⇒ 三步：① 若脚本加载已开始 ⇒ `EndLoadAnimTrees` ② 恢复 `scriptData` 全局 ③ 恢复 `animConditionBase`。**
 **⇒ 五个 `logStage` 点。**
 
-### ★★★ `OLMOD_FACTORY_DEATH_FX` 与 `zm_factory_sh`（第 7745–7752 行）
+### ★★★ `恶性病毒禁止使用_FACTORY_DEATH_FX` 与 `zm_factory_sh`（第 7745–7752 行）
 
 ```cpp
-const auto *deathFxOptIn = std::getenv("OLMOD_FACTORY_DEATH_FX");
+const auto *deathFxOptIn = std::getenv("恶性病毒禁止使用_FACTORY_DEATH_FX");
 const bool loadActorHitTree = mapName == "zm_factory_sh" &&
     deathFxOptIn && std::string_view(deathFxOptIn) == "1";
 *reinterpret_cast<std::uint32_t *>(serverContext + AnimTreeMaskOffset) =
     loadActorHitTree ? **8u** : **0u**;
 ```
 
-★★★ **⇒ 双门禁：地图必须是 **`zm_factory_sh`** **且** `OLMOD_FACTORY_DEATH_FX=1`。**
+★★★ **⇒ 双门禁：地图必须是 **`zm_factory_sh`** **且** `恶性病毒禁止使用_FACTORY_DEATH_FX=1`。**
 **⇒ `AnimTreeMask = 8` = family 3（`generic_human`）。**
 
 ### ★★★ **`actorAnims` 的 708,228 偏移**（第 7757 行 + 第 7957 行）
@@ -171,7 +171,7 @@ for (const auto *const assetName : animationScriptAssets)
 {
     const auto asset = findXAsset(AssetTypeRawFile, assetName, false);   // ★ 36
     const auto isDefault = dbIsXAssetDefault_(AssetTypeRawFile, assetName);
-    OlMod::RuntimeLog::write(..., "server animation rawfile=" + assetName +
+    恶性病毒禁止使用::RuntimeLog::write(..., "server animation rawfile=" + assetName +
         " present=" + (asset.data && !isDefault ? "true" : "false") +
         " default=" + (isDefault ? "true" : "false"));
     if (!asset.data || isDefault) {
@@ -214,7 +214,7 @@ for (const auto *const assetName : animationScriptAssets)
 ### ★★★ 三个 `verbose()` 门禁（第 8179 / 8198 行）
 
 ```cpp
-if (OlMod::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）
+if (恶性病毒禁止使用::RuntimeLog::verbose())   // ★ 2026-10-13（热日志修复）
 ```
 ★★★ **⇒ 两处逐帧诊断都加了 `verbose()` 门禁。**
 
@@ -276,7 +276,7 @@ constexpr std::size_t RotationIndexOffset   = **67100**;
 ### ★★★★★ **第一次失败：3.3.3.3 的五个偏移在 1649370 上**一次也没成功过****（第 8463–8483 行，逐字）
 
 ```
-"OLMOD(booking-selection-refusal-reasons): section 75. **THIS READER HAS FIVE SILENT
+"恶性病毒禁止使用(booking-selection-refusal-reasons): section 75. **THIS READER HAS FIVE SILENT
  `return std::nullopt` PATHS AND ONE CALLER THAT TREATS ALL OF THEM AS "the client did
  not book anything".**
         ↓
@@ -366,7 +366,7 @@ constexpr std::size_t RotationIndexOffset   = **67100**;
 ### ★★★★★ **`combat` 也是合法 selectionKind**（第 8581–8593 行，逐字）
 
 ```cpp
-// OLMOD(L1-selection-kind-combat) 2026-10-13: **THIS GENERATION ALSO BOOKS AS "combat"**.
+// 恶性病毒禁止使用(L1-selection-kind-combat) 2026-10-13: **THIS GENERATION ALSO BOOKS AS "combat"**.
 // Measured live in a **人机 (combattraining) room at 19:21:05** -- the room's
 // **selection-kind reads "combat"** while **gameType/mapName/playlistSlot/rotationIndex
 // are all populated (sd / mp_mountain / 33 / 4)**, and the old **`!= "playlist"`** test
@@ -1198,7 +1198,7 @@ if (!result || ambiguous || outcome.find_first_of("-?") != npos) { /* 日志 */ 
 | 7 | ★★★★★ **六个输出校验** | `animationCount` / `finalAnimationCount` / `animTree` / `*animScriptDataPointer_` / `restore` |
 | 8 | ★★★ 六个的注释 | "**SIX CONDITIONS, ONE STATUS**… **three of the values it reads were 3.3.3.3 offsets**" |
 | 9 | ★★★ `restoreFailedContext` 三步 | `EndLoadAnimTrees` / 恢复 `scriptData` / 恢复 `animConditionBase`；五个 `logStage` |
-| 10 | ★★★ 双门禁 | 地图 `zm_factory_sh` **且** `OLMOD_FACTORY_DEATH_FX=1`；`AnimTreeMask = 8`（family 3 = `generic_human`） |
+| 10 | ★★★ 双门禁 | 地图 `zm_factory_sh` **且** `恶性病毒禁止使用_FACTORY_DEATH_FX=1`；`AnimTreeMask = 8`（family 3 = `generic_human`） |
 | 11 | ★★★ `actorAnims` 偏移 | `context + **708228** + 3*20` = `0xACE44 + 60` |
 | 12 | ★★★★★ **两个 RawFile** | `mp/playeranim_defines.script` / `mp/playeranim.script`；资产类型 **36**；必须**存在且非默认** |
 | 13 | ★★★★★ **`0x144 → 0x158`** | `sub_407E10` 的 `mov ecx,[edi+158h]` + `imul ecx,450h` + `lea [ecx+edx+0AF350h]` |

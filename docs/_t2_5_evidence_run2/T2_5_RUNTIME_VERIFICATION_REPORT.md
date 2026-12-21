@@ -2,7 +2,7 @@
 
 **日期**：2026-10-10　**执行**：Stage 1（只读预检，本轮重新实测）
 
-**工作树 F**：`F:/桌面/ol/ol-mod-olfinal`　分支 `OLfinal-live`　HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`
+**工作树 F**：`F:/桌面/ol/恶性病毒禁止使用`　分支 `OLfinal-live`　HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`
 
 **证据目录**：`D:\BaiduNetdiskDownload\使命召唤OL\_t2_5_evidence_run2`（本次运行的新目录；上一轮 `_t2_5_evidence` 原样保留未动）
 
@@ -21,7 +21,7 @@
 | 分支 / HEAD | `OLfinal-live` / `2a75bdd8872bb9f54006382a924c3006ec9affc2` |
 | git status -uall | **17** 条（12 M + 5 ??） |
 | build/stage mtime | `2026-10-09T17:01:07+0800`（未变，未部署） |
-| D 历史副本 | `_e1_regression/ol-mod-olfinal` HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，statusCount **6**，只读查询、未写入 |
+| D 历史副本 | `_e1_regression/恶性病毒禁止使用` HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，statusCount **6**，只读查询、未写入 |
 
 **T-2.3 已验收 6 文件**：**6/6 全部未变**
 

@@ -13,7 +13,7 @@
 ```cpp
 extern "C" __declspec(dllexport) IServer *__cdecl **Createserver**(const char *hostname)
 {
-    if (!hostname || !OlMod::runsBackend(OlMod::processRole()))
+    if (!hostname || !恶性病毒禁止使用::runsBackend(恶性病毒禁止使用::processRole()))
         return nullptr;                                        // ★ 角色门控
 
     if (!StartupPatchesInstalled)
@@ -44,7 +44,7 @@ extern "C" __declspec(dllexport) IServer *__cdecl **Createserver**(const char *h
 ### ★★★★★ 三个关键点
 
 ```
-① ★★★ **角色门控**：`OlMod::runsBackend(processRole())`
+① ★★★ **角色门控**：`恶性病毒禁止使用::runsBackend(processRole())`
    ⇒ 与报告 095 的 `ProcessRole` 三值矩阵**直接对应**
    ⇒ **`Dedicated` 角色下 `runsBackend` 为 false** ⇒ 不创建任何服务
         ↓
@@ -74,7 +74,7 @@ BOOL WINAPI DllMain(const HINSTANCE module, const DWORD reason, LPVOID)
     if (reason == DLL_PROCESS_ATTACH)
     {
         DisableThreadLibraryCalls(module);
-        if (OlMod::runsBackend(OlMod::processRole()))
+        if (恶性病毒禁止使用::runsBackend(恶性病毒禁止使用::processRole()))
         {
             StartupPatchesInstalled = Demonware::installCodolStartupPatches();
             // ★★★ 2026-10-07 04:5x -- 探针（`CODOL_FORCE_RECORD_VALIDATOR=1` 时才动手）：
@@ -107,12 +107,12 @@ BOOL WINAPI DllMain(const HINSTANCE module, const DWORD reason, LPVOID)
 ### 2.1 ★★★★★ 五级判定（`Servers.cpp:88-216`）
 
 ```cpp
-if (contains(value, "**lobby.codol.localhost**"))     ⇒ lobby（需 OLMOD_CLAIM_LOBBY=1）
+if (contains(value, "**lobby.codol.localhost**"))     ⇒ lobby（需 恶性病毒禁止使用_CLAIM_LOBBY=1）
 if (!contains(value, "**demonware.net**") && !contains(value, "**qq.com**"))
     return none;                                       // ★★ 域名白名单
 if (contains(value, "**stun.**") || "**stun1-**" || "**stun2-**")  ⇒ stun
 if (contains(value, "**umbrella.**") || "**auth3.**" || "**uno.**") ⇒ auth3
-if (contains(value, "**auth.**"))                     ⇒ legacyAuth（需 OLMOD_CLAIM_LEGACY_AUTH=1）
+if (contains(value, "**auth.**"))                     ⇒ legacyAuth（需 恶性病毒禁止使用_CLAIM_LEGACY_AUTH=1）
 if (contains(value, "**cs.**"))                       ⇒ content
 if (contains(value, "**lsg.**") || "**lobby.**")      ⇒ lobby
 return none;
@@ -122,21 +122,21 @@ return none;
 
 | 优先级 | 匹配 | 结果 | 环境变量开关 |
 |---|---|---|---|
-| **1** | ★ **`lobby.codol.localhost`** | **lobby** | ★ **`OLMOD_CLAIM_LOBBY=1`** |
+| **1** | ★ **`lobby.codol.localhost`** | **lobby** | ★ **`恶性病毒禁止使用_CLAIM_LOBBY=1`** |
 | **2** | **非 `demonware.net` 且非 `qq.com`** | ★★ **none**（白名单） | — |
-| **3** | **`stun.` / `stun1-` / `stun2-`** | **stun** | ★ **`OLMOD_EXTERNAL_STUN=1`** ⇒ 放弃 |
-| **4** | **`umbrella.` / `auth3.` / `uno.`** | **auth3** | ★ **`OLMOD_EXTERNAL_AUTH3=1`** ⇒ 放弃 |
-| **5** | **`auth.`** | **legacyAuth** | ★★ **`OLMOD_CLAIM_LEGACY_AUTH=1`**（**默认不认领**） |
+| **3** | **`stun.` / `stun1-` / `stun2-`** | **stun** | ★ **`恶性病毒禁止使用_EXTERNAL_STUN=1`** ⇒ 放弃 |
+| **4** | **`umbrella.` / `auth3.` / `uno.`** | **auth3** | ★ **`恶性病毒禁止使用_EXTERNAL_AUTH3=1`** ⇒ 放弃 |
+| **5** | **`auth.`** | **legacyAuth** | ★★ **`恶性病毒禁止使用_CLAIM_LEGACY_AUTH=1`**（**默认不认领**） |
 | **6** | **`cs.`** | **content** | — |
-| **7** | **`lsg.` / `lobby.`** | **lobby** | ★ **`OLMOD_EXTERNAL_AUTH3=1`** ⇒ 放弃 |
+| **7** | **`lsg.` / `lobby.`** | **lobby** | ★ **`恶性病毒禁止使用_EXTERNAL_AUTH3=1`** ⇒ 放弃 |
 
-★★★ **⇒ **五个环境变量开关**（`OLMOD_CLAIM_LOBBY` / `EXTERNAL_STUN` / `EXTERNAL_AUTH3` / `CLAIM_LEGACY_AUTH` / …）**
-**⇒ `OLMOD_*` 累计 **29 个**。**
+★★★ **⇒ **五个环境变量开关**（`恶性病毒禁止使用_CLAIM_LOBBY` / `EXTERNAL_STUN` / `EXTERNAL_AUTH3` / `CLAIM_LEGACY_AUTH` / …）**
+**⇒ `恶性病毒禁止使用_*` 累计 **29 个**。**
 
 ### ★★★★★ 第 1 条的完整理由（第 92–108 行，逐字）
 
 ```cpp
-// OLMOD(claim-lobby): the OLfinal bring-up stack points the client at
+// 恶性病毒禁止使用(claim-lobby): the OLfinal bring-up stack points the client at
 // `lobby.codol.localhost`, which the hosts file resolves to 127.0.0.1 and the C# LobbyServer
 // answers. **That is why this backend's matchmaking and room services -- 21/1..21/16 and
 // 11/1..11/13, all registered -- never see a request**: the gate below requires
@@ -201,7 +201,7 @@ memory："**混合方案架构成立但解决不了**（外部让出3074+我们�
 ### ★★★★★ 第 4 条的完整理由（第 142–162 行，逐字）
 
 ```cpp
-// OLMOD_EXTERNAL_AUTH3: HAND AUTH3 BACK TO A REAL SERVER.
+// 恶性病毒禁止使用_EXTERNAL_AUTH3: HAND AUTH3 BACK TO A REAL SERVER.
 //
 // Handoff section 191i. Claiming this name is what forces the whole opaque path:
 // the connection never reaches a socket, an in-process TLS server answers it with a
@@ -382,7 +382,7 @@ Demonware::AckOnlyServices ackOnly_;                   // ★ 空 ack 兜底
 void LobbyServer::submitBooking(const std::string_view command)
 {
     log("CODOL_GAME_BOOKING command=" + std::string(command));
-    if (OlMod::processRole() == OlMod::ProcessRole::Client)
+    if (恶性病毒禁止使用::processRole() == 恶性病毒禁止使用::ProcessRole::Client)
     {
         const auto userId = session_.snapshot().userId;
         if (!sharedRoomClient_.setReady(userId, true))
@@ -467,7 +467,7 @@ if (!Demonware::installAuth3ClientPatches())
 | 5 | ★★★★★ **门补丁的原始字节** | **`55 8B EC 51 53` → `B0 01 C2 04 00`**（= `mov al,1; ret 4`）⇒ 补报告 107 未给的原始字节 |
 | 6 | ★★★★★ **`classifyHostname` 七级** | `lobby.codol.localhost` / 域名白名单 / `stun.*` / `auth3.*` / `auth.*` / `cs.*` / `lsg.*`+`lobby.*` |
 | 7 | ★★ 域名白名单 | **必须含 `demonware.net` 或 `qq.com`**，否则 `none` |
-| 8 | ★★★★★ **五个环境变量开关** | `OLMOD_CLAIM_LOBBY` / `EXTERNAL_STUN` / `EXTERNAL_AUTH3` / `CLAIM_LEGACY_AUTH`（+ `OLMOD_*` 累计 **29 个**） |
+| 8 | ★★★★★ **五个环境变量开关** | `恶性病毒禁止使用_CLAIM_LOBBY` / `EXTERNAL_STUN` / `EXTERNAL_AUTH3` / `CLAIM_LEGACY_AUTH`（+ `恶性病毒禁止使用_*` 累计 **29 个**） |
 | 9 | ★★★★★ **第 1 条的完整理由** | 客户端拨 `lobby.codol.localhost`，但门控要 `demonware.net`/`qq.com` ⇒ **`Createserver` 拒绝** ⇒ `Localnetworking` 穿透 ⇒ **`21/*` 与 `11/*` 全注册但从未收到请求** ⇒ `ConfigureSession` 从不发送 ⇒ `sessionConfigured=false, bound=false, port=0` ⇒ **"no amount of address work reaches it"** |
 | 10 | ★★★★★ **第 5 条（legacyAuth）的理由** | `ServerFactory` 对 legacyAuth **无条件**返回 **`PendingStreamServer`（纯文本）**，而本客户端 auth 是 **TLS** ⇒ **认领即抢走登录** ⇒ "**login is the one link that currently works**" |
 | 11 | ★★★★★ **第 4 条（auth3）的理由** | 认领即强制整条不透明路径（运行期自签证书 + **三个验证点补丁**）⇒ 2026-09-03 **"cost a remote player his evening"** ⇒ 因补丁**门控在 3.3.3.3 文件名**而 OLfinal 跑 `out.exe` ⇒ **`tlsv1 alert unknown ca`** ✓ 与报告 104 同一事件 |

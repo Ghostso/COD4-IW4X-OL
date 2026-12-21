@@ -1,7 +1,7 @@
 # 学习报告 058（重开）— `source\.agents\modules\runtime.md`（48,090 B）
 
 **学习范围**：`.agents\modules\runtime.md` 第 1–120 行（分发/启动 + 双进程）
-**性质**：全实测（**ol-mod 的权威技术规范**）
+**性质**：全实测（**恶性病毒禁止使用 的权威技术规范**）
 **★★★ 本报告收录**标准启动的精确约束**、**六个 Winsock hook**、**mutex 改名机制**
 
 ---
@@ -110,7 +110,7 @@ fan-out，以及 TCP 和非阻塞 UDP 的 `ping/pong` 往返与来源 endpoint �
 240.0.0.0/8   ← 这是 OLDMOD_SYNTHETIC_DNS=1 时的"黑洞"网段
 ```
 
-★ **⇒ 与上一轮报告 026 的 `OLMOD_SYNTHETIC_DNS` 语义**完全一致**（1 = 黑洞 240.0.0.0/4... 实际是 /8）。**
+★ **⇒ 与上一轮报告 026 的 `恶性病毒禁止使用_SYNTHETIC_DNS` 语义**完全一致**（1 = 黑洞 240.0.0.0/4... 实际是 /8）。**
 
 ### ★★★★★ 关键的诚实声明（第 16–18 行）
 
@@ -239,14 +239,14 @@ MatchMakingInfo       : +0x208 / +0x20C
 ```
 CodolGame.py launch-dedicated 是当前 shared room owner + client + dedicated 生命周期入口。
 launcher 先启动独立 `ol_room_owner.exe` 并确认 loopback IPC 端口就绪，
-再启动 client，最后以 `OLMOD_PROCESS_ROLE=dedicated` 启动游戏服务进程。
+再启动 client，最后以 `恶性病毒禁止使用_PROCESS_ROLE=dedicated` 启动游戏服务进程。
 ```
 
 ★★★ **⇒ 三步顺序：**
 ```
 ① ol_room_owner.exe（等 loopback IPC 端口就绪）
 ② client
-③ dedicated（OLMOD_PROCESS_ROLE=dedicated）
+③ dedicated（恶性病毒禁止使用_PROCESS_ROLE=dedicated）
 ```
 
 ### 5.2 ★★★★★ mutex 改名的完整机制（第 50–58 行，逐字）

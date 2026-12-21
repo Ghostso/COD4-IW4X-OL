@@ -112,7 +112,7 @@ return bindingCommitted_.load(acquire) && module_ &&
 ### 5.2 那段"不能以非空代替 bind() 成功"
 
 ```cpp
-// OLMOD(engine-binding-transaction): non-null staged pointers cannot
+// 恶性病毒禁止使用(engine-binding-transaction): non-null staged pointers cannot
 // substitute for the successful completion of bind(). In particular,
 // message validation and glass-bridge failures happen after assignment.
 ```

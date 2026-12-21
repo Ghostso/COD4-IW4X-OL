@@ -14,7 +14,7 @@
 
 | # | 事实 | 证据 |
 |---|---|---|
-| F1 | **无目标**的 `xmake build --dry-run`（工作目录 = F）**执行了默认目标 `ol_deploy` 的 `after_build` 钩子**，而非仅打印计划 | 该次调用的输出中出现 PowerShell 错误文本：`At F:\桌面\ol\ol-mod-olfinal\tools\distribution\InstallCodolRuntime.ps1:13 char:14` / `FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand` |
+| F1 | **无目标**的 `xmake build --dry-run`（工作目录 = F）**执行了默认目标 `ol_deploy` 的 `after_build` 钩子**，而非仅打印计划 | 该次调用的输出中出现 PowerShell 错误文本：`At F:\桌面\ol\恶性病毒禁止使用\tools\distribution\InstallCodolRuntime.ps1:13 char:14` / `FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand` |
 | F2 | 该钩子**调用**了 `InstallCodolRuntime.ps1` | `xmake.lua:214-243`：`target("ol_deploy")` → `set_default(true)`（`:217`）→ `after_build(function)`（`:219`）→ `os.vrunv("powershell.exe", {… "-File", installer, "-GameDirectory", game_directory, "-Mode", build_mode, "-SkipBuild"})`（`:235-242`）；`installer = tools\distribution\InstallCodolRuntime.ps1`（`:234`） |
 | F3 | 脚本**在 `Resolve-Path` 处失败**，原因是目标目录不存在 | `InstallCodolRuntime.ps1:13` = `$GameRoot = (Resolve-Path -LiteralPath $GameDirectory).Path`；`config/codol-game-dir.txt` 内容为 `D:\codo_3.19.26.13_fresh\CoD Online`，**该目录不存在** ⇒ `PathNotFound`；脚本在 `:20` 调用 `StageCodolRuntime.ps1` **之前**中止 |
 | F4 | **未发现**构建产物或沙箱部署件被写入 | 触发前/后逐项哈希比对（见 §2），**全部相同**；`build\stage` 目录 mtime 仍为 `2026-10-09 17:01:07`；沙箱 4 个插件 mtime 未变 |

@@ -20,8 +20,8 @@
 ///     `[DBG]` 逐帧/逐命令/逐实体诊断（默认关）
 ///     `[TRC]` 更细的追踪（默认关）
 ///
-/// 过滤：`OLMOD_LOG_LEVEL=err|warn|info|debug|trace`（默认 `info`）。
-/// 兼容：`OLMOD_VERBOSE_LOG=1` 等价 `debug`，既有 `verbose()` 即 `levelEnabled(Debug)`。
+/// 过滤：`恶性病毒禁止使用_LOG_LEVEL=err|warn|info|debug|trace`（默认 `info`）。
+/// 兼容：`恶性病毒禁止使用_VERBOSE_LOG=1` 等价 `debug`，既有 `verbose()` 即 `levelEnabled(Debug)`。
 enum class Level : std::uint8_t
 {
     Error = 0,
@@ -174,7 +174,7 @@ which is to say **not in any one of them**" ⇒ 卡顿**不归属于任何单一
 ### 2.4 ★★★★★ 修复 4：**四族逐帧日志占 89% 字节**
 
 ```cpp
-// OLMOD(log-tick-gate): THE PER-TICK FAMILIES LEAVE AT THE SINK, NOT AT 40 CALL SITES.
+// 恶性病毒禁止使用(log-tick-gate): THE PER-TICK FAMILIES LEAVE AT THE SINK, NOT AT 40 CALL SITES.
 //
 // Measured on the live dedicated server **2026-10-12 12:26:32..12:33:42** (**430 s** window,
 // **8 MB** tail): the log grew **67 MB/hour**, i.e. **1.6 GB/day**, and FOUR families of
@@ -362,17 +362,17 @@ SetConsoleTitleW(role == ProcessRole::Dedicated
 
 ---
 
-## 四、★★★★ `OLMOD_LOG_LEVEL` 的解析（第 260–285 行）
+## 四、★★★★ `恶性病毒禁止使用_LOG_LEVEL` 的解析（第 260–285 行）
 
 ```cpp
 static const Level threshold = [] {
-    // 读 OLMOD_LOG_LEVEL
+    // 读 恶性病毒禁止使用_LOG_LEVEL
     if (normalized == "err"  || normalized == "error")   return Level::Error;
     if (normalized == "warn" || normalized == "warning") return Level::Warn;
     if (normalized == "debug"|| normalized == "dbg")     return Level::Debug;
     if (normalized == "trace"|| normalized == "trc")     return Level::Trace;
     if (normalized == "info" || normalized == "inf")     return Level::Info;
-    // 兼容旧开关：OLMOD_VERBOSE_LOG=1 ⇒ debug
+    // 兼容旧开关：恶性病毒禁止使用_VERBOSE_LOG=1 ⇒ debug
     return verboseLegacy() ? Level::Debug : Level::Info;
 }();
 return static_cast<std::uint8_t>(level) <= static_cast<std::uint8_t>(threshold);
@@ -386,13 +386,13 @@ return static_cast<std::uint8_t>(level) <= static_cast<std::uint8_t>(threshold);
 
 | 变量 | 值 | 默认 |
 |---|---|---|
-| **`OLMOD_LOG_LEVEL`** | `err`/`warn`/`info`/`debug`/`trace`（各 2 种拼写） | ★ **`info`** |
-| **`OLMOD_VERBOSE_LOG`** | `1`/`true`/`yes`/`on` | ★★ **等价 `debug`** |
-| **`OLMOD_CONSOLE_LOG`** | `1`/`true`/`yes`/`on` | 关 |
+| **`恶性病毒禁止使用_LOG_LEVEL`** | `err`/`warn`/`info`/`debug`/`trace`（各 2 种拼写） | ★ **`info`** |
+| **`恶性病毒禁止使用_VERBOSE_LOG`** | `1`/`true`/`yes`/`on` | ★★ **等价 `debug`** |
+| **`恶性病毒禁止使用_CONSOLE_LOG`** | `1`/`true`/`yes`/`on` | 关 |
 
 ★★ **⇒ 布尔变量接受 **4 种**写法（`1`/`true`/`yes`/`on`）,且**不区分大小写**。**
 
-★★ **⇒ `OLMOD_*` 累计已达 **13 个**（本报告新增 3 个）。**
+★★ **⇒ `恶性病毒禁止使用_*` 累计已达 **13 个**（本报告新增 3 个）。**
 
 ---
 
@@ -426,9 +426,9 @@ return static_cast<std::uint8_t>(level) <= static_cast<std::uint8_t>(threshold);
 | 24 | ★★★★★ **两个日志路径** | `<exe>\Ayria\Logs\`**`AlwaysofflineRe.Localnet32.log`** / **`CodolGameServer.log`** |
 | 25 | ★★★★ **`Re` 后缀的又一证据** | 日志名用 **`Alwaysoffline**Re**.Localnet32`**,而发布二进制是 **`Alwaysoffline.Localnet32`**（无 `Re`）⇒ 与 RTTI 的 `@AlwaysofflineRe@@`（**182 条**）一致 |
 | 26 | ★★ 三个控制台标题 | **`CODOL Dedicated Server`** / **`CODOL Client / Backend`** / **`CODOL Combined Runtime`** |
-| 27 | ★★ `OLMOD_LOG_LEVEL` | **10 个值**（每级 2 种拼写）+ 回退到 `OLMOD_VERBOSE_LOG` |
+| 27 | ★★ `恶性病毒禁止使用_LOG_LEVEL` | **10 个值**（每级 2 种拼写）+ 回退到 `恶性病毒禁止使用_VERBOSE_LOG` |
 | 28 | ★★ 布尔变量 4 种写法 | `1` / `true` / `yes` / `on`（不区分大小写） |
-| 29 | ★★ `OLMOD_*` 累计 | 本报告新增 3 个（`LOG_LEVEL` / `VERBOSE_LOG` / `CONSOLE_LOG`）⇒ 总计 **13 个** |
+| 29 | ★★ `恶性病毒禁止使用_*` 累计 | 本报告新增 3 个（`LOG_LEVEL` / `VERBOSE_LOG` / `CONSOLE_LOG`）⇒ 总计 **13 个** |
 
 ---
 
@@ -464,7 +464,7 @@ return static_cast<std::uint8_t>(level) <= static_cast<std::uint8_t>(threshold);
 
 ### 4. ★★★★ **`Re` 后缀的又一处证据**（日志名 `Alwaysoffline**Re**.Localnet32` vs 发布名 `Alwaysoffline.Localnet32`）
 
-### 5. ★★★ **`OLMOD_*` 环境变量已达 13 个**
+### 5. ★★★ **`恶性病毒禁止使用_*` 环境变量已达 13 个**
 
 ### 6. ★★ **`QuickEdit` 是 Windows 控制台的一个真实陷阱**（`0x0040` + `0x0080`）
 

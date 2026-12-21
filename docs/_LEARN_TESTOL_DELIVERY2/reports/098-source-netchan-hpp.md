@@ -101,8 +101,8 @@ constexpr std::uint8_t ServerCommandEof = 5;
 ```
 若按 3.3.3.3 写 6 ⇒ **OLfinal 的解析器会走错误出口**（不是静默错读）
         ↓
-★ 与 memory 的「ol-mod 不是 3.19」呼应：
-  "ol-mod 自己在 `net_chan_mp.hpp` 写'3.3.3.3 用 6 收尾;**OLfinal** 用 5'"
+★ 与 memory 的「恶性病毒禁止使用 不是 3.19」呼应：
+  "恶性病毒禁止使用 自己在 `net_chan_mp.hpp` 写'3.3.3.3 用 6 收尾;**OLfinal** 用 5'"
         ↓
 ★★★★★ ⇒ **memory 里的这条记录现在有了完整的上下文与三重实测证据**
 ```
@@ -230,7 +230,7 @@ std::uint16_t conditionalElevenBits{};
         ↓
 ★★★ 拥有**独立的接收序列号 + 聚合长度 + 四字位图**
         ↓
-★★★ 且 memory 已记录："权威来源 = ol-mod `net_chan_mp.cpp` **CODREF 0x005A5960**"
+★★★ 且 memory 已记录："权威来源 = 恶性病毒禁止使用 `net_chan_mp.cpp` **CODREF 0x005A5960**"
    ⇒ ★★ **两处一致** ✓
 ```
 
@@ -298,7 +298,7 @@ enum class NetchanProcessKind : std::uint8_t
 ### 5.1 ★★★★★ 完整注释（第 132–139 行，逐字）
 
 ```cpp
-// OLMOD(section-88): THE KEY THE USERCMD DELTAS WERE READ WITH, so a
+// 恶性病毒禁止使用(section-88): THE KEY THE USERCMD DELTAS WERE READ WITH, so a
 // captured stream can be REPLAYED. Every `changed` bit in a usercmd is
 // keyed, so a capture decoded under one key is noise under another --
 // which is why the first attempt to turn a real capture into a golden
@@ -474,7 +474,7 @@ enum class ClientCommandKind : std::uint8_t
    ⇒ 用 6 结束的消息**不是"读错",而是直接走解析循环的错误出口**
         ↓
 ★★★★★ ⇒ **这条差异解释了为什么照抄 3.3.3.3 的实现会失败**
-   ⇒ 且 memory 里"ol-mod 自己写了这条差异"的记录现在有完整上下文与证据
+   ⇒ 且 memory 里"恶性病毒禁止使用 自己写了这条差异"的记录现在有完整上下文与证据
 ```
 
 ### 2. ★★★★★ **`1154` 分片大小与 memory 的「FAT 分片 stride 1154」两处独立确认**

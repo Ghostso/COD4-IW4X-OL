@@ -14,7 +14,7 @@
 | `src/Codol/Codol2697Protocol.cs` | 新增 2697 netchan/分片/重放窗口、XOR、客户端消息头、服务端可靠命令 0x01/0x02、configstring 位编码、gamestate 写入器 |
 | `src/Engine/ClientSession.cs` | 新增 2697 netchan 序列号、分片状态、message/reliable ACK、serverId、gamestate 消息号 |
 | `src/Engine/ClientLogic.cs` | legacy 与 2697 收发分流；2697 客户端消息解码；2697 gamestate 发送；snapshot 未证实时拒绝伪造 |
-| `src/Engine/ServerConfig.cs` | 新增 `protocol_mode`、`server_id`、`netchan_challenge`、2697 configstring 文件及 gamestate 字段配置 |
+| `src/Engine/ServerConfig.cs` | 新增 `protoc恶性病毒禁止使用e`、`server_id`、`netchan_challenge`、2697 configstring 文件及 gamestate 字段配置 |
 | `src/Engine/GameWorld.cs` | 载入显式 2697 configstring 索引表；构建 2697 gamestate |
 | `src/Engine/ServerHost.cs` | 输出协议模式并在 snapshot 2697 未证实缺口时显式告警 |
 | `src/SelfTest.cs` + `src/SelfTest.Codol2697.cs` | 新增第 13 节，覆盖协议向量、分片、边界、XOR、gamestate 和实际发送链 |
@@ -52,7 +52,7 @@
 
 - 构建：`BUILD OK`，25 个源文件；`source_sha256=5655b7b97350ae613c9508336983b4e318b49a435064436b12f05d38e0a9fddf`；exe `sha256=30bb3420255c5ea7213f68dc4bcd5d2b538a6fc2dc9f27c322d4492aacb320be`。
 - 自测：`通过 251 项，失败 0 项。全绿。`（第 13 节 23 项 2697 协议断言）
-- 运行冒烟（2697）：`protocol_mode=Codol2697`，监听 `127.0.0.1:28965`，2 秒自动停机，`sessions=0 entities=0`。
+- 运行冒烟（2697）：`protoc恶性病毒禁止使用e=Codol2697`，监听 `127.0.0.1:28965`，2 秒自动停机，`sessions=0 entities=0`。
 - 回归冒烟（legacy）：默认协议模式监听 `127.0.0.1:28966`，1 秒自动停机，`sessions=0 entities=0`。
 - 原始输出：`BUILD_AND_TEST_LOG.txt`、`RUN_SMOKE_2697_28965.txt`、`RUN_SMOKE_LEGACY_28966.txt`。
 

@@ -265,7 +265,7 @@ BOOKING → 28960 关联 = UNKNOWN
 产物   DEV-BOOKING\BOOKING-CLIENT-CONTRACT-001.md（本文）
        DEV-BOOKING\evidence\（待补：引用点定位结果）
 
-遵守   ✔ 未搜索 ol-mod（已确认不存在）
+遵守   ✔ 未搜索 恶性病毒禁止使用（已确认不存在）
        ✔ 未修改 Golden（哈希已复核一致）
        ✔ 未猜 booking 帧格式（只陈述客户端自带字符串）
        ✔ 未修改 6/14 response（未动 Server）

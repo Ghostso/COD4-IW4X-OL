@@ -4,7 +4,7 @@
 
 ## 1. 玩家与实体
 
-| 项 | OLD/1113（源码） | 2697（反汇编） | ol-mod（源码） | IW4x（参考） |
+| 项 | OLD/1113（源码） | 2697（反汇编） | 恶性病毒禁止使用（源码） | IW4x（参考） |
 |---|---|---|---|---|
 | client_t | `sv_client.c`，CS_FREE/CS_CONNECTED/CS_PRIMED/CS_ACTIVE | 同族（STATIC-INFERENCE） | `server_mp` 自有 | `Game/Structs.hpp` |
 | entity 状态 | `sv_snapshot.c` + `codol\snapshot\*` | `codol_2697_entities.c`（`_WriteEntities`/`_WriteEntityPayload`） | `server_mp/sv_gamestate_mp.hpp` | `Game/Engine/` |
@@ -43,9 +43,9 @@
 
 ## 5. 游戏模式 / 脚本 VM
 
-| 项 | OLD/1113 | 2697 | ol-mod |
+| 项 | OLD/1113 | 2697 | 恶性病毒禁止使用 |
 |---|---|---|---|
-| GSC 脚本 | `codol\script\*`（150 文件），锁定 1.1.1.13 pmove/武器 wire ID | `scripts\` 1,341 文件 + `script-overlay2697\` | `zm.lua` 等；`assets/backend/1004` |
+| GSC 脚本 | `codol\script\*`（150 文件），锁定 恶性病毒禁止使用 pmove/武器 wire ID | `scripts\` 1,341 文件 + `script-overlay2697\` | `zm.lua` 等；`assets/backend/1004` |
 | 脚本 VM | `scr_vm_*` + `cscr_*` | 同族 | `Game/Scripting/` |
 | 模式 | 基础模式框架 | 地图/模式/武器/挑战脚本 | `CodolPlaylist.cpp` |
 
@@ -56,7 +56,7 @@
 | 会话记录（21/5 findSessions） | DEV-BOOKING-018/019/024 | VERIFIED（A/B 字段映射已恢复） |
 | Battle 端点下发 | `build_session_record(host_ipv4, host_port)` | VERIFIED |
 | booking / accepted / mmbook / mmstart | DEV-BOOKING-011/012/021/024 | VERIFIED（部分动态） |
-| 房间 ready | — | 自述 SetReady(1) 本地回读 ≠ backend ready ack（ol-mod partial/synthetic） |
+| 房间 ready | — | 自述 SetReady(1) 本地回读 ≠ backend ready ack（恶性病毒禁止使用 partial/synthetic） |
 | 2697 注册门控 | E1 | VERIFIED |
 | 大厅冻结 | GOLDEN-LOBBY-001 | VERIFIED（只冻结大厅） |
 
@@ -75,5 +75,5 @@
 1. **引擎通用能力**（实体、Netfield、delta、快照、脚本 VM、地图）在 Old/1113/2697 间**同族**，来自公共引擎。
 2. **CODOL 业务实现**（configstring 6519 条、武器 wire ID 1024、记分板/HUD/安全档案发布、2697 注册门控、PIK10/SKU）是**CODOL 专有**。
 3. **2697 是相对 Old/1113 的业务/协议升级**：新增独立 writer 层与门控，不是换引擎。
-4. **不同项目同业务功能可能用不同实现**（例如大厅：第三方 REF_LOBBY_KIT vs ol-mod backend vs C# SessionDescriptor）。
+4. **不同项目同业务功能可能用不同实现**（例如大厅：第三方 REF_LOBBY_KIT vs 恶性病毒禁止使用 backend vs C# SessionDescriptor）。
 5. **一个模式能运行，不代表所有业务状态都采用相同数据结构。**

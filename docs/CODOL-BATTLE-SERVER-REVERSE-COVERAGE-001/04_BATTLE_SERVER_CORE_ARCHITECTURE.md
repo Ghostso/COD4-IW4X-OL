@@ -48,9 +48,9 @@
 | **A. Transport / Record Layer** | UDP socket；记录层 framing/序列号/重放窗口；分片/重组；只输出完整字节消息 | C# `UdpTransport.cs`；OLD `netchan.c`、`codol_netchan.c` | ADAPT（2697 记录层参数需重验） |
 | **B. Handshake / Session FSM** | getchallenge/connectResponse；cookie/key exchange；P-224 ECDH；连接状态回滚 | C# `CodolProtocol.cs`；OLD `codol_handshake.c`/`codol_connect.c` | ADAPT |
 | **C. Message Codec** | 可靠命令 0x01/0x02；gamestate 0x03；configstring 0x04；snapshot 0x00；终止 0x06 | 2697 服务端写入事实（E1/E2/E3/E08/E09）为准 | REIMPLEMENT（以 2697 为 oracle） |
-| **D. World State / Resource Adapter** | 玩家/客户端/实体最小集合；spawn/原点/基础 movement；configstring 索引；runtime-assets 最小加载 | OLD `sv_*`；ol-mod `server_mp` | ADAPT（2697 layout 需重验） |
-| **E. Control Plane Bridge** | 与大厅/booking/DedicatedControl 接线；会话描述符下发 | ol-mod `DedicatedControl`/`SharedRoomClient`/`DedicatedBookingDispatcher` | REUSE（3.3.3.3 目标） |
-| **F. Observability / Test Harness** | 每消息 hex/长度/字段/MAC；三方字段对照；金样；失败回滚 | C# `SelfTest.cs`；ol-mod 测试目标 | REUSE |
+| **D. World State / Resource Adapter** | 玩家/客户端/实体最小集合；spawn/原点/基础 movement；configstring 索引；runtime-assets 最小加载 | OLD `sv_*`；恶性病毒禁止使用 `server_mp` | ADAPT（2697 layout 需重验） |
+| **E. Control Plane Bridge** | 与大厅/booking/DedicatedControl 接线；会话描述符下发 | 恶性病毒禁止使用 `DedicatedControl`/`SharedRoomClient`/`DedicatedBookingDispatcher` | REUSE（3.3.3.3 目标） |
+| **F. Observability / Test Harness** | 每消息 hex/长度/字段/MAC；三方字段对照；金样；失败回滚 | C# `SelfTest.cs`；恶性病毒禁止使用 测试目标 | REUSE |
 
 **MVP 状态机（建议）**
 ```
@@ -163,7 +163,7 @@ UDP -> Record decode -> complete plaintext
 
 ---
 
-## 7. 控制面协议 DedicatedControl（ol-mod，CONFIRMED，3.3.3.3）
+## 7. 控制面协议 DedicatedControl（恶性病毒禁止使用，CONFIRMED，3.3.3.3）
 
 | 项 | 值 |
 |---|---|
@@ -174,7 +174,7 @@ UDP -> Record decode -> complete plaintext
 | 头长度 | Request 24 B / Response 24 B |
 | MessageType | Booking=1、CaptureLoadout=2、SessionStart=3、ConfigureSession=4、QueryEndpoint=5、QueryGameplayStatus=6、SetNoclip=7、UpdateLoadout=8、RunDiagnostic=9、PlayAnnouncer=10、SendRawCommand=11、DebugGrantBattery=12、RoomConnect=16、RoomDisconnect=17、RoomSetReady=18、RoomFreeze=19、RoomCanonicalizeSession=20 |
 | ResponseStatus | Accepted=0、InvalidMessage=1、UnsupportedMessage=2、Rejected=3 |
-| 环境变量 | `OLMOD_PROCESS_ROLE`（combined 默认/client/dedicated）、`OLMOD_HOST_ADDRESS`（默认 127.0.0.1）、`OLMOD_DEDICATED_CONTROL_PORT` |
+| 环境变量 | `恶性病毒禁止使用_PROCESS_ROLE`（combined 默认/client/dedicated）、`恶性病毒禁止使用_HOST_ADDRESS`（默认 127.0.0.1）、`恶性病毒禁止使用_DEDICATED_CONTROL_PORT` |
 
 **监听触发链**：`ConfigureSession(28961) → configureSessionDescriptor()（sv_main_mp.cpp:1563）→ Network.start()（sv_network_mp.cpp:20）→ bind(0.0.0.0:28960)（win_net.cpp:113）→ setEnabled(true)（sv_main_mp.cpp:1166）`。
 

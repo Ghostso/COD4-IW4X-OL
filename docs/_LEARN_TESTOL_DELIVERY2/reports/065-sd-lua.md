@@ -1,6 +1,6 @@
 # 学习报告 065（重开）— `sd.lua` 全文（335 行）
 
-**学习范围**：`payload\Ayria\Assets\OlMod\GameScripts\gametypes\sd.lua`（20,121 B / 335 行）
+**学习范围**：`payload\Ayria\Assets\恶性病毒禁止使用\GameScripts\gametypes\sd.lua`（20,121 B / 335 行）
 **性质**：全实测
 **★★★ 本报告收录**`playfxat` 的 double 类型契约**与**十个 SD 事件观察器**
 

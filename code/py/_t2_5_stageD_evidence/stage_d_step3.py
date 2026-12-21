@@ -1,4 +1,4 @@
-"""T-2.5 Stage D step 3: replicate the shipped Launch_OLMod.bat invocation exactly.
+"""T-2.5 Stage D step 3: replicate the shipped Launch_恶性病毒禁止使用.bat invocation exactly.
 
 That launcher passes the target as ONE QUOTED argument with UseShellExecute=true.
 Nothing is terminated by this script.
@@ -52,9 +52,9 @@ def main() -> int:
           "Write-Output ('injector-exit=' + $p.ExitCode)")
     doc["powershell"] = ps
     env = os.environ.copy()
-    env.update({"OLMOD_PROCESS_ROLE": "combined", "OLMOD_DEDICATED_CONTROL_PORT": "28961",
-                "OLMOD_CLIENT_BRIDGE_PORT": "28962", "OLMOD_ROOM_OWNER_PORT": "28970",
-                "OLMOD_CONSOLE_LOG": "1", "OLMOD_CLAIM_LOBBY": "1", "OLMOD_CLIENT_INSTANCE": "1"})
+    env.update({"恶性病毒禁止使用_PROCESS_ROLE": "combined", "恶性病毒禁止使用_DEDICATED_CONTROL_PORT": "28961",
+                "恶性病毒禁止使用_CLIENT_BRIDGE_PORT": "28962", "恶性病毒禁止使用_ROOM_OWNER_PORT": "28970",
+                "恶性病毒禁止使用_CONSOLE_LOG": "1", "恶性病毒禁止使用_CLAIM_LOBBY": "1", "恶性病毒禁止使用_CLIENT_INSTANCE": "1"})
     proc = subprocess.run(["powershell", "-NoProfile", "-Command", ps], cwd=str(GAME),
                           capture_output=True, text=True, encoding="utf-8", errors="replace",
                           timeout=120, env=env, check=False)

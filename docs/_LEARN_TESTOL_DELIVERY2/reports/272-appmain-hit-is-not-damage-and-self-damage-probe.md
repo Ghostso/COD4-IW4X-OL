@@ -79,7 +79,7 @@ bool ClientProcessPatchAttempted{};
 ### 4.1 那段完整论证
 
 ```php
-// OLMOD(section-94): A HIT IS NOT DAMAGE, and the reason is the pass filter.
+// 恶性病毒禁止使用(section-94): A HIT IS NOT DAMAGE, and the reason is the pass filter.
 //
 // Section 73g item 4 has been open since a player could first be shot: sv_bullet_mp turns
 // partGroup into a hit location and a multiplier, builds an SvPlayerDamagePayload, appends a

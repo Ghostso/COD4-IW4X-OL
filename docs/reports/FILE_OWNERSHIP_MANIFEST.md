@@ -11,8 +11,8 @@
 
 | 标识 | 路径 | 角色 | 允许操作 |
 | --- | --- | --- | --- |
-| **F** | `F:\桌面\ol\ol-mod-olfinal` | **唯一活动工作基准** | 读、构建、运行隔离测试目标 |
-| **D** | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal` | **冻结历史回归副本** | **只读**：检视、哈希、比对 |
+| **F** | `F:\桌面\ol\恶性病毒禁止使用` | **唯一活动工作基准** | 读、构建、运行隔离测试目标 |
+| **D** | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用` | **冻结历史回归副本** | **只读**：检视、哈希、比对 |
 | **WS** | `D:\BaiduNetdiskDownload\使命召唤OL` | 会话工作目录 / 证据与日志根 | 写交付文档与证据归档 |
 | **SBX** | `E:\CODOL_SANDBOX\RUN001` | 隔离运行时沙箱（制品来源） | **本轮只读** |
 
@@ -23,8 +23,8 @@
 | `git rev-parse HEAD` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | 同 F |
 | `git rev-parse --abbrev-ref HEAD` | `OLfinal-live` | 同 F |
 | upstream / ahead-behind | `origin/OLfinal-live`，`+8 -0` | 同 F |
-| `origin` URL | `https://github.com/CODOL-EMU/ol-mod-olfinal.git` | 同 F |
-| `--absolute-git-dir` | `F:/桌面/ol/ol-mod-olfinal/.git` | `D:/BaiduNetdiskDownload/使命召唤OL/_e1_regression/ol-mod-olfinal/.git` |
+| `origin` URL | `https://github.com/CODOL-EMU/恶性病毒禁止使用.git` | 同 F |
+| `--absolute-git-dir` | `F:/桌面/ol/恶性病毒禁止使用/.git` | `D:/BaiduNetdiskDownload/使命召唤OL/_e1_regression/恶性病毒禁止使用/.git` |
 | `git diff --check` | exit **0** | exit **0** |
 | `.git\index` mtime | 2026-10-09 12:26:40 | 2026-10-09 12:26:40 |
 
@@ -109,7 +109,7 @@
 | 命令 | `xmake f` → `xmake build -r ol_transport_lifecycle_tests`（workdir = F） |
 | 构建时间 | **2026-10-10 11:58:29** |
 | 构建耗时 | 30.171 s（强制全量重建） |
-| 产物路径 | `F:\桌面\ol\ol-mod-olfinal\build\bin\release\ol_transport_lifecycle_tests.exe` |
+| 产物路径 | `F:\桌面\ol\恶性病毒禁止使用\build\bin\release\ol_transport_lifecycle_tests.exe` |
 | 产物大小 | 3,826,176 B |
 | 产物 SHA-256 | `4BE2180D1856DB6A8CF1BBD831001BE8C059E2A519582A5DAED99BE7E5A18468` |
 | 运行结果 | `checks=106 failures=0`，exit 0 |
@@ -152,14 +152,14 @@
 
 ### 3.4 F 的 stage 快照（既有，本轮未触碰）
 
-`F:\桌面\ol\ol-mod-olfinal\build\stage\codol\Ayria\`（mtime 2026-10-09 17:01:07）：
+`F:\桌面\ol\恶性病毒禁止使用\build\stage\codol\Ayria\`（mtime 2026-10-09 17:01:07）：
 
 | 文件 | 大小 (B) | SHA-256 |
 | --- | --- | --- |
 | `Ayria\Injector32.exe` | 126,464 | `30CC97C0C2A67ED498BB85EBB60A08E27C769C6785E351A01D2F246B50E3F0E1` |
 | `Ayria\Bootstrapper32.dll` | 159,744 | `C52F6BEB848571797F696D0616597A1E505A73EF48D80BB55E30D059E9A97D28` |
 | `Ayria\ol_room_owner.exe` | 283,648 | `354D5B29834D1FFD2CB51E36B2C5385E5B55E09825E9BA5EB7206A1E676EBCB3` |
-| `Ayria\Assets\*` | — | 44 条目录清单，逐项哈希见 `build\stage\codol\ol-mod-runtime-manifest.json` |
+| `Ayria\Assets\*` | — | 44 条目录清单，逐项哈希见 `build\stage\codol\恶性病毒禁止使用-runtime-manifest.json` |
 
 > **本轮未部署、未复制该 stage 到任何位置。** `E:\CODOL_SANDBOX\RUN001\Ayria\` 的 44 文件来自 2026-10-09 17:07 的前轮操作，本轮只读。
 

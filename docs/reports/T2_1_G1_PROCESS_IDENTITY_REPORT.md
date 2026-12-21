@@ -1,7 +1,7 @@
 # T2_1_G1_PROCESS_IDENTITY_REPORT — PID 与目标进程身份校验
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **修复范围**：`tools/runtime/CodolGameServerControl.py`（工具）、`tools/runtime/CodolGame.py`（调用方预检）
 **结论**：**G1 已修复**。PID 身份在三个独立层次校验，任一层次失败即**失败关闭**；新增 19 项 G1 相关单测全部通过。剩余限制见 §6。
 

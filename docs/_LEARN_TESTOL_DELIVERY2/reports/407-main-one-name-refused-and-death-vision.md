@@ -114,7 +114,7 @@ dest1yo 3.3.3.3 不发 ⇒ 不是"补移植缺口"
 ```php
 // CODREF(g_run_frame): exact client0x46CEF0/46CE80 and three original
 // Factory recordings agree: zm_begin100, then400ms later map2000.
-// OLMOD(factory-entry): first Playing is our readiness adapter. It
+// 恶性病毒禁止使用(factory-entry): first Playing is our readiness adapter. It
 // keeps stationary FX/camera separate from the generation-owned native
 // arrival movement hold established at ClientSpawn. MP is unchanged.
 ```
@@ -357,7 +357,7 @@ if (victimEntity) { ... }
 
 ```php
 // WHETHER THIS IS SENT HAS NEVER BEEN MEASURED. The `3` trigger is an
-// INVENTION (see the OLMOD note above) and retail dm sends no `3` at
+// INVENTION (see the 恶性病毒禁止使用 note above) and retail dm sends no `3` at
 // all, so nothing in this project's record shows the grayscale death
 // effect working live -- section 99's live verification was type 0
 // and the six configstrings, not this. On 2026-08-23 a player

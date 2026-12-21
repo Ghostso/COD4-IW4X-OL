@@ -1,7 +1,7 @@
 import json, sys
 from pathlib import Path
 sys.stdout.reconfigure(encoding="utf-8")
-p = Path("E:/CODOL_SANDBOX/RUN001/ol-mod-runtime-manifest.json")
+p = Path("E:/CODOL_SANDBOX/RUN001/恶性病毒禁止使用-runtime-manifest.json")
 d = json.loads(p.read_text(encoding="utf-8-sig"))
 print("top-level keys:", list(d.keys())[:20])
 files = d.get("files") or d.get("Files") or []

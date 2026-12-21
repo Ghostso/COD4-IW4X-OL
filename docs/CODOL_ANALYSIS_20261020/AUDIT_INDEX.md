@@ -49,7 +49,7 @@
 | [DIAGNOSTIC_RUNS_20261021_DIRECT_145654_INVENTORY.csv](./DIAGNOSTIC_RUNS_20261021_DIRECT_145654_INVENTORY.csv) | 3. 诊断清单 | 已生成 | 434 paths, all independently SHA-256 hashed |
 | [DIAGNOSTIC_RUNS_20261021_DIRECT_145654_INVENTORY.summary.json](./DIAGNOSTIC_RUNS_20261021_DIRECT_145654_INVENTORY.summary.json) | 3. 诊断清单摘要 | 已生成 | 112,934,300 B; raw pcap must not be published as-is |
 | [THIRD_ROUND_EVIDENCE_LEDGER.md](./THIRD_ROUND_EVIDENCE_LEDGER.md) | 3. 第三轮证据总账 | 已建立 | 3.19 目标轴、同族参考和外部架构证据入口 |
-| [THIRD_ROUND_VERSION_MATRIX.md](./THIRD_ROUND_VERSION_MATRIX.md) | 3. 版本差异 | 已建立 | 3.19 对 2697、3.3.3.3、1.1.1.13 及外部参考 |
+| [THIRD_ROUND_VERSION_MATRIX.md](./THIRD_ROUND_VERSION_MATRIX.md) | 3. 版本差异 | 已建立 | 3.19 对 2697、3.3.3.3、恶性病毒禁止使用 及外部参考 |
 | [THIRD_ROUND_CAPABILITY_MATRIX.md](./THIRD_ROUND_CAPABILITY_MATRIX.md) | 3. 能力矩阵 | 已建立 | A-S 目标状态、同族参考与外部参考分开登记 |
 | [THIRD_ROUND_ACCEPTANCE_PLAN.md](./THIRD_ROUND_ACCEPTANCE_PLAN.md) | 3. 验收方案 | 已建立 | 构建、启动、协议、世界、移动、快照、对局和对照门 |
 | [THIRD_ROUND_EXTERNAL_GAPS.md](./THIRD_ROUND_EXTERNAL_GAPS.md) | 3. 外部逆向需求 | 已建立 | 限制完整还原，不阻止第三轮分析启动 |
@@ -79,7 +79,7 @@
 
 - 未启动 CODOL 客户端、战斗服、Auth/Lobby 或 IIPS。
 - 未修改 `REF_LOBBY_KIT`、`CODOL_VERIFIED_GOLDEN_20261019` 或其他冻结输入。
-- 未执行 ol-mod 的构建、测试、安装或覆盖游戏目录。
+- 未执行 恶性病毒禁止使用 的构建、测试、安装或覆盖游戏目录。
 - 清单中的 `/mem_linear*/` 与 `run_*` 是历史运行和扫描产物，不自动视为 3.19 可直接复用的证据。
 
 ## 当前一手证据入口
@@ -87,7 +87,7 @@
 - CODOL：`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001`、`CODOL_2697_SERVER_STATIC_ANALYSIS_20261011`、`14_SERVER_KNOWLEDGE_ATLAS_001`、`11_CUSTOM_SERVER_FEASIBILITY_001`、`CODOL-BATTLE-SERVER-TRACE-034`
 - CODOL C# 原型：`CODOL-Combat-Server-v0.1`
 - CODOL 第二实现：`CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047`
-- CODOL ol-mod 参考：`_e1_regression/ol-mod-olfinal`
+- CODOL 恶性病毒禁止使用 参考：`_e1_regression/恶性病毒禁止使用`
 - CoD4x：`CoD4x_Server-21.2`
 - IW4X：`IW4X/iw4x-client`；资产候选 `DEV-BOOKING/_lineage021/iw4x-rawfiles`
 
@@ -96,7 +96,7 @@
 1. 3.19 客户端的完整运行时镜像或等价静态恢复镜像。
 2. 3.19 真实战斗通道抓包，至少含一条 configstring、gamestate 与 snapshot。
 3. `mp_firingrange` 的 CLIPMAP_MP、MAP_ENTS、COMWORLD/PHYSICS 导出。
-4. 用户所述 3.19 目标 C 语言战斗服的原始路径与构建标识；当前可见对象中，047 与 v0.1 为 C#，旧 C 服的版本为 1.1.1.13。
+4. 用户所述 3.19 目标 C 语言战斗服的原始路径与构建标识；当前可见对象中，047 与 v0.1 为 C#，旧 C 服的版本为 恶性病毒禁止使用。
 5. CoD4x 的可复现 32 位构建环境与合法 Cod4 服务端资产。
 6. IW4X 16 个 submodule 的锁定版本初始化，以及匹配的 MW2/IW4 宿主二进制。
 

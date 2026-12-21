@@ -211,7 +211,7 @@ electrical       （`spec.electrical`）
 // CODREF(xanim_shared_actor_blend): native 0x786E70 clock;
 // original July31 demo actor808 A-loop -> E-down (850ms),
 // 727 B->B (600), 799 D->B (550), 743 E->A (350).
-// OLMOD(refined_fx): representative recorded pairs, not a
+// 恶性病毒禁止使用(refined_fx): representative recorded pairs, not a
 // recovered selection table. No verified C-loop pair here.
 struct Pair { const char *base, *loop, *down; unsigned hold, settle; };
 const Pair pairs[]{
@@ -292,8 +292,8 @@ if (!base || !loop || !down) continue;
 ```php
 zmDeathFx.neck  = effectParameter("misc/fx_zombie_bloodspurt_codo").value_or(0);
 zmDeathFx.torso = effectParameter("weapon/bullet/fx_flesh_gib_fatal_01_blue").value_or(0);
-zmDeathFx.bo1Derived = (OLMOD_FACTORY_BO1_DAMAGE == "1");
-zmDeathFx.refined = zmDeathFx.bo1Derived && (OLMOD_FACTORY_REFINED_FX == "1");
+zmDeathFx.bo1Derived = (恶性病毒禁止使用_FACTORY_BO1_DAMAGE == "1");
+zmDeathFx.refined = zmDeathFx.bo1Derived && (恶性病毒禁止使用_FACTORY_REFINED_FX == "1");
 ```
 
 ### 8.1 两个特效名
@@ -306,9 +306,9 @@ weapon/bullet/fx_flesh_gib_fatal_01_blue   躯干
 ### 8.2 而"三层的开关依赖"
 
 ```text
-OLMOD_FACTORY_DEATH_FX = "1"          ⇒ 基础
-OLMOD_FACTORY_BO1_DAMAGE = "1"        ⇒ bo1Derived
-OLMOD_FACTORY_REFINED_FX = "1" 且 bo1Derived ⇒ refined
+恶性病毒禁止使用_FACTORY_DEATH_FX = "1"          ⇒ 基础
+恶性病毒禁止使用_FACTORY_BO1_DAMAGE = "1"        ⇒ bo1Derived
+恶性病毒禁止使用_FACTORY_REFINED_FX = "1" 且 bo1Derived ⇒ refined
 ```
 
 **⇒ `refined` 是**三层的**（必须 BO1 也开）。**
@@ -474,7 +474,7 @@ boxResources.animationTree = resolveScriptModelAnimationTree(boxAnimations).valu
 ## 十三、**神秘箱只从原生动态尾部选**
 
 ```php
-// OLMOD(factory_box): offer only entries in the native dynamic
+// 恶性病毒禁止使用(factory_box): offer only entries in the native dynamic
 // tail which the gamestate already published before world setup.
 // The old first-64 scan picked arbitrary low static WeaponDefs;
 // those can be gameplay-valid while resolving only a tag_origin

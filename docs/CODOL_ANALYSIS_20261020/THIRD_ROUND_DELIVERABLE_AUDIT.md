@@ -12,7 +12,7 @@
 |---|---|---|
 | 三套服务器的血缘分级 | CROSS_VALIDATION.md 第 1.1 节 | 已完成 |
 | 代码派生/架构同构/算法同族/线协议/资产格式等级 | CROSS_VALIDATION.md 第 0、1.1、2、3 节 | 已完成 |
-| 3.19 与 2.6.9.7、3.3.3.3、1.1.1.13 的版本差异 | THIRD_ROUND_VERSION_MATRIX.md | 已完成 |
+| 3.19 与 2.6.9.7、3.3.3.3、恶性病毒禁止使用 的版本差异 | THIRD_ROUND_VERSION_MATRIX.md | 已完成 |
 | 可借鉴/仅参考算法/禁止直接套用 | CROSS_VALIDATION.md 第 4 节、THIRD_ROUND_CAPABILITY_MATRIX.md | 已完成 |
 | 新服务器模块边界、所有权、接口、验收测试 | SERVER_RECONSTRUCTION_SPEC.md 第 6-11 节、THIRD_ROUND_ACCEPTANCE_PLAN.md | 已完成 |
 | 最终缺口与外部逆向需求 | THIRD_ROUND_EXTERNAL_GAPS.md | 已完成 |
@@ -32,7 +32,7 @@
 
 1. 3.19 与全部对象逐一交叉。
 2. 3.19 证据边界冻结。
-3. 其后比较 2697、3.3.3.3、1.1.1.13、CoD4x、IW4X 之间的剩余关系。
+3. 其后比较 2697、3.3.3.3、恶性病毒禁止使用、CoD4x、IW4X 之间的剩余关系。
 4. 任何外部证据不得覆盖 3.19 的目标字节。
 
 ## 4. 当前证据边界

@@ -1,7 +1,7 @@
 import re, random
 IMG = r"D:\BaiduNetdiskDownload\使命召唤OL\CODOLServer\_mainline\_dyn100_run_20260925_182324\live\image_best.bin"
 d=open(IMG,'rb').read()
-src=open(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\references\client_probe\CodolNetchanTrace.py",encoding="utf-8",errors="replace").read()
+src=open(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\references\client_probe\CodolNetchanTrace.py",encoding="utf-8",errors="replace").read()
 # collect module.base.add(0x....) constants
 rv=[(m.group(1),int(m.group(2),16)) for m in re.finditer(r"const\s+(\w+)\s*=\s*module\.base\.add\(0x([0-9A-Fa-f]+)\)", src)]
 print("probe RVA constants found:", len(rv))

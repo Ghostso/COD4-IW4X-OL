@@ -2,7 +2,7 @@
 
 **学习范围**：`DedicatedProcessPatches.cpp`（39,058 B / 969 行）+ `ClientRenderFrameHook.cpp`（32,154 B / 811 行）
 **性质**：全实测（**两文件逐行读完**）
-**★★★★★ 本报告收录十个重大发现**：①**八个补丁的完整 RVA 与原始字节** ②**单实例 GUID 的两个版本（…BB30 / …BB31）** ③**`OLMOD_CLIENT_INSTANCE` 1..9 的第四字符替换** ④**双页解包判据（`0x37EE5A` + `0x34EF10`）** ⑤**两页的 13:27 / 13:37 对照实测** ⑥**渲染钩子的 `pushad`+`pushfd`+尾跳** ⑦**`Material` 头的 104 字节布局** ⑧**fiber slot 必须 = 1** ⑨**纹理语义的三种判定（`sampler` 名 / `_n`/`_s`/`_c` 后缀 / `~` 破坏形式）** ⑩**`queueForgeChain` 的"先全建后入队"**
+**★★★★★ 本报告收录十个重大发现**：①**八个补丁的完整 RVA 与原始字节** ②**单实例 GUID 的两个版本（…BB30 / …BB31）** ③**`恶性病毒禁止使用_CLIENT_INSTANCE` 1..9 的第四字符替换** ④**双页解包判据（`0x37EE5A` + `0x34EF10`）** ⑤**两页的 13:27 / 13:37 对照实测** ⑥**渲染钩子的 `pushad`+`pushfd`+尾跳** ⑦**`Material` 头的 104 字节布局** ⑧**fiber slot 必须 = 1** ⑨**纹理语义的三种判定（`sampler` 名 / `_n`/`_s`/`_c` 后缀 / `~` 破坏形式）** ⑩**`queueForgeChain` 的"先全建后入队"**
 
 ---
 
@@ -70,7 +70,7 @@ static_assert(ClientSingleInstanceName.size() == DedicatedSingleInstanceName.siz
 
 ★★★★★ **⇒ 两个 GUID **只差最后一个字符**（`30` vs `31`）⇒ 长度相同 ⇒ `memcmp` 可互换。**
 
-### ★★★★★ **`OLMOD_CLIENT_INSTANCE` 的第四字符替换**
+### ★★★★★ **`恶性病毒禁止使用_CLIENT_INSTANCE` 的第四字符替换**
 
 ```cpp
 auto clientInstanceSingleInstanceName(const std::uint32_t instance)
@@ -160,7 +160,7 @@ AccessibilityStartupBranch{ 0x37F846, **0x11** },
 ### ★★★★★ **补丁 7 的注释（第 920–926 行，逐字）**
 
 ```
-// LOCAL OVERRIDE (olmod-local, **2026-10-03**). See the header for the measured
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, **2026-10-03**). See the header for the measured
 // **t=0 / t=4 s byte pairs**. **Two INDEPENDENT pages are checked**, because **a single
 // page only proves the packer got that far** -- **2026-10-03 13:37 measured a client that
 // ran initialize() the moment 0x0037EE5A flipped (t=2080 ms) and then died at t=4567 ms**,
@@ -753,7 +753,7 @@ the pointers**"（第 57/181–182 行）。**
 | 3 | ★★★★★ 反汇编 | `cmp dword ptr [0x0E1F80C0], **0xB7**` / `mov eax,[ebp+8]` / `push ebx,esi,edi` / `mov edi,[ebp+0x10]` / `mov [esp+0x10],eax` / **`jnz +0x2D`** |
 | 4 | ★★★ 可重定位 | `[2..5]` = 地址 `0x0E1F80C0`；`[23]` = 分支操作码 ⇒ **比对时跳过** |
 | 5 | ★★★★★ **两个 GUID** | Client **`...D2317C94BB30}}`** / Dedicated **`...D2317C94BB31}}`**（**只差末字符**） |
-| 6 | ★★★★★ **`OLMOD_CLIENT_INSTANCE`** | **1..9**；替换 **`result[size-4]`**（倒数第 4 字符 = `'3'`）⇒ `2` ⇒ `...BB20}}` |
+| 6 | ★★★★★ **`恶性病毒禁止使用_CLIENT_INSTANCE`** | **1..9**；替换 **`result[size-4]`**（倒数第 4 字符 = `'3'`）⇒ `2` ⇒ `...BB20}}` |
 | 7 | ★★★ 两处范围 | `configuredClientInstance` **1..9**；`patchClientInstanceSingleInstanceBuffer` **2..9** ⇒ **逻辑一致** |
 | 8 | ★★★★★ **客户端帧 4 调用** | `0xFE650` **`E8 6B 43 0C 00`** / `0xFE695` **`E8 E6 43 0C 00`** / `0xFE6A9` **`E8 D2 F9 FF FF`** / `0xFE6B4` **`E8 17 72 F7 FF`** |
 | 9 | ★★★ 跨度 | **`0xFE650..0xFE6B9`**（**0x69 = 105 字节**）⇒ 一起 `VirtualProtect` |
@@ -811,7 +811,7 @@ the pointers**"（第 57/181–182 行）。**
 
 ### 3. ★★★★★ **两个 GUID 只差末字符**（`…BB30` / `…BB31`）⇒ `memcmp` 可互换
 
-### 4. ★★★★★ **`OLMOD_CLIENT_INSTANCE` 2..9 替换倒数第 4 字符**
+### 4. ★★★★★ **`恶性病毒禁止使用_CLIENT_INSTANCE` 2..9 替换倒数第 4 字符**
 
 ### 5. ★★★★★ **双页解包判据有精确的失败对照**（13:37 死 / 13:27 活）
 

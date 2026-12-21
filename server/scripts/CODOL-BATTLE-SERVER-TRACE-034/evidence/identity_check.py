@@ -10,6 +10,6 @@ b=d; pe=struct.unpack_from("<I",b,0x3C)[0]; opt=pe+24
 print("%-10s TimeDateStamp=%08X SizeOfImage=%08X SizeOfHeaders/FileAlign=%X" % ("image_best",
       struct.unpack_from("<I",b,pe+8)[0], struct.unpack_from("<I",b,opt+56)[0], struct.unpack_from("<I",b,opt+60)[0]))
 print()
-print("009 manifest: ol-mod out.exe (044c396c...) TimeDateStamp 0x6096930A SizeOfImage 0x0E5D6000  <-- NOT local")
+print("009 manifest: 恶性病毒禁止使用 out.exe (044c396c...) TimeDateStamp 0x6096930A SizeOfImage 0x0E5D6000  <-- NOT local")
 print("009 manifest: local EXE (36997674...)  TimeDateStamp 0x6096930A SizeOfImage 0x0E659000")
 print("=> image_best SizeOfImage=%08X matches local EXE (0x0E659000)?" % struct.unpack_from("<I",b,opt+56)[0])

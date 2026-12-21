@@ -214,7 +214,7 @@ __asm
 ### ★★★★★ 事务化语义（第 65–71 行，逐字）
 
 ```cpp
-// OLMOD(playerstate-entitystate-transaction): **the native function can
+// 恶性病毒禁止使用(playerstate-entitystate-transaction): **the native function can
 // mutate both inputs**, so source publication waits until conversion,
 // animation-context restoration and typed projection **all succeed**.
 ```
@@ -270,7 +270,7 @@ if (!writeNativeProtectedPlayerStateFlags(playerCandidate, plaintextProtectedFla
     return false;
 ...调用原生函数...
 // The engine's **SET accessor replaced ps+0x10 with its encoded form**, and that is
-// the dword ol-mod reads **otherFlags** from. Leaving it there made the server's own
+// the dword 恶性病毒禁止使用 reads **otherFlags** from. Leaving it there made the server's own
 // otherFlags **a different random number every frame** -- which the snapshot frame
 // validator then refused (`playerstate domain refused otherFlags=...`),
 // so **no snapshot ever reached the client**.
@@ -281,7 +281,7 @@ captureNativeProtectedPlayerStateFlags(playerCandidate, plaintextProtectedFlags)
 ```
 引擎的 **SET 访问器把 `ps+0x10` 换成编码形式**
         ↓
-★★★ 而 ol-mod 正是从那个 dword 读 **`otherFlags`**
+★★★ 而 恶性病毒禁止使用 正是从那个 dword 读 **`otherFlags`**
         ↓
 ★★★ ⇒ 服务端自己的 `otherFlags` **每帧都是不同的随机数**
         ↓
@@ -351,7 +351,7 @@ constexpr std::uint32_t ReportsPerEntityState = **64**;
 ### 3.1 ★★★★★ 完整注释（第 48–62 行，逐字）
 
 ```cpp
-// LOCAL OVERRIDE (olmod-local, **2026-10-03**) -- **.tp3 UNPACK ORDER**.
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, **2026-10-03**) -- **.tp3 UNPACK ORDER**.
 //
 // Every install* function above reads **THIS process's own in-memory image**.
 // On the distributed client that image is **still packed** when the plugin's
@@ -861,7 +861,7 @@ if (held && now >= nextRepeat) { nextRepeat = now + RepeatInterval; send(userId,
 
 ```cpp
 // **ZERO, DELIBERATELY**: "**resolve me by the address I am sending from**".
-// A client **CANNOT name itself** here. It knows **OLMOD_PLATFORM_USER_ID
+// A client **CANNOT name itself** here. It knows **恶性病毒禁止使用_PLATFORM_USER_ID
 // (0x01100001DEADC0DE)** and the server knows **the xuid out.exe put in its connect
 // string, which is the C# AuthServer's sequentially issued account** --
 // **a live match ran with 69420 and 69422 against platform ids ...C0DE and ...C0DF**.
@@ -871,7 +871,7 @@ if (held && now >= nextRepeat) { nextRepeat = now + RepeatInterval; send(userId,
 
 ★★★★★ **⇒ 四个精确值：**
 ```
-客户端知道：**`OLMOD_PLATFORM_USER_ID = 0x01100001DEADC0DE`**
+客户端知道：**`恶性病毒禁止使用_PLATFORM_USER_ID = 0x01100001DEADC0DE`**
 服务端知道：**out.exe 在 connect 串里的 xuid** = **C# AuthServer 顺序发放的账号**
         ↓
 ★★★ 实测一局：**`69420`** 和 **`69422`** ↔ 平台 id **`...C0DE`** 和 **`...C0DF`**
@@ -885,11 +885,11 @@ if (held && now >= nextRepeat) { nextRepeat = now + RepeatInterval; send(userId,
 ### ★★★★★ **调试电池的两个开关**（第 185–186 行）
 
 ```cpp
-if (environmentValue("OLMOD_ZM_DEBUG_BATTERY") != "1" ||
-    OlMod::DedicatedControl::configuredHostAddress() != "127.0.0.1") return;
+if (environmentValue("恶性病毒禁止使用_ZM_DEBUG_BATTERY") != "1" ||
+    恶性病毒禁止使用::DedicatedControl::configuredHostAddress() != "127.0.0.1") return;
 ```
 
-★★★ **⇒ **双重门禁**：`OLMOD_ZM_DEBUG_BATTERY=1` **且** host 必须是 **`127.0.0.1`**。**
+★★★ **⇒ **双重门禁**：`恶性病毒禁止使用_ZM_DEBUG_BATTERY=1` **且** host 必须是 **`127.0.0.1`**。**
 **⇒ 记录为**安全设计**（远端不可用）。**
 
 ### ★★★ 三个别名键（第 197 行）
@@ -1074,7 +1074,7 @@ private:
 ClientCharacterPresentation characterPresentation;                       // ★ 单值
 std::map<std::string, SvResolvedLoadout>   loadouts;                     // 按 loadout 名
 std::map<std::string, SvResolvedPerks>     perks;
-std::map<std::string, OlMod::DedicatedSession::EquipmentRequest> equipment;
+std::map<std::string, 恶性病毒禁止使用::DedicatedSession::EquipmentRequest> equipment;
 std::map<std::string, SvResolvedEquipment> offhands;
 std::optional<SvResolvedRewards>           rewards;                      // ★ 共享 class-0
 ```
@@ -1283,10 +1283,10 @@ NotRequested / Installed / AlreadyInstalled / UnexpectedBytes / UnsupportedHost
 ### ★★★ 开关（第 6 行，逐字）
 
 ```
-"**Off unless `OLMOD_DISCONNECT_WITNESS=1`**."
+"**Off unless `恶性病毒禁止使用_DISCONNECT_WITNESS=1`**."
 ```
 
-★ **⇒ 与 `CODOL_ANIMTREE_*` 的**不同前缀**（`OLMOD_` vs `CODOL_`）⇒ 记录为**命名不一致**。**
+★ **⇒ 与 `CODOL_ANIMTREE_*` 的**不同前缀**（`恶性病毒禁止使用_` vs `CODOL_`）⇒ 记录为**命名不一致**。**
 
 ---
 
@@ -1345,8 +1345,8 @@ NotRequested / Installed / AlreadyInstalled / UnexpectedBytes / UnsupportedHost
 | 49 | ★★★★★ **noclip 五个常量** | `VK_LMENU` / **33 ms** / **500 ms** / **1500 ms** / **150 ms** |
 | 50 | ★★★ `VK_LMENU` 的理由 | `VK_MENU` 也会响应右 Alt；**AltGr = 右Alt+Ctrl** |
 | 51 | ★★★★★ **前台检查** | `GetAsyncKeyState` 是**全局**的；**Alt 正是 alt-tab 键** ⇒ 不检查就是**常见情况** |
-| 52 | ★★★★★ **`ResolveBySenderAddress = 0`** | 客户端知道 `OLMOD_PLATFORM_USER_ID`=`0x01100001DEADC0DE`；服务端知道 **C# AuthServer 顺序号**；实测 **69420 / 69422** ↔ **...C0DE / ...C0DF** |
-| 53 | ★★★ 调试电池双门禁 | `OLMOD_ZM_DEBUG_BATTERY=1` **且** host = **`127.0.0.1`** |
+| 52 | ★★★★★ **`ResolveBySenderAddress = 0`** | 客户端知道 `恶性病毒禁止使用_PLATFORM_USER_ID`=`0x01100001DEADC0DE`；服务端知道 **C# AuthServer 顺序号**；实测 **69420 / 69422** ↔ **...C0DE / ...C0DF** |
+| 53 | ★★★ 调试电池双门禁 | `恶性病毒禁止使用_ZM_DEBUG_BATTERY=1` **且** host = **`127.0.0.1`** |
 | 54 | ★★★★★ **`cg = table[selector] ^ 0xFBB2C97A`** | **不是** `table[localClientNum]`；实测 selector **5** / **3**；边界 **64** 是守卫非声明 |
 | 55 | ★★★★★ **battery 六个偏移** | `base+0x7EC3B58` selector / `base+0x181D188+sel*4` encoded / `cg+0` commandTime / `cg+4` pmType(**==0**) / `cg+0x1A4` health(**420**) / `cg+0x158` client(**<18**) |
 | 56 | ★★ `cg+0x20C` | 服务端 **Pmove 影子**,两个活客户端**都保持零** |
@@ -1367,7 +1367,7 @@ NotRequested / Installed / AlreadyInstalled / UnexpectedBytes / UnsupportedHost
 | 71 | ★★★ `FrameHook` 顺序 | 先 `call [OriginalComFrame]` **再** `pushfd`+`pushad` ⇒ 原函数会破坏标志 |
 | 72 | ★★★ 蹦床构造 | 原 5 字节 + **`E9`** 跳回 `target+5` |
 | 73 | ★★★ `DisconnectWitness` 五个结果 | `NotRequested`/`Installed`/`AlreadyInstalled`/`UnexpectedBytes`/`UnsupportedHost` |
-| 74 | ★★ 命名不一致 | `OLMOD_DISCONNECT_WITNESS` vs `CODOL_ANIMTREE_*` |
+| 74 | ★★ 命名不一致 | `恶性病毒禁止使用_DISCONNECT_WITNESS` vs `CODOL_ANIMTREE_*` |
 
 ---
 

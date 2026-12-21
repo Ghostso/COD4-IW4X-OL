@@ -168,7 +168,7 @@ if (!route.fullNavigationBounds && mayPromoteNavigationBounds) {
         FullActorNavigationBounds, ActorWorldContentMask, movementFilter);
     if (occupancyTrace && !occupancyTrace->allSolid && !occupancyTrace->startSolid) {
         route.fullNavigationBounds = true;
-        OlMod::RuntimeLog::write(..., "ZMNAVBODY serverTime=... entity=... radius=15");
+        恶性病毒禁止使用::RuntimeLog::write(..., "ZMNAVBODY serverTime=... entity=... radius=15");
     }
 }
 const auto &actorNavigationBounds = route.fullNavigationBounds

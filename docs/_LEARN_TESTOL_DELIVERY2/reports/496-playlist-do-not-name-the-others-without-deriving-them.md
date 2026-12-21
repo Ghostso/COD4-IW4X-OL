@@ -422,5 +422,5 @@ bool validName(const std::string_view value)
 
 - `2500` 与 `2483` 的语义（注释明说"不要命名"）。
 - `SvConfigStringGenerationRequirement` 的另一个值。
-- `OlMod::CodolPlaylist::parse` 的实现（在 `shared/` 那边）。
+- `恶性病毒禁止使用::CodolPlaylist::parse` 的实现（在 `shared/` 那边）。
 - 下一个文件：`sv_script_source_mp.cpp`（`10,500` 字节）或 `sv_native_characterinfo_mp.cpp`（`10,495` 字节）。

@@ -45,7 +45,7 @@
 
 所以这个标志由 `SvSnapshotFrame::useEntityBaselines` 驱动，**只有世界把这些静态实体发布在那些号上时才置位**；没有提取表的地图上它保持关闭，编号保持本服务器自己的。
 
-`OLMOD_SNAPSHOT_ENTITY_BASELINES=0` 可以不开编译器关掉，用于在同一活客户端上 A/B 两种线形。
+`恶性病毒禁止使用_SNAPSHOT_ENTITY_BASELINES=0` 可以不开编译器关掉，用于在同一活客户端上 A/B 两种线形。
 
 ### 2.3 ps+0x10 的 flags 是**与引擎共享**的
 
@@ -239,7 +239,7 @@ CSV 契约：首行节点数；之后每行 `"x y z"` / 空格分隔的链接索
 
 ## 八、击杀回放归档：只有记录，没有回放
 
-本阶段（A1）只建 A2 会重放的环形缓冲，`OLMOD_KILLCAM_ARCHIVE` 默认 **OFF**。
+本阶段（A1）只建 A2 会重放的环形缓冲，`恶性病毒禁止使用_KILLCAM_ARCHIVE` 默认 **OFF**。
 
 背景：2697 的 `_killcam.gsc` 设 `self.archivetime = killcamofftime`，当 `camtime <= 0` 时取消——即引擎没有录制的游戏时间可回退。本服务器有四个 playerState killcam 字段和 `setPlayerKillCam`，但**完全没有归档**，所以每次死亡都走取消分支（`killCamRecordingAvailable=false`）。
 

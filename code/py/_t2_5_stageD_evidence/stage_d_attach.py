@@ -18,7 +18,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-RUNTIME = Path("F:/桌面/ol/ol-mod-olfinal/tools/runtime")
+RUNTIME = Path("F:/桌面/ol/恶性病毒禁止使用/tools/runtime")
 CONTROL_SOURCE = Path("D:/BaiduNetdiskDownload/使命召唤OL/_t2_5_evidence_run2/generated_control_script.js")
 PROBE_SOURCE = EVIDENCE / "t25_export_probe.js"
 GAME = Path("E:/CODOL_SANDBOX/RUN001")

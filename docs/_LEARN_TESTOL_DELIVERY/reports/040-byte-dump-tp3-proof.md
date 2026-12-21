@@ -177,7 +177,7 @@ return al;                 // → 1
 补丁后： al = 1; （跳过判断）; 保留后续副作用
 ```
 
-★ **这是 `OLMOD_ALLOW_UNSIGNED_FASTFILES` 的一个子步骤，
+★ **这是 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES` 的一个子步骤，
 与换战斗服无关。**
 
 ### 4. ★★ 插件能正常工作**正是因为**它读运行时内存

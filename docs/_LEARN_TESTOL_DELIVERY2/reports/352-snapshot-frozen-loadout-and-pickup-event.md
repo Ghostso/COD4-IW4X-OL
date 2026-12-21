@@ -147,7 +147,7 @@ resolved.weaponAssetIndex = weaponAssetIndex;
 // alone was measured to change nothing the player could see, because the weapon
 // is never in the snapshot.
 auto announced = reliableCommandSender_(clientNum, "a " + std::to_string(weaponAssetIndex));
-OlMod::RuntimeLog::write(..., "weapon ANNOUNCE a " + ... + (announced ? " queued" : " REJECTED") : " NO SENDER");
+恶性病毒禁止使用::RuntimeLog::write(..., "weapon ANNOUNCE a " + ... + (announced ? " queued" : " REJECTED") : " NO SENDER");
 // AND FIRE THE ACQUIRE EVENT, which is the half that tells the client to take
 // the weapon rather than merely draw it. MEASURED in
 // C-2021-7-25[22-23-22]dmz: every `a <n>` is followed about 300 ms later by a
@@ -156,7 +156,7 @@ OlMod::RuntimeLog::write(..., "weapon ANNOUNCE a " + ... + (announced ? " queued
 // and 35 fires again on its own every time the player swaps guns.
 //
 // THE NUMBER IS A DIAL, because the id is measured from ONE capture and its
-// meaning is inferred. OLMOD_DMZ_PICKUP_EVENT=0 turns it off; any other number
+// meaning is inferred. 恶性病毒禁止使用_DMZ_PICKUP_EVENT=0 turns it off; any other number
 // sends that id instead, so the next candidate costs a restart rather than a
 // rebuild.
 ```
@@ -177,7 +177,7 @@ OlMod::RuntimeLog::write(..., "weapon ANNOUNCE a " + ... + (announced ? " queued
      · **全部七个**
 7. ⇒ **而 35 在玩家每次换枪时自己又发一次**
 8. ⇒ **那个号是一个【旋钮】，因为 id 是从【一个】捕获里测的而它的意义是推断的**
-9. ⇒ **`OLMOD_DMZ_PICKUP_EVENT=0` 关掉它；任何其它号发那个 id 取而代之**
+9. ⇒ **`恶性病毒禁止使用_DMZ_PICKUP_EVENT=0` 关掉它；任何其它号发那个 id 取而代之**
 10. ⇒ **所以下一个候选值花一次重启而不是一次重编**
 ```
 
@@ -227,7 +227,7 @@ playerState 字段  服务端的认知
 
 ### 3.5 而**"那个号是一个旋钮"**
 
-**✅ 与 §349 的"`OLMOD_PLAYER_VOCALS=0`"、§350 的"`OLMOD_FACTORY_POWER_MOTION=1`"**同族。**
+**✅ 与 §349 的"`恶性病毒禁止使用_PLAYER_VOCALS=0`"、§350 的"`恶性病毒禁止使用_FACTORY_POWER_MOTION=1`"**同族。**
 
 **⇒ **环境变量作为旋钮** 是一个**反复的模式**。**
 
@@ -261,7 +261,7 @@ playerState 字段  服务端的认知
 ## 四、**SD 死亡保持**（本组第三重要）
 
 ```php
-// OLMOD(sd-round-death-hold): 经典爆破 is the one round-based mode this
+// 恶性病毒禁止使用(sd-round-death-hold): 经典爆破 is the one round-based mode this
 // server boots (the live boot line names it: "map spawn classes
 // mp_crash_tropical sd:"), and its respawn belongs to the round, not to
 // the death animation. Measured before this gate, on the opposing bots:
@@ -315,14 +315,14 @@ roundBasedDeathHold_ = (gameType == "sd");
 
 **✅ 与 §346 的"两处 allowlist 独立"**同族（**改动范围精确**）。**
 
-### 4.4 而**三个 OLMOD 环境变量在同一段**
+### 4.4 而**三个 恶性病毒禁止使用 环境变量在同一段**
 
 ```text
-OLMOD_FACTORY_POWER_MOTION      == "1" 且 zm_factory_sh + zm
-OLMOD_ZM_COOP_REVIVE            == "1" 且 zm_factory_sh + zm
-OLMOD_ZM_DEBUG_GODMODE          == "1" 且 factoryArrivalMap_
-OLMOD_FACTORY_PERK_MACHINES     == "1" 且 zm_factory_sh + zm
-OLMOD_FACTORY_INTERACTABLES     == "1" 且 zm_factory_sh + zm
+恶性病毒禁止使用_FACTORY_POWER_MOTION      == "1" 且 zm_factory_sh + zm
+恶性病毒禁止使用_ZM_COOP_REVIVE            == "1" 且 zm_factory_sh + zm
+恶性病毒禁止使用_ZM_DEBUG_GODMODE          == "1" 且 factoryArrivalMap_
+恶性病毒禁止使用_FACTORY_PERK_MACHINES     == "1" 且 zm_factory_sh + zm
+恶性病毒禁止使用_FACTORY_INTERACTABLES     == "1" 且 zm_factory_sh + zm
 ```
 
 **⇒ 五个（不是三个）。**
@@ -649,7 +649,7 @@ for (start = 0; start < nodeCount; ++start) { ... }
 12. **"那个号是一个旋钮"** —— 因为 id 从**一个**捕获测得而意义是推断的。
 13. **SD 死亡保持：`msSinceDeath=1700` vs `deathAnimMs=1616`** ⇒ 重生死于动画结束 84ms 后 ⇒ 玩家报"bot 无尽重生"。
 14. **"只改死亡动画武装的重生，回合路径不动"** —— 改动范围精确。
-15. **五个 OLMOD 环境变量全部要求特定地图+模式**（双重门控），而 `roundBasedDeathHold_` 只看模式（因为它是修正不是特性）。
+15. **五个 恶性病毒禁止使用 环境变量全部要求特定地图+模式**（双重门控），而 `roundBasedDeathHold_` 只看模式（因为它是修正不是特性）。
 16. **`configureSpawnAndBrushModelEntities` 的失败回滚清十五项**，而 `reset()` 清六十八项 —— 回滚是子集。
 17. **⭐ staged-then-commit 是本文件的核心模式**（`stagedPool`/`stagedEntities`/`stagedDamageStates`）—— **第四次"事务性"**。
 18. **⚠ 回滚不清 `constBaselineTable_` 而它在检查前已赋值** —— 一处真实的不一致（可能无害）。

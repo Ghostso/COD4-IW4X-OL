@@ -118,7 +118,7 @@ W("07_UNKNOWN_BLOCKED.md", """# 07_UNKNOWN_BLOCKED — 未解决问题、原因�
 
 1. 本报告**不**主张已恢复完整游戏消息格式;仅确认存在 net-buffer 解码原语与平台分派器。
 2. 本报告**不**据函数名/相邻串推断协议语义。
-3. 本报告**不**主张与 OLD/2697/OL-mod/CoD4x/IW4x 任一实现相同。
+3. 本报告**不**主张与 OLD/2697/恶性病毒禁止使用/CoD4x/IW4x 任一实现相同。
 4. 本报告**不**把 TQOS 分派器当作游戏业务分派器。
 """)
 
@@ -132,7 +132,7 @@ W("08_CROSS_PROJECT_MATRIX.md", """# 08_CROSS_PROJECT_MATRIX — 六方交叉验
 | **CODOL 客户端(本任务)** | net-buffer 读取器(0x87C110/0x87D5A0)已确认;接收点 BLOCKED | — | **部分** |
 | OLD | 服务器侧 netchan(13B 等) | 需客户端消息布局对照 | NOT READY(缺客户端业务语义) |
 | 2697 | 服务器侧 netchan | 同上 | NOT READY |
-| OL-mod | 待核 | 同上 | NOT READY |
+| 恶性病毒禁止使用 | 待核 | 同上 | NOT READY |
 | CoD4x | netfield/msg 语义(公开) | 可与 0x87A890 sizeinfo 128/256/65536 语义对照 | CANDIDATE(仅原语级) |
 | IW4x | 同上 | 同上 | CANDIDATE(仅原语级) |
 

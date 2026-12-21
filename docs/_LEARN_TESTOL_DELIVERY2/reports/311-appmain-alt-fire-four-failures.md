@@ -225,7 +225,7 @@ if (!altToHost.contains(weaponAssetIndex)) return false;
 // assignment is being undone between here and the wire, which is what
 // the player sees as "it just readies my weapon" rather than
 // transforming it. Which stage undoes it is now instrumented rather
-// than guessed (OLMOD_LOG_ALT_WEAPON=1).
+// than guessed (恶性病毒禁止使用_LOG_ALT_WEAPON=1).
 ```
 
 ### 4.9 七层
@@ -254,10 +254,10 @@ if (!altToHost.contains(weaponAssetIndex)) return false;
 
 **✅ 一个**累积的诊断链条** —— 每一次失败都收窄了搜索空间。**
 
-## 五、而 `OLMOD_ALT_FIRE` 的**严格关断**
+## 五、而 `恶性病毒禁止使用_ALT_FIRE` 的**严格关断**
 
 ```cpp
-if (const auto *const altFire = std::getenv("OLMOD_ALT_FIRE");
+if (const auto *const altFire = std::getenv("恶性病毒禁止使用_ALT_FIRE");
     !(altFire && altFire[0] == '0' && !altFire[1]))
 {
     Server.setAltFireResolver([](const std::uint16_t weaponAssetIndex) {
@@ -290,7 +290,7 @@ CodolGameServer::SV_SetAltWeaponResolver([](uint16 weaponAssetIndex) {
 });
 ```
 
-**⇒ 所以即使 `OLMOD_ALT_FIRE=0`，这个 resolver 仍设。**
+**⇒ 所以即使 `恶性病毒禁止使用_ALT_FIRE=0`，这个 resolver 仍设。**
 
 **⚠ 两个 resolver 一个有开关一个没有。**
 
@@ -358,12 +358,12 @@ rewardActionWeapon 非零
 13. **第四次：`n 89` 可靠命令才是触发**（十次按键十个命令 ⇒ 完美对照）。
 14. **切换触发 65 次（1224→1225）而 `player-presentation` 仍报 1224** ⇒ **赋值在这里与线上之间被撤销**。
 15. **"哪个阶段撤销它现在被插桩而不是被猜"**。
-16. **`OLMOD_ALT_FIRE` 只认精确 `"0"`** —— 第十六种解析。
+16. **`恶性病毒禁止使用_ALT_FIRE` 只认精确 `"0"`** —— 第十六种解析。
 17. **`SV_SetAltWeaponResolver` 无开关**（安全）而 `setAltFireResolver` 有（危险）。
 
 ## 八、未闭合点
 
-- **哪个阶段撤销了 alt 赋值的（`OLMOD_LOG_ALT_WEAPON` 的结果未知）**。
+- **哪个阶段撤销了 alt 赋值的（`恶性病毒禁止使用_LOG_ALT_WEAPON` 的结果未知）**。
 - `n 89` 命令的完整语义。
 - `0x20100800` 组合位的含义。
 - `Appmain.cpp` 9180 行之后未读取。

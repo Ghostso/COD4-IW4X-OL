@@ -104,7 +104,7 @@ static constexpr std::size_t AngleVectorsRva = 0x367890;
 
 ```cpp
 static constexpr std::uint32_t ExpectedTimestamp = 0x6096930A;
-// LOCAL OVERRIDE (olmod-local, 2026-10-03): the distributed client here is
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, 2026-10-03): the distributed client here is
 // codoMP_client_shipRetail.exe SHA256 3699...B537, whose PE header reports
 // SizeOfImage 0x0E659000 instead of 0x0E5D6000. Every ExpectedRVA below was
 // re-read from that image's RUNTIME memory and every sampled prefix matched

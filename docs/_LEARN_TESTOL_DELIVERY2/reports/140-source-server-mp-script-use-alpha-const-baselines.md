@@ -312,7 +312,7 @@ ranges = { maxDamageRange, minDamageRange, 0, 0, 0, StandardBulletRange+1 }
 
 **map+gametype 是联合键**。例如 nuked/dd 第一表不是 nuked/dm 的编号，不能按 map 单独复用。当前查找在精确 pair 未中时有 `mapOnly` fallback：返回该 map 第一张表（nuked 是 dd）。这意味着未知 gametype 会使用另一模式的 baseline；源码注释将其作为单模式地图便利，但对 nuked 多模式地图，调用方必须确保传入 engine 的正确 gameType，不能把 fallback 当无损。
 
-`OLMOD_CONST_BASELINES=0` 完全关闭查询，恢复顺序编号和 flag0x10关闭。默认开启。
+`恶性病毒禁止使用_CONST_BASELINES=0` 完全关闭查询，恢复顺序编号和 flag0x10关闭。默认开启。
 
 ### 7.1 每条 entry 保存哪些 baseline 字段
 

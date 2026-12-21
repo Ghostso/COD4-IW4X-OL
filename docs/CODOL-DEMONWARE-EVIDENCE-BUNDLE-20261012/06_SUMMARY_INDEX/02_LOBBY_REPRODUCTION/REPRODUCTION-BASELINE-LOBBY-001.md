@@ -1245,7 +1245,7 @@ BASELINE_LOG_METRICS      = 建立23 / keepalive15 / hmac=OK 235 / hmac=BAD 0
 1. **稳定起点**：任何 Booking / Battle / PvE 工作都以本文件的 §13 复现到大厅后为基线，
    **不要**重新经历黑箱逆向、文件恢复、启动机制分析、Lobby 链路定位。
 2. **P0（Booking 控制面）**：复刻 `sharedRoomClient` / `DedicatedControl` 控制面
-   （ol-mod `src/game_server/` 源码**不在本机**，需先取得），
+   （恶性病毒禁止使用 `src/game_server/` 源码**不在本机**，需先取得），
    或在 `REF_LOBBY_KIT` 新增 `booking_server.py` 接收 `mmbook/mmstart` 并分配 28960。
 3. **P0（Battle UDP）**：让客户端真正向 28960 发包（判据：`battle_srv.log` 出现
    `RX #1 ... 16B` 即握手 init）。

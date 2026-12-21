@@ -2,7 +2,7 @@
 
 **学习范围**：`source\AGENTS.md` 前 110 行（按日期倒序的验收记录）
 **性质**：全实测
-**★★★ 本报告揭示**ol-mod 的验收方法论**与**持续未解决的问题清单**
+**★★★ 本报告揭示**恶性病毒禁止使用 的验收方法论**与**持续未解决的问题清单**
 
 ---
 
@@ -86,9 +86,9 @@ or revival. No new long-session performance claim or recovered paid-travel claim
 ### 2.3 ★★★ 具体开关（第 11–16 行）
 
 ```
-`OLMOD_FACTORY_TELEPORTERS=1` (with INTERACTABLES) adds shared pad/core linking,
+`恶性病毒禁止使用_FACTORY_TELEPORTERS=1` (with INTERACTABLES) adds shared pad/core linking,
 initiator-only native stopwatch, machine power presentation and phased PAP access
-gate. `OLMOD_FACTORY_BO1_TELEPORT_TRAVEL=1` separately opts into BO1-derived staged
+gate. `恶性病毒禁止使用_FACTORY_BO1_TELEPORT_TRAVEL=1` separately opts into BO1-derived staged
 return travel: charge, per-player effect rooms and safe mainframe arrivals.
 The combined change also retains helper-only treatment progress/movement lock and
 corrects the loopback-only opt-in battery key to the focused player (default F6).
@@ -96,13 +96,13 @@ corrects the loopback-only opt-in battery key to the focused player (default F6)
 
 ★★★ **⇒ 两个开关 + 六个功能点：**
 ```
-OLMOD_FACTORY_TELEPORTERS=1          （需配合 INTERACTABLES）
+恶性病毒禁止使用_FACTORY_TELEPORTERS=1          （需配合 INTERACTABLES）
   ├─ shared pad/core linking
   ├─ initiator-only native stopwatch
   ├─ machine power presentation
   └─ phased PAP access gate
 
-OLMOD_FACTORY_BO1_TELEPORT_TRAVEL=1  （BO1 衍生）
+恶性病毒禁止使用_FACTORY_BO1_TELEPORT_TRAVEL=1  （BO1 衍生）
   ├─ charge
   ├─ per-player effect rooms
   └─ safe mainframe arrivals
@@ -221,7 +221,7 @@ Teleporters, Pack-a-Punch, upgrade registration and experimental special-reward
 combat are excluded and preserved separately.
 ```
 
-★ **⇒ 当时（9/26）被排除的三项，到 10/2 已实现传送器（`OLMOD_FACTORY_TELEPORTERS`）。**
+★ **⇒ 当时（9/26）被排除的三项，到 10/2 已实现传送器（`恶性病毒禁止使用_FACTORY_TELEPORTERS`）。**
 
 ★★ **⇒ 说明这些是**分阶段交付**的。**
 
@@ -255,16 +255,16 @@ combat are excluded and preserved separately.
 
 | 开关 | 引入日期 | 功能 |
 |---|---|---|
-| `OLMOD_FACTORY_INTERACTABLES=1` | **Sep 26** | 神秘箱生命周期 |
-| `OLMOD_FACTORY_TELEPORTERS=1` | **Oct 2** | 传送器连接 |
-| `OLMOD_FACTORY_BO1_TELEPORT_TRAVEL=1` | **Oct 2** | BO1 分阶段回传 |
-| `OLMOD_ZM_COOP_REVIVE=1` | **Sep 29** | 合作救援 |
-| `OLMOD_FACTORY_ENTRY=1` | **Sep 29** | 入场 **3100ms** 移动锁定 |
-| `OLMOD_ZM_COOP_SPAWN_ZONES=1` | **Sep 27** | 合作区域并集刷怪 |
+| `恶性病毒禁止使用_FACTORY_INTERACTABLES=1` | **Sep 26** | 神秘箱生命周期 |
+| `恶性病毒禁止使用_FACTORY_TELEPORTERS=1` | **Oct 2** | 传送器连接 |
+| `恶性病毒禁止使用_FACTORY_BO1_TELEPORT_TRAVEL=1` | **Oct 2** | BO1 分阶段回传 |
+| `恶性病毒禁止使用_ZM_COOP_REVIVE=1` | **Sep 29** | 合作救援 |
+| `恶性病毒禁止使用_FACTORY_ENTRY=1` | **Sep 29** | 入场 **3100ms** 移动锁定 |
+| `恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES=1` | **Sep 27** | 合作区域并集刷怪 |
 
-★★ **⇒ 六个开关，全部是 `OLMOD_FACTORY_*` / `OLMOD_ZM_*` 前缀。**
+★★ **⇒ 六个开关，全部是 `恶性病毒禁止使用_FACTORY_*` / `恶性病毒禁止使用_ZM_*` 前缀。**
 
-★ **⇒ 与报告 026 的 126 个 `CodolGameServer` 变量**部分重合**（`OLMOD_FACTORY_*` 系列）。**
+★ **⇒ 与报告 026 的 126 个 `CodolGameServer` 变量**部分重合**（`恶性病毒禁止使用_FACTORY_*` 系列）。**
 
 ---
 
@@ -316,7 +316,7 @@ combat are excluded and preserved separately.
 
 ### 5. ★★★ **源码审计条目数递增**（171 → 223）⇒ 覆盖面逐步扩大
 
-### 6. ★★ **六个 `OLMOD_FACTORY_*` / `OLMOD_ZM_*` 开关**
+### 6. ★★ **六个 `恶性病毒禁止使用_FACTORY_*` / `恶性病毒禁止使用_ZM_*` 开关**
 
 ---
 

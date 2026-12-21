@@ -204,7 +204,7 @@ constexpr std::size_t RotationIndexOffset = 67100;
 ### 7.1 实测
 
 ```cpp
-// OLMOD(L1-selection-kind-combat) 2026-10-13: THIS GENERATION ALSO BOOKS AS
+// 恶性病毒禁止使用(L1-selection-kind-combat) 2026-10-13: THIS GENERATION ALSO BOOKS AS
 // "combat". Measured live in a 人机 (combattraining) room at 19:21:05 -- the
 // room's selection-kind reads "combat" while gameType/mapName/playlistSlot/
 // rotationIndex are all populated (sd / mp_mountain / 33 / 4), and the old

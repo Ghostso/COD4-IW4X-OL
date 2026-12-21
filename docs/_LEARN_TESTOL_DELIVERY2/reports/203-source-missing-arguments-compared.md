@@ -150,11 +150,11 @@ sub_53DD40 @0x53DE89:
 ### 5.3 原来少了第三个
 
 ```text
-// This pushed only TWO and cleaned 8, so the engine read a4 out of ol-mod's own
+// This pushed only TWO and cleaned 8, so the engine read a4 out of 恶性病毒禁止使用's own
 // stack frame -- the same defect that made SVTrace return garbage.
 ```
 
-**"引擎从 ol-mod 自己的栈帧里读 a4"** —— 与 `DB_FindXAssetHeader` 少参数完全同族。
+**"引擎从 恶性病毒禁止使用 自己的栈帧里读 a4"** —— 与 `DB_FindXAssetHeader` 少参数完全同族。
 
 > **第三个参数现在按游戏传的 0 压入，而清理匹配。**
 

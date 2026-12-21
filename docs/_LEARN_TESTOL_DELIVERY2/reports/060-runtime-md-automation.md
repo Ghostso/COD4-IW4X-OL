@@ -1,7 +1,7 @@
 # 学习报告 060（重开）— `runtime.md` 自动化工具链（第 249–358 行）
 
 **学习范围**：`.agents\modules\runtime.md` 的"匹配自动化"与"Weapon movement 回归"两节
-**性质**：全实测（**ol-mod 的自动化验证规范**）
+**性质**：全实测（**恶性病毒禁止使用 的自动化验证规范**）
 **★★★ 本报告收录**十个运行时工具**与**六个精确的失败签名**
 
 ---
@@ -41,7 +41,7 @@
 ### 2.2 ★★★★★ 窗口类名的**关键区分**（第 255 行，逐字）
 
 ```
-开启 `OLMOD_CONSOLE_LOG=1` 时，同一客户端进程同时拥有 `ConsoleWindowClass` 控制台窗口
+开启 `恶性病毒禁止使用_CONSOLE_LOG=1` 时，同一客户端进程同时拥有 `ConsoleWindowClass` 控制台窗口
 和类名为 `CODO` 的游戏窗口；`EnumWindows` 顺序受 Z-order 影响，不能取首个可见窗口。
 `CodolMatchFlow` 现只选择 `CODO` 的 HWND/thread，缺失时等待并 fail closed。
 修复前两客户端会随机有一端只报告 `armed`，因为 native 调用被约束到了控制台线程；
@@ -49,7 +49,7 @@
 
 ★★★★★ **⇒ 一个极其具体的 bug：**
 ```
-OLMOD_CONSOLE_LOG=1
+恶性病毒禁止使用_CONSOLE_LOG=1
         ↓
 同一进程有**两个窗口**：
   ConsoleWindowClass  （控制台）

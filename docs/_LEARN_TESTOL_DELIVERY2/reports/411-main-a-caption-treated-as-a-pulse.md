@@ -260,7 +260,7 @@ if (world_.zombieTeamWiped())
 ### 4.3 第 3 次：faction 跟随 team（推翻 J4 的推理）
 
 ```php
-// OLMOD(bot-faction-align, 20261015-22270): faction MATCHES team.
+// 恶性病毒禁止使用(bot-faction-align, 20261015-22270): faction MATCHES team.
 //
 // This used to be the OPPOSITE side, added with J4. J4's own reason was
 // "a bot and the host must be able to damage each other", but that is
@@ -553,7 +553,7 @@ static constexpr std::uint32_t BotStuckNudgeMilliseconds = 700;
 ⇒ **⇒ 检查便宜（三个 float 比较）而动作有 700ms 节流**
 ```
 
-**✅ 与 §402 的"`INF` 在 `OLMOD_LOG_LEVEL=warn` 下不可见"**不同（这是**一个性能分析而不是取证）**。**
+**✅ 与 §402 的"`INF` 在 `恶性病毒禁止使用_LOG_LEVEL=warn` 下不可见"**不同（这是**一个性能分析而不是取证）**。**
 
 **⚠ 而"`check_perframe_cost.py` 复核"⇒ **一个自动化的成本检查器**。**
 
@@ -725,7 +725,7 @@ ADS_TRIGGER   = 0x100000   ← 2697
 ⇒ **⇒ 一个【重复的坑**】
 ```
 
-**⚠ 一个**必须标注的问题**（`BOTTRACE` 在 `OLMOD_LOG_LEVEL=warn` 下不可见）。
+**⚠ 一个**必须标注的问题**（`BOTTRACE` 在 `恶性病毒禁止使用_LOG_LEVEL=warn` 下不可见）。
 
 ## 十二、关键结论
 
@@ -746,7 +746,7 @@ ADS_TRIGGER   = 0x100000   ← 2697
 15. **九层按键位表**：`FIRE 0x1`（**本 build 实测**）/ `SPRINT 0x2` / `MELEE 0x4` / `ACTIVATE 0x8`（**未独立确认，§410 的 `loot BUTTONS` 就是为它专设的判据**）/ `PRONE 0x100` / `CROUCH 0x200` / `JUMP 0x400` / `ADS 0x800` / `ADS_TRIGGER 0x100000`（后七项来自 2697）。
 16. **⭐⭐ "只清 `FIRE`、置 `MELEE`，【不清未知位】"**（`ADS`/`ADS_TRIGGER` 未取证）—— 第二十五次"不要发明"。
 17. **⭐ "我方的 usercmd（`SvNativeUserCmd`，`0x2C`）没有 `meleeChargeDist` ⇒ 不猜绑定 ⇒ 只发按钮位，刀仍会触发但 `lunge` 距离为 `0`"** —— 第五次"部分功能优于无功能"，判据是**核心语义保留**。
-18. **⚠ `BOTTRACE` 用 `[INF]`，而在 `OLMOD_LOG_LEVEL=warn` 下同样不可见** —— 与 §402 的重复坑。
+18. **⚠ `BOTTRACE` 用 `[INF]`，而在 `恶性病毒禁止使用_LOG_LEVEL=warn` 下同样不可见** —— 与 §402 的重复坑。
 
 ## 十三、未闭合点
 

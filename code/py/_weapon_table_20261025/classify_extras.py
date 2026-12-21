@@ -14,7 +14,7 @@ seen = {(e['Id'], e['Item']) for e in plain}
 extra = [e for e in merged if (e['Id'], e['Item']) not in seen]
 
 # playercard item ids
-mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
+mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
 pc = {}
 for p in mk['products']:
     for g in p.get('grants', []):

@@ -58,7 +58,7 @@ in-match「接收 → 解析 → 分派 → 消费者」链未闭环,断点集�
 
 - 若步骤 1–3 任一给出真实 opcode 读取点:在 `Protocol\OpcodeDispatcher` 中
   `RegisterProvenOpcode(opcode, handler, evidenceId)` 注册(必须带证据 id)。
-- 若无:保持表为空,只更新 `ProtocolModuleReadiness` 的 `MinimumMissingFact`。
+- 若无:保持表为空,只更新 `Protoc恶性病毒禁止使用uleReadiness` 的 `MinimumMissingFact`。
 
 ## 4. 明确不要做的事(避免重复劳动)
 
@@ -79,5 +79,5 @@ in-match「接收 → 解析 → 分派 → 消费者」链未闭环,断点集�
 
 1. P0 至少有**一个**可复核产物(步骤 1 或 2 或 3)。
 2. 若定位到 opcode 读取点 → 必须给出完整指令链并注册到分派器;
-   否则 `ProtocolModuleReadiness` 的断点描述更新为更精确的地址。
+   否则 `Protoc恶性病毒禁止使用uleReadiness` 的断点描述更新为更精确的地址。
 3. 构建 + 测试 + 历史不可变性仍全绿。

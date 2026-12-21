@@ -45,11 +45,11 @@
 
 | 类 | 代表路径 | 性质 |
 |---|---|---|
-| **1. C++ 对端实现** | `_e1_regression\ol-mod-olfinal\src\backend\Demonware\Crypto.cpp` | `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)`（L206-207） |
+| **1. C++ 对端实现** | `_e1_regression\恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp` | `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)`（L206-207） |
 | **2. Python 对端实现** | `REF_LOBBY_KIT\codol_crypto.py`、`GOLDEN-LOBBY-001\REF_LOBBY_KIT\*`、`REF_LOBBY_KIT_CAP009\*` | `derive_session_keys`、`expand_key`、帧编解码 |
 | **3. 历史逆向手册** | `CODOLServer\HANDOFF_20260930_REVERSE_MANUAL.md`、`KEY_CONTEXT_20260925.txt`、`_mainline\_kdf13d0.py` | `0xD5A4E0 "BDDATA"`、`0xD5A4E8 "CLIENTCHAL"`（**打包客户端** VA） |
 | **4. 本项目 E21-E27 交付物** | `E21..E27\*` | 我们自己的报告/脚本 |
-| **5. 其它研究** | `run_codol_001\strings_found.txt`、`_e1_regression\ol-mod-olfinal\.agents\research\dw3_feasibility.md` | 研究产物 |
+| **5. 其它研究** | `run_codol_001\strings_found.txt`、`_e1_regression\恶性病毒禁止使用\.agents\research\dw3_feasibility.md` | 研究产物 |
 
 ## 4. 关键对比：打包客户端字符串位置
 

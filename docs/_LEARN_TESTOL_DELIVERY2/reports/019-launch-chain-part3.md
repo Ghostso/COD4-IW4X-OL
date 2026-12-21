@@ -44,8 +44,8 @@
 # screen stops at 100.  relaunch.py:111 started `fake_auth_tls.py`; this
 # script replaced relaunch.py and dropped that step.
 # Evidence: 01-findings\定因-卡100是认证服务没起来-20261005-2020.md
-if os.environ.get("OLMOD_SKIP_AUX") == "1":
-    say("OLMOD_SKIP_AUX=1 -> skip fake_auth_tls.py and stun_local.py")
+if os.environ.get("恶性病毒禁止使用_SKIP_AUX") == "1":
+    say("恶性病毒禁止使用_SKIP_AUX=1 -> skip fake_auth_tls.py and stun_local.py")
 else:
     say("starting fake_auth_tls.py (auth, 127.0.0.1:%d) ..." % AUTH_PORT)
     subprocess.Popen([PY, "-u", "fake_auth_tls.py"], cwd=BASE,
@@ -122,7 +122,7 @@ def udp_ports():
     return set(ps("(Get-NetUDPEndpoint -EA SilentlyContinue | "
                   "ForEach-Object { $_.LocalPort }) -join ','").split(","))
 
-if os.environ.get("OLMOD_SKIP_AUX") == "1":
+if os.environ.get("恶性病毒禁止使用_SKIP_AUX") == "1":
     pass   # 3074 归他们的大厅
 elif str(STUN_PORT_DW) in udp_ports():
     say("local STUN responder already listening on UDP %d (client's DW STUN port)"
@@ -183,25 +183,25 @@ else:
 ## 四、★★★ 步骤 1：`ol_room_owner.exe`（第 333–344 行）
 
 ```python
-if os.environ.get("OLMOD_SKIP_AUX") == "1":
+if os.environ.get("恶性病毒禁止使用_SKIP_AUX") == "1":
     # 2026-10-21：走他们大厅时不用我们的房间/候选那套；而且 ROOM_PORT(=28970) 与他们的 DS 撞端口。
-    say("OLMOD_SKIP_AUX=1 -> room owner skipped (port %d belongs to their DS)" % ROOM_PORT)
+    say("恶性病毒禁止使用_SKIP_AUX=1 -> room owner skipped (port %d belongs to their DS)" % ROOM_PORT)
 else:
     say("starting ol_room_owner.exe ...")
     ro_env = os.environ.copy()
-    ro_env["OLMOD_ROOM_OWNER_PORT"] = str(ROOM_PORT)
+    ro_env["恶性病毒禁止使用_ROOM_OWNER_PORT"] = str(ROOM_PORT)
     subprocess.Popen([ROOM], cwd=GAME, env=ro_env,
                      creationflags=0x00000010)  # CREATE_NEW_CONSOLE
     if not wait_port(ROOM_PORT, 20.0, "room owner"):
         return 4
 ```
 
-★★★ **⇒ `OLMOD_SKIP_AUX` 的**第三个作用**（第 335 行注释）：**
+★★★ **⇒ `恶性病毒禁止使用_SKIP_AUX` 的**第三个作用**（第 335 行注释）：**
 ```
 ROOM_PORT (=28970) 与他们的 DS 撞端口
 ```
 
-★★ **⇒ 完整的 `OLMOD_SKIP_AUX=1` 效果（三处）：**
+★★ **⇒ 完整的 `恶性病毒禁止使用_SKIP_AUX=1` 效果（三处）：**
 ```
 ① 跳过 fake_auth_tls.py（第 282 行）
 ② 跳过 stun_local.py（第 305 行）
@@ -281,7 +281,7 @@ out = os.path.join(BASE, "n10run-%s.txt" % a.tag)          # 完整路径
 if not wait_port(BRIDGE_PORT, 120.0, "client bridge"):
 ```
 
-★★★ **⇒ `28962` 是 `OLMOD_CLIENT_BRIDGE_PORT` —— 客户端桥端口。**
+★★★ **⇒ `28962` 是 `恶性病毒禁止使用_CLIENT_BRIDGE_PORT` —— 客户端桥端口。**
 **⇒ 它是"客户端起来了"的**可观测代理指标**。**
 
 ★ **⇒ 超时 **120 秒**（比 auth/stun/room 的 20 秒长得多）。**
@@ -298,7 +298,7 @@ if not wait_port(BRIDGE_PORT, 120.0, "client bridge"):
 # 已验证的工具是 `force_display_name.py`：扫描可读内存里的 16 字节定长字段就地覆盖，
 # `--watch` 覆盖整个启动窗口（客户端启动过程会**多次重建**该结构）。
 # 挂进启动链 = 每次重拉都自动生效（固化）。
-# 环境变量 `OLMOD_DISPLAY_NAME` 覆盖目标名；置空 = 跳过。
+# 环境变量 `恶性病毒禁止使用_DISPLAY_NAME` 覆盖目标名；置空 = 跳过。
 ```
 
 ★★★★ **⇒ 三条关键信息：**
@@ -339,7 +339,7 @@ if not wait_port(BRIDGE_PORT, 120.0, "client bridge"):
 ### 6.3 ★★★ 当前默认值 `Easily_`（第 377 行）
 
 ```python
-display_name = os.environ.get("OLMOD_DISPLAY_NAME", "Easily_")
+display_name = os.environ.get("恶性病毒禁止使用_DISPLAY_NAME", "Easily_")
 ```
 
 ★★★ **⇒ **代码里的默认值是 `Easily_`。**
@@ -358,7 +358,7 @@ display_name = os.environ.get("OLMOD_DISPLAY_NAME", "Easily_")
 #   **分缓冲定向写入**专项抢回（下一步：给不同内存拷贝写不同标签定位，再按拷贝分编码）。
 #   connect 校验 = 客户端把字段原样上报 vs 名册字节（两侧同 UTF-8 即相等，v10 已证路径可通）。
 [PY, "-u", RENAMER, "--watch", "150", "--apply", display_name,
- "--encoding", os.environ.get("OLMOD_DISPLAY_NAME_ENC", "utf-8")],
+ "--encoding", os.environ.get("恶性病毒禁止使用_DISPLAY_NAME_ENC", "utf-8")],
 ```
 
 ★★★ **⇒ 两个渲染管线的**精确定位**：**
@@ -536,14 +536,14 @@ return 0
 | 4 | ★★★ STUN 症状签名 | `71/3 Address Fail\|result=-3` + `71/7 @SF_UI_DW_LIVE_DISCONNECTED`，不再问 `8/1` |
 | 5 | ★ STUN 幂等 | UDP 3074 在监听就不重启 |
 | 6 | ★★★ 28960 **不列** | 归 dedicated（`UDP 0.0.0.0:28960`） |
-| 7 | ★★ `OLMOD_SKIP_AUX` 三处 | 跳 auth / STUN / room_owner |
+| 7 | ★★ `恶性病毒禁止使用_SKIP_AUX` 三处 | 跳 auth / STUN / room_owner |
 | 8 | ★★★ `--secs 2400` | **40 分钟**观测 |
 | 9 | ★★★ `--delay 0` | **立即装 hook**（竞态源） |
 | 10 | ★★ 等待 bridge 端口 | **28962**，超时 **120 s** |
 | 11 | ★★★ 名字来源 | Windows 账户名 + `Client`（运行期拼） |
 | 12 | ★★★ 名字演变 | `Lifetime丷`（GBK）→ **`Easily_`**（ASCII） |
 | 13 | ★★★ 当前默认 | **`Easily_`**（但二进制是 `SGamingSH0X`） |
-| 14 | ★★ 编码 | **`utf-8`**（`OLMOD_DISPLAY_NAME_ENC` 可覆盖） |
+| 14 | ★★ 编码 | **`utf-8`**（`恶性病毒禁止使用_DISPLAY_NAME_ENC` 可覆盖） |
 | 15 | ★★★ 渲染管线 | 右上角=GBK，其余=UTF-8 |
 | 16 | ★★★ `--combined` vs `--no-dedicated` | 前者真跑战斗服，后者**完全没有** |
 | 17 | ★★★ 注入器三种失败 | 全 `Error: 2` 或注入器被回收 |
@@ -578,7 +578,7 @@ return 0
 
 ### 4. ★★★ 名字的**三方失配**源头在此（`Easily_` vs `SGamingSH0X`）
 
-### 5. ★★ `OLMOD_SKIP_AUX=1` 一次跳过三样（auth / STUN / room_owner）
+### 5. ★★ `恶性病毒禁止使用_SKIP_AUX=1` 一次跳过三样（auth / STUN / room_owner）
 
 ### 6. ★★ 七个退出码覆盖全部失败点，**没有 1**
 

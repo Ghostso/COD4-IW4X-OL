@@ -7,7 +7,7 @@ import json, csv, os, io, sys, collections, statistics
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8', errors='backslashreplace')
 
 BASE = r'D:\BaiduNetdiskDownload\使命召唤OL\_weapon_table_20261025'
-MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json'
+MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json'
 PLACEHOLDER = {0, 20000, 99999}
 TIERS = ['普通', '稀有', '史诗', '传说']
 

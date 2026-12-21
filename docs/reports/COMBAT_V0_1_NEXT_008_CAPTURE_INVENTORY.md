@@ -114,7 +114,7 @@
 | **客户端 mmbook 的 B** | **0** | 同上 |
 | 服务端 21/5 记录的 **SessionId** | `0x1122334455667788` | \`lobby_server.py\` \`SESSION_ID\`（4 个会话均相同） |
 | 服务端 21/5 记录的 **roomId** | `1432778633` = `0x55667789` | \`build_session_record\` 由 SessionId 派生（NEXT-001 已核） |
-| 客户端 \`PLAYLIST_VERSION\` | `796` | \`codol_crypto.py\`（该值来自 ol-mod 源码注释） |
+| 客户端 \`PLAYLIST_VERSION\` | `796` | \`codol_crypto.py\`（该值来自 恶性病毒禁止使用 源码注释） |
 
 **数值观察（不作语义断言）：**
 - \`A=796\` **与 SessionId / roomId 没有任何数值关系**（796 ≠ 0x55667789 的任意切分）；

@@ -53,7 +53,7 @@
 
 ```cpp
 // So the unvalidated call stays off the path everyone else runs, and turns on for
-// whoever is deliberately measuring: OLMOD_PROBE_PROFILE_SLOTS=1.
+// whoever is deliberately measuring: 恶性病毒禁止使用_PROBE_PROFILE_SLOTS=1.
 ```
 
 **"未验证的调用留在其他人跑的那条路之外，只对有意测量的人打开。"**

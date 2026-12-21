@@ -182,7 +182,7 @@ RX #4 219B 03 02 c3 f2 ... 100B ECDH 公钥
 
 `E27_DEMONWARE_SERVER_PEER_DISCOVERY_001`：
 
-- Demonware 服务端实现存在于 `ol-mod-olfinal` C++ 和 `REF_LOBBY_KIT` Python 中，但面向 1.1.1.13/3.3.3.3。
+- Demonware 服务端实现存在于 `恶性病毒禁止使用` C++ 和 `REF_LOBBY_KIT` Python 中，但面向 恶性病毒禁止使用/3.3.3.3。
 - 2697 服务端包的 4 个 PE 中都没有 Demonware 控制面字符串。
 - 2697 客户端的 Demonware 对端在本机服务端生态内不存在。
 

@@ -63,7 +63,7 @@
 | CODOL-ISSUE-0087 | layer-2 世界资产（CLIPMAP_MP / MAP_ENTS / ComWorld）从未导出 | `map` | NOT_IMPLEMENTED | P1 | 是 |
 | CODOL-ISSUE-0003 | 全工作区无版本控制 | `baseline` | OPEN | P2 | 否 |
 | CODOL-ISSUE-0005 | 22/22 离线测试未覆盖三个关键探针与任何客户端联调 | `build` | PARTIALLY_RESOLVED | P2 | 否 |
-| CODOL-ISSUE-0015 | memberCount 修复已落地但语义来自 ol-mod（非本 build） | `lobby` | PARTIALLY_RESOLVED | P2 | 否 |
+| CODOL-ISSUE-0015 | memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build） | `lobby` | PARTIALLY_RESOLVED | P2 | 否 |
 | CODOL-ISSUE-0016 | 大厅存在大量 UNMAPPED service/task，一律回空 ACK | `lobby` | OPEN | P2 | 否 |
 | CODOL-ISSUE-0017 | 客户端订阅 20 个 MM 事件，服务端从未推送任何一个 | `lobby` | OPEN | P2 | 否 |
 | CODOL-ISSUE-0018 | GAME_START_PAYLOAD(162B) 是靶场抓包常量，不是 coop 开局数据 | `lobby` | OPEN | P2 | 否 |
@@ -104,7 +104,7 @@
 | CODOL-ISSUE-0089 | 黄金源目录含 208 个运行时残留，不能直接当干净启动树 | `baseline` | OPEN | P2 | 否 |
 | CODOL-ISSUE-0034 | stats 分块状态是全局而非 per-peer，且重连时不重置 | `battle-network` | OPEN | P3 | 否 |
 | CODOL-ISSUE-0037 | 两个 usercmd 处理分支重复且已出现分歧 | `battle-network` | OPEN | P3 | 否 |
-| CODOL-ISSUE-0053 | ol-mod EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配） | `combat` | BLOCKED | P3 | 否 |
+| CODOL-ISSUE-0053 | 恶性病毒禁止使用 EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配） | `combat` | BLOCKED | P3 | 否 |
 | CODOL-ISSUE-0058 | 小地图为空：northyaw 缺失、compass_map_* 需地图边界 | `battle-snapshot` | OPEN | P3 | 否 |
 | CODOL-ISSUE-0069 | C# v0.1 战斗服：无碰撞、无 hitscan、无伤害、无死亡复活 | `combat` | NOT_IMPLEMENTED | P3 | 否 |
 | CODOL-ISSUE-0076 | Fragment stride 1154 vs 1162 未裁决 | `battle-network` | UNKNOWN | P3 | 否 |
@@ -655,7 +655,7 @@
 
 ---
 
-### CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 ol-mod（非本 build）
+### CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build）
 
 - **系统**: `lobby`
 - **状态**: `PARTIALLY_RESOLVED`  **优先级**: `P2`  **严重度**: medium
@@ -667,7 +667,7 @@
 
 **预期行为**：字段语义应有本 build 的证据。
 
-**实际行为**：该结构注明来自 ol-mod Unknown0BService（3.3.3.3），按项目规范不能直接采信；但 A/B 实测证明改 1 确实改变了客户端行为。
+**实际行为**：该结构注明来自 恶性病毒禁止使用 Unknown0BService（3.3.3.3），按项目规范不能直接采信；但 A/B 实测证明改 1 确实改变了客户端行为。
 
 **触发条件**：每次 createRoom。
 
@@ -681,7 +681,7 @@
 
 **最小验证方法**：再试 memberCount=2，看对象是否仍创建、状态机是否更前进。
 
-**推荐修复方向**：以行为为准；同时把'来自 ol-mod'的出处标注保留在代码注释里。
+**推荐修复方向**：以行为为准；同时把'来自 恶性病毒禁止使用'的出处标注保留在代码注释里。
 
 **证据来源**：
 
@@ -2057,7 +2057,7 @@
 
 ---
 
-### CODOL-ISSUE-0053 — ol-mod EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）
+### CODOL-ISSUE-0053 — 恶性病毒禁止使用 EngineBindings 宿主映像门禁永不通过（SizeOfImage 不匹配）
 
 - **系统**: `combat`
 - **状态**: `BLOCKED`  **优先级**: `P3`  **严重度**: medium
@@ -2067,15 +2067,15 @@
 
 **问题现象**：EngineBindings::bind() 要求 SizeOfImage==0x0E5D6000 且 TimeDateStamp==0x6096930A；实测客户端为 0x0E659000。三次实机运行只打印 'engine binding failed'，无阶段日志。
 
-**预期行为**：ol-mod 插件线能挂上宿主。
+**预期行为**：恶性病毒禁止使用 插件线能挂上宿主。
 
 **实际行为**：门禁在第一项就失败；且与 Signature 同处一个短路 || 的 if，不记录是哪一项。
 
-**触发条件**：加载 ol-mod 插件。
+**触发条件**：加载 恶性病毒禁止使用 插件。
 
-**影响范围**：ol-mod 路线整体不可用；但不影响我们自研战斗服。
+**影响范围**：恶性病毒禁止使用 路线整体不可用；但不影响我们自研战斗服。
 
-**历史调查过程**：已知且未变；按 AGENTS.md ol-mod 本就不是权威参照。
+**历史调查过程**：已知且未变；按 AGENTS.md 恶性病毒禁止使用 本就不是权威参照。
 
 **当前最可信判断**：确定
 
@@ -2083,7 +2083,7 @@
 
 **最小验证方法**：读运行时 PE 头确认 SizeOfImage，已知会失败；因此该线价值低。
 
-**推荐修复方向**：不修 ol-mod；只把它当同类参考。
+**推荐修复方向**：不修 恶性病毒禁止使用；只把它当同类参考。
 
 **证据来源**：
 
@@ -2976,7 +2976,7 @@
 
 **实际行为**：不一致。
 
-**触发条件**：ol-mod 插件线。
+**触发条件**：恶性病毒禁止使用 插件线。
 
 **影响范围**：该线结论不可信（但已非主线）。
 
@@ -3313,7 +3313,7 @@
 
 **触发条件**：走 Localnetworking/AlwaysofflineRe 路线。
 
-**影响范围**：该路线不可用（与 ol-mod 线同源的门禁）。
+**影响范围**：该路线不可用（与 恶性病毒禁止使用 线同源的门禁）。
 
 **历史调查过程**：—
 

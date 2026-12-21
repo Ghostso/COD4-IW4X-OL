@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """抽取所有 'XX 06 status 0f DWServiceStatus' 模式, 反推 [len][serviceName]。
 同时抽取所有 'bind_demonware...StatusChange' 函数名与所属 controller。
-这构成 本地 RE 的 DW 服务名清单 (非 ol-mod)。
+这构成 本地 RE 的 DW 服务名清单 (非 恶性病毒禁止使用)。
 """
 import re
 E = r"E:\codol_re\client_image_20261027.bin"

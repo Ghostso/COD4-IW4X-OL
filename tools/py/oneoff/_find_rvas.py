@@ -1,6 +1,6 @@
 import re
 
-with open(r"_e1_regression\ol-mod-olfinal\src\game_server\EngineBindings.hpp", "r", encoding="utf-8", errors="ignore") as f:
+with open(r"_e1_regression\恶性病毒禁止使用\src\game_server\EngineBindings.hpp", "r", encoding="utf-8", errors="ignore") as f:
     text = f.read()
 
 # search for Rva constants

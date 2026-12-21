@@ -63,11 +63,11 @@ regress="—",
 readiness="FIX_READY", next_step="在 CMakeLists 增加三个 add_test。", deps=[])
 
 P2["CODOL-ISSUE-0015"] = dict(
-title="memberCount 修复已落地但语义来自 ol-mod（非本 build）", system="lobby", prio="P2",
+title="memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build）", system="lobby", prio="P2",
 status="PARTIALLY_RESOLVED", severity="medium",
 first_seen="2026-10-27", first_seen_src="docs/LOBBY_TRAFFIC_GAP_20261027.md", recent="2026-10-27",
 defect=("11/13 createRoom 应答 [u64 roomId][u32 memberCount][u32 18][u64 secondId]… 中 memberCount 原为 0，"
-        "改 1 后 dwRoomMatchUber 首次出现。结构注明来自 ol-mod Unknown0BService（3.3.3.3），不能直接采信。"),
+        "改 1 后 dwRoomMatchUber 首次出现。结构注明来自 恶性病毒禁止使用 Unknown0BService（3.3.3.3），不能直接采信。"),
 expected="字段语义应有本 build 的证据。",
 actual="行为相关性已证（A/B），字段语义未证。",
 first_open="本 build 客户端读 memberCount 的代码点。",
@@ -84,7 +84,7 @@ code_state="lobby_server.py:1002 固定回 1。",
 repro="改回 0 跑一轮，读 [0x82E1518]。",
 exp=dict(id="B15", steps=["试 memberCount=2","对比 dwRoomMatchUber 与状态机是否更前进"],
          pass_="2 与 1 行为相同 ⇒ 1 是布尔语义", fail="2 有更好进展 ⇒ 语义是计数", cost="1 轮"),
-fixA="方案A：以行为为准，保留 1，并在注释里标注出处是 ol-mod。",
+fixA="方案A：以行为为准，保留 1，并在注释里标注出处是 恶性病毒禁止使用。",
 fixB="方案B：若 B15 显示计数语义 → 改为按房间成员数。",
 impact="房间初始化。",
 accept="本 build 中该字段的读取点被静态定位，或 A/B 证明 1 是唯一有效值。",

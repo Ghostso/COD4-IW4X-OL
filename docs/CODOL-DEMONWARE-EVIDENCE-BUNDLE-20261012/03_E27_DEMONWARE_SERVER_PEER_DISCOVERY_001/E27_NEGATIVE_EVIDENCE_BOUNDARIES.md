@@ -38,7 +38,7 @@
 ## 4. 措辞边界（必须遵守）
 
 - ✅ 正确："**2697 服务端生态（12,511 文件）内不存在 Demonware 协议实现**。"
-- ❌ 错误："Demonware 服务端不存在。"（**存在**，在 `ol-mod-olfinal`/`REF_LOBBY_KIT`。）
+- ❌ 错误："Demonware 服务端不存在。"（**存在**，在 `恶性病毒禁止使用`/`REF_LOBBY_KIT`。）
 - ✅ 正确："`codol_dedrun.exe` **不承担** Demonware 会话（已证）。"
 - ❌ 错误："2697 客户端无法使用 Demonware。"（客户端**是** Demonware 客户端；只是对端不在该包内。）
 - ✅ 正确："Demonware 对端引用的客户端地址（`0x9CE310` 等）在 2697 恢复镜像中**不成立**。"

@@ -36,14 +36,14 @@
 
 密钥来自 nt10.py 写出的 secrets.txt(服务端进程读游戏内存会被拦, 所以由 nt10 读)。
 
-分派覆盖(照抄三方 + 本轮借鉴 ol-mod):
+分派覆盖(照抄三方 + 本轮借鉴 恶性病毒禁止使用):
   - 10/21 发行方配置, 10/12 用户文件, 8/1,8/2 档案
   - 80/32,80/130,93/1 钱包(CP/GP)
-  - 21/5,21/16 findSessions 会话对象(258B) —— 见 session_objects(), 移植自 ol-mod
-  - 80/70,107,119,154,173,174,203,230,232 商城空应答(ol-mod 同款语义)
+  - 21/5,21/16 findSessions 会话对象(258B) —— 见 session_objects(), 移植自 恶性病毒禁止使用
+  - 80/70,107,119,154,173,174,203,230,232 商城空应答(恶性病毒禁止使用 同款语义)
 
 会话密钥: 默认仍由 nt10.py 读游戏内存写 secrets.txt(见下)。
-  ★ 另有一条 KDF 派生分支(codol_crypto.derive_session_keys, 借鉴 ol-mod):
+  ★ 另有一条 KDF 派生分支(codol_crypto.derive_session_keys, 借鉴 恶性病毒禁止使用):
     它只在**与内存快照互证一致**时才被采信; 实测当前 build 对不上(kdf_probe.py),
     所以实际生效的仍是内存快照 —— 日志会打 `[kdf] ...` 供持续观察。
 
@@ -549,15 +549,15 @@ ACCOUNT = os.path.join(OUTDIR, "player-account.json")
 GAME_IP = (127, 0, 0, 1)
 GAME_PORT = 28960
 SESSION_ID = 0x1122334455667788          # 非零即可; roomId 由它派生
-MAP_NAME = "mp_crash_tropical"           # ol-mod 的缺省地图
+MAP_NAME = "mp_crash_tropical"           # 恶性病毒禁止使用 的缺省地图
 SEC_KEY = b"\x00" * 16                   # 16B securityKey; 真游戏服要配对的另一半, 暂用全 0
 # ★ 把它写给战斗服(battle_server.py) —— 战斗服的 ECDH 派生要用同一个 16B
 SEC_KEY_FILE = os.path.join(OUTDIR, "battle_security_key.txt")
 
-# ---- 房间/即时消息用到的身份与 id(照抄 ol-mod Unknown0B / InstantMessage) ----
+# ---- 房间/即时消息用到的身份与 id(照抄 恶性病毒禁止使用 Unknown0B / InstantMessage) ----
 PLAYER_UID = 0x1100001DEADC0DE           # 平台内部 id(与我们 docs 里记的一致)
 ROOM_ID = SESSION_ID                     # createRoom 回的 roomId(非零即可)
-ROOM_SECOND_ID = 0x1122334455667788 ^ 0x53525652564F4443   # ol-mod 用它区分合成会话
+ROOM_SECOND_ID = 0x1122334455667788 ^ 0x53525652564F4443   # 恶性病毒禁止使用 用它区分合成会话
 
 
 class BitWriter:
@@ -683,10 +683,10 @@ def player_name():
 
 
 def session_objects(query_kind):
-    """21/5 findSessions 的结果对象 —— 移植 ol-mod MatchmakingService.findSessions。
+    """21/5 findSessions 的结果对象 —— 移植 恶性病毒禁止使用 MatchmakingService.findSessions。
 
     queryKind = 1(FIND_SERVERS, 实测我们客户端发的就是它):
-        只回"权威服务器"这一条, maxPlayers=18 / currentPlayers=0(ol-mod 的合成候选);
+        只回"权威服务器"这一条, maxPlayers=18 / currentPlayers=0(恶性病毒禁止使用 的合成候选);
     其它 queryKind:
         回本地房间一条, currentPlayers=1。
 
@@ -701,7 +701,7 @@ def session_objects(query_kind):
 
 def keys_of(derived):
     """把 KDF 派生结果映射成我们的四把密钥名; 未派生时返回 {}。
-    方向对照(ol-mod Crypto.cpp:209-215):
+    方向对照(恶性病毒禁止使用 Crypto.cpp:209-215):
         decrypt -> aes_out(解客户端帧)   encrypt -> aes_in(加密我的应答)
         requestHmac -> hmac_out(验客户端帧)   responseHmac -> hmac_in(签我的应答)"""
     if derived.get("decrypt") and derived.get("encrypt"):
@@ -784,7 +784,7 @@ def reply_objects(service, task, plain):
             return ack("profile 8/3 处理失败: %r" % (e,))
     if (service == 80 and task in (32, 130)) or (service == 93 and task == 1):
         # 钱包 —— 对象 = writeU8(type) + writeU32(amount)。
-        # ol-mod 实测: 客户端一次余额轮询发两个请求 —— Marketplace/130 取第 1 个钱包,
+        # 恶性病毒禁止使用 实测: 客户端一次余额轮询发两个请求 —— Marketplace/130 取第 1 个钱包,
         # 93/1 取第 2 个(MarketplaceService.cpp:381-408 注释), 与我们的映射一致。
         cur = 1 if service == 80 else 2
         obj, val = balance_object(cur)
@@ -858,19 +858,19 @@ def reply_objects(service, task, plain):
     if service in (0x15, 0x8A) and task == 1:
         # ★ 21/1 createSession —— 2026-10-03 实测: 客户端进出房间时会发它(x1),
         #   我们原先没实现 → 回空对象 → 客户端拿不到 sessionId, 走不到战斗服。
-        #   照抄 ol-mod MatchmakingService.cpp:404-438: 对象 = [blob 8B processSessionId]。
+        #   照抄 恶性病毒禁止使用 MatchmakingService.cpp:404-438: 对象 = [blob 8B processSessionId]。
         ob = cc.Buf()
         ob.blob(struct.pack("<Q", SESSION_ID & 0xFFFFFFFFFFFFFFFF))
         return [ob.data()], ("createSession -> sessionId=0x%X (对象 %d 字节)"
                              % (SESSION_ID, len(ob.data()))), []
     if service in (0x15, 0x8A) and task in (2, 3, 9, 12):
-        # updateSession / deleteSession / submitPerformance / updatePlayers —— 照抄 ol-mod 均为空 ACK
+        # updateSession / deleteSession / submitPerformance / updatePlayers —— 照抄 恶性病毒禁止使用 均为空 ACK
         return ack("matchmaking %d/%d 空应答(payload=%d)" % (service, task, len(plain or b"")))
     if service in (0x15, 0x8A) and task == 10:
         # getPerformanceValues: 对象 = [u64 userId][i64 value]; 我们还没有性能数据 -> 空
         return ack("matchmaking %d/10 getPerformanceValues 空(无数据)" % service)
     if service == 0x47 and task == 2:
-        # Tencent/2: (string username) → [bool false][string username]  (ol-mod TencentService.cpp)
+        # Tencent/2: (string username) → [bool false][string username]  (恶性病毒禁止使用 TencentService.cpp)
         nm = b""
         m = re.search(rb"[0-9A-Za-z_\-\.\[\]]{2,32}", plain or b"")
         if m:
@@ -989,9 +989,9 @@ def reply_objects(service, task, plain):
             except Exception as e:
                 # 失败时**不回半成品对象**(照抄 C# 的 status=1 语义), 退回空 ACK
                 return ack("marketplace 80/%d 失败(%s) -> 空 ACK" % (task, e))
-        return ack("marketplace 80/%d 空应答(ol-mod 同款语义)" % task)
+        return ack("marketplace 80/%d 空应答(恶性病毒禁止使用 同款语义)" % task)
 
-    # ---------------- 房间服务 0x0B(=11) —— 照抄 ol-mod Unknown0BService ----------------
+    # ---------------- 房间服务 0x0B(=11) —— 照抄 恶性病毒禁止使用 Unknown0BService ----------------
     if service == 11:
         if task == 13:                                   # createRoom(请求无参)
             CURRENT_LOBBY_STATE["room_id"] = "0x%X" % ROOM_ID
@@ -1019,11 +1019,11 @@ def reply_objects(service, task, plain):
         if task == 4:
             # setRoomData(channelId u64, batch blob, type u32) —— 房间 ready 就走这里。
             # ★ 2026-10-03 实测: 客户端确实发了 4 次, 其中一次 payload 就是那个 16B ready 批次。
-            #   ol-mod 的注释(cpp:87-127)说明它在这里把 ready 消息**广播回频道** ——
+            #   恶性病毒禁止使用 的注释(cpp:87-127)说明它在这里把 ready 消息**广播回频道** ——
             #   我们之前只回空 ACK, 客户端可能因此在等"房间成员都 ready"的回执。
             ch, batch, tp = _parse_set_room_data(plain)
             # ★ 2026-10-04 更正 ready 判据：**不是** `payload[11]==0x15`。
-            #   · ol-mod(第三个独立来源)在 Unknown0BService.cpp:96-105 用逐字节比较那 16 字节
+            #   · 恶性病毒禁止使用(第三个独立来源)在 Unknown0BService.cpp:96-105 用逐字节比较那 16 字节
             #     `CapturedReadyMessage` 来识别"准备"，其注释明确:
             #       "Task 4 — every room message the client sends, as (u64 roomId, blob batch, u32).
             #        ... Unlike task 13 it binds no result buffer ... so a bare acknowledgement
@@ -1048,9 +1048,9 @@ def reply_objects(service, task, plain):
             #      其信封 = cc.instant_push_body(1, "Player", <payload>, kind=11)(已逐字节核对)。
             #   旧代码推的是无关的 16B ROOM_READY_BATCH 常量 → 客户端收到一条它没发过的消息,
             #   同秒 reset(lobby_srv.log 00:50:14 / 00:50:27 / 00:52:05 / 00:53:45 四次复现)。
-            #   ③ ★"准备"批次(batch == 16B ROOM_READY_BATCH，ol-mod 的 CapturedReadyMessage) →
+            #   ③ ★"准备"批次(batch == 16B ROOM_READY_BATCH，恶性病毒禁止使用 的 CapturedReadyMessage) →
             #      再推一条 **game start**(照抄三方 1414-1434)。**注意**：这条路两个来源都不太站得住 ——
-            #      ol-mod 根本不从大厅推开局(它把 RoomEvent::Ready 交给独立的 sharedRoomClient_/
+            #      恶性病毒禁止使用 根本不从大厅推开局(它把 RoomEvent::Ready 交给独立的 sharedRoomClient_/
             #      DedicatedBookingDispatcher 子系统)；三方的 gameStartData 是不透明抓包常量、
             #      且从未在 11/4 场景验证过(其 lsg.log 里没有 service=11)。见 HANDOFF §13.9。
             sub = plain[11] if (plain and len(plain) > 11) else None
@@ -1080,7 +1080,7 @@ def reply_objects(service, task, plain):
             return ack("0B/10 空应答")
         return ack("0B/%d 空应答(payload=%d)" % (task, len(plain or b"")))
 
-    # ---------------- 即时消息 0x06(=6) —— 照抄 ol-mod InstantMessageService ----------------
+    # ---------------- 即时消息 0x06(=6) —— 照抄 恶性病毒禁止使用 InstantMessageService ----------------
     if service == 6:
         if task in (5, 14, 18):
             body = plain or b""
@@ -1099,7 +1099,7 @@ def reply_objects(service, task, plain):
                     return ack("6/%d 命中 'mmbook' -> push 'mmbook accepted'(data=%d)"
                                % (task, len(accepted)))[:2] + (pushes,)
                 return ack("6/%d 命中 'mmbook' (booking 开关未开, 仅空应答)" % task)[:2] + ([],)
-            # 兼容 ol-mod 的写法: "mmstart <token>"; token 的 FNV-1a == 0xDEC30B2A 才推送。
+            # 兼容 恶性病毒禁止使用 的写法: "mmstart <token>"; token 的 FNV-1a == 0xDEC30B2A 才推送。
             m = re.search(rb"mmstart[^\x00]{0,512}", body)
             if m:
                 full_cmd = m.group(0)
@@ -1188,7 +1188,7 @@ def reply_objects(service, task, plain):
             pass
     # ---------------- storage / playerdata 0x66(=102) ----------------
     # 客户端请求 playerdata 字段。字段表来自
-    #   _e1_regression\ol-mod-olfinal\tests\game_server\Fixtures\
+    #   _e1_regression\恶性病毒禁止使用\tests\game_server\Fixtures\
     #     mp_playerdata.def.1649370.bin    (build 号 1649370 = 我们的目标版本)
     # 实测请求结构:
     #   102/7  08 <count> 然后重复 count 次: 03 01 0A <idx u32>
@@ -1253,7 +1253,7 @@ def reply_objects(service, task, plain):
 
 
 def _fnv1a(data):
-    """FNV-1a 32 位 —— ol-mod InstantMessageService.cpp:135-139 用的就是它。"""
+    """FNV-1a 32 位 —— 恶性病毒禁止使用 InstantMessageService.cpp:135-139 用的就是它。"""
     h = 0x811C9DC5
     for b in (data or b""):
         h = ((h ^ b) * 0x01000193) & 0xFFFFFFFF

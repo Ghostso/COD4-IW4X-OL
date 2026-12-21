@@ -274,7 +274,7 @@ if (!module_ || !characterSelectionResolve_ || !configStringGet_ || !valid(reque
 ### 6.7 而 `reportSessionMemberItemHandles()` **每次都打**
 
 ```php
-// OLMOD(section-48-input-probe): print what the room roster holds at the
+// 恶性病毒禁止使用(section-48-input-probe): print what the room roster holds at the
 // exact moment model resolution is attempted. Section 48c has asked
 // "are there real character item ids anywhere this server can reach"
 // since it was written, and the only answer on record is the

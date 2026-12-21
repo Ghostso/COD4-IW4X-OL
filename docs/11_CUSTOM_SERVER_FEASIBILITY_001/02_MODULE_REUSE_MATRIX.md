@@ -14,12 +14,12 @@
 | Snapshot | 旧 snapshot 76 文件；C# `MotionSnapshot.cs`、`GameWorld.cs`；E2 `0xA4860` | ADAPT/BLOCKED | 旧源码有实体/玩家/delta/快照框架；C# 有 bit-level 快照 | 2697 与旧版串行化差异；客户端 delta/EOF/实体解析未闭合 |
 | Configstring | 旧 `codol_configstrings.c`；E1 `0xA0468` | ADAPT/BLOCKED | 2697 opcode/顺序/终止符已确认；旧源码有索引/数据来源 | 6519 索引语义、客户端 consumer、动态更新未验证 |
 | 地图与资源 | 2697 `runtime-assets`（FF/地图/UI）；旧 assets/GSC 树 | REUSE/ADAPT | 资源已与 2697 服务端配套；FF 数据可直接作为本地资产来源 | 资源加载器、脚本编译、索引转换依赖引擎内部结构 |
-| 游戏状态/实体 | 旧 `sv_game.c`、`sv_client.c`、游戏模块；ol-mod `server_mp` | ADAPT | 有玩家、entity、spawn、基础模式框架 | 2.6.9.7 版本 state layout/pmove 需重验；ol-mod 为 3.3.3.3 |
-| 武器子系统 | 旧 `codol/weapon`；2697 attachment registry；ol-mod weapon 源码 | OPTIONAL/ADAPT | 后置模块；首个 MVP 只需基础武器/默认 loadout | 2697 新武器/引擎状态依赖，不应进入 M0–M4 |
+| 游戏状态/实体 | 旧 `sv_game.c`、`sv_client.c`、游戏模块；恶性病毒禁止使用 `server_mp` | ADAPT | 有玩家、entity、spawn、基础模式框架 | 2.6.9.7 版本 state layout/pmove 需重验；恶性病毒禁止使用 为 3.3.3.3 |
+| 武器子系统 | 旧 `codol/weapon`；2697 attachment registry；恶性病毒禁止使用 weapon 源码 | OPTIONAL/ADAPT | 后置模块；首个 MVP 只需基础武器/默认 loadout | 2697 新武器/引擎状态依赖，不应进入 M0–M4 |
 | 平台依赖 | TenProxy、IIPS/IFS、TCLS；Python lobby 研究 | OPTIONAL/BLOCKED | 已有协议/运行研究报告；本地启动可能绕开下载层但不是安全绕过 | 认证/启动门控的实际必要性需定向验证 |
 | 启动与配置 | 2697 `run_native_connection.py`、`room_host2697.py`；旧源码配置手册 | ADAPT | 已有 `codol_target2697`、`codol_clientExe`、`runtime-assets`、`scripts` 等参数样例 | 2697 注册/资源对象门控和初始化依赖未完全闭合 |
 | 会话描述符/大厅 | C# `SessionDescriptor.cs`、`SessionExporter.cs`；Python lobby handoff | REUSE/ADAPT | 258B session、16B securityKey、endpoint 导出已实现 | 与 2697 客户端大厅版本关系未验证 |
-| 构建/测试 | C# 122 项 selftest；旧源码回归；ol-mod 测试 | REUSE | 可作为离线回归基础 | 旧工具链缺失；构建通过不等于客户端兼容 |
+| 构建/测试 | C# 122 项 selftest；旧源码回归；恶性病毒禁止使用 测试 | REUSE | 可作为离线回归基础 | 旧工具链缺失；构建通过不等于客户端兼容 |
 
 ## 最关键分类
 

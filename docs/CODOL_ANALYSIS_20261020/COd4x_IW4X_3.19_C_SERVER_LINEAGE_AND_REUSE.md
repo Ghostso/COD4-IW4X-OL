@@ -52,7 +52,7 @@ CODOL 3.19  = IW4 系谱上的腾讯定制分支
 
 本地旧服务端源码与样本报告显示：
 
-- `EARLY_SERVER_ANALYSIS/13_NATIVE_TAP_BUILD_001/experiment_copy` 是 CoD4x fork，目标标为 CODOL 1.1.1.13；README 明确写着“incomplete port, not playable”。
+- `恶性病毒禁止使用/恶性病毒禁止使用/experiment_copy` 是 CoD4x fork，目标标为 CODOL 恶性病毒禁止使用；README 明确写着“incomplete port, not playable”。
 - 该 fork 的 `src` 与 CoD4x 21.2 共用大量基础文件，但 `sv_main.c`、`sv_client.c`、`sv_snapshot.c`、`msg.c`、`netchan.c` 被大幅改写；CODOL 专用代码集中在 `src/codol`。
 - `CODOL_2697_SERVER_STATIC_ANALYSIS_20261011` 分析的是 2.6.9.7 配套的 `codol_dedrun.exe`，并明确记录：2697 是 NEW-only 的独立写通道（`codol_2697_*`），旧 1113/OLD 源码树中不含 2697 源码。
 - 当前客户端固定为 3.19.26.22 / Build 1649370，其运行时镜像和 2697 样本不是同一客户端构建；3.19 的客户端消费链仍需单独取证。
@@ -60,7 +60,7 @@ CODOL 3.19  = IW4 系谱上的腾讯定制分支
 你可以把这条代际关系理解为：
 
 ```text
-1.1.1.13   = CoD4x fork 的早期 CODOL 适配（旧源码可读，协议仍不完整）
+恶性病毒禁止使用   = CoD4x fork 的早期 CODOL 适配（旧源码可读，协议仍不完整）
 2.6.9.7    = 新增 2697 协议/资源适配层的一代（源码不可得，只能反汇编）
 3.19.26.22 = 当前目标客户端，腾讯定制深化；不能用 2697 样本直接代替
 ```

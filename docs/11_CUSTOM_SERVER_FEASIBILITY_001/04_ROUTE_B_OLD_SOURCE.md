@@ -6,8 +6,8 @@
 
 | 底座 | 路径 | 目标版本 | 源码/实现 | 优势 | 主要缺陷 |
 |---|---|---|---|---|---|
-| B1 CoD4x fork | `EARLY_SERVER_ANALYSIS\13_NATIVE_TAP_BUILD_001\experiment_copy` | CoDOL 1.1.1.13 | `netchan.c`、`msg.c`、`sv_*.c`、`codol/net`、`codol/snapshot` | 原生服务端骨架、完整初始化/帧循环/网络/快照 | 目标版本旧；序列化器未收敛；AGPL-3.0 |
-| B2 ol-mod | `_e1_regression\ol-mod-olfinal` | CODOL 3.3.3.3 QA | backend + game_server + server_mp + Demonware | 最完整的 CODOL 原生源码/测试/工具 | 版本更高；GPL-3.0；当前工具链缺失；不能直接套 2697 |
+| B1 CoD4x fork | `恶性病毒禁止使用\恶性病毒禁止使用\experiment_copy` | CoDOL 恶性病毒禁止使用 | `netchan.c`、`msg.c`、`sv_*.c`、`codol/net`、`codol/snapshot` | 原生服务端骨架、完整初始化/帧循环/网络/快照 | 目标版本旧；序列化器未收敛；AGPL-3.0 |
+| B2 恶性病毒禁止使用 | `_e1_regression\恶性病毒禁止使用` | CODOL 3.3.3.3 QA | backend + game_server + server_mp + Demonware | 最完整的 CODOL 原生源码/测试/工具 | 版本更高；GPL-3.0；当前工具链缺失；不能直接套 2697 |
 | B3 C# Combat Server | `CODOL-Combat-Server-v0.1` | 未标 2697 | 22 文件：UdpTransport、CodolProtocol、MotionSnapshot、SessionDescriptor、ClientLogic、ServerHost、GameWorld | 可用 Windows `csc.exe` 构建；122 项离线自测；协议字节来自真实抓包 | 真实客户端未连接；仅实现最小战斗子集 |
 
 ## 2. B1 CoD4x fork
@@ -24,7 +24,7 @@
 - gamestate/configstrings/snapshot 的 2697 收敛：ADAPT/BLOCKED。
 - 不适合直接作为 2.6.9.7 成品，但适合作为算法与协议对照。
 
-## 3. B2 ol-mod
+## 3. B2 恶性病毒禁止使用
 
 **已有模块**
 - `src/backend/Demonware`: Auth、ByteBuffer、booking、控制面。
@@ -54,7 +54,7 @@
 
 ## 5. 路线 B 的差异集中点
 
-1. **版本差异**：1.1.1.13 / 3.3.3.3 / 未标版本，均不是 2.6.9.7。
+1. **版本差异**：恶性病毒禁止使用 / 3.3.3.3 / 未标版本，均不是 2.6.9.7。
 2. **密码学冲突**：旧源 A/B 报告指出 AES192/Tiger192 vs AES128/SHA1、COOKIE_ECHO 189 vs 219 尚未离线判定。
 3. **序列化器**：旧 B1 仍用 IW3 snapshot/configstrings 逻辑；2697 客户端消费链未闭合。
 4. **握手/会话**：旧源码有实现，但 2697 客户端实际使用路径未验证。

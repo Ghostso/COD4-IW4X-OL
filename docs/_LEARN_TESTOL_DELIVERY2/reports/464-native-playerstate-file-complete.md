@@ -372,7 +372,7 @@ return {
 ### 7.1 ⭐⭐⭐ **"原始的只读值解释投影的拒绝，而不创建另一个状态所有者"**
 
 ```cpp
-// OLMOD(native-playerstate-action-diagnostics): raw read-only values
+// 恶性病毒禁止使用(native-playerstate-action-diagnostics): raw read-only values
 // explain projection rejection without creating another state owner.
 ```
 

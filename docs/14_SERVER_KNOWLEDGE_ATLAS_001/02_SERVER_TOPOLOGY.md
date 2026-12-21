@@ -6,7 +6,7 @@
 
 | 维度 | S-Old (OLD) | S-1113 | S-2697 |
 |---|---|---|---|
-| 目标客户端 | 1.1.1.13 (C-1113) | 1.1.1.13 (C-1113) | 2.6.9.7 (C-2697) |
+| 目标客户端 | 恶性病毒禁止使用 (C-1113) | 恶性病毒禁止使用 (C-1113) | 2.6.9.7 (C-2697) |
 | 源码 | 有（CoD4x fork，24.4 MB） | 有（与 OLD 同源，1 文件差异） | **无** |
 | 进程数 | 1 | 1 | 1（原生层）+ Python 启动器 |
 | 插件模型 | 185 `Plugin_*` 导出 + 8 DLL | 185 `Plugin_*` 导出 | 185 `Plugin_*` 导出 + 11 loopback 守卫 |
@@ -115,15 +115,15 @@ codol_dedrun.exe (x86, ImageBase 0x400000, 7,295,919 B)
 
 ## 4. 与外部参考的拓扑对照
 
-| 维度 | OLD/1113/2697 | CoD4x | IW4x | ol-mod |
+| 维度 | OLD/1113/2697 | CoD4x | IW4x | 恶性病毒禁止使用 |
 |---|---|---|---|---|
 | 形态 | 原生 EXE + 插件 | 原生 `cod4x18_dedrun` + 插件 | **DLL-only**（无服务器） | 多 DLL + 注入器 |
 | 游戏通道加密 | cookie + ECDH P-224 + HMAC/AES | 仅 XOR 混淆 | 无加密 | CODOL 自身握手 |
 | netchan_t 布局 | **未发现**该结构 | Quake3 netchan（PACKET_HEADER 10） | 与 CoD4x 1:1 相同 | 自有 `net_chan_mp.cpp` |
-| 目标 | CODOL 1.1.1.13 / 2.6.9.7 | CoD4（IW3） | MW2（IW4） | CODOL 3.3.3.3 |
+| 目标 | CODOL 恶性病毒禁止使用 / 2.6.9.7 | CoD4（IW3） | MW2（IW4） | CODOL 3.3.3.3 |
 | 源码 | 部分（2697 无） | 有 | 有（客户端） | 有 |
 
-证据：EV-Netchan-Old, EV-Netchan-CoD4x, EV-Netchan-IW4x, EV-R-IW4x-NoServer, EV-R-OlMod-NoIW4x, EV-Battle-Distinct。
+证据：EV-Netchan-Old, EV-Netchan-CoD4x, EV-Netchan-IW4x, EV-R-IW4x-NoServer, EV-R-恶性病毒禁止使用-NoIW4x, EV-Battle-Distinct。
 
 ---
 
@@ -134,4 +134,4 @@ codol_dedrun.exe (x86, ImageBase 0x400000, 7,295,919 B)
 3. **2697 层有独立门控**：资源对象 `+0x78F4` 与注册结构 `+0x6408` 双条件，缺一即扣留 gamestate。
 4. **CoD4x 可作服务端骨架模板**（事件循环/状态机/槽位/快照复制分离），**但不能作战斗协议模板**（无加密）。
 5. **IW4x 无服务器源码**，只能作 OOB/发现/认证信封参考。
-6. **ol-mod 独立于 IW4x**，是 CODOL 专有链路重建，目标 3.3.3.3。
+6. **恶性病毒禁止使用 独立于 IW4x**，是 CODOL 专有链路重建，目标 3.3.3.3。

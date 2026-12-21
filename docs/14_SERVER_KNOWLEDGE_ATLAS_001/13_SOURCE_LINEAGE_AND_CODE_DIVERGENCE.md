@@ -104,7 +104,7 @@ qcommon.h:6     同上
 **裁定：`PORTED_CODE`。** 2697 = 同族骨架 + 2697 专属层。**不是**新协议家族。
 
 **为什么不同（因果）：**
-1. 目标客户端从 1.1.1.13（Old/1113）变为 2.6.9.7（2697）→ 需要新 opcode 集（0x02/0x03/0x04/0x06）。
+1. 目标客户端从 恶性病毒禁止使用（Old/1113）变为 2.6.9.7（2697）→ 需要新 opcode 集（0x02/0x03/0x04/0x06）。
 2. 2697 需要 file/handle 探测（新增 `GetFileType/GetFileInformationByHandle/_open_osfhandle/_stati64`）以读取注册导出与挂载 archive。
 3. 2697 需要面向“特定客户端净约束”的发布审计（`dry encode`/`netconst checksum`）。
 4. 2697 需要 loopback 守卫（11 个 `_guard_*`）+ `inet_pton/htonl`。
@@ -127,16 +127,16 @@ qcommon.h:6     同上
 
 ---
 
-## 5. OL-mod 血统：`UNRELATED_OR_DIVERGED`（相对 IW4x）
+## 5. 恶性病毒禁止使用 血统：`UNRELATED_OR_DIVERGED`（相对 IW4x）
 
 | 主张 | 证据 | 裁定 |
 |---|---|---|
-| ol-mod 基于 IW4x | AUDIT.md：**不基于 IW4x**；它是 CODOL 专有链路（Project Nova / Ayria 组件）源码重建 | **REFUTED** |
-| ol-mod 复用 IW4/BO1/BO2/Ghosts | 仅 CODREF/CODDIFF 跨版本反编译参照 | `SAME_NAME_ONLY`（参考） |
-| ol-mod 目标版本 | 3.3.3.3 QA（title 1004），非 2.6.9.7 | VERIFIED |
-| ol-mod 是否有非 CODOL 资产替代 | 有 3 处，其中 2 处默认开启 | VERIFIED（审计发现） |
+| 恶性病毒禁止使用 基于 IW4x | AUDIT.md：**不基于 IW4x**；它是 CODOL 专有链路（Project Nova / Ayria 组件）源码重建 | **REFUTED** |
+| 恶性病毒禁止使用 复用 IW4/BO1/BO2/Ghosts | 仅 CODREF/CODDIFF 跨版本反编译参照 | `SAME_NAME_ONLY`（参考） |
+| 恶性病毒禁止使用 目标版本 | 3.3.3.3 QA（title 1004），非 2.6.9.7 | VERIFIED |
+| 恶性病毒禁止使用 是否有非 CODOL 资产替代 | 有 3 处，其中 2 处默认开启 | VERIFIED（审计发现） |
 
-**裁定：** ol-mod 与 IW4x 在**血统上无关**；它自身是独立的 CODOL 重建。
+**裁定：** 恶性病毒禁止使用 与 IW4x 在**血统上无关**；它自身是独立的 CODOL 重建。
 
 ---
 
@@ -189,7 +189,7 @@ qcommon.h:6     同上
       2697 服务端（无源码；叠加 codol_2697_* 层）
 
     独立分支（与上述无代码血统）：
-      · ol-mod（CODOL 3.3.3.3 专有链路重建；注入+插件）
+      · 恶性病毒禁止使用（CODOL 3.3.3.3 专有链路重建；注入+插件）
       · C# 战斗服 / Codec MVP（自研协议模仿）
       · REF_LOBBY_KIT（第三方大厅）
 ```
@@ -206,7 +206,7 @@ qcommon.h:6     同上
 | 2697 与 Old/1113 的差异 | **H7 版本演化 + 协议升级** | 新 opcode 集、新导入、新模块、新门控 |
 | CODOL 与 CoD4x/IW4x 握手差异 | **H5 独立实现相同功能** | CoD4x/IW4x 无 cookie+ECDH |
 | CoD4x 与 IW4x netchan 相同 | **H1 共同源码祖先**（Quake3） | `netchan_t` 1:1 |
-| OLMOD 与 IW4x 的“相似” | **H1/H11 假象**（CODREF 参照 + 命名） | AUDIT.md 明示不基于 IW4x |
+| 恶性病毒禁止使用 与 IW4x 的“相似” | **H1/H11 假象**（CODREF 参照 + 命名） | AUDIT.md 明示不基于 IW4x |
 | 2697 与客户端 `0xA2E50` 的“匹配” | **H11 静态恢复/搜索假象** 尚未排除 | 无分派、无运行时 |
 | 2697 门控失败即扣留 | **H6 CODOL 业务/协议定制** | 硬前置条件 |
 
@@ -217,7 +217,7 @@ qcommon.h:6     同上
 1. **已证明的共同来源：** OLD/1113 是 CoD4x 的 fork（IW4OL）；CoD4x 与 IW4x 共享 Quake3 netchan。
 2. **已证明的身份相同：** OLD ≡ 1113（源码 82/83 字节相同）。
 3. **已证明的延续：** 2697 = Old/1113 同族骨架 + 2697 层。
-4. **已证明的独立：** CODOL 战斗握手/加密为自有实现；ol-mod 与 IW4x 无关。
+4. **已证明的独立：** CODOL 战斗握手/加密为自有实现；恶性病毒禁止使用 与 IW4x 无关。
 5. **未闭合：** 2697 ↔ 2697 客户端的代码对应（无源码、客户端分派 BLOCKED）。
 6. **纪律：** 任何“共同祖先”断言必须有**字面证据或定量相似度 + 结构解释**，不能仅凭函数名/目录名。
 ---

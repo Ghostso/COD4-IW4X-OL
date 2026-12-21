@@ -8,7 +8,7 @@
 思路:
   1. 先确认转储是解壳的(用已知锚点 0x46E780);
   2. 找 "InstantMessage"/"CreateRoom"/"ChannelSubscription" 这些**我们自己客户端里的**
-     字符串(不是 ol-mod 的), 拿到它们的 VA;
+     字符串(不是 恶性病毒禁止使用 的), 拿到它们的 VA;
   3. 找引用这些字符串的代码, 那就是 service 处理逻辑的落点。
 """
 import re

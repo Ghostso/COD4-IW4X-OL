@@ -1,7 +1,7 @@
 # T1_DIFF_REVIEW — 两份 T-1 实现与测试的逐项差异及采用裁定
 
 **日期**：2026-10-10
-**比较对象**：F = `F:\桌面\ol\ol-mod-olfinal`（活动基准） vs D = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal`（冻结副本）
+**比较对象**：F = `F:\桌面\ol\恶性病毒禁止使用`（活动基准） vs D = `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用`（冻结副本）
 **共同 HEAD**：`2a75bdd8872bb9f54006382a924c3006ec9affc2`（`OLfinal-live`）
 **依据**：仅以两树**当前实际文件**为准，不以任何报告描述代替源码验证。
 **本轮未修改、未复制、未覆盖任何被比较文件。**
@@ -298,7 +298,7 @@ F 另外新增的**测试脚手架**（不产生断言，但为上述用例所�
 | --- | --- | --- |
 | **X-1** | `EngineBindings.hpp` 的注释与常量自相矛盾：注释写"for the `0x57611E31`, `0x0C72A000` CODOL executable only"，紧随其后的常量却是 `ExpectedTimestamp = 0x6096930A` / `ExpectedImageSize = 0x0E5D6000` | F 的 `src/game_server/EngineBindings.hpp:434-439` |
 | **X-2** | `ol_deploy` 目标为 `set_default(true)`，而 `config/codol-game-dir.txt` **非空**（`D:\codo_3.19.26.13_fresh\CoD Online`，该目录**不存在**）。任何裸 `xmake` / `xmake build` 都会尝试调用 `tools/distribution/InstallCodolRuntime.ps1` | F 的 `xmake.lua:214-240` |
-| **X-3** | 本轮未能找到 `AGENTS.md` 引用的 `../ACTIVE_STATE.md`。在 `F:\桌面\ol`、`D:\BaiduNetdiskDownload\使命召唤OL`、`_e1_regression` 及其两层子目录内检索为 0 命中 | `_e1_regression\ol-mod-olfinal\AGENTS.md` 工作规则段 |
+| **X-3** | 本轮未能找到 `AGENTS.md` 引用的 `../ACTIVE_STATE.md`。在 `F:\桌面\ol`、`D:\BaiduNetdiskDownload\使命召唤OL`、`_e1_regression` 及其两层子目录内检索为 0 命中 | `_e1_regression\恶性病毒禁止使用\AGENTS.md` 工作规则段 |
 
 ---
 

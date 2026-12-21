@@ -239,8 +239,8 @@ def serialize_file_data(data):
     return bytes([19, 8]) + struct.pack("<I", len(data)) + data
 
 
-# ------------------------------------------- Demonware 类型化写入器(借鉴 ol-mod)
-# 出处: ol-mod src/backend/Demonware/ByteBuffer.cpp:8-21(类型表) / 195-281(写侧)。
+# ------------------------------------------- Demonware 类型化写入器(借鉴 恶性病毒禁止使用)
+# 出处: 恶性病毒禁止使用 src/backend/Demonware/ByteBuffer.cpp:8-21(类型表) / 195-281(写侧)。
 # 默认 useDataTypes=true, 每个值前写 1 字节类型标签。
 # ★ 关键: matchmaking 的 query-criterion 字段是 SIGNED, 必须用 I32(0x07);
 #         写成 U32(0x08) 会被客户端逐值类型检查拒绝(源码 ByteBuffer.cpp:11-16 明确标注)。
@@ -252,9 +252,9 @@ T_STRING, T_BLOB, T_ARRAY = 0x10, 0x13, 0x6C
 class Buf(object):
     """Demonware ByteBuffer 写侧(逐字段照抄 ByteBuffer.cpp 的 writeXxx)。
 
-    `use_types=False` 对应 ol-mod 的 `useDataTypes(false)` —— 只写值、**不写类型标签**。
+    `use_types=False` 对应 恶性病毒禁止使用 的 `useDataTypes(false)` —— 只写值、**不写类型标签**。
     ★ 2026-10-03 实测教训: 频道推送(marker=2)的 body 用带 tag 的写法**会让客户端立刻断连**
-      (见 HANDOFF §13.4), 所以 push 路径改用无 tag 模式(ol-mod 处理本地即时消息时也正是
+      (见 HANDOFF §13.4), 所以 push 路径改用无 tag 模式(恶性病毒禁止使用 处理本地即时消息时也正是
       关掉标签的)。任务应答(0x01)仍用带 tag —— 那条已被实机验证。
     """
 
@@ -315,18 +315,18 @@ class Buf(object):
 
 
 def bd_common_addr(ipv4_be, port):
-    """37 字节 bdCommonAddr —— 照抄 ol-mod MatchmakingService.cpp:284-310 commonAddress()。
+    """37 字节 bdCommonAddr —— 照抄 恶性病毒禁止使用 MatchmakingService.cpp:284-310 commonAddress()。
         [ipv4 4B 大端][port 2B 小端] | [00 FF 00 FF 00 00]×4 | 同上 6B | [01]"""
     ep = bytes(ipv4_be) + struct.pack("<H", port & 0xFFFF)
     return ep + bytes([0x00, 0xFF, 0x00, 0xFF, 0x00, 0x00]) * 4 + ep + b"\x01"
 
 
-# 房间 host uid: 常量 1000001 —— 照抄 ol-mod MatchmakingService.cpp:146。
+# 房间 host uid: 常量 1000001 —— 照抄 恶性病毒禁止使用 MatchmakingService.cpp:146。
 # ★ 绝不能等于玩家自己的 CODOID, 否则客户端把"加入房间"的消息发给自己并丢弃回包
 #   → 表现为"房间无响应"(源码注释 142-145)。
 ROOM_HOST_UID = 1000001
 
-# mp_playlists_shipRetail_release.info 的版本号, 照抄 ol-mod MatchmakingService.cpp:544。
+# mp_playlists_shipRetail_release.info 的版本号, 照抄 恶性病毒禁止使用 MatchmakingService.cpp:544。
 PLAYLIST_VERSION = 796
 
 
@@ -336,7 +336,7 @@ def build_session_record(session_id, host_ipv4, host_port,
                          room_host_uid=ROOM_HOST_UID):
     """构造 1 条 matchmaking session 对象(完整 258 字节对象)。
 
-    出处: ol-mod MatchmakingService.cpp:614-629(5 个前置字段 + 记录尾)
+    出处: 恶性病毒禁止使用 MatchmakingService.cpp:614-629(5 个前置字段 + 记录尾)
           + :514-558(writeSessionRecordTail 逐字段) —— 移植自 C# 参考
           LobbyServer/Services/MatchMaking.cs BuildSessionRecord()。
 
@@ -376,7 +376,7 @@ def build_session_record(session_id, host_ipv4, host_port,
 
 # ---------------------------------------------------- 21/5 会话对象(靶场/普通)
 # 逐字段照抄三方 C# BuildMissionSessionObject(CodolLocalLobbyServer.cs:420-488)。
-# ★ 与上面的 build_session_record(ol-mod 的 258B 记录)是**两种不同实现**: 这里按 C# 权威
+# ★ 与上面的 build_session_record(恶性病毒禁止使用 的 258B 记录)是**两种不同实现**: 这里按 C# 权威
 #   形状 —— 33 个字段; 靶场用 67B 地址块, 普通用 24B 地址块。
 MISSION_MAP_FIRING = "mp_shootingrange"
 MISSION_MAP_NORMAL = "coop_training_mp_cargoship"
@@ -452,7 +452,7 @@ def build_mission_session_object(firing_range=False):
 
 
 def build_balance_object(currency, amount):
-    """钱包对象 —— 照抄 ol-mod MarketplaceService.cpp:448-451 / :428-431:
+    """钱包对象 —— 照抄 恶性病毒禁止使用 MarketplaceService.cpp:448-451 / :428-431:
         writeU8(type) + writeU32(amount) = 03 <type> 08 <u32 amount>。"""
     return bytes([T_U8, currency & 0xFF, T_U32]) + struct.pack("<I", amount & 0xFFFFFFFF)
 
@@ -465,9 +465,9 @@ def parse_u32_tagged(d, off=0):
 
 
 # ============================================================ 会话密钥派生(KDF)
-# ★ 本轮借鉴 ol-mod 的核心: 逆出密钥派生, 从此不必读游戏内存(nt10 快照)。
+# ★ 本轮借鉴 恶性病毒禁止使用 的核心: 逆出密钥派生, 从此不必读游戏内存(nt10 快照)。
 #
-# 出处: ol-mod src/backend/Demonware/Crypto.cpp:153-216(expandKey / deriveSessionKeys)
+# 出处: 恶性病毒禁止使用 src/backend/Demonware/Crypto.cpp:153-216(expandKey / deriveSessionKeys)
 #       + LobbyProtocol.cpp:58-114(authInfo 位布局 / sessionKey 来源)
 #       + LobbyProtocol.cpp:330-378(transcript 组装)
 #
@@ -503,7 +503,7 @@ def parse_u32_tagged(d, off=0):
 AUTH_INFO_BYTES = 139          # 客户端 0x82 帧里 authInfo 的长度(定长)
 SERVER_HEADER_ACK = bytes.fromhex(
     "16000000" "AB81" "D2000000" "70E2FDC0" "B66A3492" "7179FCB0" "85931651")
-# = u32 22 | AB 81 | D2 00 00 00 | 8B | 8B | 8B   —— 真机(ol-mod)的服务端 0x81 常量
+# = u32 22 | AB 81 | D2 00 00 00 | 8B | 8B | 8B   —— 真机(恶性病毒禁止使用)的服务端 0x81 常量
 
 
 def sha1(data):
@@ -515,7 +515,7 @@ def hmac_sha1(key, data):
 
 
 def expand_key(secret, label, size):
-    """照抄 ol-mod Crypto.cpp:153-173 expandKey:
+    """照抄 恶性病毒禁止使用 Crypto.cpp:153-173 expandKey:
         block_i = HMAC-SHA1(key=secret, data=prev || label || counter), counter 从 1 递增, 拼接后截断。"""
     if isinstance(label, str):
         label = label.encode("ascii")
@@ -530,7 +530,7 @@ def expand_key(secret, label, size):
 
 
 def derive_session_keys(session_key, transcript):
-    """照抄 ol-mod Crypto.cpp:197-216 deriveSessionKeys。返回 dict。"""
+    """照抄 恶性病毒禁止使用 Crypto.cpp:197-216 deriveSessionKeys。返回 dict。"""
     if len(session_key) != 24:
         raise ValueError("DW session key 必须是 24 字节, 实际 %d" % len(session_key))
     transcript_hash = sha1(transcript)
@@ -551,7 +551,7 @@ def derive_session_keys(session_key, transcript):
 def ticket_from_client_auth(frame):
     """从客户端 0x82 帧里取出**被转发的 128B 票据**(跳过 83 bit, LSB-first 读 128B)。
 
-    authInfo 位布局(同 ol-mod LobbyProtocol.cpp:89-114):
+    authInfo 位布局(同 恶性病毒禁止使用 LobbyProtocol.cpp:89-114):
         serviceId 8 | unknown 1 | titleId 5+32 | ivSeed 5+32 | authInfoData 1024(128B)
     → 数据起点 = bit 83(不是字节对齐)。
     """
@@ -575,7 +575,7 @@ def session_key_from_ticket(ticket):
 
     ★ 2026-10-03 实测（HANDOFF §10.9）：客户端 HMAC(0xBA0D20) 的 data 就是这 24 字节,
       **不是**票据开头的 `DE AD BD EF`（那只是魔数）。
-      这也正好对上 ol-mod 自己 `makeTicket()` 的布局（会话密钥写在 97..120）。
+      这也正好对上 恶性病毒禁止使用 自己 `makeTicket()` 的布局（会话密钥写在 97..120）。
     """
     return bytes(ticket[97:121]) if ticket and len(ticket) >= 121 else b""
 
@@ -629,7 +629,7 @@ def build_task_reply(aes_in, hmac_in, seq_out, task, reply_id, status=0, objects
 
 
 # --------------------------------------------------- 服务端主动推送(类型 2)
-# 出处: ol-mod LobbyProtocol.cpp queuePush / InstantMessageService.cpp:179-184
+# 出处: 恶性病毒禁止使用 LobbyProtocol.cpp queuePush / InstantMessageService.cpp:179-184
 #       / Unknown0BService.cpp:212-219。壳与任务应答完全一样(0x85), 只有明文里的
 #       marker 从 0x01(应答) 变成 0x02(推送) —— 客户端据此走 push 分发。
 def build_push(aes_in, hmac_in, seq_out, body, message_type=2):
@@ -660,7 +660,7 @@ def instant_push_body(sender_id, sender_name, message, kind=21, use_types=True):
         | 13 08 <u32 len> <data>
     ——即**信封带 tag**, 只有最内层 data 由调用方决定是否带 tag。
 
-    ol-mod decodeInstantPush 的 `[u32 21][u64 senderId][string name][blob message]`
+    恶性病毒禁止使用 decodeInstantPush 的 `[u32 21][u64 senderId][string name][blob message]`
     与之等价: 这里的 `kind` 就是 C# 的第一个字段 `service`(它同时是 type 21 = InstantMessage),
     `Buf(use_types=True)` 会写出 08/0A/10/13 08 这些 tag, 与 C# 完全对齐(已核对, 无需改)。
 
@@ -676,7 +676,7 @@ def instant_push_body(sender_id, sender_name, message, kind=21, use_types=True):
 
 def channel_push_body(sender_id, sender_name, channel_id, message,
                       whisper=False, msg_type=0, use_types=False):
-    """频道推送体 —— 照抄 ol-mod Unknown0BService.cpp:212-219
+    """频道推送体 —— 照抄 恶性病毒禁止使用 Unknown0BService.cpp:212-219
 
     ⚠️★ **已废弃, 勿用(不再用于任何新路径)** —— 2026-10-03 实测: 这条推送体一发,
        客户端**立刻断连**(带 tag 时同秒 reset; 改无 tag 也只是多活几秒, 见 HANDOFF §13.4-13.7)。
@@ -696,7 +696,7 @@ def channel_push_body(sender_id, sender_name, channel_id, message,
     return ob.data()
 
 
-# 房间 ready 批次的 16 字节常量 —— 照抄 ol-mod Unknown0BService.cpp:98-101。
+# 房间 ready 批次的 16 字节常量 —— 照抄 恶性病毒禁止使用 Unknown0BService.cpp:98-101。
 ROOM_READY_BATCH = bytes.fromhex("0C00000002020000 0008000000800800".replace(" ", ""))
 
 # ★★ 开局(game start)推送体 —— 逐字节照抄三方 CodolLocalLobbyServer.cs:1419-1430
@@ -764,7 +764,7 @@ if __name__ == "__main__":
     frames, rest = parse_frames(fr + b"\x00\x00\x00\x00" + fr[:10])
     print("分帧                  : %d 帧, 剩余 %d 字节" % (len(frames), len(rest)))
 
-    # --- 借鉴 ol-mod: session 记录必须逐字节对齐其导出样本(FULL A, 258 字节) ---
+    # --- 借鉴 恶性病毒禁止使用: session 记录必须逐字节对齐其导出样本(FULL A, 258 字节) ---
     FULL_A = (
         "1308250000007F000001207100FF00FF000000FF00FF000000FF00FF000000FF00FF00007F0000012071"
         "01130808000000887766554433221108000000000812000000080100000010"
@@ -823,8 +823,8 @@ if __name__ == "__main__":
     print("  信封(前32B)         : %s" % bk_body[:32].hex(" "))
     print("  内层 data(裸 20B)   : %s" % accepted.hex(" "))
 
-    # --- 借鉴 ol-mod: deriveSessionKeys 的已知答案向量(KAT) ---
-    # 出处 ol-mod tests/backend/DemonwareTests.cpp:2455-2478
+    # --- 借鉴 恶性病毒禁止使用: deriveSessionKeys 的已知答案向量(KAT) ---
+    # 出处 恶性病毒禁止使用 tests/backend/DemonwareTests.cpp:2455-2478
     SK = b"Shippo fuute, mofu-mofu!"          # 24B
     TR = bytes(range(64))
     exp = {

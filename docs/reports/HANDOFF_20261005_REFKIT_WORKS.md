@@ -126,7 +126,7 @@ python -X utf8 "CODOLServer\_mainline\agent_client.py" run python -X utf8 `
 | 缺失 | 影响 |
 |---|---|
 | `mp_playlists_shipRetail_1.0.0.info` | 播放列表配置（有 `mp_playlists_shipRetail_release.info`，名字不同） |
-| `80/*` 商城若干 | marketplace 空应答（ol-mod 同款语义） |
+| `80/*` 商城若干 | marketplace 空应答（恶性病毒禁止使用 同款语义） |
 
 ---
 

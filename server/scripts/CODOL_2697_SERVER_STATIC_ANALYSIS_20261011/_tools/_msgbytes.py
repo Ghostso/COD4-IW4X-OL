@@ -6,9 +6,9 @@ base=r"D:\BaiduNetdiskDownload\使命召唤OL\CODOL_2697_SERVER_STATIC_ANALYSIS_
 paths={
  "NEW":r"D:\BaiduNetdiskDownload\CODOL_2697_Launcher\runtime\game\server2697\native\bin2697\codol_dedrun.exe",
  "OLD":r"D:\BaiduNetdiskDownload\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\bin\codol_dedrun.exe",
- "1113":r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1_1113\CODOL_Server\dedicated\bin\codol_dedrun.exe".replace("1.1.1_1113","CODOL.NET\\Game\\CODOL_1.1.1.13".split("\\")[-1]),
+ "1113":r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1_1113\CODOL_Server\dedicated\bin\codol_dedrun.exe".replace("1.1.1_1113","CODOL.NET\\Game\\CODOL_恶性病毒禁止使用".split("\\")[-1]),
 }
-paths["1113"]=r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\dedicated\bin\codol_dedrun.exe"
+paths["1113"]=r"D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\dedicated\bin\codol_dedrun.exe"
 files={"NEW":"syms_NEW.json","OLD":"syms_OLD.json","1113":"syms_1113.json"}
 def load(n):
     d=json.load(open(base+"\\"+n,encoding="utf-8")); m={}

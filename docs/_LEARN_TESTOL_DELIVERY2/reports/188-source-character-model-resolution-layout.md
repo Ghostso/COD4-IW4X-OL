@@ -43,7 +43,7 @@ CODOL 的 locomotion anim-script state setter sub_AA94C0（VA 0x004094C0），
 
 结论：
 
-> **所以整个 per-client 数组必须坐在本项目安装的 anim-condition 块【里面】。只有 ol-mod 的记账留在这个结构里。**
+> **所以整个 per-client 数组必须坐在本项目安装的 anim-condition 块【里面】。只有 恶性病毒禁止使用 的记账留在这个结构里。**
 
 **这是一个"名字骗人"的典型**：结构叫 `NativeServerCharacterInfoSlot` 且 `Size` 是 `0x450`，但**它不持有 characterInfo 字节**，`Size` 只是记录"引擎认为那一块有多大"。
 

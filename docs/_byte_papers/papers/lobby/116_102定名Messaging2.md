@@ -17,9 +17,9 @@
 |---|---|---|---|
 | ① | 客户端二进制里存在 **`[服务名][enabled]` 服务开关表**，`messaging` 项 `enabled=1`，且**顺序与 `configs_s.info [dw_service_info]` 逐项一致** | **本地逆向（最高）** | ★★★★★ |
 | ② | 客户端 RTTI 有 **`bdMessagingGroup`** 类；`ChattingController` 绑定 **`data.messaging.status` → `DWServiceStatus`** | **本地逆向（最高）** | ★★★★ |
-| ③ | ol-mod `AckOnlyServices.cpp` 逐字写明 `// Messaging2 (102). Four tasks, all periodic:`，**四个 task 载荷形态与我们语料逐字段吻合** | ol-mod（非权威，交叉参考） | ★★★★★ |
+| ③ | 恶性病毒禁止使用 `AckOnlyServices.cpp` 逐字写明 `// Messaging2 (102). Four tasks, all periodic:`，**四个 task 载荷形态与我们语料逐字段吻合** | 恶性病毒禁止使用（非权威，交叉参考） | ★★★★★ |
 
-**关键：③ 单独不足以定名（ol-mod 非权威、目标是 3.3.3.3 build）。但 ③ 的载荷与本地语料 `102/1,2,5,7` 是「逐字节同一份」，加上 ①②的本地服务表把 `messaging` 钉成真实且启用的 DW 服务——三条证据指向同一个名字，闭环成立。**
+**关键：③ 单独不足以定名（恶性病毒禁止使用 非权威、目标是 3.3.3.3 build）。但 ③ 的载荷与本地语料 `102/1,2,5,7` 是「逐字节同一份」，加上 ①②的本地服务表把 `messaging` 钉成真实且启用的 DW 服务——三条证据指向同一个名字，闭环成立。**
 
 ---
 
@@ -48,9 +48,9 @@
 
 ---
 
-## §2 ol-mod 侧：逐字原文（交叉参考）
+## §2 恶性病毒禁止使用 侧：逐字原文（交叉参考）
 
-`_e1_regression\ol-mod-olfinal\src\backend\Demonware\AckOnlyServices.cpp:36-44`：
+`_e1_regression\恶性病毒禁止使用\src\backend\Demonware\AckOnlyServices.cpp:36-44`：
 
 ```cpp
 // Messaging2 (102). Four tasks, all periodic:
@@ -66,16 +66,16 @@ AckTask{ 0x66, 7, "Messaging2::task7" },  // x10
 
 **四行注释 vs 我们语料：逐字段同一份。**
 
-| task | ol-mod 注释 | 我们语料 TLV | 判定 |
+| task | 恶性病毒禁止使用 注释 | 我们语料 TLV | 判定 |
 |---|---|---|---|
 | 1 | `u32 0, u32 1, u8 3, u64 0` | `u32 0, u32 1, u8 3, u64 0` | **完全一致** |
 | 2 | 无载荷（整帧 `04 00 00 00 86 66 03 02`） | 仅 `00`（term） | **一致**（declared=3 → payload 空） |
 | 5 | `u32 2, u8 1, u8 2` | `u32 2, u8 1, u8 2` | **完全一致** |
 | 7 | `u32 50` + 50×`(u8 1, u64 i)`，i=0..49 | `u32 50` + 50×`(u8 1,u64 i)`，i=0..49 | **完全一致** |
 
-★ 帧头 `04 00 00 00 | 86 | 66 | 03 | 02`：`declared=4`、`marker=0x86`、`service=0x66=102`、`ver=0x03`、`task=0x02`——与 `codol_crypto.py` 的 `decrypt_task_frame` 明文格式（`u32 declared | 0x86 | service | 0x03 | task | payload(declared-3)`）**逐字节吻合**，证明 ol-mod 描述的就是我们这条线。
+★ 帧头 `04 00 00 00 | 86 | 66 | 03 | 02`：`declared=4`、`marker=0x86`、`service=0x66=102`、`ver=0x03`、`task=0x02`——与 `codol_crypto.py` 的 `decrypt_task_frame` 明文格式（`u32 declared | 0x86 | service | 0x03 | task | payload(declared-3)`）**逐字节吻合**，证明 恶性病毒禁止使用 描述的就是我们这条线。
 
-★★ 另一独立来源 `RecoveredCatalog.cpp` 把 `lobby 0x66` 记为 `"Unknown66"`——即 ol-mod 自己的 2019 反汇编**只捞到号、没捞到名**。名字是后来在 `AckOnlyServices.cpp` 由**载荷形态**补上的。这恰好说明：**号（0x66）与名（Messaging2）在 ol-mod 内部是两条独立路径得来的**，交叉可信度更高。
+★★ 另一独立来源 `RecoveredCatalog.cpp` 把 `lobby 0x66` 记为 `"Unknown66"`——即 恶性病毒禁止使用 自己的 2019 反汇编**只捞到号、没捞到名**。名字是后来在 `AckOnlyServices.cpp` 由**载荷形态**补上的。这恰好说明：**号（0x66）与名（Messaging2）在 恶性病毒禁止使用 内部是两条独立路径得来的**，交叉可信度更高。
 
 ---
 
@@ -130,7 +130,7 @@ reward=0  stats=1
 
 ### 3.3 这张表**不是**服务号表
 
-必须诚实：`flag` 是 **enabled 开关（0/1）**，**不是服务号**。所以 §3 证明的是「`messaging` 是真实且启用的 DW 服务」，**不直接证明「102 = messaging」**。号↔名的直接绑定仍需 §2（ol-mod）+ §4（RTTI/绑定）合围。
+必须诚实：`flag` 是 **enabled 开关（0/1）**，**不是服务号**。所以 §3 证明的是「`messaging` 是真实且启用的 DW 服务」，**不直接证明「102 = messaging」**。号↔名的直接绑定仍需 §2（恶性病毒禁止使用）+ §4（RTTI/绑定）合围。
 
 ★ 我也穷举过静态 `{u32 id, char* name}` 服务注册表：全镜像扫描**未找到** `{102, <服务名>}` 的静态绑定（`tools/svc_id102_bind.py`）。唯一命中的 `102 → 'fxentity'` 是**渲染实体名**，与 DW 服务无关。**所以静态代码面确实没有「102 = 名字」的直表——这也是 115 卷当初卡住的原因。**
 
@@ -178,7 +178,7 @@ reward=0  stats=1
 ★★ **客户端代码里 `messaging` 是 DW 服务名字符串，且被 `ChattingController` 通过 `DWServiceStatus` 监听其在线状态。** 这是「messaging 是一个真实 DW 服务」的**本地代码级证据**，与服务 6（`Messaging::sendInstantMessage/sendGlobalInstantMessage/readQueuedMessages`）同族。
 
 ★ 旁证：`_LEARN_TESTOL_DELIVERY2` 里 `str-CodolGameServer.txt`/`str-Alwaysoffline.txt` 的解串表含
-`Messaging::readQueuedMessages / sendGlobalInstantMessage / sendInstantMessage` 与 `Messaging2::task1/2/5/7` **同表并列**——「Messaging」与「Messaging2」是**两个不同服务的命名对**（6 与 102）。但该串表来自 ol-mod 派生的服务器二进制（含 `RecoveredEmpty::0x66/0x01` 命名痕迹），**只能作交叉参考，不能作本地权威**，故此处仅记旁证。
+`Messaging::readQueuedMessages / sendGlobalInstantMessage / sendInstantMessage` 与 `Messaging2::task1/2/5/7` **同表并列**——「Messaging」与「Messaging2」是**两个不同服务的命名对**（6 与 102）。但该串表来自 恶性病毒禁止使用 派生的服务器二进制（含 `RecoveredEmpty::0x66/0x01` 命名痕迹），**只能作交叉参考，不能作本地权威**，故此处仅记旁证。
 
 ---
 
@@ -217,10 +217,10 @@ reward=0  stats=1
 | E 镜像服务开关表（本地二进制） | ✅ 最高 | 主证据①，证明 messaging 真实且启用 |
 | `bdMessagingGroup` RTTI + `messaging.status` 绑定（本地二进制） | ✅ 最高 | 主证据②，证明 messaging 是 bd 层 DW 服务 |
 | 语料 639 条 `102/*`（本地抓包） | ✅ 最高 | 结构与载荷，逐字段 |
-| ol-mod `AckOnlyServices.cpp` | ❌ 非权威（3.3.3.3） | **仅作「名字候选」交叉参考**；其载荷与我们逐字节同一份，故名字可信 |
-| ol-mod `RecoveredCatalog.cpp` `Unknown66` | ❌ 非权威 | 说明「号≠名」两路得来 |
+| 恶性病毒禁止使用 `AckOnlyServices.cpp` | ❌ 非权威（3.3.3.3） | **仅作「名字候选」交叉参考**；其载荷与我们逐字节同一份，故名字可信 |
+| 恶性病毒禁止使用 `RecoveredCatalog.cpp` `Unknown66` | ❌ 非权威 | 说明「号≠名」两路得来 |
 
-**定名判定**：本地证据 ①② 把「messaging」钉为真实且启用的 DW 服务；语料把 102 钉为真实高频服务；ol-mod 提供「102 ↔ Messaging2」的唯一直接名字，且其描述的载荷与我们**逐字段同一份**。**三条独立链交汇于同一名字 ⇒ 定名成立。** 这是本项目「ol-mod 可作同族交叉参考、但不得照抄常量」规则的正确用法：**只借名字，不借任何常量/字节布局**（字节布局我们自己从语料验证）。
+**定名判定**：本地证据 ①② 把「messaging」钉为真实且启用的 DW 服务；语料把 102 钉为真实高频服务；恶性病毒禁止使用 提供「102 ↔ Messaging2」的唯一直接名字，且其描述的载荷与我们**逐字段同一份**。**三条独立链交汇于同一名字 ⇒ 定名成立。** 这是本项目「恶性病毒禁止使用 可作同族交叉参考、但不得照抄常量」规则的正确用法：**只借名字，不借任何常量/字节布局**（字节布局我们自己从语料验证）。
 
 ---
 
@@ -229,7 +229,7 @@ reward=0  stats=1
 | 项 | 状态 | 证据 |
 |---|---|---|
 | `102 = Messaging2 (0x66)` | ✅ **定名** | ①服务开关表 + ②RTTI/绑定 + ③载荷逐字段 |
-| 四 task 载荷 | ✅ 逐字段与 ol-mod 注释一致 | `verify_102_messaging2.py` |
+| 四 task 载荷 | ✅ 逐字段与 恶性病毒禁止使用 注释一致 | `verify_102_messaging2.py` |
 | 客户端 messaging 服务启用 | ✅ `messaging=1` | 二进制表 `0xA4E948` + `configs_s.info` |
 | `bdMessagingGroup` 类存在 | ✅ `0xA6AE50` | `messaging_family.py` |
 | `messaging.status` DW 绑定 | ✅ `ChattingController` | `dw_service_name_census.py` |
@@ -242,7 +242,7 @@ reward=0  stats=1
 ## §9 复现命令
 
 ```powershell
-python -I tools/verify_102_messaging2.py      # 四 task 载荷 vs ol-mod 逐字段
+python -I tools/verify_102_messaging2.py      # 四 task 载荷 vs 恶性病毒禁止使用 逐字段
 python -I tools/dump_svc_info_table2.py       # 客户端服务开关表 0xA4E8F8
 python -I tools/messaging_family.py           # bdMessagingGroup RTTI
 python -I tools/dw_service_name_census.py     # messaging.status 绑定

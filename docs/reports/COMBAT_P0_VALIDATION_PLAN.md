@@ -15,7 +15,7 @@
 | P-3 | **每次运行只回答一个问题**。一次运行里的多个结论会互相耦合。 |
 | P-4 | **一次只改一项**，每项改动可单独回滚；改动前记录哈希。 |
 | P-5 | **不动 `GOLDEN-LOBBY-001`**：不写入 `GOLDEN-LOBBY-001/REF_LOBBY_KIT/`，不改 `_golden_hashes.json`，不在冻结目录内运行。验证只在沙箱 `E:\CODOL_SANDBOX\RUN001` 或活动开发副本中进行。 |
-| P-6 | **不动启动器 / TCLS / Ayria / 大厅链**：不修改 `Launch_OLMod.bat`、`Injector32.exe`、`Bootstrapper32.dll`、`Localnetworking.Ayria32`、`Platformwrapper.Ayria32`、`nt10.py`、`lobby_server.py`、`fake_auth_tls.py`、hosts、`dwauth.ini`、`iips.ini`。 |
+| P-6 | **不动启动器 / TCLS / Ayria / 大厅链**：不修改 `Launch_恶性病毒禁止使用.bat`、`Injector32.exe`、`Bootstrapper32.dll`、`Localnetworking.Ayria32`、`Platformwrapper.Ayria32`、`nt10.py`、`lobby_server.py`、`fake_auth_tls.py`、hosts、`dwauth.ini`、`iips.ini`。 |
 | P-7 | **每一步都必须可停**：任何一步失败立即停止，不进入下一阶段，**不得**以"先把门禁弄绿"作为继续条件。 |
 | P-8 | **判据是日志中的具体串**，不是"进程没崩"或"端口开了"。 |
 
@@ -28,7 +28,7 @@
 | 前置 | 内容 | 需要的证据 | 是否需单独授权 |
 |---|---|---|---|
 | **PRE-1** | 确认部署件与源码的一致性 | 对 `src/game_server/EngineBindings.cpp`、`EngineBindings.hpp`、`Appmain.cpp`、`FrameHook.cpp` 的**构建时哈希**与当前源码哈希的比对记录；或直接给出部署件的构建日志/来源 | **是**（涉及构建/部署） |
-| **PRE-2** | 确定要观测的是 `combined` 还是 `dedicated` | 明确 `OLMOD_PROCESS_ROLE` 取值；历史三次为 `combined` | **是**（启动参数） |
+| **PRE-2** | 确定要观测的是 `combined` 还是 `dedicated` | 明确 `恶性病毒禁止使用_PROCESS_ROLE` 取值；历史三次为 `combined` | **是**（启动参数） |
 | **PRE-3** | 备份并冻结沙箱现场 | `E:\CODOL_SANDBOX\RUN001\Ayria\Logs\` 现有 6 个日志的 SHA-256（见 `COMBAT_P0_FAILURE_PATHS.json` 与 `COMBAT_P0_SHA256_MANIFEST.txt`）；运行前清空或改名，保证**逐次运行可隔离**（历史三次共用同一组日志，靠时间戳区分，隔离性不足） | 否（只读+改名） |
 
 > **PRE-3 的重要性**：历史三次运行共用同一组日志文件，是"逐次运行证据不足"的直接原因（见 `COMBAT_SERVER_BLOCKERS.md` §8 G-5）。
@@ -186,7 +186,7 @@
 | `GOLDEN-LOBBY-001/REF_LOBBY_KIT/` | 目录内文件 mtime 与 SHA-256（对照 `_golden_hashes.json`） | **未变化** |
 | `REF_LOBBY_KIT/` | `lobby_server.py`、`nt10.py` 等 9 个核心文件哈希 | 与 `_golden_hashes.json` 一致 |
 | `hosts` / `dwauth.ini` / `iips.ini` | 哈希 | **未变化** |
-| `Launch_OLMod.bat` / `Injector32.exe` / `Bootstrapper32.dll` / `*.Ayria32` | 哈希 | **未变化** |
+| `Launch_恶性病毒禁止使用.bat` / `Injector32.exe` / `Bootstrapper32.dll` / `*.Ayria32` | 哈希 | **未变化** |
 | F / D 两树 `git status --porcelain` | 与运行时对比 | 仅本次授权的源码改动；D 树 **0** 改动 |
 | 沙箱 `E:\CODOL_SANDBOX\RUN001\Ayria\Logs\` | 逐次运行后归档并记录哈希 | 每次运行有独立日志集 |
 

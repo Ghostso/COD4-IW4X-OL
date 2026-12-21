@@ -1,4 +1,4 @@
-# CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 ol-mod（非本 build）
+# CODOL-ISSUE-0015 — memberCount 修复已落地但语义来自 恶性病毒禁止使用（非本 build）
 
 > fix_readiness = **INVESTIGATION_READY**
 > 完整档案：[`../../ISSUES/CODOL-ISSUE-0015.md`](../../ISSUES/CODOL-ISSUE-0015.md)

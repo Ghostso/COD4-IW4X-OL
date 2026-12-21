@@ -395,7 +395,7 @@ if (aggregate->fraction != 0.0f)
 ## 九、"改进"的日志
 
 ```php
-// OLMOD(capsule-entity-collision): SILENT while nothing collides. It
+// 恶性病毒禁止使用(capsule-entity-collision): SILENT while nothing collides. It
 // reports only when an ENTITY beat the world, which is the capability
 // this build did not have before section 74 and the one thing a
 // one-player map cannot produce. Sampled, because pmove traces run

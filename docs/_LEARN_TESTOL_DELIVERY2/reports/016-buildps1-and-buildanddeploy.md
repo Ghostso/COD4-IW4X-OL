@@ -32,18 +32,18 @@ run.cmd             →  CODOL 3.19.26.22
 
 ### ★★★ 与记忆的对照
 
-**记忆 `codol-reference-lineage-iw4x-not-olmod` 逐字**：
-> 用户指正: **可靠性 IW4X(IW4) > CoD4X(IW3) > ol-mod**；
-> 证据 = ol-mod 自己在 `net_chan_mp.hpp` 写"**3.3.3.3 用 6 收尾；OLfinal 用 5**"
+**记忆 `codol-reference-lineage-iw4x-not-恶性病毒禁止使用` 逐字**：
+> 用户指正: **可靠性 IW4X(IW4) > CoD4X(IW3) > 恶性病毒禁止使用**；
+> 证据 = 恶性病毒禁止使用 自己在 `net_chan_mp.hpp` 写"**3.3.3.3 用 6 收尾；OLfinal 用 5**"
 > ⇒ 它服务的是 **3.3.3.3**、把我们的目标当**另一个 build**。
 
 ★★★ **⇒ **铁证吻合**：**
 ```
-ol-mod 上游服务的是 3.3.3.3          ← BuildAndDeploy.bat 的版本号
+恶性病毒禁止使用 上游服务的是 3.3.3.3          ← BuildAndDeploy.bat 的版本号
 我们的目标客户端是 3.19.26.22        ← run.cmd 的版本号
 ```
 
-★★★ **⇒ `BuildAndDeploy.bat` 是**上游 ol-mod 的原始脚本**（未改版本号），
+★★★ **⇒ `BuildAndDeploy.bat` 是**上游 恶性病毒禁止使用 的原始脚本**（未改版本号），
 而 `run.cmd` 是本包作者**为 3.19 客户端写的**。**
 
 ★ **⇒ 这就是 `BUILD.md:53` 说的"方式 B（**源码自带**）" —— 它是**上游原物**，不是本包的。**
@@ -223,7 +223,7 @@ if ($Action -eq "stage") {
 |---|---|---|
 | 1 | ★★★★★ **版本号冲突** | **`3.19.26.22`（run.cmd）vs `3.3.3.3`（BuildAndDeploy.bat）** |
 | 2 | 冲突性质 | ★ **文案层面**（实际只检查 exe 存在） |
-| 3 | ★ 与记忆吻合 | ol-mod 上游服务 **3.3.3.3** ✓ |
+| 3 | ★ 与记忆吻合 | 恶性病毒禁止使用 上游服务 **3.3.3.3** ✓ |
 | 4 | `config\codol-game-dir.txt` | ★★ **不存在** ⇒ 方式 B 必然失败 |
 | 5 | `BuildAndDeploy.bat` 检查点 | **4 个** |
 | 6 | 实际部署者 | `tools\distribution\InstallCodolRuntime.ps1` |
@@ -241,10 +241,10 @@ if ($Action -eq "stage") {
 
 ```
 run.cmd:9             3.19.26.22   ← 本包作者写的（正确目标）
-BuildAndDeploy.bat:21 3.3.3.3      ← 上游 ol-mod 原物（未改）
+BuildAndDeploy.bat:21 3.3.3.3      ← 上游 恶性病毒禁止使用 原物（未改）
 ```
 
-★★★ **⇒ 这与记忆里"ol-mod 服务 3.3.3.3、把我们的目标当另一个 build"**完全吻合**。**
+★★★ **⇒ 这与记忆里"恶性病毒禁止使用 服务 3.3.3.3、把我们的目标当另一个 build"**完全吻合**。**
 
 ★ **⇒ **这是第三次独立确认**这条血统关系：**
 ```

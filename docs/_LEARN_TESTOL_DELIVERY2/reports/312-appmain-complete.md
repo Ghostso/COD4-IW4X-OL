@@ -30,7 +30,7 @@ SV_HandleClientEventsDetailed(
 ### 3.1 那段中文定因
 
 ```php
-// ★★★ OLMOD(launcher-fire, 20261016-2000) -- 清单 #6：**发射器开火路径**。
+// ★★★ 恶性病毒禁止使用(launcher-fire, 20261016-2000) -- 清单 #6：**发射器开火路径**。
 //
 // 定因（-38000.md）：发射器三条路全落空 —— Factory 特殊（MP 下恒
 // nullopt）、offhand 投掷物（头注释明确排除非"丢出去"类）、子弹
@@ -177,7 +177,7 @@ return CodolGameServer::SvFireWeaponResult::Failed;
 ### 4.1 那段中文
 
 ```php
-// OLMOD(multiplayer_offhand_projectile): Factory 池优先（只在 opt-in 时
+// 恶性病毒禁止使用(multiplayer_offhand_projectile): Factory 池优先（只在 opt-in 时
 // 有效），未命中再走 MP 普通投掷物。旧写法在多人模式下恒 nullopt 并
 // 静默返回 DeferredImpact —— 这就是"手雷/烟雾丢不出去"的缺口。
 const auto kind = Server.offhandWeaponKind(weapon.weaponAssetIndex);
@@ -303,7 +303,7 @@ bool ensureInstalled()
 ### 7.2 `scheduleDeferredInitialize` 的**那段**
 
 ```php
-// LOCAL OVERRIDE (olmod-local, 2026-10-03). One worker, started once. It
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, 2026-10-03). One worker, started once. It
 // polls the readiness predicate every 10 ms (the unpack lands between 2068
 // and 4065 ms, and the dedicated role must rewrite the single-instance guard
 // BEFORE the game's own WinMain check runs, so the poll is deliberately

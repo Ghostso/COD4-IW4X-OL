@@ -1,0 +1,10 @@
+# gametype 武器 configstring 组（CS 索引 159 起）
+#
+# ★ 依据（3.19 本地实测）：
+#   游戏内报错 `178 0 cobra_ffar_mp right` 的 178 = configstring 索引；
+#   cobra_ffar_mp 在 zone 的 ncs_wep_common_gametype_mp 名字池里序号 = 19；
+#   178 - 19 = 159 ⇒ 组基址 159。
+#
+# ★ 验证阶段：先只发 cobra_ffar_mp 一条（占 cs[178]），确认报错消失。
+#   条目写法：<cs索引> <名字>   —— 索引由文件里显式给出，不依赖顺序。
+178 cobra_ffar_mp

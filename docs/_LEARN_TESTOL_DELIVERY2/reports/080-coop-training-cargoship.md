@@ -1209,5 +1209,5 @@ gametype 文件：注册 `player_killed` / `client_spawned` / `zm_round_tick` / 
 - `enemy_recorded_path_by_spawner`（第 2542–3765 行,1,224 行）—— 全包最大的单个数据表
 - `enemy_first_fire_delay_by_spawner` / `enemy_burst_pattern_by_spawner` / `encounter_groups`
 - 其余 `maps\*.lua`（18 个小文件）
-- `ol-mod-runtime-manifest.json`（28,209 B）
+- `恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 - `bundle\` 侧剩余文件与 `payload\` 剩余资源

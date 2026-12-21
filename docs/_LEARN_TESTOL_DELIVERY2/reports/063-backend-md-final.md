@@ -257,7 +257,7 @@ Onboarding 路径  ⇒  写 onboardCharacterID + telemetry  （★ 有副作用�
 ```markdown
 backend 日志统一通过 `src/shared/RuntimeLog` 写入
 `Ayria/Logs/AlwaysofflineRe.Localnet32.log`；
-`OLMOD_CONSOLE_LOG=1` 时同步到当前 client/combined 进程的控制台。
+`恶性病毒禁止使用_CONSOLE_LOG=1` 时同步到当前 client/combined 进程的控制台。
 Storage2 下载与上传只记录文件名、owner、字节数和结果，不输出文件内容或逐 packet 数据。
 ```
 

@@ -5,7 +5,7 @@
 **日期**：2026-10-13（Asia/Shanghai）
 **本轮性质**：**正式服务器代码实现 + 构建 + 自动化测试**（未另起工程）
 **上游依据**：`CODOL-COMBAT-LIFECYCLE-001`（连接生命周期）、`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001` §02 步骤 5/8（身份与断线语义）
-**冻结基线**：未触碰（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/ol-mod-olfinal`、`tests/golden_*.hex`、`config/firingrange-gamestate.bin` 全部原文未改）
+**冻结基线**：未触碰（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/恶性病毒禁止使用`、`tests/golden_*.hex`、`config/firingrange-gamestate.bin` 全部原文未改）
 
 ---
 
@@ -130,7 +130,7 @@
 - `NOT_RUN` — **真实 CODOL 客户端端到端兼容**：本服仍从未被真实客户端连接（`收包=0`）。本轮全部结论均为**服务端自证**，**不构成**任何"客户端可互通"主张。
 - `NOT_RUN` — 2697 客户端侧 `0x02/0x04/0x06` 消费链、snapshot 帧边界（T-01/T-02/T-03/T-04）、2697 战斗通道真实字节（T-05）。
 - `NOT_RUN` — 交互式 Ctrl+C 停机（本机非控制台会话无法投递控制事件；`Shutdown()` 由测试 J4 直接覆盖）。
-- `NOT_RUN` — ol-mod（L1）插件线与 booking/DedicatedControl 接线。
+- `NOT_RUN` — 恶性病毒禁止使用（L1）插件线与 booking/DedicatedControl 接线。
 
 ---
 
@@ -150,7 +150,7 @@
 
 1. **把恢复记录接进世界实体表**（本工程）：`GameWorld` 目前每帧从 `_logic.Sessions` 重建玩家列表；改为维护 `slot → PlayerState` 权威表，使重连后**实体索引稳定**（现在槽位可被他人占走）。直接解锁 M5 的"退出/重连实体一致性"。
 2. **`--run --max-seconds N`**（本工程，约 10 行）：让"启动→清理"可自动化，把本轮 R-1/R-2 的人工 kill 变为可断言用例。
-3. **booking/DedicatedControl 最小接线**（副本工程，`T-07`）：源码已在 `_e1_regression/ol-mod-olfinal/src/backend`，在本服侧实现 booking 六步离线回归并消费 `SessionExporter` 的端点/密钥（不动 Golden）。
+3. **booking/DedicatedControl 最小接线**（副本工程，`T-07`）：源码已在 `_e1_regression/恶性病毒禁止使用/src/backend`，在本服侧实现 booking 六步离线回归并消费 `SessionExporter` 的端点/密钥（不动 Golden）。
 
 ---
 

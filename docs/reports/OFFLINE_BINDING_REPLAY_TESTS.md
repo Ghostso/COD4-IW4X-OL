@@ -1,8 +1,8 @@
 # OFFLINE_BINDING_REPLAY_TESTS — 测试覆盖、运行结果与复现
 
 **日期**：2026-10-10
-**被测对象**：`F:\桌面\ol\ol-mod-olfinal\tools\reverse\ReplayEngineBindings.py`
-**测试模块**：`F:\桌面\ol\ol-mod-olfinal\tools\reverse\ReplayEngineBindingsTests.py`
+**被测对象**：`F:\桌面\ol\恶性病毒禁止使用\tools\reverse\ReplayEngineBindings.py`
+**测试模块**：`F:\桌面\ol\恶性病毒禁止使用\tools\reverse\ReplayEngineBindingsTests.py`
 **结果**：**68 断言 / 16 用例 / 0 失败 / exit 0**
 **日志**：[_p14_evidence\replay_tool_tests.log](_p14_evidence/replay_tool_tests.log)
 
@@ -11,7 +11,7 @@
 ## 0. 复现
 
 ```powershell
-cd F:\桌面\ol\ol-mod-olfinal\tools\reverse
+cd F:\桌面\ol\恶性病毒禁止使用\tools\reverse
 python ReplayEngineBindingsTests.py
 # checks=68 failures=0   exit=0
 ```

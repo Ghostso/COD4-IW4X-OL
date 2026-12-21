@@ -70,7 +70,7 @@ constexpr std::array<std::uint32_t, **43**> DefaultEntitlements{
 // and asks an ownership resolver (**`sub_5E3760`, 94 call sites**) per entry, whose "owned without
 // being in the inventory" branch is guarded by a predicate with **exactly one caller**. Forcing
 // that predicate true is `installUnlockAllPatch()` (`ClientProcessPatches.cpp:1347-1393`),
-// enabled with **`OLMOD_UNLOCK_ALL=1`** (`:1349`, consumed in `Appmain.cpp:1122-1129`).
+// enabled with **`恶性病毒禁止使用_UNLOCK_ALL=1`** (`:1349`, consumed in `Appmain.cpp:1122-1129`).
 ```
 
 ### ★★★★★ 四个精确数字
@@ -105,7 +105,7 @@ constexpr std::array<std::uint32_t, **43**> DefaultEntitlements{
  **predicate with exactly one caller**."
         ↓
 ★★★ 强制该谓词为真 = **`installUnlockAllPatch()`**（`ClientProcessPatches.cpp:1347-1393`）
-   ⇒ 用 **`OLMOD_UNLOCK_ALL=1`** 启用（`:1349`，在 `Appmain.cpp:1122-1129` 消费）
+   ⇒ 用 **`恶性病毒禁止使用_UNLOCK_ALL=1`** 启用（`:1349`，在 `Appmain.cpp:1122-1129` 消费）
         ↓
 ★★★★★ ⇒ **"OWNING EVERYTHING is the unlock-all patch's job -- not this handler's"**
 ```
@@ -120,7 +120,7 @@ constexpr std::array<std::uint32_t, **43**> DefaultEntitlements{
 // **CAPACITY**, and the **LSG frame plus the TLV envelope have to fit inside it too**, so the
 // usable payload is **smaller**. The default therefore stays at **400 records**, which is the
 // configuration measured working at **17:05** (full login, level applied, warehouse populated).
-// With `OLMOD_UNLOCK_ALL=1` the wire size no longer decides ownership at all -- see the citation
+// With `恶性病毒禁止使用_UNLOCK_ALL=1` the wire size no longer decides ownership at all -- see the citation
 // above -- so **there is no reason to push it**.
 ```
 
@@ -132,18 +132,18 @@ constexpr std::array<std::uint32_t, **43**> DefaultEntitlements{
 ② ★★ **默认值保持 400 条**（"measured working at **17:05**：full login, level applied,
    warehouse populated"）
         ↓
-③ ★★★ **`OLMOD_UNLOCK_ALL=1` 后线上大小不再决定所有权** ⇒ "**there is no reason to push it**"
+③ ★★★ **`恶性病毒禁止使用_UNLOCK_ALL=1` 后线上大小不再决定所有权** ⇒ "**there is no reason to push it**"
 ```
 
 ### ★★★ 三个环境变量
 
 | 变量 | 默认 | 说明 |
 |---|---|---|
-| **`OLMOD_MARKETPLACE_MAX_ITEMS`** | ★ **`400`** | 记录数上限（**0 = 不封顶**） |
-| **`OLMOD_MARKETPLACE_MAX_REPLY_BYTES`** | ★ **`512 × 1024`** | 字节上限（**0 = 禁用**） |
-| **`OLMOD_MARKETPLACE_ANSWER_230`** | **`0`** | 是否用真实库存回答 task 230 |
+| **`恶性病毒禁止使用_MARKETPLACE_MAX_ITEMS`** | ★ **`400`** | 记录数上限（**0 = 不封顶**） |
+| **`恶性病毒禁止使用_MARKETPLACE_MAX_REPLY_BYTES`** | ★ **`512 × 1024`** | 字节上限（**0 = 禁用**） |
+| **`恶性病毒禁止使用_MARKETPLACE_ANSWER_230`** | **`0`** | 是否用真实库存回答 task 230 |
 
-★★ **⇒ `OLMOD_*` 累计 **21 个**。**
+★★ **⇒ `恶性病毒禁止使用_*` 累计 **21 个**。**
 
 ---
 
@@ -646,10 +646,10 @@ const auto expectedResultCount = request.service == **0x50** ? skuCount : **0**;
 | 1 | ★★★★ **43 个默认权益** | 来自 **`CODOL_DefaultAvailableItems_Init` @ `0x7052F0`**；含 **`60178`–`60185` 连续 8 个** |
 | 2 | ★★★★★ **8,460 记录上限** | 客户端每任务 **512 KB** 缓冲区；目录 **21,753 个 id**；**客户端不分页**（"never asked for the rest",measured 2026-09-03） |
 | 3 | ★★★★★ **"线上送不全"** | "**no amount of work on the wire can deliver the catalogue**" |
-| 4 | ★★★★ **真正解法** | 客户端**自己走物品表** + **`sub_5E3760`（94 个调用点）** 所有权解析器 ⇒ **`installUnlockAllPatch()`** + **`OLMOD_UNLOCK_ALL=1`** |
+| 4 | ★★★★ **真正解法** | 客户端**自己走物品表** + **`sub_5E3760`（94 个调用点）** 所有权解析器 ⇒ **`installUnlockAllPatch()`** + **`恶性病毒禁止使用_UNLOCK_ALL=1`** |
 | 5 | ★★★ 一次实测失败 | 2026-10-05 17:16 发全 8,460 ⇒ **又杀客户端**（512 KB 是**容量**,LSG 帧 + TLV 信封也要装进去） |
 | 6 | ★★ 默认值 | **400 条**（"measured working at **17:05**：full login, level applied, warehouse populated"） |
-| 7 | ★★ 三个环境变量 | `OLMOD_MARKETPLACE_MAX_ITEMS`(**400**) / `OLMOD_MARKETPLACE_MAX_REPLY_BYTES`(**512 KB**) / `OLMOD_MARKETPLACE_ANSWER_230`(**0**) |
+| 7 | ★★ 三个环境变量 | `恶性病毒禁止使用_MARKETPLACE_MAX_ITEMS`(**400**) / `恶性病毒禁止使用_MARKETPLACE_MAX_REPLY_BYTES`(**512 KB**) / `恶性病毒禁止使用_MARKETPLACE_ANSWER_230`(**0**) |
 | 8 | ★★★★★ **`80/230` 四次观察** | **0 对象(66 B) ⇒ 到达大厅** / 7 对象 / 10 对象(690 B) / 43 对象(2,738 B) ⇒ **全卡「连接中」** |
 | 9 | ★★★ 后续 | 非空 230 ⇒ **停启动序列 ~7 步**,**永不发 `80/173` `8/3` `80/203` `71/15` `80/154` `71/20` `21/5`** |
 | 10 | ★★ 第五次复现 | 2026-10-05 17:19 回 **24,826 B** ⇒ seq 34 后静默 |
@@ -674,7 +674,7 @@ const auto expectedResultCount = request.service == **0x50** ? skuCount : **0**;
 | 29 | ★★★★★ **服务 93 的身份** | **MW19 里不存在**（MW19 有 91/92/95/96）⇒ **腾讯新增**；C# 的 "Commerce" 标为 **HYPOTHESIS** |
 | 30 | ★★★ 一个购物车 | `sub_4A6550` 建**一个**购物车,`sub_707480` 定价与否**分成两半** ⇒ **`93/4`/`93/131` 逐字节携带 `Marketplace 154` 的请求** |
 | 31 | ★★★★ **静默丢弃** | 未注册的购买**被丢弃但仍看起来像成功**（UI 只需空应答前进） |
-| 32 | ★★ `OLMOD_*` 累计 | **21 个** |
+| 32 | ★★ `恶性病毒禁止使用_*` 累计 | **21 个** |
 
 ---
 
@@ -685,7 +685,7 @@ const auto expectedResultCount = request.service == **0x50** ? skuCount : **0**;
 ```
 客户端每任务 512 KB ⇒ 只装 8,460 条；目录 21,753 ⇒ **线上送不全**
         ↓
-★★★ 正确解法：**`OLMOD_UNLOCK_ALL=1` 改所有权判断**（`sub_5E3760` 的谓词）
+★★★ 正确解法：**`恶性病毒禁止使用_UNLOCK_ALL=1` 改所有权判断**（`sub_5E3760` 的谓词）
 ```
 
 ### 2. ★★★★★ **`80/230` 的四次观察 + 第五次复现,以及一条方法论铁律**

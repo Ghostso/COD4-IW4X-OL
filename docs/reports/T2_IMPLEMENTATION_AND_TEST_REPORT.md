@@ -1,7 +1,7 @@
 # T2_IMPLEMENTATION_AND_TEST_REPORT — 最小实现与测试结果
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd`）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd`）
 **结果**：**已实施最小改动 · 调用方测试 25 项（新增 8 项全部通过）· T-1 基线回归全绿**
 **未做**：未改 ABI / 导出签名 / 错误码 10037 / DLL 析构 / `DllMain`；未启动游戏；未注入；未部署；未提交 Git。
 
@@ -141,7 +141,7 @@ def request_graceful_stop(pid: int, timeout: float = 20.0) -> tuple[str, str]:
 **Hunk 3**（`@@ -940,6 +1027,16 @@`）—— 拒绝时使用独立退出码：
 
 ```python
-    print(f"Stopped ol-mod PID(s): {', '.join(map(str, stopped))}")
+    print(f"Stopped 恶性病毒禁止使用 PID(s): {', '.join(map(str, stopped))}")
     if graceful_refused:
         # The processes are gone, so the stop succeeded; the transport release is
         # a separate claim that the plugin explicitly denied. Report it as its own

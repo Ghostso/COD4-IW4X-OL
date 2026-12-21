@@ -15,10 +15,10 @@
 2. 工作区实际存在的客户端二进制只有 **3 个版本族**：
    - **2.6.9.7**（`CODOL.NET\Game\CODOL_2.6.9.7`）：`CONFIRMED`，学习样本。
    - **3.3.3.3 族 / FileVersion 1649370**（`COD OL` 零售目录，7,841,344 B + 60,327,992 B 主 DLL）：`PROBABLE`，学习样本。
-   - **1.1.1.13**（`CODOL.NET\Game\CODOL_1.1.1.13`）：`CONFIRMED`，学习样本。
+   - **恶性病毒禁止使用**（`CODOL.NET\Game\CODOL_恶性病毒禁止使用`）：`CONFIRMED`，学习样本。
 3. **字符串 `3.9.9.7` 在整个工作区的文本资料中仅出现在既有任务报告的“目标版本”行**（10 个文件），从未出现在任何客户端二进制内（ASCII/UTF-16 命中数均为 0）。
-4. **`3.3.3.3` 这一版本号也不是二进制自证**：`codoMP_client_shipRetail.exe` 与 `codoMP_client_shipRetailBase.dll` 内均无 `3.3.3.3` 字符串；其版本归属来自外部 ol-mod 仓库的运行目标与 FileVersion `1649370`，因此只能判为 `PROBABLE`。
-5. 目标版本 **3.9.9.7 的 dump、抓包、函数级分析均不存在**。现有 dump / 抓包 / 反汇编全部归属于 1.1.1.13、3.3.3.3 族或 2.6.9.7。
+4. **`3.3.3.3` 这一版本号也不是二进制自证**：`codoMP_client_shipRetail.exe` 与 `codoMP_client_shipRetailBase.dll` 内均无 `3.3.3.3` 字符串；其版本归属来自外部 恶性病毒禁止使用 仓库的运行目标与 FileVersion `1649370`，因此只能判为 `PROBABLE`。
+5. 目标版本 **3.9.9.7 的 dump、抓包、函数级分析均不存在**。现有 dump / 抓包 / 反汇编全部归属于 恶性病毒禁止使用、3.3.3.3 族或 2.6.9.7。
 6. 本轮**不修改**任何源码，不宣称客户端互通，不启动下一轮协议编码。
 
 ---
@@ -29,8 +29,8 @@
 2. **全工作区客户端检索**：按文件名 `codoMP_client*` 与 `out.exe` 递归检索，得到 13 个不同 SHA-256 组（含日志/注解等非 PE 文件）。
 3. **库外候选检索**：在 `D:\BaiduNetdiskDownload\CODOL.NET`、`CODOL_2697_Launcher`、`CODOL-AlphaBuild_By_Antia(20261006)`、`CODOL-201506-2.6.9.7` 以及 `E:\CODOL_SANDBOX`（深度 ≤5）检索。
 4. **逐文件身份核验**：对每个候选计算 SHA-256、读取 PE 头（Machine/Subsystem/ImageBase/EntryPoint/SizeOfImage/Linker/TimeDateStamp/节区/Characteristics）与 PE 版本资源。
-5. **二进制内版本串核验**：对候选二进制直接做 ASCII 与 UTF-16 子串扫描（`3.9.9.7`、`3.3.3.3`、`2.6.9.7`、`1.1.1.13`、`1649370`）。
-6. **证据关联检索**：检索 dump、`pktmon.pcapng`、反汇编注解、`vsd_callsite` 运行时镜像、ol-mod 审计与 `artifact_provenance.json`，逐一判定其归属版本。
+5. **二进制内版本串核验**：对候选二进制直接做 ASCII 与 UTF-16 子串扫描（`3.9.9.7`、`3.3.3.3`、`2.6.9.7`、`恶性病毒禁止使用`、`1649370`）。
+6. **证据关联检索**：检索 dump、`pktmon.pcapng`、反汇编注解、`vsd_callsite` 运行时镜像、恶性病毒禁止使用 审计与 `artifact_provenance.json`，逐一判定其归属版本。
 
 ---
 
@@ -56,12 +56,12 @@
    不适用。**不存在** 3.9.9.7 候选，因此没有可报告的路径与哈希。
 
 3. **版本归属由哪些直接证据支持？**
-   对**其他版本**存在直接证据：2.6.9.7 由 PE FileVersion 资源 + 二进制内 `2.6.9.7` 串 + `manifest.json` 的 `version`/`original_exe_sha256` 三重支持；1.1.1.13 由 PE FileVersion 资源 + 二进制内 `1.1.1.13` 串支持。
+   对**其他版本**存在直接证据：2.6.9.7 由 PE FileVersion 资源 + 二进制内 `2.6.9.7` 串 + `manifest.json` 的 `version`/`original_exe_sha256` 三重支持；恶性病毒禁止使用 由 PE FileVersion 资源 + 二进制内 `恶性病毒禁止使用` 串支持。
    对 **3.9.9.7 没有任何直接证据**：无版本资源、无二进制串、无清单、无官方来源声明。
 
 4. **是否存在与该映像可靠关联的 dump、抓包或函数级分析？**
    不存在“与该映像”的关联，因为没有该映像。
-   现有 dump / 抓包 / 函数分析可分别关联到 **3.3.3.3 族**（`codoMP_client_shipRetailBase.image.bin`、ol-mod 反汇编、`pktmon.pcapng`）与 **2.6.9.7**（Demonware 静态分析、S-2697 服务端）；这些关联**不能**转写为 3.9.9.7 证据。
+   现有 dump / 抓包 / 函数分析可分别关联到 **3.3.3.3 族**（`codoMP_client_shipRetailBase.image.bin`、恶性病毒禁止使用 反汇编、`pktmon.pcapng`）与 **2.6.9.7**（Demonware 静态分析、S-2697 服务端）；这些关联**不能**转写为 3.9.9.7 证据。
 
 5. **如果不存在，缺少的决定性证据是什么？**
    缺少 3.9.9.7 客户端映像本体，以及由其派生的版本资源/清单、SHA-256 登记、与之一致的 dump、真实网络抓包与函数级锚点。详见 `BLOCKERS.md`。

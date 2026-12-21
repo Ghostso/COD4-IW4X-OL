@@ -1,7 +1,7 @@
 # T2_CALLER_SHUTDOWN_FLOW — 真实调用链、调用顺序与证据等级
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd`，`OLfinal-live`）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd`，`OLfinal-live`）
 **前置**：已读 [T1_VERIFIED_BASELINE.md](T1_VERIFIED_BASELINE.md)、[NETWORK_UNLOAD_LIFECYCLE_REVIEW.md](NETWORK_UNLOAD_LIFECYCLE_REVIEW.md)、[T1_FF3_ERROR_DOMAIN_DECISION.md](T1_FF3_ERROR_DOMAIN_DECISION.md)、`_t1_fix_evidence/REPRODUCE.ps1`
 **本文件性质**：调用链核查。**未启动客户端、未注入、未读进程内存、未部署。**
 
@@ -36,7 +36,7 @@ stop(game_directory)
   -> 等待最多 5 s 直到 running_pids() 为空
   -> failed |= 剩余 pid
   -> 若 failed: 打印 "Could not stop PID(s): ...", return 3
-  -> 删除 state 文件, 打印 "Stopped ol-mod PID(s): ...", return 0
+  -> 删除 state 文件, 打印 "Stopped 恶性病毒禁止使用 PID(s): ...", return 0
 ```
 
 **关键事实**：**整条路径没有任何一次对插件停止入口的调用**。`CodolGame.py` 全文 **0 处** Frida 引用（`frida|attach|spawn|resume` 检索为空）。

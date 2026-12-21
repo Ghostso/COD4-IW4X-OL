@@ -1,7 +1,7 @@
 # T1_FF3_ERROR_DOMAIN_DECISION — 合成错误码歧义的决策依据
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**
 **本阶段性质**：**只读审查 + 决策建议。未修改 FF-3 生产代码；未改变任何数值、结构布局、ABI、协议、RVA、启动链或 S2-S3 默认值。**
 **状态**：**RECOMMENDATION ONLY — 任何需要改变数值或导出布局的方案均等待独立审批。**
 
@@ -68,7 +68,7 @@
 | 对象 | 类型 | 与本项关系 |
 | --- | --- | --- |
 | `CodolGameServer::SvNetworkStatus::lastSocketError` | `int`（`sv_network_mp.hpp:23`） | **本项唯一目标** |
-| `OlMod::DedicatedControl` 的状态字段 | `std::atomic_int`（`DedicatedControl.cpp:188`） | ❌ 另一个 socket |
+| `恶性病毒禁止使用::DedicatedControl` 的状态字段 | `std::atomic_int`（`DedicatedControl.cpp:188`） | ❌ 另一个 socket |
 | `MatchmakingService::localGameServerEndpoint()` 局部变量 | `std::uint32_t`（`MatchmakingService.cpp:201`） | ❌ 出参暂存，读完即弃 |
 
 ---

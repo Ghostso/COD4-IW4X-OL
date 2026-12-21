@@ -8,7 +8,7 @@
 
 ```php
 // ★ 2026-10-13（甲方令「新构建先把热日志修复掉」）：逐实体 `static order` 诊断默认关。
-const bool verboseStatics = OlMod::RuntimeLog::verbose();
+const bool verboseStatics = 恶性病毒禁止使用::RuntimeLog::verbose();
 for (const auto &entity : *entities)
 {
     const auto className = entity.value("classname").value_or("");
@@ -247,7 +247,7 @@ zmDetail += " " + zone.name + "(v" + zone.volumes.size() + ",p" + zone.spawnPoin
 
 **⇒ 一个重要事实** —— 所以原生导航数据**不存在**，只能从 demo 反推。
 
-**⇒ 与 §292 的"`OLMOD_ZM_NAV_SOURCE`"和"`bo1_hybrid`"配合。**
+**⇒ 与 §292 的"`恶性病毒禁止使用_ZM_NAV_SOURCE`"和"`bo1_hybrid`"配合。**
 
 ## 八、`navGroundResolver` 的**七个条件**（本组第三重要）
 

@@ -25,7 +25,7 @@
 
 ## 实施与验收
 
-- 工程分支：CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047 的 050/recv-to-consumer-trace。新增 P5ReceiveTrace 记录地址链与缺口；更新 ProtocolModuleReadiness，保留四个接收依赖模块的阻塞状态；新增一项对应测试。没有注册未知 opcode，也没有输出猜测的线上包。
+- 工程分支：CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047 的 050/recv-to-consumer-trace。新增 P5ReceiveTrace 记录地址链与缺口；更新 Protoc恶性病毒禁止使用uleReadiness，保留四个接收依赖模块的阻塞状态；新增一项对应测试。没有注册未知 opcode，也没有输出猜测的线上包。
 - Release 构建：0 warning / 0 error；离线测试 66 passed / 0 failed。历史 040–046 的 547 个文件完整性复核为 0 failure。
 - 本轮未完成客户端连通、战斗对局或“恢复全部功能”。CODOL-Combat-Server-v0.1 仍是可启动、自测通过的独立基线；其 README 明确记录了真实客户端未连上、地图碰撞和伤害系统未实现。
 - 额外复核了该基线现有 build/bin/CODOLCombatServer.exe 的 --selftest：251 passed / 0 failed。其默认配置同时写着 map=mp_firingrange、gametype=coop 与 session_map=mp_crash_tropical；这会让导出的会话地图与服务器实际地图不一致。另有独立问题：SessionDescriptor.BuildMissionSessionObject 的地址块将 127.0.0.1:28960 写死，SessionExporter.Build 调用它时未传递配置的 session_endpoint，因此宣称会话端点与监听端点一致的校验并没有覆盖 mission 对象。由于该描述符也包含历史黄金向量和大厅契约，本轮只记录这些不一致，没有未经验证地重写权威字节。

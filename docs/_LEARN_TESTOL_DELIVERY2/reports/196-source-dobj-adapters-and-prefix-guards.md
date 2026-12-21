@@ -229,7 +229,7 @@ ViewMovementBobAngles(9)   ViewMovementAdsBob(9)
 ```cpp
 // `push ebp; mov ebp,esp; and esp,-8; sub esp,364h`. Byte-identical to
 // 3.3.3.3's DObjTraceline at 0x00645DD0 for the whole prologue.
-// OLMOD(section-84): and READ BACK off out.exe at VA 0x007825F0
+// 恶性病毒禁止使用(section-84): and READ BACK off out.exe at VA 0x007825F0
 // (DObjTracelineRva 0x3825F0) -- same nine bytes, same 0x364 frame.
 // The guard is what enforces it; this line records that it was looked
 // at on the host and not only inherited.

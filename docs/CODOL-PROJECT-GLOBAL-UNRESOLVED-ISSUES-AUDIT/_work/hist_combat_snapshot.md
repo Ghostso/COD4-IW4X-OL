@@ -44,7 +44,7 @@ new issues; they appear here only where a document still asserts the opposite.
 | 10 | RVA/guard counting conflict 145/146/170 and 82/66/78-79 | `COMBAT_SERVER_BLOCKERS.md` §6 W-2/W-3 | CONTRADICTORY | doc | `COMBAT_P0_ENGINE_BINDING_ANALYSIS.md` §1.7 reconciles ("82 is `std::equal(` count") |
 | 11 | `E3823FD6…F37B` artifact attribution unresolved (4 mutually exclusive claims) | `COMBAT_SERVER_BLOCKERS.md` W-4 | OPEN | doc | — |
 | 12 | Original engine "battle/session create" fn, original `NET_Frame`, gametype init entry all UNKNOWN | `COMBAT_SERVER_CALLCHAIN_MAP.md` §5 U-2/U-8 | OPEN | doc | — |
-| 13 | L1 (ol-mod plugin) vs L2 (protocol-reverse) relation UNKNOWN; plugin never loaded in frozen lobby baseline | `COMBAT_SERVER_CALLCHAIN_MAP.md` §0.1/§5 U-1/U-5 | OPEN | doc | — |
+| 13 | L1 (恶性病毒禁止使用 plugin) vs L2 (protocol-reverse) relation UNKNOWN; plugin never loaded in frozen lobby baseline | `COMBAT_SERVER_CALLCHAIN_MAP.md` §0.1/§5 U-1/U-5 | OPEN | doc | — |
 | 14 | `mmbook accepted` must echo the client's own `(A,B)`; filler of reservation slot `+0x168/+0x16C` not located | `COMBAT_V0_1_NEXT_001_BLOCKER.md` §2.5, `…008_IMPLEMENTATION_GATE.md` §3 | OPEN (single-point gap) | doc | — |
 | 15 | Gate 1 `[esi+0x278]` semantics/trigger event unknown | `COMBAT_V0_1_NEXT_002_U1.md` U1-a..d | OPEN | doc | — |
 | 16 | `accepted` body byte layout UNKNOWN (4 envelope variants refuted) | `COMBAT_V0_1_NEXT_002_…008` gates; `…007` §3 | OPEN | doc | — |
@@ -139,9 +139,9 @@ still asserts the opposite of a later-corrected or established fact.)
 
 ## 2. Detail blocks
 
-### A. Engine binding / ol-mod plugin line
+### A. Engine binding / 恶性病毒禁止使用 plugin line
 
-**1. Host-image identity gate.** `COMBAT_SERVER_BLOCKERS.md` §0: "宿主映像身份门禁：`EngineBindings::bind()` 要求 `SizeOfImage==0x0E5D6000`（且 `TimeDateStamp==0x6096930A`），实测客户端为 `0x0E659000`". Status BLOCKED. Proven: three real runs all emit only `[combined/game-server] engine binding failed`, with no stage line. Claimed: the gate is the sole blocker (also: no stage log ⇒ silent branch). Superseded by: nothing; still the top-level blocker on the ol-mod line.
+**1. Host-image identity gate.** `COMBAT_SERVER_BLOCKERS.md` §0: "宿主映像身份门禁：`EngineBindings::bind()` 要求 `SizeOfImage==0x0E5D6000`（且 `TimeDateStamp==0x6096930A`），实测客户端为 `0x0E659000`". Status BLOCKED. Proven: three real runs all emit only `[combined/game-server] engine binding failed`, with no stage line. Claimed: the gate is the sole blocker (also: no stage log ⇒ silent branch). Superseded by: nothing; still the top-level blocker on the 恶性病毒禁止使用 line.
 
 **2. Indistinguishable silent branch.** `COMBAT_P0_ENGINE_BINDING_ANALYSIS.md` §0 row 2: "**是。** 二者与 `nt->Signature` 一起位于 `EngineBindings.cpp:3662-3664` 的**同一个 `if`**，短路 `||`，**不记录是哪一项失败**". Status OPEN/unobservable. Two minimal evidence items named E-2 (runtime PE header) and E-3 (runtime bytes at `0x0FEA20`, `0x8371A`) are still uncollected.
 
@@ -161,7 +161,7 @@ still asserts the opposite of a later-corrected or established fact.)
 
 **11. Artifact attribution.** `COMBAT_SERVER_BLOCKERS.md` W-4: four mutually exclusive claims for `E3823FD6…F37B`, "**未裁定**；不采用、不重写".
 
-**12–13. Missing original-engine entries and line relation.** `COMBAT_SERVER_CALLCHAIN_MAP.md` §5: "| U-2 | 原版引擎"战斗/会话创建"函数（`Createserver` 之外） | L1 战斗创建入口 |"; "| U-5 | ol-mod 线与协议逆向线的接口关系 | 全图 |". §4.1 adds: "L1 **从未在冻结大厅基线中加载过**".
+**12–13. Missing original-engine entries and line relation.** `COMBAT_SERVER_CALLCHAIN_MAP.md` §5: "| U-2 | 原版引擎"战斗/会话创建"函数（`Createserver` 之外） | L1 战斗创建入口 |"; "| U-5 | 恶性病毒禁止使用 线与协议逆向线的接口关系 | 全图 |". §4.1 adds: "L1 **从未在冻结大厅基线中加载过**".
 
 ### B. Lobby → battle booking and room protocol
 
@@ -175,7 +175,7 @@ still asserts the opposite of a later-corrected or established fact.)
 
 **18. service 71 mis-identification — OBSOLETE.** `SERVICE71_CLIENT_REVERSE_20261024.md` §14.1: "**Service 71 是腾讯 Demonware 的客户端遥测/日志上报通道**（Telemetry / EventLogger）… **真正的频道订阅与房间 RPC 根本不是 71 号服务！**". Earlier sections of the same document (§1–§13) build the 71/3 blocker interpretation, then §14 refutes it. Recorded because §1–§13 remain in the corpus; the status of the whole document is contradictory and §14 governs. Superseding: `PHASE2`/`P0_CLSSTATE` docs never depended on 71/3; the room/battle blockers are elsewhere.
 
-**19. Room service is 4, not 11.** Same doc §14.5: "客户端发出的房间创建是 `Service 4, Task 13`… 既有代码按 ol-mod 写成 `service == 11`，导致实机收到的 `4/13` 成了 UNMAPPED 空 ACK". This is a concrete instance of the ol-mod mismatch warned about in `AGENTS.md`.
+**19. Room service is 4, not 11.** Same doc §14.5: "客户端发出的房间创建是 `Service 4, Task 13`… 既有代码按 恶性病毒禁止使用 写成 `service == 11`，导致实机收到的 `4/13` 成了 UNMAPPED 空 ACK". This is a concrete instance of the 恶性病毒禁止使用 mismatch warned about in `AGENTS.md`.
 
 **20. `102/7` all-zero playerdata.** `docs\BATTLE_CONNECT_DIVERGENCE_20261028.md` §3: "**把 50 个字段全部回 0，等于告诉客户端"你什么都没选"** —— PvE 关卡、PvP 模式、根索引全被清零。 ⇒ 这很可能就是 10-27 之后客户端不再连战斗服的原因。" Status OPEN (correlation, one candidate cause). Superseding: `BATTLE_ZERO_RX_ROOT_CAUSE_20261028.md` offers a different root cause (mmstart without `map`); the two documents are not reconciled.
 
@@ -289,7 +289,7 @@ still asserts the opposite of a later-corrected or established fact.)
 
 **76. Hard-coded ground.** `docs\SNAPSHOT_FIELD_DIFF_20261024.md` §12.2: "`collision.c` 的碰撞地面是写死的 `codol_ground_z = -116`，玩家永远不离开地面 ⇒ `player.on_ground` 恒 true ⇒ 参照那套"按接地状态动态写"在我们这儿实际只是**把恒定 2047 换成恒定 2046**". Note this is the exact failure mode now avoided by keeping 2047 (#35).
 
-**77. ol-mod gameplay gaps.** `COMBAT_SERVER_HISTORICAL_FINDINGS.md` §3.10 table — each row cites the older coverage docs. Status NOT_IMPLEMENTED for the ol-mod line; these are the reasons the plugin line, even if `bind()` succeeded, would not be playable.
+**77. 恶性病毒禁止使用 gameplay gaps.** `COMBAT_SERVER_HISTORICAL_FINDINGS.md` §3.10 table — each row cites the older coverage docs. Status NOT_IMPLEMENTED for the 恶性病毒禁止使用 line; these are the reasons the plugin line, even if `bind()` succeeded, would not be playable.
 
 **78–80. C# snapshot surgery failures.** `PROGRESS_20261017.md` §三 table: field 54 `0x1000 → 0x2800` → "❌ 卡"设置游戏""; field 83 alone → "❌ 卡"玩家数据""; field 217 → "❌ 破坏快照结构". §11.3 then quotes the reference algorithm's `hint == 2` second pass, which our writer does not implement: "**这就是我们一直猜的 "second-pass"，现在有了确切实现。**" — i.e. a known, unimplemented requirement (#80).
 
@@ -345,5 +345,5 @@ still asserts the opposite of a later-corrected or established fact.)
 1. **The dominant failure mode is "reference equality ≠ usable".** Three independent episodes have the same shape: 141-byte golden snapshot stalls (`HANDOFF_20261025_BINARY_BISECT.md` §15), room-push byte-exact envelope produces no client effect (`ROOM_PUSH_SPEC_FIX_RUN_20261028.md` §三), and the 2026-10-23 table-width "correction" breaks map entry (`BINARY_BISECT` §8). Any future plan that says "align to the reference implementation" must first name which reference and must have an official-client acceptance criterion.
 2. **Five different artifacts are called "the client" in evidence chains** (packed retail `36997674`, unpacked `out.exe` `044c396c`, `E3823FD6`, 2.6.9.7 `35375404`, and the 3.3.3.3 QA build). Issues #4, #11, #12, #51, #67, #71 all trace to this ambiguity. No document in scope establishes a single object identity table.
 3. **The 10-23/10-24/10-25 errata chain is itself the largest single defect cluster.** Issues #46, #55, #56, #71, #83 are all "a document in the corpus asserts the opposite of what the project later proved". A reader who opens `CODEC_SPEC_20261022.md` or `PHASE3_SNAPSHOT_CODEC_DONE_20261023.md` without the corresponding handoff will re-introduce a fixed bug.
-4. **The ol-mod line and the C line never verified each other.** `COMBAT_SERVER_CALLCHAIN_MAP.md` §5 U-5 still stands: no document shows a message produced by one line being consumed by the other. That is why #14–#17 (booking) and #34–#40 (snapshot) can both be "the blocker" depending on which line you are on.
+4. **The 恶性病毒禁止使用 line and the C line never verified each other.** `COMBAT_SERVER_CALLCHAIN_MAP.md` §5 U-5 still stands: no document shows a message produced by one line being consumed by the other. That is why #14–#17 (booking) and #34–#40 (snapshot) can both be "the blocker" depending on which line you are on.
 5. **`docs\` (root, 2026-10-26..28) contains the newest and strongest room/battle evidence but is outside the scope list of this audit and of most round reports.** `BATTLE_ZERO_RX_ROOT_CAUSE_20261028.md` (#25) and `ROOM_PUSH_CHANNEL_WRONG_20261028.md` (#21) refute conclusions that the in-scope 2026-10-23/24 documents still state as current.

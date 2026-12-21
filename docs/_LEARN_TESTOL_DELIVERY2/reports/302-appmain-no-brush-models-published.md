@@ -232,7 +232,7 @@ aliases[16..29] = ab_1mc_* (14 个)
 ### 5.1 那段完整的诊断
 
 ```php
-// OLMOD(brushmodel-census): one-shot inventory of what the map actually carries.
+// 恶性病毒禁止使用(brushmodel-census): one-shot inventory of what the map actually carries.
 //
 // The doors do not render because this server publishes NO brush models at all: the
 // model configstring band (ModelConfigStringBase 2568) never receives a `* N` entry,

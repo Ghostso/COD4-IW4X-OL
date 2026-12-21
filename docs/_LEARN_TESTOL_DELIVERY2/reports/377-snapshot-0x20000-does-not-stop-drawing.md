@@ -192,7 +192,7 @@ clientNum 2:  20 → 4
 ### 4.1 那段
 
 ```php
-// OLMOD(endframe-copy-cost): section 103. The stall watchdog resolved EIP to
+// 恶性病毒禁止使用(endframe-copy-cost): section 103. The stall watchdog resolved EIP to
 // the unordered_map copy constructor reached from here, so these three lines
 // are the suspect -- but WHICH of the three, and how many entries each holds,
 // is not known, and a 2276-byte node times a handful of clients does not add

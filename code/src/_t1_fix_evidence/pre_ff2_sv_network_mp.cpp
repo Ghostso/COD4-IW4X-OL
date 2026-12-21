@@ -69,8 +69,8 @@ namespace CodolGameServer
             // state intact rather than pretending the transport stopped cleanly.
             const auto error = socket_.lastError();
             status_.lastSocketError = error;
-            OlMod::RuntimeLog::write(
-                OlMod::RuntimeLog::Channel::GameServer,
+            恶性病毒禁止使用::RuntimeLog::write(
+                恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
                 std::string("udp transport stop failed op=close error=") +
                     std::to_string(error));
             return false;
@@ -117,8 +117,8 @@ namespace CodolGameServer
                 const auto packetType = packetSize
                     ? static_cast<unsigned int>(receiveBuffer_.front())
                     : 0u;
-                OlMod::RuntimeLog::write(
-                    OlMod::RuntimeLog::Channel::GameServer,
+                恶性病毒禁止使用::RuntimeLog::write(
+                    恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
                     "udp packet peer=" + std::to_string(peer.ipv4) + ":" +
                     std::to_string(peer.port) + " bytes=" +
                     std::to_string(packetSize) + " type=" +

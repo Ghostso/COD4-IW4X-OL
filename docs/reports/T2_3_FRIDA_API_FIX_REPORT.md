@@ -1,7 +1,7 @@
 # T2_3_FRIDA_API_FIX_REPORT — G-B1 非法 API 修复与版本约束统一
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **修复文件**：`tools/runtime/CodolGameServerControl.py`、`tools/runtime/requirements-codol.txt`
 **本轮性质**：离线修复 + 离线验收。**未启动游戏、未附加 Frida、未读内存、未部署。**
 

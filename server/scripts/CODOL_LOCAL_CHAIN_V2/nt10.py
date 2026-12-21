@@ -1317,7 +1317,7 @@ def watch_dialogs(pid, t_launch, log, stop):
 
 
 # ============================================================ KDF 入参抓取
-# 2026-10-03: 借鉴 ol-mod 的 deriveSessionKeys 后, 我们用 kdf_probe.py 复盘发现
+# 2026-10-03: 借鉴 恶性病毒禁止使用 的 deriveSessionKeys 后, 我们用 kdf_probe.py 复盘发现
 # "算法对、但输入端对不上"。随后 dump 出 0xB9C000..0xBA2000(_exe_b9c.bin) 静态读出了
 # 客户端真实的 KDF(见 HANDOFF §10.8), 只剩 transcript 的组装方式未知。
 # 这里挂上那个 HMAC(0xBA0D20), 一次拿到两个入参, 就能离线反推 transcript:
@@ -1488,7 +1488,7 @@ def kdf_hook_thread(h, log, page, slot_index, stop, pid=0, deadline=240.0):
 
 # =====================================================================
 # 路线 A：调用**客户端原生碰撞 trace**（sub_46E780, build 1649370）
-#   规格来自 ol-mod src/game_server/EngineBindings.cpp（同 build 已核对）:
+#   规格来自 恶性病毒禁止使用 src/game_server/EngineBindings.cpp（同 build 已核对）:
 #     void __usercall sub_46E780(
 #         float *end@<ecx>, Bounds *bounds@<edx>,       // Bounds = 6 个 float {mins,maxs}
 #         trace_t *results, float *start, int passEntityNum, int contentMask,
@@ -1525,7 +1525,7 @@ class MEMORY_BASIC_INFORMATION(ctypes.Structure):
                 ("Type", wintypes.DWORD)]
 
 
-# ol-mod 给的 9 字节函数签名（同 build 1649370）—— 用来在活内存里**现找**真实地址
+# 恶性病毒禁止使用 给的 9 字节函数签名（同 build 1649370）—— 用来在活内存里**现找**真实地址
 SCAN_SIGS = [
     ("PmoveSingle", bytes([0x55, 0x8B, 0xEC, 0x81, 0xEC, 0x64, 0x01, 0x00, 0x00])),
     ("AngleVectors", bytes([0x55, 0x8B, 0xEC, 0x83, 0xEC, 0x10, 0xD9, 0xEE, 0x53])),
@@ -1783,7 +1783,7 @@ TRACE_TRIGGER_APIS = ("recvfrom", "WSARecvFrom", "recv", "WSARecv",
 
 def trace_probe_thread(h, log, page, slot_index, pid, exe, stop,
                        origin=(48.0, -572.0, -116.0), rounds=8, deadline=240.0):
-    """路线 A 第一步：运行时核对 `base+0x6E780`（ol-mod `TraceRva`），并做轴向 trace。
+    """路线 A 第一步：运行时核对 `base+0x6E780`（恶性病毒禁止使用 `TraceRva`），并做轴向 trace。
 
     ★ 2026-10-04 首轮教训：
       · 客户端 TP3 **按区/按页解密** —— 早期读 `base+0x6E780` 拿到的仍是**磁盘上的加壳字节**
@@ -1799,7 +1799,7 @@ def trace_probe_thread(h, log, page, slot_index, pid, exe, stop,
         log("-- [TRACE] 取模块基址失败(pid=%d) -> 放弃" % pid)
         return
     func = base + TRACE_RVA
-    log("-- [TRACE] 模块基址=0x%08X size=0x%X  目标 = base+0x%X = 0x%08X (ol-mod TraceRva)"
+    log("-- [TRACE] 模块基址=0x%08X size=0x%X  目标 = base+0x%X = 0x%08X (恶性病毒禁止使用 TraceRva)"
         % (base, size or 0, TRACE_RVA, func))
     blob = b""
     try:
@@ -1819,7 +1819,7 @@ def trace_probe_thread(h, log, page, slot_index, pid, exe, stop,
         found = {}
     if found.get("PmoveSingle"):
         got = found["PmoveSingle"] - base
-        log("  [SCAN] PmoveSingle 实测 RVA 0x%X vs ol-mod 0x%X  → 差值 %+d"
+        log("  [SCAN] PmoveSingle 实测 RVA 0x%X vs 恶性病毒禁止使用 0x%X  → 差值 %+d"
             % (got, 0x1CB40, got - 0x1CB40))
         log("  [SCAN] 若差值≠0，则 TraceRva 应修正为 0x%X"
             % (TRACE_RVA + (got - 0x1CB40)))
@@ -2103,7 +2103,7 @@ def main():
         #   0x77F632 比较 "-qa" -> 命中则 [0x849B500]=1
         #   无参数时两者都是 0 → 跳过 UDP:3074 NAT 发现 → bdNet 门恒 2。
         _args = [os.path.join(a.root, a.exe)]
-        _extra = os.environ.get("OLMOD_CLIENT_ARGS", "-qa -q")
+        _extra = os.environ.get("恶性病毒禁止使用_CLIENT_ARGS", "-qa -q")
         if _extra:
             _args += _extra.split()
         log("client argv = %r" % (_args,))
@@ -2959,7 +2959,7 @@ def main():
                             log("  [dump] auth应答/连接对象段 -> %s_exe_b8b9.bin (0x00B80000, %d 字节, 非零 %d)"
                                 % (os.path.basename(snap), len(_b9), nz))
                     # ★ 2026-10-03 新增: KDF label 引用区 0xB9C000..0xBA2000。
-                    #   起因: 借鉴 ol-mod 的 deriveSessionKeys 后, 实测其**输入对不上**我们 build
+                    #   起因: 借鉴 恶性病毒禁止使用 的 deriveSessionKeys 后, 实测其**输入对不上**我们 build
                     #   (见 HANDOFF.md §10.6)。`CLIENTCHAL`/`BDDATA` 两个 label 在 0xD5A4E0/E8,
                     #   而 0xD5A4D0 附近那张指针表里出现了 0xBA13A0 / 0xBA2A30 / 0xBA3370 ——
                     #   0xBA2A30/0xBA3370 已被 _exe_lobby.bin 覆盖, 唯独 **0xBA13A0 落在

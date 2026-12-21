@@ -6,16 +6,16 @@ import csv, hashlib, os, subprocess, sys, datetime
 ROOT = r"D:\BaiduNetdiskDownload\使命召唤OL"
 DL   = r"D:\BaiduNetdiskDownload"
 
-# (Material_ID, absolute path, Provenance_Class, Source_Version, Protocol_Modules, Citation, Notes)
+# (Material_ID, absolute path, Provenance_Class, Source_Version, Protoc恶性病毒禁止使用ules, Citation, Notes)
 CATALOG = [
  # ---- frozen binary samples ----
  ("BIN-C-2697", rf"{DL}\CODOL.NET\Game\CODOL_2.6.9.7\codoMP_client_shipRetail.exe", "PRIMARY-BINARY", "CODOL 2.6.9.7 client (packed)", "transport/session/gamestate/configstring/snapshot consumers", "atlas 00_SAMPLE_MATRIX §2; E14 01 §1", "Target client; TenProtect-wrapped"),
  ("BIN-C-2697-REC", rf"{DL}\CODOL.NET\Game\CODOL_2.6.9.7\CODOL_2697_Launcher\runtime\game\aplib-recovered\codol2697-static-candidate.bin", "PRIMARY-BINARY (recovered)", "2.6.9.7 aplib static recovery", "same as BIN-C-2697 (.text byte-identical)", "E06 08_VERDICT Q2; E14 01 §1", "Static aplib recovery, NOT a runtime dump"),
  ("BIN-S-2697", rf"{DL}\CODOL.NET\Game\CODOL_2.6.9.7\CODOL_2697_Launcher\runtime\game\server2697\native\bin2697\codol_dedrun.exe", "PRIMARY-BINARY", "2697 native dedicated server", "reliable/gamestate/configstring/snapshot writers; netchan", "atlas 00_SAMPLE_MATRIX §5; 2697_SA 04", "Protocol oracle (writer side)"),
- ("BIN-C-1113", rf"{DL}\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Client\codoMP_client_shipRetail.exe", "PRIMARY-BINARY", "CODOL 1.1.1.13 client", "legacy wire opcodes", "atlas 00_SAMPLE_MATRIX §2", "Legacy client (20,918,752 B)"),
- ("BIN-S-1113", rf"{DL}\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\dedicated\bin\codol_dedrun.exe", "PRIMARY-BINARY", "1113 dedicated server", "legacy wire + netchan", "atlas 00_SAMPLE_MATRIX §5", "GCC 2.47 build"),
+ ("BIN-C-1113", rf"{DL}\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Client\codoMP_client_shipRetail.exe", "PRIMARY-BINARY", "CODOL 恶性病毒禁止使用 client", "legacy wire opcodes", "atlas 00_SAMPLE_MATRIX §2", "Legacy client (20,918,752 B)"),
+ ("BIN-S-1113", rf"{DL}\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\dedicated\bin\codol_dedrun.exe", "PRIMARY-BINARY", "1113 dedicated server", "legacy wire + netchan", "atlas 00_SAMPLE_MATRIX §5", "GCC 2.47 build"),
  ("BIN-S-OLD", rf"{DL}\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\bin\codol_dedrun.exe", "PRIMARY-BINARY", "OLD (CODOL-AlphaBuild)", "legacy wire + netchan", "atlas 00_SAMPLE_MATRIX §5", "Pairs with OLD source"),
- ("BIN-C-3333", rf"{DL}\codoMP_client_shipRetail.exe", "PRIMARY-BINARY", "CODOL 3.3.3.3 QA client", "ol-mod target", "atlas 00_SAMPLE_MATRIX §2.2", "NOT interchange with 2.6.9.7"),
+ ("BIN-C-3333", rf"{DL}\codoMP_client_shipRetail.exe", "PRIMARY-BINARY", "CODOL 3.3.3.3 QA client", "恶性病毒禁止使用 target", "atlas 00_SAMPLE_MATRIX §2.2", "NOT interchange with 2.6.9.7"),
  # ---- primary source ----
  ("SRC-OLD-WIRE", rf"{DL}\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\src\codol\net\codol_wire.h", "PRIMARY-SOURCE", "CoD4x fork (IW4OL)", "netchan constants, XOR, fragmentation", "2697_SA 04 §0", "CODOL_PROTOCOL=187, FRAGMENT_SIZE=1162, MAX_FRAGMENTS=128"),
  ("SRC-OLD-NETCHAN", rf"{DL}\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\src\codol\net\codol_netchan.c", "PRIMARY-SOURCE", "CoD4x fork (IW4OL)", "netchan process/handshake", "atlas 04 §4.1", "CODOL_NetchanProcess"),
@@ -49,7 +49,7 @@ CATALOG = [
  # ---- open-source references ----
  ("OSS-COD4X", rf"{ROOT}\DEV-BOOKING\_lineage021\CoD4x_Server", "OPEN-SOURCE-REF", "CoD4x master ddd65fce", "netchan/msg/huffman/sv_*", "E14 01 §2", "AGPL server; external reference"),
  ("OSS-IW4X-A", rf"{ROOT}\DEV-BOOKING\_lineage021\iw4x-client", "OPEN-SOURCE-REF", "iw4x-client d1b175da", "client netchan/network", "E14 01 §2", "No dedicated server source"),
- ("OSS-OLMOD", rf"{ROOT}\_e1_regression\ol-mod-olfinal", "OPEN-SOURCE-REF", "ol-mod-olfinal 2a75bdd8", "own net_dtls_cod/net_chan_mp", "E14 01 §3", "Targets 3.3.3.3; not based on IW4x"),
+ ("OSS-恶性病毒禁止使用", rf"{ROOT}\_e1_regression\恶性病毒禁止使用", "OPEN-SOURCE-REF", "恶性病毒禁止使用 2a75bdd8", "own net_dtls_cod/net_chan_mp", "E14 01 §3", "Targets 3.3.3.3; not based on IW4x"),
 ]
 
 def sha256(path, limit=256*1024*1024):
@@ -82,24 +82,24 @@ for mid, path, cls, ver, mods, cite, notes in CATALOG:
     exists = os.path.isfile(path) or os.path.isdir(path)
     if not exists:
         rows.append(dict(Material_ID=mid,Path=path,File_Type="MISSING",Size_Bytes="",SHA256="",Modified_UTC="",
-                         Provenance_Class=cls,Source_Version=ver,Protocol_Modules=mods,Citation_Location=cite,
+                         Provenance_Class=cls,Source_Version=ver,Protoc恶性病毒禁止使用ules=mods,Citation_Location=cite,
                          Notes=notes+" | PATH NOT FOUND AT XVAL-01 TIME"))
         continue
     if os.path.isdir(path):
         n,tot = dir_stat(path); head = git_head(path)
         rows.append(dict(Material_ID=mid,Path=path,File_Type=f"dir ({n} files)",Size_Bytes=tot,
                          SHA256=(("git:"+head) if head else "N/A (directory)"),Modified_UTC="",
-                         Provenance_Class=cls,Source_Version=ver,Protocol_Modules=mods,Citation_Location=cite,Notes=notes))
+                         Provenance_Class=cls,Source_Version=ver,Protoc恶性病毒禁止使用ules=mods,Citation_Location=cite,Notes=notes))
     else:
         sz=os.path.getsize(path)
         dig= sha256(path) if sz<=256*1024*1024 else "skipped(size)"
         mt=datetime.datetime.utcfromtimestamp(os.path.getmtime(path)).strftime("%Y-%m-%dT%H:%M:%SZ")
         rows.append(dict(Material_ID=mid,Path=path,File_Type=os.path.splitext(path)[1] or "file",Size_Bytes=sz,
                          SHA256=dig,Modified_UTC=mt,Provenance_Class=cls,Source_Version=ver,
-                         Protocol_Modules=mods,Citation_Location=cite,Notes=notes))
+                         Protoc恶性病毒禁止使用ules=mods,Citation_Location=cite,Notes=notes))
 
 OUT = rf"{ROOT}\XVAL-01_LOCAL_NETWORK_EVIDENCE_CROSS_VALIDATION\XVAL01_SOURCE_PROVENANCE.csv"
-cols=["Material_ID","Path","File_Type","Size_Bytes","SHA256","Modified_UTC","Provenance_Class","Source_Version","Protocol_Modules","Citation_Location","Notes"]
+cols=["Material_ID","Path","File_Type","Size_Bytes","SHA256","Modified_UTC","Provenance_Class","Source_Version","Protoc恶性病毒禁止使用ules","Citation_Location","Notes"]
 with open(OUT,"w",newline="",encoding="utf-8-sig") as f:
     w=csv.DictWriter(f,fieldnames=cols); w.writeheader()
     for r in rows: w.writerow(r)

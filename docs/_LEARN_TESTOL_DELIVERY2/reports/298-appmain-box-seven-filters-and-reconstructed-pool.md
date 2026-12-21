@@ -179,10 +179,10 @@ tree                 动画树
 
 **⚠ 合并了两个不同的原因。**
 
-## 七、`OLMOD_FACTORY_RECONSTRUCTED_POOL` 的**重建池**（本组第二重要）
+## 七、`恶性病毒禁止使用_FACTORY_RECONSTRUCTED_POOL` 的**重建池**（本组第二重要）
 
 ```php
-// OLMOD(factory_special_reconstruction): fixed named catalogue;
+// 恶性病毒禁止使用(factory_special_reconstruction): fixed named catalogue;
 // class guns remain an explicit alternate pool, never its source.
 boxResources.reconstructedPool = true;
 boxResources.weapons.clear();

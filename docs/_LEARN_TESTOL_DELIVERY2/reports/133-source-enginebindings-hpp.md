@@ -11,12 +11,12 @@
 ### 1.1 ★★★★★ 完整注释（第 461–473 行，逐字）
 
 ```cpp
-// OLMOD(engine-binding-catalog): fixed identity and DB/qcommon/CCS
+// 恶性病毒禁止使用(engine-binding-catalog): fixed identity and DB/qcommon/CCS
 // entry points for the **0x57611E31, 0x0C72A000 CODOL executable only**.
 // **Prefix guards in bind() reject another build but do not by themselves
 // prove complete ABI or pointed-to global layout semantics.**
 static constexpr std::uint32_t ExpectedTimestamp = **0x6096930A**;
-// LOCAL OVERRIDE (olmod-local, **2026-10-03**): the distributed client here is
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, **2026-10-03**): the distributed client here is
 // **codoMP_client_shipRetail.exe SHA256
 // 36997674B18F2896DE5E9D755686F6922AF10708F355175714058D0A0172B537**,
 // whose PE header reports **SizeOfImage 0x0E659000 instead of 0x0E5D6000**.

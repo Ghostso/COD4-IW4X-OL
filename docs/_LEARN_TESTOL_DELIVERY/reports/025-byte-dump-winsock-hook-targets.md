@@ -324,7 +324,7 @@ Localnetworking:  sendto, recvfrom, gethostbyname, bind
 ```
 sendto   → 判断目标：走桥 or 直连
 recvfrom → 判断来源：route / game / direct
-gethostbyname → 合成 DNS（OLMOD_SYNTHETIC_DNS）
+gethostbyname → 合成 DNS（恶性病毒禁止使用_SYNTHETIC_DNS）
 bind     → 拦截 Lobby 绑定
 dtls     → 内置 DTLS（战斗服加密）
 ```
@@ -341,7 +341,7 @@ dtls     → 内置 DTLS（战斗服加密）
 它会**把游戏流量导向自己的桥**，而不是我们的 lobby。**
 
 ★★ **`sendto-target` / `sendto-direct` 的分流逻辑**决定了流量去哪。
-**只有 `OLMOD_LOBBY_LISTEN` 那一条控制"bind"，控制不了"发送路由"。**
+**只有 `恶性病毒禁止使用_LOBBY_LISTEN` 那一条控制"bind"，控制不了"发送路由"。**
 
 ★★★ **⇒ 必须找到"让 `Localnetworking` 完全不装 hook"的开关。
 如果不存在，就只能二选一。**
@@ -358,7 +358,7 @@ dtls     → 内置 DTLS（战斗服加密）
 ## 九、待逐字节继续（★ 优先级）
 
 - [ ] ★★★ **在 `Localnetworking` 里搜有无"禁用 hook"的环境变量**
-      （`OLMOD_DISABLE_HOOK` / `OLMOD_HOOK` / `OLMOD_RAW` 等）
+      （`恶性病毒禁止使用_DISABLE_HOOK` / `恶性病毒禁止使用_HOOK` / `恶性病毒禁止使用_RAW` 等）
 - [ ] ★★★ **`0x5550`（hook 安装结果检查）与 `0x4390`**
 - [ ] ★★ **`recvfrom` API 名的精确偏移**（`0x50638` 是日志，API 名可能在别处）
 - [ ] ★★ **`0x1007D184`（TlsIndex）与 `0x1007D8DC`（状态）**

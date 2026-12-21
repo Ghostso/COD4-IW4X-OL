@@ -41,7 +41,7 @@ return {};
 
 **⚠ 而 hex 转储只在少数帧发生 ⇒ **计时会被 hex 转储污染**。**
 
-**⇒ 只要 `OLMOD_SNAPSHOT_HEX` 开着，那些帧的耗时就会尖峰。**
+**⇒ 只要 `恶性病毒禁止使用_SNAPSHOT_HEX` 开着，那些帧的耗时就会尖峰。**
 
 **⇒ 注释没提这一点。**
 
@@ -98,11 +98,11 @@ return {};
 
 ## 四、`SNAPHEX` 的**四层开关**
 
-### 4.1 第一层：`OLMOD_SNAPSHOT_HEX` 的数量
+### 4.1 第一层：`恶性病毒禁止使用_SNAPSHOT_HEX` 的数量
 
 ```php
 static const long snapshotHexLimit = [] {
-    const char *const value = std::getenv("OLMOD_SNAPSHOT_HEX");
+    const char *const value = std::getenv("恶性病毒禁止使用_SNAPSHOT_HEX");
     if (!value || !value[0]) return 0L;
     const auto parsed = std::strtol(value, nullptr, 10);
     return parsed > 0 ? parsed : 16L;
@@ -117,7 +117,7 @@ static const long snapshotHexLimit = [] {
 设为非正数（如 0） ⇒ 16（默认）
 ```
 
-**⇒ 所以 `OLMOD_SNAPSHOT_HEX=0` **不等于关闭**，而是"用默认 16"。**
+**⇒ 所以 `恶性病毒禁止使用_SNAPSHOT_HEX=0` **不等于关闭**，而是"用默认 16"。**
 
 **⚠ 这是一个反直觉的行为** —— 用户可能以为 `=0` 是关。**
 
@@ -145,18 +145,18 @@ static std::atomic<long> snapshotHexDumped{ 0 };
 
 **⇒ 所以 `atomic` 可能是**过度保守**。**
 
-**⇒ 或者是为了让 `OLMOD_SNAPSHOT_HEX` 的计数在调试时可以从其他线程读。**
+**⇒ 或者是为了让 `恶性病毒禁止使用_SNAPSHOT_HEX` 的计数在调试时可以从其他线程读。**
 
-### 4.5 第三层：`OLMOD_SNAPSHOT_HEX_OBITUARY`
+### 4.5 第三层：`恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY`
 
 ```php
 // AND A DUMP OF THE FIRST N FRAMES CANNOT SEE A KILL TWO MINUTES IN.
-// OLMOD_SNAPSHOT_HEX_OBITUARY=1 spends the same budget on the frames
+// 恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY=1 spends the same budget on the frames
 // that carry an EV_OBITUARY instead, which is what turns "the server
 // says it archived one" into "these are the bytes the client was
 // handed" -- Tools/demo-re decodes them offline.
 static const bool snapshotHexObituaryOnly = [] {
-    const char *const value = std::getenv("OLMOD_SNAPSHOT_HEX_OBITUARY");
+    const char *const value = std::getenv("恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY");
     return value && value[0] && value[0] != '0';
 }();
 ```
@@ -165,7 +165,7 @@ static const bool snapshotHexObituaryOnly = [] {
 
 ```text
 1. 只转储前 N 帧 ⇒ 看不到两分钟后的击杀
-2. ⇒ `OLMOD_SNAPSHOT_HEX_OBITUARY=1` 把同样的预算花在【携带 EV_OBITUARY 的帧】上
+2. ⇒ `恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY=1` 把同样的预算花在【携带 EV_OBITUARY 的帧】上
 3. ⇒ 这把"服务器说它归档了一个"变成"这些是客户端拿到的字节"
 ```
 
@@ -443,9 +443,9 @@ registeredClassMask    已注册的
 2. **`codol_snapshot.py` 验证 11,136/11,136** —— 用自己的解码器作预言机。
 3. **"用错基线 XOR 的值仍然框架正确 ⇒ 能干净解码 ⇒ 静默错"** —— `0xFFFFFF ^ 0xFFFFFF = 0` 的黑屏实例。
 4. **这解释了为什么"与参照逐字节一致"可以是失败证据**（§253 的第二次应用）。
-5. **`OLMOD_SNAPSHOT_HEX=0` 不等于关闭，而是"用默认 16"** —— 反直觉。
+5. **`恶性病毒禁止使用_SNAPSHOT_HEX=0` 不等于关闭，而是"用默认 16"** —— 反直觉。
 6. **`std::strtol` 不检查全消费**（与 §252 同族，而 §243/§254 用 `from_chars`）。
-7. **`OLMOD_SNAPSHOT_HEX_OBITUARY` 用 `value[0] != '0'`** ⇒ `"off"` 也开 —— 与相邻变量规则不同。
+7. **`恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY` 用 `value[0] != '0'`** ⇒ `"off"` 也开 —— 与相邻变量规则不同。
 8. **按内容筛选取样**（只 dump 含 `EV_OBITUARY` 的帧）。
 9. **`fetch_add` 双阶段检查正确**，但计数会超 `limit`。
 10. **SNAPHEX 的七个字段足够离线重放解码**（含 `baseline`/`delta`/`init`）。
@@ -457,7 +457,7 @@ registeredClassMask    已注册的
 
 ## 十二、未闭合点
 
-- `OLMOD_SNAPSHOT_HEX=0` 的语义是否有意。
+- `恶性病毒禁止使用_SNAPSHOT_HEX=0` 的语义是否有意。
 - 四个 `map<string, ...>` 的键是否真是 `custom1..5`。
 - `DedicatedControlMutex` 保护哪几个队列。
 - `Appmain.cpp` 380 行之后未读取。

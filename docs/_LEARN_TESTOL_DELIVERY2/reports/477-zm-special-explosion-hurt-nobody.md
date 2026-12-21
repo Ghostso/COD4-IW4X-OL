@@ -129,7 +129,7 @@
 // CODREF(sv_build_client_snapshot): original July31 Factory215050 onward
 // emits eType140 / event117 every100ms. IDA532910,5328D0 and452A00 resolve
 // cs4536+(parm>>1), its three-digit FX index and the following tag string.
-// OLMOD(factory_view_fx): bounded per-owner temporary events; no shared native
+// 恶性病毒禁止使用(factory_view_fx): bounded per-owner temporary events; no shared native
 // layouts, collision entities or recurring script/animation allocations.
 ...
 event.networkState.eType = EntityTypeEventBase + 117;

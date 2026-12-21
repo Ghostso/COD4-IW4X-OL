@@ -27,7 +27,7 @@ Alwaysoffline.Localnet32  →  AlwaysofflineRe.Localnet32
 ★ 而 CodolGameServer 和两个 Bootstrapper **不带 Re**
 ```
 
-★★ **⇒ `Re` = "Reimplementation"（重实现）—— 上游 ol-mod 的命名习惯。**
+★★ **⇒ `Re` = "Reimplementation"（重实现）—— 上游 恶性病毒禁止使用 的命名习惯。**
 
 ---
 

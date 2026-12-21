@@ -1,7 +1,7 @@
 # T1_ACCEPTANCE_REPORT — 传输生命周期测试的覆盖、实际执行结果与未验证项
 
 **日期**：2026-10-10
-**被测对象**：F = `F:\桌面\ol\ol-mod-olfinal` 的 **当前实际文件**
+**被测对象**：F = `F:\桌面\ol\恶性病毒禁止使用` 的 **当前实际文件**
 **目标**：`ol_transport_lifecycle_tests`（`xmake.lua` 第 326-337 行，`set_default(false)`）
 **依据**：源码逐行核对 + 本机**强制重建并运行**一次
 **本轮未启动任何游戏进程、未注入、未读进程内存、未部署、未提交 Git。**
@@ -41,7 +41,7 @@
 
 | 项 | 值 |
 | --- | --- |
-| 路径 | `F:\桌面\ol\ol-mod-olfinal\build\bin\release\ol_transport_lifecycle_tests.exe` |
+| 路径 | `F:\桌面\ol\恶性病毒禁止使用\build\bin\release\ol_transport_lifecycle_tests.exe` |
 | 大小 | 3,826,176 B |
 | 构建时间 | 2026-10-10 11:58:29 |
 | SHA-256 | `4BE2180D1856DB6A8CF1BBD831001BE8C059E2A519582A5DAED99BE7E5A18468` |
@@ -208,7 +208,7 @@
 
 | 日志 | 时间 | 工作树 | 断言 | 结果 | 与当前源码的关系 |
 | --- | --- | --- | --- | --- | --- |
-| [_t1_build.log](_t1_build.log) | 10-09 17:31 | F（日志内 `cwd=F:\桌面\ol\ol-mod-olfinal`） | `checks=43` | exit 0 | **过期**：当时测试文件是 43 断言的早期版本 |
+| [_t1_build.log](_t1_build.log) | 10-09 17:31 | F（日志内 `cwd=F:\桌面\ol\恶性病毒禁止使用`） | `checks=43` | exit 0 | **过期**：当时测试文件是 43 断言的早期版本 |
 | [_e1_build.log](_e1_build.log) | 10-09 18:27 | F（未署名 cwd） | `checks=49` | exit 0 | **过期**（E-1 中间版本） |
 | [_e1_regression.log](_e1_regression.log) | 10-09 18:28 | D（意图） | `checks=49` | **无效** | `BUILD exit=-1` 后运行了从 F 复制的旧二进制 |
 | [_a1c3_build.log](_a1c3_build.log) | 10-09 18:48 | F | `checks=83` | exit 0 | **过期** |

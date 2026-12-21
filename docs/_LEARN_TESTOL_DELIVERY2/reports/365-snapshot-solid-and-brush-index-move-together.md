@@ -230,7 +230,7 @@ entity->second.networkState.scriptMoverBrushModelIndex = active
 ### 7.1 那段
 
 ```php
-// OLMOD(factory-door-motion): purchase remains one atomic group transaction.
+// 恶性病毒禁止使用(factory-door-motion): purchase remains one atomic group transaction.
 // Measured sliding brushes stay visible and collidable at their evaluated
 // pose. Existing nonmoving clip/model behavior is deliberately unchanged.
 std::vector<std::pair<std::uint32_t, SvGameEntity>> previous;
@@ -324,7 +324,7 @@ for (const auto &[number, old] : previous) {
 ### 8.1 那段
 
 ```php
-// OLMOD(factory_power): reserve the transient native event before changing
+// 恶性病毒禁止使用(factory_power): reserve the transient native event before changing
 // geometry. ServerCore registers group500 first; no snapshot is published
 // inside this transaction. Roll back the event if the mirror rejects it.
 SvEntityHandle steam;
@@ -404,7 +404,7 @@ if (!factoryPowerBound_) {
             (p.brush ? it->second.brushModelClipHandle != p.brush
                      : it->second.scriptModelName != (p.number == 343 ? "codo_asylum_electric_switch_off" : "zombie_power_lever_handle_arm03_off"))) {
             factoryPowerFailed_ = true;
-            OlMod::RuntimeLog::write(..., "ZMPOWER binding refused entity=" + ...);
+            恶性病毒禁止使用::RuntimeLog::write(..., "ZMPOWER binding refused entity=" + ...);
             return false;
         }
         handles.push_back({p.number, life->generation});
@@ -449,7 +449,7 @@ if (!factoryPowerBound_) {
 
 ```php
 if (p.clipAt >= 0 && elapsed >= (unsigned)p.clipAt) {
-    // OLMOD(factory_power): retire the blocker in both server
+    // 恶性病毒禁止使用(factory_power): retire the blocker in both server
     // collision and the client's predicted brush-solid view.
     candidate.collisionLinked = false;
     candidate.gameplayActive = false;

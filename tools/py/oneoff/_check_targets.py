@@ -1,4 +1,4 @@
-with open(r"_e1_regression\ol-mod-olfinal\xmake.lua", "r", encoding="utf-8") as f:
+with open(r"_e1_regression\恶性病毒禁止使用\xmake.lua", "r", encoding="utf-8") as f:
     text = f.read()
 
 for t in ["ol_room_owner", "ol_game_server", "ol_dedicated_control_tests"]:

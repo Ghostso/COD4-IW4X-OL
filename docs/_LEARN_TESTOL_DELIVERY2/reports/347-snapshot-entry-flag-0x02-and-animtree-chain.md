@@ -160,7 +160,7 @@ if (commands.size() > 512 || ... ) return false;
 
 **来源？**
 
-**✅ 与 §331 的"`OLMOD_SWAY_PHASE` 是狙击镜抖动的真修复"可能相关（预测字段包含 sway phase）。**
+**✅ 与 §331 的"`恶性病毒禁止使用_SWAY_PHASE` 是狙击镜抖动的真修复"可能相关（预测字段包含 sway phase）。**
 
 ### 3.4 而**六个计数器**
 
@@ -334,7 +334,7 @@ static std::array<std::size_t, MaximumGameClients> reportedMismatch{};
 const auto digest = std::hash<std::string>{}(line);
 if (clientNum < reportedMismatch.size() && reportedMismatch[clientNum] != digest) {
     reportedMismatch[clientNum] = digest;
-    OlMod::RuntimeLog::write(..., line);
+    恶性病毒禁止使用::RuntimeLog::write(..., line);
 }
 ```
 
@@ -411,7 +411,7 @@ if (clientNum < reportedMismatch.size() && reportedMismatch[clientNum] != digest
 14. ⇒ **渲染侧零代价**：cgame 已经丢弃 flags 命中 `SnapshotSceneBlockFlags`（`0x0A`）的帧，而这帧反正携带 `0x08`
 15. ⇒ **为什么 `mp_nuked` 不需要它【没有确立】**
 16. ⇒ **它可能通过另一条路到达 `cls.state 10`**
-17. ⇒ **那就是为什么这有一个死亡开关而不是一次重写：`OLMOD_SNAPSHOT_ENTRY_FLAG=0` 精确恢复旧字节**
+17. ⇒ **那就是为什么这有一个死亡开关而不是一次重写：`恶性病毒禁止使用_SNAPSHOT_ENTRY_FLAG=0` 精确恢复旧字节**
 ```
 
 ### 6.3 **"五个实测症状，一个根因"**
@@ -512,7 +512,7 @@ static std::array<bool, MaximumGameClients> clientEntered{};
 constexpr uint8 SnapshotFirstSnapshotFlag = 0x02;
 if (baseline && clientNum < clientEntered.size() && !clientEntered[clientNum]) {
     clientEntered[clientNum] = true;
-    OlMod::RuntimeLog::write(..., "snapshot ENTRY FLAG 0x02 withdrawn for client ...");
+    恶性病毒禁止使用::RuntimeLog::write(..., "snapshot ENTRY FLAG 0x02 withdrawn for client ...");
 }
 const auto sendEntryFlag = initializeBaselineCache && !entryFlagDisabled &&
     clientNum < clientEntered.size() && !clientEntered[clientNum];
@@ -520,7 +520,7 @@ const auto sendEntryFlag = initializeBaselineCache && !entryFlagDisabled &&
     static std::array<bool, MaximumGameClients> announced{};
     if (sendEntryFlag && clientNum < announced.size() && !announced[clientNum]) {
         announced[clientNum] = true;
-        OlMod::RuntimeLog::write(..., "snapshot ENTRY FLAG 0x02 arming for client ...");
+        恶性病毒禁止使用::RuntimeLog::write(..., "snapshot ENTRY FLAG 0x02 arming for client ...");
     }
 }
 ```

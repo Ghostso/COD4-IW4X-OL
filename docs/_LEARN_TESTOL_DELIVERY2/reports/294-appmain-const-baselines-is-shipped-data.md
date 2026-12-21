@@ -139,7 +139,7 @@ profileStatsReceivedMask / profileStatsRequiredMask
 ## 五、**三个查找缓存**（本组第二重要）
 
 ```php
-// OLMOD(world-preparation-lookups): cache only within this setup attempt.
+// 恶性病毒禁止使用(world-preparation-lookups): cache only within this setup attempt.
 // Colour variants share damage models/head bones and FX. Repeating the
 // same native DB/CCS scans blocks the frame thread (and network service)
 // during join. No cache survives a failed attempt or a zone generation.
@@ -297,7 +297,7 @@ map_entity_parse
 ### 8.1 那段完整的假设推翻
 
 ```php
-// OLMOD(const-baselines): THE ENTITY NUMBER IS THE IDENTITY, and it is not something
+// 恶性病毒禁止使用(const-baselines): THE ENTITY NUMBER IS THE IDENTITY, and it is not something
 // this server derives -- it is shipped data.
 //
 // A census used to run here, printing every map entity in parse order, to test the

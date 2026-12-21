@@ -346,7 +346,7 @@ constexpr int PlayerKinematicsBurstsPerWindow = 3; // per 5 s, per client
 13. ⇒ **"所以一个失控不能是静默的"**
 ```
 
-**✅ 与 §349 的"`OLMOD_LOG_ENTITY_EVENTS` 的 200 次批量"**同族（**第二次"有界日志"）。
+**✅ 与 §349 的"`恶性病毒禁止使用_LOG_ENTITY_EVENTS` 的 200 次批量"**同族（**第二次"有界日志"）。
 
 **⚠ 而"一个失控不能是静默的"⇒ **一个极重要的可观测性规则**：**
 

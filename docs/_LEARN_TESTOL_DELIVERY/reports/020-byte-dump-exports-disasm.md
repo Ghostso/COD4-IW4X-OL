@@ -26,7 +26,7 @@ Platformwrapper.Ayria32   →  PlatformwrapperRe.Ayria32
 Alwaysoffline.Localnet32  →  AlwaysofflineRe.Localnet32
 ```
 
-★★★ **`Re` = "Reimplementation"（重实现）** —— 这是**上游 ol-mod 项目的命名习惯**：
+★★★ **`Re` = "Reimplementation"（重实现）** —— 这是**上游 恶性病毒禁止使用 项目的命名习惯**：
 **"我们对 Ayria 官方组件的重实现"**。
 
 ★ **只有 `CodolGameServer.Localnet32` 没有 `Re`** ——

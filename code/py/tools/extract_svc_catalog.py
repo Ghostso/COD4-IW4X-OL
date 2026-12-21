@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """从解出的字符串表抽取 Demonware 服务目录: 'Xxx::taskN' / 'Xxx::method' 形态。
-这是 本地逆向 证据 (二进制字符串), 权威高于 ol-mod。
+这是 本地逆向 证据 (二进制字符串), 权威高于 恶性病毒禁止使用。
 """
 import re, collections
 P = r"D:\BaiduNetdiskDownload\使命召唤OL\_LEARN_TESTOL_DELIVERY2\decoded\str-Alwaysoffline.txt"

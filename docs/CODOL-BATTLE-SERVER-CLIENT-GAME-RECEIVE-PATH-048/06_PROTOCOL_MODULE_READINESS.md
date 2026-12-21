@@ -112,5 +112,5 @@
 **只有模块 1(握手与连接状态)达到“可以开始最终 CODOL 兼容实现”的条件**,
 且范围限定为**连接无关明文命令层**;其上的密文/压缩与其下的 in-match 层均未证。
 其余七个模块一律保持 BLOCKED / 内部模型态。此判定由 047 的
-`Analysis\ProtocolModuleReadiness` 在代码层固化,并有测试断言
+`Analysis\Protoc恶性病毒禁止使用uleReadiness` 在代码层固化,并有测试断言
 「恰好一个模块 Ready」。

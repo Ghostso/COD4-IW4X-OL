@@ -75,14 +75,14 @@ class CodolGameTests(unittest.TestCase):
                 self.assertEqual(CodolGame.role_pids(game_directory, "dedicated"), [])
 
     def test_process_environment_is_explicit_and_isolated(self) -> None:
-        with mock.patch.dict(os.environ, {"OLMOD_PROCESS_ROLE": "old"}, clear=False):
+        with mock.patch.dict(os.environ, {"恶性病毒禁止使用_PROCESS_ROLE": "old"}, clear=False):
             environment = CodolGame.process_environment("dedicated", 31001, 31002)
-            self.assertEqual(environment["OLMOD_PROCESS_ROLE"], "dedicated")
-            self.assertEqual(environment["OLMOD_DEDICATED_CONTROL_PORT"], "31001")
-            self.assertEqual(environment["OLMOD_CLIENT_BRIDGE_PORT"], "31002")
-            self.assertEqual(environment["OLMOD_CONSOLE_LOG"], "1")
-            self.assertEqual(environment["OLMOD_CLIENT_INSTANCE"], "1")
-            self.assertEqual(os.environ["OLMOD_PROCESS_ROLE"], "old")
+            self.assertEqual(environment["恶性病毒禁止使用_PROCESS_ROLE"], "dedicated")
+            self.assertEqual(environment["恶性病毒禁止使用_DEDICATED_CONTROL_PORT"], "31001")
+            self.assertEqual(environment["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"], "31002")
+            self.assertEqual(environment["恶性病毒禁止使用_CONSOLE_LOG"], "1")
+            self.assertEqual(environment["恶性病毒禁止使用_CLIENT_INSTANCE"], "1")
+            self.assertEqual(os.environ["恶性病毒禁止使用_PROCESS_ROLE"], "old")
 
     def test_secondary_client_environment_has_independent_runtime_identity(self) -> None:
         environment = CodolGame.process_environment(
@@ -92,9 +92,9 @@ class CodolGameTests(unittest.TestCase):
             client_instance=2,
             platform_user_id="01100001DEADC0DF",
         )
-        self.assertEqual(environment["OLMOD_CLIENT_INSTANCE"], "2")
-        self.assertEqual(environment["OLMOD_CLIENT_BRIDGE_PORT"], "31003")
-        self.assertEqual(environment["OLMOD_PLATFORM_USER_ID"], "01100001DEADC0DF")
+        self.assertEqual(environment["恶性病毒禁止使用_CLIENT_INSTANCE"], "2")
+        self.assertEqual(environment["恶性病毒禁止使用_CLIENT_BRIDGE_PORT"], "31003")
+        self.assertEqual(environment["恶性病毒禁止使用_PLATFORM_USER_ID"], "01100001DEADC0DF")
 
     def test_only_dedicated_uses_native_qa_launch_bypass(self) -> None:
         self.assertEqual(CodolGame.launch_arguments("auto", "client"), [])

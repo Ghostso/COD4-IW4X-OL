@@ -13,8 +13,8 @@
 ## 关键证据
 
 1. `CODOL_LOCAL_ENGINE_CHAIN_20261019\HANDOFF_NEXT_SESSION_20261019.md` 是当前原生链交接入口；它要求先做固化链基线，再做运行期差异对照。
-2. `_e1_regression\ol-mod-olfinal\src\game_server\EngineBindings.cpp` 的宿主门禁要求 `TimeDateStamp=0x6096930A`、`SizeOfImage=0x0E5D6000`，随后还有多组函数前缀守卫。
-3. 当前零售客户端 `COD OL\codoMP_client_shipRetail.exe` 的 SHA256 是 `36997674B18F2896DE5E9D755686F6922AF10708F355175714058D0A0172B537`，实际 `SizeOfImage=0x0E659000`。工作区文档已确认它不是 `ol-mod` 参考 `out.exe` 的同一映像。
+2. `_e1_regression\恶性病毒禁止使用\src\game_server\EngineBindings.cpp` 的宿主门禁要求 `TimeDateStamp=0x6096930A`、`SizeOfImage=0x0E5D6000`，随后还有多组函数前缀守卫。
+3. 当前零售客户端 `COD OL\codoMP_client_shipRetail.exe` 的 SHA256 是 `36997674B18F2896DE5E9D755686F6922AF10708F355175714058D0A0172B537`，实际 `SizeOfImage=0x0E659000`。工作区文档已确认它不是 `恶性病毒禁止使用` 参考 `out.exe` 的同一映像。
 4. 当前 `COD OL\Ayria\Plugins\CodolGameServer.Localnet32` SHA256 为 `FC3A9174FA5E49138D6DF6FF22A20151551996ADE72A29D8EA5CD56D5A055EAB`。其二进制在多个位置含 `0x0E659000` 相关字节；`*.bak` 版本含 `0x0E5D6000` 相关字节。因此“只改宿主 SizeOfImage”不能直接视为已解决，仍需验证其余前缀守卫和入口时序。
 5. 历史 `run_codol_001\LOCAL_LOBBY_KIT\local_native_server.log` 曾记录 `-q -qa` Dedicated 路径成功安装 FrameHook、监听 TCP `28961`、返回 ConfigureSession `status=0` 并占用 UDP `28960`。这只是历史时序样本，不能替代当前链验收。
 6. 当前已清理客户端、Auth/Lobby、28960、28961、4200 残留；没有活动对局进程。

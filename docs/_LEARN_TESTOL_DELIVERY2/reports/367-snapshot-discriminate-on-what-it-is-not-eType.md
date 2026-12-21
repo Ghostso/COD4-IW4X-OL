@@ -415,7 +415,7 @@ if (entity.mapClassName == "factory_weapon_display" &&
 ### 6.2 而**"先验证再发布"**
 
 ```php
-// OLMOD(factory_weapon_display_admission): validate the candidate before
+// 恶性病毒禁止使用(factory_weapon_display_admission): validate the candidate before
 // publishing it or allowing the caller to debit a purchase. The frame
 // guard rejects an entire snapshot, not only an invalid display entity.
 if (!validScriptMoverEntity(state)) return false;
@@ -436,7 +436,7 @@ if (!validScriptMoverEntity(state)) return false;
 ## 七、`purchaseZombiePerk` 的**"叠加而不是变异"**
 
 ```php
-// OLMOD(factory_perk_machines): purchased effects are an overlay on the
+// 恶性病毒禁止使用(factory_perk_machines): purchased effects are an overlay on the
 // current class, never a mutation of its base modifiers. Reassertions and
 // usercmd/snapshot refreshes therefore cannot drop or multiply a purchase.
 if (factoryPerkMachinesEnabled_ && word == 0 && (mask & FactoryMachinePerks)) {
@@ -507,9 +507,9 @@ health'  = max(1, maximum - min(injury, maximum - 1))
 ## 八、`beginFrame` 的**"保留上一帧镜像"**
 
 ```php
-// OLMOD(begin-frame-native-transaction): ClientBegin/ClientSpawn and
+// 恶性病毒禁止使用(begin-frame-native-transaction): ClientBegin/ClientSpawn and
 // G_RunFrame publish one coherent source/native player generation in
-// BO1 and Ghosts. ol-mod owns a separate source model, so retain the
+// BO1 and Ghosts. 恶性病毒禁止使用 owns a separate source model, so retain the
 // previous frame image until the fixed CODOL mirror accepts every
 // active gclient/gentity mutation. ServerCore must not consume commands
 // or run mode/script/end-frame work after this boundary rejects.
@@ -519,7 +519,7 @@ health'  = max(1, maximum - min(injury, maximum - 1))
 
 ```text
 1. **`ClientBegin`/`ClientSpawn` 与 `G_RunFrame` 在 BO1 与 Ghosts 里发布一个【一致的】源/原生玩家代际**
-2. ⇒ **ol-mod 拥有一个【独立的源模型】**
+2. ⇒ **恶性病毒禁止使用 拥有一个【独立的源模型】**
 3. ⇒ **所以保留上一帧的镜像**
 4. ⇒ **直到固定的 CODOL 镜像接受每一个活动 `gclient`/`gentity` 变异**
 5. ⇒ **`ServerCore` 绝不能在这个边界拒绝【之后】消费命令或运行模式/脚本/结束帧工作**

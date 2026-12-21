@@ -73,7 +73,7 @@ return std::filesystem::path(buffer).parent_path() / L"Ayria" / L"Logs" / fileNa
 ### 3.2 那个专用服跳过
 
 ```cpp
-if (OlMod::processRole() == OlMod::ProcessRole::Dedicated)
+if (恶性病毒禁止使用::processRole() == 恶性病毒禁止使用::ProcessRole::Dedicated)
 {
     write("item name sweep: skipped in the dedicated -- the item tables it needs "
           "belong to the client");

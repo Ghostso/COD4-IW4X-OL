@@ -8,7 +8,7 @@
 
 [CmdletBinding()]
 param(
-    [string] $Repository = "F:\桌面\ol\ol-mod-olfinal",
+    [string] $Repository = "F:\桌面\ol\恶性病毒禁止使用",
     [string] $LogDirectory = ""
 )
 

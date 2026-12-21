@@ -54,7 +54,7 @@ profile 的 slots                （【注释说 0..11】但代码用 9）
 // driven in. It is the source that makes an in-match class switch change
 // the weapon; the record path below only ever held the one selected
 // class and needs the room cache besides.
-OlMod::DedicatedSession::LoadoutRequest fromProfile{};
+恶性病毒禁止使用::DedicatedSession::LoadoutRequest fromProfile{};
 if (readProfileWeaponClasses(fromProfile) && valid(fromProfile))
 {
     reportLoadoutClasses(fromProfile, "profile");
@@ -206,7 +206,7 @@ const auto refuse = [this](const char *reason) -> optional<LoadoutRequest> {
 ```cpp
 // NINE. request.characterItemIds is twelve wide because the RECORD is; the
 // PROFILE's slots array is not, and reading its tenth entry is a fault.
-static_assert(CharacterProfileSlotCount <= OlMod::DedicatedSession::CharacterItemCount);
+static_assert(CharacterProfileSlotCount <= 恶性病毒禁止使用::DedicatedSession::CharacterItemCount);
 
 std::array<std::uint32_t, CharacterProfileSlotCount> profileSlots{};   // ← 9
 for (index = 0; index < CharacterProfileSlotCount; ++index)
@@ -594,7 +594,7 @@ const auto colorSelector = CODOL_CharacterColorSelectorFromDefinitionValue(chara
 ## 十六、`viewmodelIndex` 的**按名线性搜索**
 
 ```cpp
-// OLMOD(character-viewhands-bootstrap): resolving a CCS index by
+// 恶性病毒禁止使用(character-viewhands-bootstrap): resolving a CCS index by
 // the fixed tf141 name avoids a numeric index, but is still a
 // character-specific recovery fallback. It is deliberately kept
 // separate from the proven selection parser above.

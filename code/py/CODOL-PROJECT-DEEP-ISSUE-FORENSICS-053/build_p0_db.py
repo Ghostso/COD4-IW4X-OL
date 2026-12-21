@@ -103,7 +103,7 @@ EVIDENCE = [
          loc="lines 1181-1226", issue="CODOL-ISSUE-0074",
          proves="reply implementation hard-codes val = 0; no real-value source exists",
          does_not_prove="client acceptance rule", rechecked=True, missing=False),
-    dict(id="EV-0074-05", type="data", path=r"_e1_regression\ol-mod-olfinal\tests\game_server\Fixtures\mp_playerdata.def.1649370.bin",
+    dict(id="EV-0074-05", type="data", path=r"_e1_regression\恶性病毒禁止使用\tests\game_server\Fixtures\mp_playerdata.def.1649370.bin",
          loc="22940 B / 153 fields", issue="CODOL-ISSUE-0074",
          proves="field table is for build 1649370 (same build)",
          does_not_prove="how client consumes fields", rechecked=False, missing=False),

@@ -6,7 +6,7 @@
 **本轮性质**：**正式服务器代码实现 + 构建 + 自动化测试**（非研究文档）
 **工程基准**：`CODOL-Combat-Server-v0.1`（可 `csc` 构建的最小战斗服底座，唯一工程主线）
 **上游依据**：`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001`（M1/M5；P0 缺口 G-06/G-07 之外的 **G-23 = BQ-09 = T-24 断线/退出/关闭清理：无实现**）
-**冻结基线**：未触碰任何冻结物（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/ol-mod-olfinal`、`tests/golden_*.hex` 原文全未修改）
+**冻结基线**：未触碰任何冻结物（`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/恶性病毒禁止使用`、`tests/golden_*.hex` 原文全未修改）
 
 ---
 
@@ -59,7 +59,7 @@
 **NOT_RUN（本轮未执行，明确标注）**
 - `NOT_RUN` — 真实 CODOL 客户端与本服的任何端到端握手/进战斗（需授权实机，且本工作区无 `.runtime/` 实机证据）
 - `NOT_RUN` — 交互式 Ctrl+C 停机（本机非控制台会话无法投递控制台控制事件；`Shutdown()` 逻辑本身已由 C8 断言覆盖，`Dispose()`→`Shutdown()` 调用链由代码走查确认）
-- `NOT_RUN` — ol-mod（L1）插件线与 booking/DedicatedControl 接线（不在本轮改动范围）
+- `NOT_RUN` — 恶性病毒禁止使用（L1）插件线与 booking/DedicatedControl 接线（不在本轮改动范围）
 - `NOT_RUN` — 任何 2697 客户端侧分派（T-01/T-02/T-03）与快照帧边界（T-04）
 
 ---
@@ -75,7 +75,7 @@
 
 ### 4.2 未触碰的证据与基线
 - 未修改 `tests/golden_first_snapshot.hex`、`tests/gen_*.py`、`config/firingrange-gamestate.bin`、`build/bin/session_descriptor/*` 原文语义。
-- 未修改 `GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/ol-mod-olfinal`、`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001`。
+- 未修改 `GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、`_e1_regression/恶性病毒禁止使用`、`CODOL-BATTLE-SERVER-REVERSE-COVERAGE-001`。
 - 未做任何可能影响冻结基线的实验。
 
 ---
@@ -91,7 +91,7 @@
 | BL-5 | 移动/碰撞/弹道/伤害不可用 | 无 BSP/Clip 真实碰撞；`G_Damage` 缺 9 依赖；2697 字段布局未重验 | G-10/G-11/G-18、T-17/T-18 |
 | BL-6 | 交互式 Ctrl+C 停机未在非控制台会话验证 | 本机 PTY 无法投递控制台控制事件给 .NET Framework 进程（环境限制，非代码缺陷） | 本轮 §3 NOT_RUN |
 
-> **纪律**：以上阻塞项**不**用静态推断"补圆"，也不把 3.3.3.3/1.1.1.13 的字段当成 2697 已确认。
+> **纪律**：以上阻塞项**不**用静态推断"补圆"，也不把 3.3.3.3/恶性病毒禁止使用 的字段当成 2697 已确认。
 
 ---
 
@@ -108,7 +108,7 @@
 3. **`--run` 的可编程停机**（本工程，~10 行）
    - 除 Ctrl+C 外支持 `--run --max-seconds N`（自测/CI 用），让"端到端启动→清理"可自动化，消除本轮 R-3 只能人工 kill 的限制。
 4. **booking/DedicatedControl 最小接线**（副本工程，`T-07`/`G-06`）
-   - 源码已在 `_e1_regression/ol-mod-olfinal/src/backend`；在本服侧实现 `booking` 六步离线回归，消费 `SessionExporter` 导出的端点/密钥（不动 Golden）。
+   - 源码已在 `_e1_regression/恶性病毒禁止使用/src/backend`；在本服侧实现 `booking` 六步离线回归，消费 `SessionExporter` 导出的端点/密钥（不动 Golden）。
    - 直接解锁：M2 "大厅→战斗"第一条闭环路径。
 
 ---

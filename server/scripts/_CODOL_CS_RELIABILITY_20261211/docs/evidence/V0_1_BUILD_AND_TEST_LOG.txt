@@ -1,0 +1,286 @@
+﻿==== CODOL Combat Server v0.1 -- build & test evidence (FINAL) ====
+generated : 2026-10-10 19:19:09
+cwd       : D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1
+note      : captured from REAL command output below; no hand editing.
+
+---- [1] regenerate session golden vectors ----
+生成 D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\src\Codol\SessionGolden.cs
+  CA    37 字节
+  REC  258 字节
+  FR   268 字节
+  NM   237 字节
+
+---- [2] reproducible build ----
+== CODOL Combat Server v0.1 build ==
+  csc        : C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+  config     : release
+  sources    : 22
+  output     : D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\CODOLCombatServer.exe
+src\Codol\ClientCommandReader.cs(213,45): warning CS0675: �ھ�������չ�Ĳ�������ʹ���˰�λ������������뿼������ǿ��ת��Ϊ��С���޷�������
+  build log  : D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\logs\build_release_20261010_191910.log
+  src fp     : 61982c961396249f9f5cc9ebef9b11308e990ecd528527ef0d5412910e16bbdd
+  manifest   : D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\BUILD_MANIFEST.txt
+  SHA-256    : 48423453D01D52364CE23C194CF534E1220FA5E778D482D9B4D682029F32CE6C
+BUILD OK
+
+---- [3] build manifest (source_sha256 is the stable, assertable value) ----
+artifact: D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\CODOLCombatServer.exe
+size: 126464
+sha256: 48423453D01D52364CE23C194CF534E1220FA5E778D482D9B4D682029F32CE6C
+source_sha256: 61982c961396249f9f5cc9ebef9b11308e990ecd528527ef0d5412910e16bbdd
+configuration: release
+csc: C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe
+sources: 22
+built_at: 2026-10-10 19:19:10
+Program.cs 9C34B50C1F2CF1E6EDB618F1721667975635297E6A6641FEDEA61E38ED5D2E94
+SelfTest.cs DFEBE06905DED52B4E4BA74A021DA68DEBA8D8250A357C38BAFFAE05DDCC9664
+Aes128.cs 999277876D728E9F800DD388F814D2A87CF97471BF35EBCC176E88D9674F422D
+BigInt.cs 89C9431EFA8FA4BAC78B20A31CF953E6C417AC6ED543102662432C2FFFBCDC11
+BitScanner.cs 930A94CAF5F26A31AE6E7D306F0C0A17B11DF4ABC9816D45DE1F53DEC634F649
+ClientCommandReader.cs 5ECBB02F31F380C68B8192FBE026700B4B20F1131DD41DC047F55DD3A65F6905
+CodolClientReplay.cs 487E8C40585BCC2B966A64848A7172FEB1FA7CE22536F9713E0AD87D8155EA88
+CodolProtocol.cs FA06D0543B621216DC57C05A581EC1DCB8F00D18A9BF1368942213C75CF4A046
+MotionSnapshot.cs 272BB62147A81D108108DA0439DA6A080206C0F62C73F19C0B49395403AF1D66
+P224.cs 634CD01959F37714311B456747452B7B7E59298D53F29998B0E644BD74EE3277
+SessionDescriptor.cs 0E1A31706B9467D997CE22A3622D3CE2CAEB065AE4DE5F50A03F82695EC2C732
+SessionGolden.cs FE23C29567A1992BE6EABE7F2E2E0857BE24BE158AE7AF212B59449FF7EEC154
+Sha1.cs CB18B5C304408EF3EAEA555536848193D100909D56F45D1A3C22033096D40875
+BuildFingerprint.cs A218645F31F381E6426B17B84B672C037FC79C41DDE90430CDF780D46647B3FE
+ClientLogic.cs 8E864B4B254F5EC5708C7E5256C94191F94F87DFF073BF57658DE617A42B24C2
+ClientSession.cs BC49375CC12DC5FB950E8AD5396365BA4DDE605CECA3064E968D429DB4301C86
+GameWorld.cs 71E853E9E4F66CE399B9232242A2751C58DA7F4FB47762D1118A7DD69F33B63C
+ServerConfig.cs D1124B702782EA4858DD7CD6853657FEB664FDD5DE7D6DF08A513CFF3CF5EB6B
+ServerHost.cs 111C71A307DAE34995AFB024951A8108C1FB9DCA7ECC80302062886C22B3E972
+SessionExporter.cs 92BCBB54F43E0CDADDB6CA5D505CC1D75ABC552157694C04904579AD302DE431
+Logger.cs 3BB982EFA91C11F35310B44121BFF104796BF1123B3F18A0F2EF408FED5F37E9
+UdpTransport.cs 66945BD0B473BFE64FE670492EDA353B79FE9E988F95FEC207D48DA43ADDAE01
+
+---- [4] offline self-test (--selftest), full output ----
+[19:19:10.464] INFO  CONFIG   已载入 config\combat_server.cfg
+========================================================================
+CODOL Combat Server v0.1 -- 离线自测（复放真实抓包，不需要游戏）
+========================================================================
+[1] 密码学已知答案向量 (KAT)
+  [OK]   FIPS-197 AES-128 分组加密
+  [OK]   SHA-1(abc)
+  [OK]   SHA-1(空串)
+  [OK]   SHA-1(200B) 与 BCL 一致
+  [OK]   SHA-1 填充边界 54..66 全部与 BCL 一致
+  [OK]   RFC2202 HMAC-SHA1 case1
+  [OK]   RFC2202 HMAC-SHA1 case6（超块长密钥）
+  [OK]   AES 流 密钥流 XOR 往返
+[2] 大整数与 P-224 ECDH
+  [OK]   BigUint 取模恒等 (b < m)
+  [OK]   BigUint 取模 (p-1)*2 == p-2
+  [OK]   BigUint 模乘 (-1)^2 == 1
+  [OK]   BigUint 模逆 7^-1
+  [OK]   P-224 Gx^2 与参考实现一致
+  [OK]   P-224 Gx^3 与参考实现一致
+  [OK]   P-224 2G.x 与参考实现一致
+  [OK]   P-224 2G.y 与参考实现一致
+  [OK]   P-224 Mul(2,G).x 与 Add 一致
+  [OK]   Jacobian 2G == 仿射 2G
+  [OK]   Jacobian 4G == 仿射 4G（Z!=1 的倍点）
+  [OK]   Jacobian 3G == 仿射 3G（Z==1 的点加）
+  [OK]   Jacobian 2G+G == 仿射 2G+G（Z!=1 的点加）
+  [OK]   P-224 3G.x 与参考实现一致
+  [OK]   P-224 3G 满足曲线方程 y^2 == x^3-3x+b
+  [OK]   快路径 MMul(8 组随机) == MontMul
+  [OK]   随机 224bit 标量乘法结果在曲线上
+       Mul(2G).x = 706a46dc76dcb76798e60e6d89474788d16dc18032d268fd1a704fa6
+       Mul(3G).x = df1b1d66a551d0d31eff822558b9d2cc75c2180279fe0d08fd896d04
+       Mul(4G).x = ae99feebb5d26945b54892092a8aee02912930fa41cd114e40447301
+       Mul(8G).x = 858e6f9cc6c12c31f5df124aa77767b05c8bc021bd683d2b55571550
+       Mul(16G).x = 0b6ec4fe1777382404ef679997ba8d1cc5cd8e85349259f590c4c66d
+  [OK]   16G: Jacobian == 仿射参考
+  [OK]   64G: Jacobian == 仿射参考
+  [OK]   128bit 标量: Jacobian == 仿射参考
+  [OK]   160bit 标量: Jacobian == 仿射参考
+  [OK]   Montgomery 域往返 (R 常量正确)
+  [OK]   Montgomery 乘 == 朴素模乘
+  [OK]   P-224 基点满足曲线方程
+  [OK]   ECDH 双方共享 x 一致
+  [OK]   传输密钥 24B 且尾 4B 为 0（双方一致）
+  [OK]   100B 公钥编解码往返
+  [OK]   公钥头 03 02 07 00 02 01 1C（与抓包一致）
+[3] 协议阶段编解码往返
+  [OK]   NAT 回包（首字节 0D->0C，其余原样）
+  [OK]   NAT 反例: 尾部地址不符必须拒绝
+  [OK]   DTLS init -> 38B cookie
+  [OK]   cookie [2:4] == clientTag
+  [OK]   cookie [24:30] == 本地 127.0.0.1:28960
+  [OK]   cookie [30:38] == u64 1
+  [OK]   cookie [10:14] 签名可复核
+  [OK]   219B 密钥交换解析
+  [OK]   114B key exchange ack 布局
+  [OK]   ack [2:4] == cookie [2:4] (clientTag)
+  [OK]   服务端/客户端独立互推传输密钥一致
+  [OK]   数据帧往返 seq 0..3（含非 16 倍数明文）
+  [OK]   反例: 篡改密文必须被 HMAC 拒绝
+  [OK]   反例: 错 serverTag 必须被丢弃
+  [OK]   反例: 长度字段越界必须被拒绝
+  [OK]   OOB 文本封装/解析
+  [OK]   OOB heartbeat
+[4] 客户端 usercmd / reliable 命令解析
+  [OK]   真实 14B 包进入 netchan 分支
+  [OK]   真实 14B usercmd 解析通过（不得 REJECT_USERCMD）
+  [OK]   反例: 截断位流必须抛 TruncatedException
+  [OK]   MixedReader opcode=2
+  [OK]   MixedReader 读到的 seq 位（本次为 0）
+  [OK]   MixedReader.Text 解析 'mr 1 1 custom2'
+  [OK]   背包切换 custom2 -> slot0=1157
+  [OK]   反例: custom9 不应切换
+[5] 快照位级编码
+  [OK]   生成的字段索引序列 == 实录 29/29
+  [OK]   index-skip 往返: 实录序列 29/29
+  [OK]   index-skip 往返: 远距离跳变 (0,68,84,219,220,700)
+  [OK]   index-skip 编码产出非空
+  [OK]   首帧快照长度/位长与基准一致 (141B / 1118 bit)
+       我方首帧 hex : 0000000000e80300000008729fe8030000008044000040420000e8c200000fc4910000000000000000b80000000013721b42000000007042e63c149000000000840c00010010372217be00ff07d1200303ff0000803f2c00e064006400e1ffffffff6180010002217be009090000000000000000000000000000000000000000000000000849d2020000ff0f05
+       Python 基准  : 0000000000e80300000008729fe8030000008044000040420000e8c200000fc4910000000000000000b80000000013721b42000000007042e63c149000000000840c00010010372217be00ff07d1200303ff0000803f2c00e064006400e1ffffffff6180010002217be009090000000000000000000000000000000000000000000000000849d2020000ff0f05
+  [OK]   首帧快照与 Python 参考实现逐字节一致
+  [OK]   client_movement 省略 8/10/11/13/14 (24 字段)
+  [OK]   反例: 翻转 index-skip 位流后不再等于原序列
+  [OK]   omit_viewangles 时不下发 18/19/29
+  [OK]   idx45/idx219 实验开关生效
+[6] 端到端离线复放（真实抓包字节 -> 服务端 -> 客户端）
+[ENV] CODOL Combat Server v0.1 pid=32596
+[ENV] runtime=4.0.30319.42000 os=Microsoft Windows NT 6.2.9200.0 cwd=D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1
+  [OK]   (1) NAT 探针 -> 回包（首字节 0D->0C，体逐字节一致）
+  [OK]   (2) DTLS init -> 38B cookie
+  [OK]   (3) key exchange -> 114B ack，客户端侧独立互推密钥
+  [OK]   (3b) 双方传输密钥逐字节一致
+  [OK]   (4) OOB getchallenge -> challengeResponse
+  [OK]   (5) OOB connect -> connectResponse
+  [OK]   (6) stats 分块 -> statResponse
+  [OK]   (7) heartbeat -> heartbeatresponse
+       DBG sessions=1 ready=False connectDone=True gsSent=False gsDue=200 gsBytes=259
+       DBG tick#0 outPkts=0 gsSent=False netchanSeq=1
+       DBG tick#1 outPkts=0 gsSent=False netchanSeq=1
+       DBG tick#2 outPkts=0 gsSent=False netchanSeq=1
+       DBG tick#3 outPkts=1 gsSent=True netchanSeq=2
+  [OK]   (8) 服务端主动下发 game state（含 g_gametype/mapname）
+  [OK]   (8b) game state 长度 == 基准 263B
+  [OK]   (9) 真实 14B usercmd 被接受（ready=true）
+  [OK]   (9b) usercmd 处理路径未抛异常
+  [OK]   (10) 快照自动开始（>=3 帧）
+  [OK]   (11) 权威帧循环持续推进（128 tick = 1000ms）
+  [OK]   (12) 服务器权威模拟: yaw=90 度时 move=1 只改变 y（与参考实现同一套运动学）
+  [OK]   (13) 反例: 无移动输入时权威位置不变
+[7] 权威会话描述符（地址下发通道）
+  [OK]   bdCommonAddr 长度 == 37
+  [OK]   bdCommonAddr 逐字节 == 参考实现
+  [OK]   258B session 记录长度 == 258
+  [OK]   258B session 记录逐字节 == 参考实现
+  [OK]   21/5 靶场 session 对象长度 == 268
+  [OK]   21/5 靶场 session 对象逐字节 == 参考实现
+  [OK]   21/5 普通 session 对象长度 == 237
+  [OK]   21/5 普通 session 对象逐字节 == 参考实现
+  [OK]   playlist 原样回填进 session 对象（07 <playlist>）
+  [OK]   门槛1: roomId 为非零十进制串 = 1432778633
+  [OK]   门槛2: host uid != 玩家 CODOID
+  [OK]   门槛3: 地址块长度 67(0x43) / 24(0x18)
+  [OK]   靶场地址块内嵌 127.0.0.1:28960
+  [OK]   普通地址块内嵌 127.0.0.1:28960
+  [OK]   Exporter 产出的 258B 记录
+  [OK]   Exporter 产出的靶场对象 268B
+  [OK]   Exporter 靶场对象 == 参考实现（与 sv_securitykey 无关）
+  [OK]   258B 记录（黄金密钥）逐字节 == 参考实现
+  [OK]   导出记录与黄金向量的差异只出现在 securityKey 区段
+[19:19:13.001] INFO  SESSION  权威会话描述符已导出 -> C:\Users\Z7-CT5N1\AppData\Local\Temp\dsh-NB8ERq\codol_sess_6b39c0cebaae4e6da880e7e83bedbbfd (6 个文件, 端点 127.0.0.1:28960, record256=258B)
+  [OK]   导出 6 个文件全部落盘
+  [OK]   落盘靶场对象与内存一致
+  [OK]   battle_security_key.txt == 本服实际密钥
+  [OK]   endpoint.txt == 实际监听端点
+  [OK]   空值 + 行内注释 -> null
+  [OK]   行内注释后的值被正确解析
+  [OK]   '#' 紧邻非空白时属于值的一部分
+  [OK]   普通键仍正确解析
+[8] 构建来源指纹（可重复构建的可断言形式）
+  [OK]   能找到 src 源码目录
+  [OK]   src 下存在 .cs 源文件
+  [OK]   源码指纹可重复计算（同树两次一致）
+       source_fingerprint = 61982c961396249f9f5cc9ebef9b11308e990ecd528527ef0d5412910e16bbdd
+       source_files       = 22
+  [OK]   源码指纹 == 构建时记录（证明 exe 由当前源码编译）
+  [OK]   写入顺序不影响指纹（顺序免疫）
+  [OK]   内容改动会改变指纹（内容敏感）
+  [OK]   文件路径改动会改变指纹（路径参与哈希）
+  [OK]   构建产物大小 == BUILD_MANIFEST 记录值
+------------------------------------------------------------------------
+通过 122 项，失败 0 项。
+全绿。
+selftest exit code = 0
+
+---- [5] protocol constants (--print-protocol) ----
+CODOL Combat Server v0.1 -- 线上协议常量（全部来自实机抓包）
+  (1) NAT 遍历     : 29B, 首字节 0x0D -> 0x0C
+  (2) DTLS init    : 16B -> cookie 38B
+  (3) 密钥交换     : 219B -> ack 114B
+  (4) 数据帧       : 06 02 <serverTag:2> <seq:2> <hmac8> <len:2> <cipher>
+      securityKey  : 01010101010101010101010101010101
+      传输密钥      : SHA1( ECDH-P224共享x(28B BE) || securityKey(16B) ) + 00000000
+      AES 流计数器  : SHA1( seq(2) || 0000 || serverTag(2) ), 每块 +1
+      hmac8         : HMAC-SHA1(key24, [0:6] || [14:])[:8]
+  快照字段序列 : 0 1 3 8 10 11 13 14 17 18 19 20 21 22 23 24 29 34 38 39 41 44 54 56 60 61 63 68 84
+
+---- [6] authoritative session descriptor (--print-session) ----
+[19:19:13.172] INFO  CONFIG   已载入 config\combat_server.cfg
+== 258B matchmaking session 记录 (findSessions queryKind=1) ==
+  endpoint   : 127.0.0.1:28960
+  securityKey: 01010101010101010101010101010101
+  length     : 258 (期望 258)
+  hex        : 1308250000007f000001207100ff00ff000000ff00ff000000ff00ff000000ff00ff00007f00000120710113080800000088776655443322110800000000081200000008010000001031343332373738363333000a41420f0000000000106d705f63726173685f74726f706963616c0007abad92d607000000000700000000070000000007000000000700000000070000000013081000000001010101010101010101010101010101071300000007000000000700000000070800000007ffffffff071c030000071e0000000700000000070700000007000000000701e00d0c0a41420f000000000007000000000700000000070000000007010000000700000000
+
+== 21/5 mission session 对象 ==
+  靶场(67B 地址块) : 268B hex=1308430000007f00000120710000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000007f0000012071011308080000000100000000000000080000000008000000000801000000106d705f666972696e6772616e6765000a0100000000000000106c6f63616c686f73740007070000010701000000070000000008ffffffff070000000007000000000700000000130800000000070100000007000000000700000000070000000007000000000700000000070000000007000000000700000000070000000007000000000a010000000000000007000000000700000000070000000007000000000700000000
+  普通(24B 地址块) : 228B hex=1308180000007f00000120710000000000000000000000007f00000120711308080000000100000000000000080000000008000000000801000000106d705f63726173685f74726f706963616c000a0100000000000000106c6f63616c686f73740007030000010701000000070000000008ffffffff070000000007000000000700000000130800000000070400000007000000000700000000070000000007000000000700000000070000000007000000000700000000070000000007000000000a010000000000000007000000000700000000070000000007000000000700000000
+
+---- [7] export session descriptor (--export-session) ----
+[19:19:13.260] INFO  CONFIG   已载入 config\combat_server.cfg
+[19:19:13.283] INFO  SESSION  权威会话描述符已导出 -> D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor (6 个文件, 端点 127.0.0.1:28960, record256=258B)
+== 权威会话描述符已导出 ==
+  目录   : D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor
+  端点   : 127.0.0.1:28960
+  密钥   : 01010101010101010101010101010101
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\session_record_258.bin (258B)
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\mission_normal.bin (228B)
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\mission_firingrange.bin (268B)
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\battle_security_key.txt (32ch)
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\endpoint.txt (15ch)
+  D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\build\bin\session_descriptor\session_descriptor.json (708ch)
+
+---- [8] source fingerprint (--fingerprint) ----
+SOURCE_DIR=D:\BaiduNetdiskDownload\使命召唤OL\CODOL-Combat-Server-v0.1\src
+SOURCE_FILES=22
+SOURCE_SHA256=61982c961396249f9f5cc9ebef9b11308e990ecd528527ef0d5412910e16bbdd
+
+---- [9] exported descriptor inventory + manifest ----
+
+Name                    Length
+----                    ------
+battle_security_key.txt     32
+endpoint.txt                15
+mission_firingrange.bin    268
+mission_normal.bin         228
+session_descriptor.json    708
+session_record_258.bin     258
+
+
+
+{
+  "server": "CODOL Combat Server v0.1",
+  "endpoint": "127.0.0.1:28960",
+  "security_key_hex": "01010101010101010101010101010101",
+  "session_addr_layout": "Normal24",
+  "session_map": "mp_crash_tropical",
+  "session_game_type": 0,
+  "session_max_players": 18,
+  "session_current_players": 1,
+  "session_record_258_bytes": 258,
+  "session_record_258_sha256": "72ecc9e6e73c5afa3051107e5a90ab60d9f115a787c43f8d49828b6bb654122c",
+  "mission_normal_bytes": 228,
+  "mission_normal_sha256": "d85f2cb1f8f2f6fc2fc9302213368458060a4db12eff0e8e1d86513f8ca029cc",
+  "mission_firingrange_bytes": 268,
+  "mission_firingrange_sha256": "e43473105089f21a96a6a446046da6a531628b2bd4057f3b86d57125589efc25"
+}

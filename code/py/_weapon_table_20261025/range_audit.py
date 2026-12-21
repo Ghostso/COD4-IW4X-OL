@@ -19,7 +19,7 @@ cat_items = {int(e['Item']) for e in cat}
 inv = json.load(open(os.path.join(KIT, 'marketplace-inventory.json'), encoding='utf-8'))['Items']
 inv_items = {int(k) for k in inv if str(k).isdigit()}
 
-MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json'
+MK = r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json'
 j = json.load(open(MK, encoding='utf-8'))
 nm = {}
 for p in j['products']:

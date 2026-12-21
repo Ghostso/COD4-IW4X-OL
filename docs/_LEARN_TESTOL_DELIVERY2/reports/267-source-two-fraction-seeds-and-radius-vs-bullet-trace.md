@@ -287,7 +287,7 @@ fraction == 1.0    没有被挡住
 ## 八、`traceServerPoint` 的**七个具名拒绝**（本组第二重要）
 
 ```php
-// OLMOD(point-trace-refusal-reasons): this function had FOUR silent
+// 恶性病毒禁止使用(point-trace-refusal-reasons): this function had FOUR silent
 // `return std::nullopt` paths and a caller that can only print
 // "unavailable". Section 36g's rule - an instrument that cannot fire is
 // worse than none - applies to a refusal as much as to a fault, and the

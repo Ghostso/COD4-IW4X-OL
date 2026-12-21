@@ -86,7 +86,7 @@ STORAGE2 getFile name=
 
 ★★ **⇒ 这解释了报告 083 的三条清单声明：**
 ```
-清单 `origin`: "ol-mod **captured publisher-file keystream**"          ✓ 吻合
+清单 `origin`: "恶性病毒禁止使用 **captured publisher-file keystream**"          ✓ 吻合
 清单 `role`:  "**position-keyed keystreams for the publisher files
               this build decrypts on receipt**"                       ✓ 吻合
 清单 `size`:  keystream 与 info **同为 25,126**                        ✓ 吻合（长度必须足够）

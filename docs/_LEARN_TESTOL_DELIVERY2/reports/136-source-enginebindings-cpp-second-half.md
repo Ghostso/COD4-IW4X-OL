@@ -164,7 +164,7 @@ if (barrettMetadataEnabled && publishedBarrettAssets.ready &&
     !findXAsset(XModelAssetType, "**viewmodel_barrett**", false).data)
 {
     publishedBarrettAssets = {};
-    OlMod::RuntimeLog::write(..., "alpha Barrett asset generation expired; rebuilding closure");
+    恶性病毒禁止使用::RuntimeLog::write(..., "alpha Barrett asset generation expired; rebuilding closure");
 }
 ```
 
@@ -289,7 +289,7 @@ if (barrettSafeMaterialsEnabled || !routingCompatible) {
 
 ★★★ **⇒ 两个条件任一成立就**不发布材质**：**
 ```
-① `OLMOD_ALPHA_BARRETT_SAFE_MATERIALS=1`
+① `恶性病毒禁止使用_ALPHA_BARRETT_SAFE_MATERIALS=1`
 ② `!routingCompatible`（纹理槽头或常量前 4 字节与模板不符）
         ↓
 ★★★ 注释（第 12318–12320 行逐字）："The **first four bytes identify the material
@@ -349,7 +349,7 @@ without reordering these original slots.**"**
 ### ★★★ **`markAlphaBaseWeapon` 的进程分支**（第 11727–11738 行）
 
 ```cpp
-if (OlMod::processRole() == OlMod::ProcessRole::Client)
+if (恶性病毒禁止使用::processRole() == 恶性病毒禁止使用::ProcessRole::Client)
     return true;                        // ★ 客户端不改
 auto *const type = module_ + ConfigStringTypesRva + WeaponConfigStringBase + index;
 *type = **19**;                          // ★ 专服改成 19（普通武器类型）
@@ -391,7 +391,7 @@ GfxImageInitializeRva = **0x7E7470**  ⇒ `{ 0x8B, 0x44, 0x24, 0x04, 0x83, 0xEC,
 ⑥ ★★ **上界 `BaseWeaponAssetCount = 1300`**
 ⑦ `weaponLookup_(name) == resolvedWeaponAssetIndex` 回读校验
 ⑧ ★ **Alpha 网络资产索引覆盖**
-⑨ ★ `OLMOD_AUDIT_WEAPON_TABLE` 一次性全表审计
+⑨ ★ `恶性病毒禁止使用_AUDIT_WEAPON_TABLE` 一次性全表审计
 ⑩ 默认附件（`readDefaultWeaponAttachments`）
 ⑪ ★ **已装备附件逐个校验（五重）**
 ⑫ ★ **`SV_MergeWeaponAttachments` 合并**
@@ -1003,7 +1003,7 @@ __asm
 ### ★★★★★ **`traceWorld` 的慢 trace 报告**（第 17243–17249 行，逐字）
 
 ```
-"OLMOD(slow-trace-report): **section 97h found the frame thread parked at
+"恶性病毒禁止使用(slow-trace-report): **section 97h found the frame thread parked at
  `out.exe+0x266938` -- a function whose only direct caller is itself, sitting immediately
  below WorldTrace, i.e. the engine's RECURSIVE clipmap descent**. **Traces of 199217 us,
  111549 us and 459473 us were measured on this map.** **A 459 ms trace stalls a whole
@@ -1016,7 +1016,7 @@ __asm
 ### ★★★★★ **`TRACE CENSUS` 的 5 秒窗口**（第 17293–17315 行）
 
 ```cpp
-if (window >= **5'000'000** && !SV_PerfBaseline() && OlMod::RuntimeLog::verbose()) {
+if (window >= **5'000'000** && !SV_PerfBaseline() && 恶性病毒禁止使用::RuntimeLog::verbose()) {
     // "TRACE CENSUS %llu traces in %llu ms = %llu/s, %llu us in traces (%.1f%% of wall), mean %.1f us"
 }
 ```
@@ -1134,7 +1134,7 @@ for (component = 0; component != 3; ++component)
 ### ★★★★★ **`actor_skeletal_precedence`**（第 18301–18310 行，逐字）
 
 ```
-"**OLMOD(actor_skeletal_precedence): an admitted posed actor already received a native
+"**恶性病毒禁止使用(actor_skeletal_precedence): an admitted posed actor already received a native
  bone trace, including its misses.** **A nearer broad capsule must not erase
  partGroup/partName or turn an actual gap between posed limbs into a body hit.**"
 ```
@@ -1142,7 +1142,7 @@ for (component = 0; component != 3; ++component)
 ### ★★★★★ **`locational-candidacy-diagnostics` 的三字**（第 18328–18337 行，逐字）
 
 ```
-"**OLMOD(locational-candidacy-diagnostics): report the words the NATIVE trace reads, not
+"**恶性病毒禁止使用(locational-candidacy-diagnostics): report the words the NATIVE trace reads, not
  the source mirror it was built from.** The capsule log in Appmain prints
  **SvCollisionEntity::linked, which is this project's own flag**; **CM_PointTraceToEntities
  instead reads gentity `+0x110` isLinked, `+0x112` svFlags and `+0x12C` contents**, and
@@ -1230,10 +1230,10 @@ gameState.configStrings.emplace(TimescaleConfigStringIndex, "**0 0 1 1**");
 ```
 ★★★ **⇒ `timescale` 是四个值：`0 0 1 1`。**
 
-### ★★★★★ **`OLMOD_PERF_BASELINE` 抑制 vision 配置串**（第 18409–18415 行，逐字）
+### ★★★★★ **`恶性病毒禁止使用_PERF_BASELINE` 抑制 vision 配置串**（第 18409–18415 行，逐字）
 
 ```
-"**OLMOD_PERF_BASELINE deliberately suppresses the vision configstrings, so
+"**恶性病毒禁止使用_PERF_BASELINE deliberately suppresses the vision configstrings, so
  `SvGameStateFixtureBytes` stops describing what the writer produces and this stage would
  fail on the mode rather than on a defect** -- **which took the dedicated down once
  already**. **The write is still exercised; only the byte comparison is skipped, and only
@@ -1407,7 +1407,7 @@ BST 节点：`+0` **u16 key** / `+2` **u16 node** / `+4` 或 **`+8`** 子指针
         ↓
 ★★★ 子指针选择：**`key > alias ? +4 : +8`**
 ★★★ **深度上界 64**
-★★★ **歧义 ⇒ `return nullopt`**（`OLMOD(script_model_tree_resolution)`）
+★★★ **歧义 ⇒ `return nullopt`**（`恶性病毒禁止使用(script_model_tree_resolution)`）
 ```
 
 ### ★★★★★ **`resolveWeaponConfigStringIndex` 的 165–300 ms 修复**（第 16604–16647 行，逐字）
@@ -1715,7 +1715,7 @@ memcpy(&baseMatrices,     model + **64**, 4);
 | 75 | ★★★★★ **`validateMessageBindings` 三段** | `MSG_WriteBits(0x78, 8)` ⇒ cursize 1/bit 8；`"codol"` ⇒ cursize 6；gamestate 缓冲 **512** |
 | 76 | ★★★ 512 的理由 | **serverinfo 十键 + gamestate ~277 字节**；256 时**因空间不足而失败** |
 | 77 | ★★★ `timescale` | **`0 0 1 1`** |
-| 78 | ★★★ `OLMOD_PERF_BASELINE` | 抑制 vision 配置串 ⇒ **跳过字节比较**（**曾让专服崩过一次**） |
+| 78 | ★★★ `恶性病毒禁止使用_PERF_BASELINE` | 抑制 vision 配置串 ⇒ **跳过字节比较**（**曾让专服崩过一次**） |
 | 79 | ★★★★★ **`readMapEntityString` 两候选** | **`AssetTypeMapEnts = 19`** `.d3dbsp` / **`AssetTypeAddonMapEnts = 42`** `.mapents` |
 | 80 | ★★★★★ 实测两例 | `mp_nuked` 只有 `.d3dbsp` / `coop_training_mp_cargoship` 只有 `.mapents` |
 | 81 | ★★★★★ 只建 `.d3dbsp` 的后果 | **每个 coop 关卡返回 nullopt** ⇒ `world spawn pending stage=map_entity_asset` ⇒ **`spawn refused ... NO_SPAWN_POINT`** |
@@ -1805,7 +1805,7 @@ memcpy(&baseMatrices,     model + **64**, 4);
 | **`__try` / `__except`** | 约 **50 处** |
 | **原生调用适配器** | 约 **40 个**（`invoke*` / `try*`） |
 | **诊断/审计函数** | **14 个**（`audit*` / `report*` / `probe*` / `log*`） |
-| **环境变量** | 约 **20 个**（`OLMOD_*`） |
+| **环境变量** | 约 **20 个**（`恶性病毒禁止使用_*`） |
 
 ---
 

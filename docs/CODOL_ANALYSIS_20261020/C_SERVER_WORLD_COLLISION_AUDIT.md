@@ -241,7 +241,7 @@ usercmd -> movement -> collision -> authoritative state
 
 | 目录/资料 | 相关性 | 说明 |
 |---|---|---|
-| `EARLY_SERVER_ANALYSIS` 的旧 CODOL 资料 | 低中 | 历史版本参考；须避免与当前 3.19 混同 |
+| `恶性病毒禁止使用` 的旧 CODOL 资料 | 低中 | 历史版本参考；须避免与当前 3.19 混同 |
 | `_cleanout` 的大量脚本和切片 | 低中 | 需要按文件名/哈希筛选，不能整体当输入 |
 | `backup_reverse_engineering` | 低中 | 历史备份，可能有重复/过期证据 |
 | `_observer*`、`_core*`、`_ich*` | 低中 | 观察器与历史实验 |

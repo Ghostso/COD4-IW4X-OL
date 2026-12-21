@@ -1,7 +1,7 @@
 # T1_FF3_ERROR_CODE_COMPATIBILITY — `SocketAlreadyBoundError` 数值变更兼容性分析
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**
 **状态**：**NOT IMPLEMENTED — 待独立批准。** 本轮**未**修改 `SocketAlreadyBoundError` 的数值，**未**删除 `static_assert`。
 **授权依据**："FF-3 暂不实施。先输出单独的兼容性分析……等待独立批准后再处理。"
 
@@ -84,7 +84,7 @@
 | 对象 | 类型/位置 | 与本项的关系 |
 | --- | --- | --- |
 | `CodolGameServer::SvNetworkStatus::lastSocketError` | `int` · `sv_network_mp.hpp:23` | **本项唯一目标** |
-| `OlMod::DedicatedControl::Server` 的状态字段 | `std::atomic_int` · `DedicatedControl.cpp:188` | ❌ 另一个 socket（独立 `WSAStartup` 族），**不受影响** |
+| `恶性病毒禁止使用::DedicatedControl::Server` 的状态字段 | `std::atomic_int` · `DedicatedControl.cpp:188` | ❌ 另一个 socket（独立 `WSAStartup` 族），**不受影响** |
 | `MatchmakingService::localGameServerEndpoint()` 的局部变量 | `std::uint32_t` · `MatchmakingService.cpp:201` | ❌ 只是接收出参的局部变量，**读完即弃** |
 
 ---

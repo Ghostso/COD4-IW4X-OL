@@ -37,7 +37,7 @@
 ### 2.3 而 ⑤ 的"固体柜子阻止触碰作者化的 use 外壳"
 
 ```php
-// OLMOD(factory_perk_machines): solid cabinets prevent touching the
+// 恶性病毒禁止使用(factory_perk_machines): solid cabinets prevent touching the
 // authored use hull. A bounded machine-only fallback reaches the
 // original hull from its accessible edge; other prompts keep priority.
 if(!trigger && !nearestLoot && !repairBarrier && mapTriggers_ && alive &&
@@ -59,7 +59,7 @@ if(!trigger && !nearestLoot && !repairBarrier && mapTriggers_ && alive &&
 6. ⇒ **⇒ 一个有界的补偿**
 ```
 
-**✅ 与 §352 的"`factoryInteractablesEnabled_` 的五个 OLMOD"**配合。**
+**✅ 与 §352 的"`factoryInteractablesEnabled_` 的五个 恶性病毒禁止使用"**配合。**
 
 **⚠ 而"从可达的边缘"⇒ **一个几何上的补偿**。**
 
@@ -247,7 +247,7 @@ if(perkPrompt && zmPowerOn_ && world_.factoryPerkMachinesEnabled()) {
 ### 4.3 而**"每个价格拥有自己的本地化字符串"**
 
 ```php
-// OLMOD(factory_perk_machines): own a separate localized string per
+// 恶性病毒禁止使用(factory_perk_machines): own a separate localized string per
 // price, so one buyer never rewrites another buyer's displayed cost.
 ```
 

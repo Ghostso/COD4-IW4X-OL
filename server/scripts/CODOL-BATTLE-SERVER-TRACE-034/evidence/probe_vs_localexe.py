@@ -26,7 +26,7 @@ def pro(off):
     if off is None or off<0 or off+4>len(d): return False
     b=d[off:off+4]
     return b[:3] in (b"\x55\x8b\xec",b"\x6a\xff") or b[:2] in (b"\x8b\xff",b"\x55\x8b") or b[:1]==b"\x55"
-src=open(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\references\client_probe\CodolNetchanTrace.py",encoding="utf-8",errors="replace").read()
+src=open(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\references\client_probe\CodolNetchanTrace.py",encoding="utf-8",errors="replace").read()
 rv=[(m.group(1),int(m.group(2),16)) for m in re.finditer(r"const\s+(\w+)\s*=\s*module\.base\.add\(0x([0-9A-Fa-f]+)\)", src)]
 print()
 print("Testing probe RVA constants against LOCAL TARGET EXE via proper PE mapping:")

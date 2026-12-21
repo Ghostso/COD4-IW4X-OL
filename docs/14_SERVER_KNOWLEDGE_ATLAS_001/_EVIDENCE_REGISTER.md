@@ -11,7 +11,7 @@
 | EV-S-1113 | 1113 服务端 SHA-256 `a96c5dfb5386f166a0e1d4262b8fdecf9835b856cf1a863f891ead4eda5cb6e9`，8,622,389 B，ld 2.47，11 节区 | VERIFIED |
 | EV-S-2697 | 2697 服务端 SHA-256 `80816711946a5392abab81a625a516f24fb4d649e9b8008fc5a4e506be750ea1`，7,295,919 B，ImageBase 0x400000，无 PDB/版本资源 | VERIFIED |
 | EV-S-2697-Mirror | 2697 服务端镜像副本字节一致 | VERIFIED |
-| EV-C-1113 | 1.1.1.13 客户端 SHA-256 `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6`，20,918,752 B | VERIFIED |
+| EV-C-1113 | 恶性病毒禁止使用 客户端 SHA-256 `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6`，20,918,752 B | VERIFIED |
 | EV-C-3333 | 3.3.3.3 客户端 SHA-256 `36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537`，7,841,344 B，FileVersion 1649370 | VERIFIED |
 | EV-C-2697 | 2.6.9.7 客户端 SHA-256 `353754047dbbfe3afbf6c7d97de3faca785b3d5d5e34a9053c820ee78814d6e1`，9,964,656 B，TenProtect 包装，仅导入 Base.dll ordinal #1 | VERIFIED |
 | EV-C-2697-Rec | 恢复镜像 SHA-256 `24b4ef2502d3661df178f557192534098c714353cf8c2a00a2ffb26af2bb97e4`，12,571,648 B，EntryPoint RVA 0x74FF4F | VERIFIED(文件) / BLOCKED(运行时等价) |
@@ -25,10 +25,10 @@
 |---|---|---|
 | EV-R-OldSrc | OLD 附带完整 C 源码 1,770 文件 / 25,603,769 B；CoD4x fork（Id/Ninja/TheKelm 版权）；`grep 2697` = 0 命中 | VERIFIED |
 | EV-R-OldSrc-1113 | OLD src 与 1113 src 除 `g_sv_main.c`（移除 `player_sprintTime` 的 CVAR_CHEAT）外完全相同 | VERIFIED |
-| EV-R-OlMod | ol-mod-olfinal，分支 `OLfinal-live`，HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，origin `CODOL-EMU/ol-mod-olfinal` | VERIFIED |
-| EV-R-OlMod-NoIW4x | ol-mod 是 CODOL 专有链路源码重建（Project Nova / Ayria），**不基于 IW4x**；IW4/BO1/BO2 仅作 CODREF/CODDIFF 反编译参照 | VERIFIED（AUDIT.md） |
-| EV-R-OlMod-NoEvidence | `.runtime/natural-match/<ts>/` 在 C:/D:/E:/F:/G: 全盘不存在；仓库内无 Golden Copy；记录中的“已验证客户端 EXE 哈希”与本机任何 EXE 不匹配 | VERIFIED（缺口） |
-| EV-R-OlMod-Substitute | ol-mod 有 3 处非 CODOL 资产/数据替代，其中 2 处默认开启（与“禁止 MW2/IW4X 资产替代”冲突） | VERIFIED（AUDIT.md） |
+| EV-R-恶性病毒禁止使用 | 恶性病毒禁止使用，分支 `OLfinal-live`，HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，origin `CODOL-EMU/恶性病毒禁止使用` | VERIFIED |
+| EV-R-恶性病毒禁止使用-NoIW4x | 恶性病毒禁止使用 是 CODOL 专有链路源码重建（Project Nova / Ayria），**不基于 IW4x**；IW4/BO1/BO2 仅作 CODREF/CODDIFF 反编译参照 | VERIFIED（AUDIT.md） |
+| EV-R-恶性病毒禁止使用-NoEvidence | `.runtime/natural-match/<ts>/` 在 C:/D:/E:/F:/G: 全盘不存在；仓库内无 Golden Copy；记录中的“已验证客户端 EXE 哈希”与本机任何 EXE 不匹配 | VERIFIED（缺口） |
+| EV-R-恶性病毒禁止使用-Substitute | 恶性病毒禁止使用 有 3 处非 CODOL 资产/数据替代，其中 2 处默认开启（与“禁止 MW2/IW4X 资产替代”冲突） | VERIFIED（AUDIT.md） |
 | EV-R-Cod4x | CoD4x_Server `master` HEAD `ddd65fce1a1093017bad2dbb6840d75d11c0d56f`（2026-09-18），origin `callofduty4x/CoD4x_Server` | VERIFIED |
 | EV-R-IW4x-A | iw4x-client 克隆 A HEAD `d1b175da1a25d31043246de103a702b206269e5a`（2026-09-20），511 文件 / 109,496 LOC | VERIFIED |
 | EV-R-IW4x-B | iw4x-client 克隆 B HEAD `0699a7e5716ded53bcfa6748bcb89a535f8f39f0`（2026-09-17） | VERIFIED |
@@ -108,9 +108,9 @@
 | EV-clc | `sv_client.c:2505` `MSG_ReadBits(&decompressMsg,3)` → 3 位 clc opcode；`net_game_conf.h:85-99` `clc_ops_e`：clc_move=0、clc_moveNoDelta=1、clc_clientCommand=2、clc_EOF=3、clc_nop=4、clc_download=5、clc_sApiData=5 | VERIFIED（服务端分发器） |
 | EV-clc-Nohuff | CODOL 分支不做 Huffman 解压（`sv_client.c:2422-2427`） | VERIFIED |
 | EV-svc | `sv_snapshot.c:61-62` `SV_WIRE_SERVERCOMMAND=1`、`SV_WIRE_EOF=5`；`net_game_conf.h:64-78` `svc_ops_e`；serverCommand `{0x01, u32 cmdSeq, cstring} xN`；终止 0x05 | VERIFIED（serverCommand）/ STRONG_CANDIDATE（svc_EOF=5） |
-| EV-Protocol-Conflict | 内部 codec 187（`codol_wire.h:8` `CODOL_PROTOCOL 187`）vs 出站 connectResponse `protocol\1\shortversion\1.1.1.13`；`codol_connect.c:89-91` 注释记 2026-09-02 实机二分：187 卡住客户端，1 能连 | SOURCE-CONFLICT（内部选择 vs 出站值） |
+| EV-Protocol-Conflict | 内部 codec 187（`codol_wire.h:8` `CODOL_PROTOCOL 187`）vs 出站 connectResponse `protocol\1\shortversion\恶性病毒禁止使用`；`codol_connect.c:89-91` 注释记 2026-09-02 实机二分：187 卡住客户端，1 能连 | SOURCE-CONFLICT（内部选择 vs 出站值） |
 | EV-RCON | 环回 RCON 控制面：`4x0xff + "rcon <password> <cmd>"`（net_game.c:43-53、sv_main.c:2375）；仅 loopback | VERIFIED |
-| EV-sh1x | `codol_match_status.c:38-61`：`sh1x_status map=<m> session_map=<sm> gametype=<gt> type=<t> running=<0|1> humans=<n> bots=<n> maxclients=<n> uids=<csv>` | VERIFIED |
+| EV-恶性病毒禁止使用 | `codol_match_status.c:38-61`：`恶性病毒禁止使用_status map=<m> session_map=<sm> gametype=<gt> type=<t> running=<0|1> humans=<n> bots=<n> maxclients=<n> uids=<csv>` | VERIFIED |
 | EV-Old-Legacy | `CODOL_WriteGamestate` RVA 0xA865A（opcode 0x02，终止 0x05）；`CODOL_WriteConfigstrings` RVA 0xA857F（opcode 0x03，终止 0x05）；`SV_WriteSnapshotToClient`（sv_snapshot.c:224）仍用 IW3 序列化器 | VERIFIED |
 | EV-Cfg-6519 | 旧实现 configstring 6519 条，武器从 5362 起 | VERIFIED（旧文档/源码） |
 
@@ -151,7 +151,7 @@
 | EV-Hist-Cookie | COOKIE_ECHO 189 B vs 219 B | SOURCE-CONFLICT，双留 |
 | EV-Hist-Protocol | codec 187 vs connectResponse protocol 1 | SOURCE-CONFLICT，双留 |
 | EV-Hist-DTLS | “CODOL 使用 DTLS”曾是长期判断；“OpenSSL 静态表”证据将其降级 | 保留旧结论 + 修订记录（见 `16` §7） |
-| EV-Hist-IW4x | 任务早期把 IW4x 当作可复用服务器血缘 | 被 EV-R-IW4x-NoServer / EV-R-OlMod-NoIW4x 推翻，保留修订 |
+| EV-Hist-IW4x | 任务早期把 IW4x 当作可复用服务器血缘 | 被 EV-R-IW4x-NoServer / EV-R-恶性病毒禁止使用-NoIW4x 推翻，保留修订 |
 | EV-Hist-ClientMix | 3.3.3.3 与 2.6.9.7 客户端样本混淆风险 | 已在 `00` §2.2 显式隔离 |
 ---
 

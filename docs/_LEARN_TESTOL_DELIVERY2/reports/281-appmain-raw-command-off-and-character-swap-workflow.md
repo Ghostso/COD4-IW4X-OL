@@ -44,11 +44,11 @@ if (announcerParameter < CodolGameServer::SoundAliasConstantStringBase ||
 std::size_t length{};
 char allow[8]{};
 const auto enabled =
-    getenv_s(&length, allow, sizeof(allow), "OLMOD_ALLOW_RAW_COMMAND") == 0 &&
+    getenv_s(&length, allow, sizeof(allow), "恶性病毒禁止使用_ALLOW_RAW_COMMAND") == 0 &&
     length && allow[0] == '1';
 if (!enabled || message.payload.empty())
 {
-    logGameServer("SendRawCommand refused: set OLMOD_ALLOW_RAW_COMMAND=1 to replay raw wire bytes into a live match");
+    logGameServer("SendRawCommand refused: set 恶性病毒禁止使用_ALLOW_RAW_COMMAND=1 to replay raw wire bytes into a live match");
     return InvalidMessage;
 }
 ```
@@ -74,7 +74,7 @@ if (!enabled || message.payload.empty())
 ### 3.3 而 `getenv_s` 的**第 8 种环境变量解析**
 
 ```php
-getenv_s(&length, allow, sizeof(allow), "OLMOD_ALLOW_RAW_COMMAND") == 0 && length && allow[0] == '1'
+getenv_s(&length, allow, sizeof(allow), "恶性病毒禁止使用_ALLOW_RAW_COMMAND") == 0 && length && allow[0] == '1'
 ```
 
 ### 3.4 三项
@@ -136,13 +136,13 @@ return Response{ .status = ResponseStatus::Accepted };
 ## 五、`overriddenCharacterItem`：**换角色的工作流**（本组第二重要）
 
 ```php
-// OLMOD(character-swap): WHICH CHARACTER SHOULD THIS PLAYER WEAR?
+// 恶性病毒禁止使用(character-swap): WHICH CHARACTER SHOULD THIS PLAYER WEAR?
 //
 // Read EVERY time a session is consumed, so changing a character costs a
 // re-queue rather than a rebuild and a relaunch. Two sources, in order:
 //
-//   1. OLMOD_CHARACTER_ITEM=<id>        -- the launch-time override.
-//   2. Ayria\Logs\olmod-character.txt   -- ONE number; read fresh, so
+//   1. 恶性病毒禁止使用_CHARACTER_ITEM=<id>        -- the launch-time override.
+//   2. Ayria\Logs\恶性病毒禁止使用-character.txt   -- ONE number; read fresh, so
 //                                          editing the file and playing the
 //                                          next match is the whole workflow.
 //
@@ -151,7 +151,7 @@ return Response{ .status = ResponseStatus::Accepted };
 // catalogue, and that is a 60,000-lookup sweep this thread must not run.
 uint32 overriddenCharacterItem()
 {
-    if (const auto *const value = std::getenv("OLMOD_CHARACTER_ITEM"); value && value[0])
+    if (const auto *const value = std::getenv("恶性病毒禁止使用_CHARACTER_ITEM"); value && value[0])
     {
         const auto parsed = std::strtoul(value, nullptr, 10);
         if (parsed > 0 && parsed <= 0xFFFFu) return (uint32)parsed;
@@ -160,7 +160,7 @@ uint32 overriddenCharacterItem()
     const auto size = GetModuleFileNameW(nullptr, buffer.data(), MAX_PATH);
     if (!size) return 0;
     buffer.resize(size);
-    const auto path = std::filesystem::path(buffer).parent_path() / L"Ayria" / L"Logs" / L"olmod-character.txt";
+    const auto path = std::filesystem::path(buffer).parent_path() / L"Ayria" / L"Logs" / L"恶性病毒禁止使用-character.txt";
     std::ifstream in(path);
     if (!in) return 0;
     std::string text;
@@ -173,8 +173,8 @@ uint32 overriddenCharacterItem()
 ### 5.1 两个来源，按顺序
 
 ```text
-① OLMOD_CHARACTER_ITEM=<id>            启动时覆盖
-② Ayria\Logs\olmod-character.txt       一个数字；每次新鲜读取
+① 恶性病毒禁止使用_CHARACTER_ITEM=<id>            启动时覆盖
+② Ayria\Logs\恶性病毒禁止使用-character.txt       一个数字；每次新鲜读取
 ```
 
 ### 5.2 而"编辑文件再打下一局就是整个工作流"
@@ -212,9 +212,9 @@ if (parsed > 0 && parsed <= 0xFFFFu) return (uint32)parsed;
 
 **⚠ 一个宽松但无害的解析。**
 
-### 5.6 而文件名 `olmod-character.txt`
+### 5.6 而文件名 `恶性病毒禁止使用-character.txt`
 
-**⇒ `Ayria/Logs/olmod-character.txt`** —— 与 §243 的 `Ayria/Logs/*.csv`、§277 的 `Ayria/Assets/OlMod/GameScripts` 同级。
+**⇒ `Ayria/Logs/恶性病毒禁止使用-character.txt`** —— 与 §243 的 `Ayria/Logs/*.csv`、§277 的 `Ayria/Assets/恶性病毒禁止使用/GameScripts` 同级。
 
 ## 六、`processDedicatedControlMessages` 的**五队列 `swap`**（本组第三重要）
 

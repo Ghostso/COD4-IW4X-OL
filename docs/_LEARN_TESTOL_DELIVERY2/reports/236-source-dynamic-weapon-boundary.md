@@ -305,7 +305,7 @@ if (!weaponAssetIndex ||
 ### 8.1 那段"从未成功过一次"
 
 ```cpp
-// OLMOD(booking-selection-refusal-reasons): section 75. THIS READER HAS
+// 恶性病毒禁止使用(booking-selection-refusal-reasons): section 75. THIS READER HAS
 // FIVE SILENT `return std::nullopt` PATHS AND ONE CALLER THAT TREATS ALL
 // OF THEM AS "the client did not book anything".
 //

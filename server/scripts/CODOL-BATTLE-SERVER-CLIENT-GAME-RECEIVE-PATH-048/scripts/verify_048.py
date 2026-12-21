@@ -53,7 +53,7 @@ ck("P4/P5 have no cross refs to game anchors",
 # 047 change present + 8 new tests
 T47=r"D:\BaiduNetdiskDownload\使命召唤OL\CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047"
 for rel in ("src/Codol.BattleServer/Analysis/StaticEvidenceFact.cs",
-            "src/Codol.BattleServer/Analysis/ProtocolModuleReadiness.cs",
+            "src/Codol.BattleServer/Analysis/Protoc恶性病毒禁止使用uleReadiness.cs",
             "src/Codol.BattleServer/Protocol/ConnectionlessCommands.cs",
             "src/Codol.BattleServer/Protocol/ConnectionlessTextDecoder.cs",
             "src/Codol.BattleServer/Protocol/OpcodeDispatcher.cs"):

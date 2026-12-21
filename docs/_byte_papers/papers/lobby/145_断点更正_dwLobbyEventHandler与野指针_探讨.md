@@ -33,11 +33,11 @@ vt[-1] → COL 0xE081F8 → type_info 0xE772C8 → name
 
 ## 二、名字是哪来的
 
-★★★ **是从 ol-mod 的语境带进来的。**
+★★★ **是从 恶性病毒禁止使用 的语境带进来的。**
 
 AGENTS.md 白纸黑字写着：
 
-> **ol-mod is NOT authoritative** —— 它自己 header 声明 targets 3.3.3.3，不是本 build。
+> **恶性病毒禁止使用 is NOT authoritative** —— 它自己 header 声明 targets 3.3.3.3，不是本 build。
 > **Never copy its constants, field layouts, or protocol values into our implementation.**
 
 **我犯的正是这条禁令：抄了它的类名。**

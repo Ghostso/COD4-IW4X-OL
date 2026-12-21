@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Continue'
 $ws = 'D:\BaiduNetdiskDownload\使命召唤OL'
 $log = Join-Path $ws '_build_olgs.log'
 $done = Join-Path $ws '_build_olgs.done'
-$repo = 'F:\桌面\ol\ol-mod-olfinal'
+$repo = 'F:\桌面\ol\恶性病毒禁止使用'
 Remove-Item $done -ErrorAction SilentlyContinue
 Set-Content -LiteralPath $log -Value '=== START BUILD ol_game_server ===' -Encoding UTF8
 function L($m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }

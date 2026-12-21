@@ -443,7 +443,7 @@ state.modelScale = source.playerSizeScale > 0.0f ? source.playerSizeScale : 1.0f
 ### 6.1 那段
 
 ```php
-// OLMOD(player-corpse-ring): corpses do NOT come from the entity pool.
+// 恶性病毒禁止使用(player-corpse-ring): corpses do NOT come from the entity pool.
 // The client indexes corpseinfo by the raw entity number with no bounds
 // check, so the number IS the slot and a dynamic allocation corrupts
 // the client. Walk the fixed ring instead, exactly as IW3's
@@ -582,10 +582,10 @@ const auto reuseToggle = (corpseEntity.networkState.eFlags & 0x2u) ^ 0x2u;
 ### 8.1 那段
 
 ```php
-// OLMOD(entity-free-native-transaction): CODOL G_FreeEntity
+// 恶性病毒禁止使用(entity-free-native-transaction): CODOL G_FreeEntity
 // 0x004E8E70 owns unlink, subsystem cleanup, slot invalidation and
 // FIFO publication as one lifecycle operation. The source pool and
-// fixed native mirror are separate ol-mod owners, so retain both
+// fixed native mirror are separate 恶性病毒禁止使用 owners, so retain both
 // images until the mirror accepts removal of this generation.
 const auto previousLifetime = *entityPool_->resolve(handle);
 auto previousEntity = entity->second;
@@ -608,7 +608,7 @@ if (nativeEntityMirrorSynchronizer_ && !nativeEntityMirrorSynchronized_) {
 
 ```text
 1. **CODOL `G_FreeEntity 0x004E8E70` 拥有 unlink、子系统清理、槽失效与 FIFO 发布作为一个生命周期操作**
-2. ⇒ **源池与固定原生镜像【是分开的 ol-mod 所有者】**
+2. ⇒ **源池与固定原生镜像【是分开的 恶性病毒禁止使用 所有者】**
 3. ⇒ **所以保留两个镜像【直到镜像接受这一代的移除】**
 4. ⇒ **所以先保存**：`previousLifetime` / `previousEntity` / 三个 handler
 5. ⇒ **然后 `entityPool_->free`**

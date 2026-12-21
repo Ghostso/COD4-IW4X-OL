@@ -301,7 +301,7 @@ if (reliableCommand.command == "s")
 // 0x00000001 edges and five presses of 3 giving none. Dedupe was
 // right while these were noise; it is wrong now, because the whole
 // question is whether some `n <k>` arrives once per press.
-// OLMOD_LOG_CLIENT_COMMANDS=1 logs EVERY one, capped.
+// 恶性病毒禁止使用_LOG_CLIENT_COMMANDS=1 logs EVERY one, capped.
 ```
 
 ### 5.2 十八层
@@ -355,7 +355,7 @@ if (reliableCommand.command == "s")
 
 **✅ ⭐⭐ **一个"同一窗口内的对照"** —— 与 §412 的"`check_perframe_cost.py` 复核"不同（这是**实验内对照**）。
 
-**⚠ 而"`OLMOD_LOG_CLIENT_COMMANDS=1` 记录每一个，有上限（`400`）"⇒ **一个有界开关**。**
+**⚠ 而"`恶性病毒禁止使用_LOG_CLIENT_COMMANDS=1` 记录每一个，有上限（`400`）"⇒ **一个有界开关**。**
 
 **✅ 与 §427 的"首次目击每比特"**不同（那里**去重是对的**，这里**必须不去重**）。
 
@@ -445,7 +445,7 @@ for (const auto &command : processed.userCommands)
 
 **✅ ⭐ **一个"计数窗口"**。
 
-**⚠ 而"`!OlMod::RuntimeLog::verbose()` ⇒ 默认关"**⇒ **热日志修复**。
+**⚠ 而"`!恶性病毒禁止使用::RuntimeLog::verbose()` ⇒ 默认关"**⇒ **热日志修复**。
 
 **✅ 与 §402 的"`INF` 在 `warn` 下不可见"**相反**（这是**默认关，需要显式开**）。
 

@@ -391,7 +391,7 @@ ask(client.clientNum, "p 1329", "cha mode announcement");
 
 **⚠ 而"若不对我再换 `1537`"⇒ **一个准备好的备选**。**
 
-**✅ 与 §352 的"`OLMOD_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第十次"可替换的推断值"）。**
+**✅ 与 §352 的"`恶性病毒禁止使用_DMZ_PICKUP_EVENT` 是一个旋钮"**同族（**第十次"可替换的推断值"）。**
 
 ## 七、**`a 1198` 的"必须先拥有"**（本组第六重要）
 
@@ -409,8 +409,8 @@ const auto ownsActivationWeapon = std::ranges::any_of(
 if (ownsActivationWeapon)
     ask(client.clientNum, "a 1198", "Wetwork activation");
 else
-    OlMod::RuntimeLog::write(
-        OlMod::RuntimeLog::Channel::GameServer,
+    恶性病毒禁止使用::RuntimeLog::write(
+        恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
         "Wetwork activation weapon 1198 withheld: playerState does not own it");
 ```
 

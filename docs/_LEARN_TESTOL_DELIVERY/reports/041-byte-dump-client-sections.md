@@ -204,7 +204,7 @@ for (i = 0; i < 8; i++) {
 
 ★ **这是**完整性校验**（自校验或资源校验）。**
 
-★★ **可能与"未签名资源"的校验有关（`OLMOD_ALLOW_UNSIGNED_FASTFILES`）。**
+★★ **可能与"未签名资源"的校验有关（`恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES`）。**
 
 ---
 

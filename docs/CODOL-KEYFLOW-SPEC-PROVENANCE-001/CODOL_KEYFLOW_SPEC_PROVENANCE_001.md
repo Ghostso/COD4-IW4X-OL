@@ -22,7 +22,7 @@
 | 项 | 结论 |
 |---|---|
 | 是否存在与 2.6.9.7 项目实现**无派生关系**的 Keyflow 结构规范来源？ | **否 → `NO-INDEPENDENT-SPEC-FOUND`** |
-| 是否存在**同一构建**的独立分析谱系（非 ol-mod 谱系）？ | **否**（已定位另一谱系，但其目标为**不同构建**，见 §3） |
+| 是否存在**同一构建**的独立分析谱系（非 恶性病毒禁止使用 谱系）？ | **否**（已定位另一谱系，但其目标为**不同构建**，见 §3） |
 | 是否存在同一 codec **常量/变换式**的独立佐证？ | **参数层：是**（从冻结镜像机器码逐字节提取，见 §4）；**跨构建：SRC-05 存在同一常量块形态但函数体不同、构建不同** → 仍属 `ARTIFACT-ONLY`，非**规范级** |
 | 密码原语的公开标准是否可作为整体协议结构的独立规范？ | **否**（原语标准 ≠ 私有协议结构，明确区分，见 §5） |
 | G2 能否升级？ | **否，维持 `CONDITIONAL PASS`**（逐项理由见 §7 与 `CODOL_KEYFLOW_G2_REASSESSMENT_001.md`） |
@@ -60,8 +60,8 @@ codec 变换式与方向、帧布局、MAC 覆盖/截断、序列号语义）**�
 
 | source_id | 标识 | 日期 | 作者/组织 | 支持的命题 | 与项目实现的关系 | 独立性判断 | 限制 |
 |---|---|---|---|---|---|---|---|
-| SRC-01 | `_e1_regression/ol-mod-olfinal`（git: `CODOL-EMU/ol-mod-olfinal`） | 2026-07-31 起（HEAD 2026-10-*） | `dest1yo` / CODOL-EMU | expandKey、标签、20/20/16/16、帧、MAC、序列号、KAT | **本项目自身的重建仓**（提交信息 "Migrate CODOL reconstruction to ol-mod"；首次提交即 `Initial commit`） | **非独立**（项目自有产物） | 为 G2 参考实现的直接来源 |
-| SRC-02 | `REF_LOBBY_KIT/_ref/CodolLocalLobbyServer.cs` | 未标注（随工作区） | 未署名（"三方"） | codec 常量/置换、AES/HMAC 使用、帧构造 | `codol_crypto.py` 自述"逐字段照抄"该文件；与 ol-mod 共用同一 KAT | **派生来源（SOURCE-SHARED）** | 无仓库/提交/作者可追溯；`decrypt` 路径为**内存读取** |
+| SRC-01 | `_e1_regression/恶性病毒禁止使用`（git: `CODOL-EMU/恶性病毒禁止使用`） | 2026-07-31 起（HEAD 2026-10-*） | `dest1yo` / CODOL-EMU | expandKey、标签、20/20/16/16、帧、MAC、序列号、KAT | **本项目自身的重建仓**（提交信息 "Migrate CODOL reconstruction to 恶性病毒禁止使用"；首次提交即 `Initial commit`） | **非独立**（项目自有产物） | 为 G2 参考实现的直接来源 |
+| SRC-02 | `REF_LOBBY_KIT/_ref/CodolLocalLobbyServer.cs` | 未标注（随工作区） | 未署名（"三方"） | codec 常量/置换、AES/HMAC 使用、帧构造 | `codol_crypto.py` 自述"逐字段照抄"该文件；与 恶性病毒禁止使用 共用同一 KAT | **派生来源（SOURCE-SHARED）** | 无仓库/提交/作者可追溯；`decrypt` 路径为**内存读取** |
 | SRC-03 | `REF_LOBBY_KIT/codol_crypto.py` | 2026-10-03~08 | 本项目 | expandKey、derive_session_keys、帧解析 | 自述依据 SRC-02；KAT 引自 `DemonwareTests.cpp` | **派生来源** | 无独立规范 |
 | SRC-04 | `_e1_regression/.../DemonwareTests.cpp`（KAT） | 2026-07-31 起 | CODOL-EMU | KAT 向量、抓包向量 | 与 SRC-01 同仓；被 SRC-03 直接引用 | **同源 KAT** | KAT 非独立 oracle |
 | SRC-05 | `CODOLServer/HANDOFF_20260930_REVERSE_MANUAL.md` + `_mainline/*`（运行时内存转储谱系） | 2026-09-25 ~ 10-05 | 本项目（另一工作分支） | **同构建**的 0x85 帧布局、MAC 覆盖、seq、codec 方向 | **独立测量路径**（运行时 dump + 观察器），但目标为**另一构建**（见 3.2） | **构建不匹配**（跨构建，非同一规范来源） | 不适用 2.6.9.7 的 KDF 结构 |
@@ -102,7 +102,7 @@ SRC-05 谱系（`CODOLServer`）通过**运行时内存转储**独立重建了 0
 
 - SRC-01 ↔ SRC-03 ↔ SRC-04：**同一项目**，共用同一 KAT，提交历史显示"迁移而非外部引入"。
 - SRC-02 → SRC-03 → SRC-06：**照抄链**（C# → Python → C#/AES）。
-- SRC-05 与 SRC-01 之间**无文本交叉引用**（`ol-mod`/`CODOL-EMU`/`Alwaysoffline` 在 SRC-05 手册中 0 命中），
+- SRC-05 与 SRC-01 之间**无文本交叉引用**（`恶性病毒禁止使用`/`CODOL-EMU`/`Alwaysoffline` 在 SRC-05 手册中 0 命中），
   即 SRC-05 是**独立产生**的——但如前所述，**构建不同**。
 
 **未发现**任何"转载项目参考实现、共享相同 KAT、或引用同一未验证结论"的**外部**候选被误判为独立。

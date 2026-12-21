@@ -69,7 +69,7 @@ ob.bool_(False); ob.bool_(False); ob.u32(1)
 如果客户端拿这个字段判断"房间是否可进入/是否该初始化房间子系统"，
 0 成员会直接导致它不动。
 
-这条来自 ol-mod（`Unknown0BService`），而 ol-mod 是 3.3.3.3 不是本 build，
+这条来自 恶性病毒禁止使用（`Unknown0BService`），而 恶性病毒禁止使用 是 3.3.3.3 不是本 build，
 按项目规范**不能直接采信**。
 
 ## 结论与候选修复方向
@@ -93,6 +93,6 @@ ob.bool_(False); ob.bool_(False); ob.u32(1)
    跑一轮看 `[0x82E1518]` 是否变非零。
 2. 若要解第 2 条，需要把 `6/5` 里那 20 个事件编号映射到 `dwRoomMessage*` 类名。
    入口：找 `6/5` 请求的构造点（客户端侧 "subscribe 20"，编号序列在请求里）。
-3. **不要照搬 ol-mod 的字段语义**（它服务 3.3.3.3，本项目是 3.19/build 1649370）。
+3. **不要照搬 恶性病毒禁止使用 的字段语义**（它服务 3.3.3.3，本项目是 3.19/build 1649370）。
 
-相关：[[codol-myhandler-never-created-root-cause]]、[[codol-reference-lineage-iw4x-not-olmod]]
+相关：[[codol-myhandler-never-created-root-cause]]、[[codol-reference-lineage-iw4x-not-恶性病毒禁止使用]]

@@ -55,12 +55,12 @@ files["E27_MODULE_IDENTITY_AND_DEPENDENCY_MAP.md"]=r'''# E27 模块身份与依�
 
 | 实现 | 路径 | 语言 | 握手/派生 |
 |---|---|---|---|
-| `ol-mod-olfinal` | `使命召唤OL\_e1_regression\ol-mod-olfinal\src\backend\Demonware\Crypto.cpp` | C++ | `deriveSessionKeys`：`hmacSha1(sessionKey, transcriptHash)` → `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)` |
-| `ol-mod-olfinal` | 同目录 `LobbyProtocol.cpp`、`Auth3Protocol.cpp`、`ServiceRegistry.cpp`、`InstantMessageService.cpp`、`MatchmakingService.cpp`、`MarketplaceService.cpp`、`Storage2Service.cpp`、`TencentService.cpp` | C++ | 大厅服务分发 |
+| `恶性病毒禁止使用` | `使命召唤OL\_e1_regression\恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp` | C++ | `deriveSessionKeys`：`hmacSha1(sessionKey, transcriptHash)` → `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)` |
+| `恶性病毒禁止使用` | 同目录 `LobbyProtocol.cpp`、`Auth3Protocol.cpp`、`ServiceRegistry.cpp`、`InstantMessageService.cpp`、`MatchmakingService.cpp`、`MarketplaceService.cpp`、`Storage2Service.cpp`、`TencentService.cpp` | C++ | 大厅服务分发 |
 | `REF_LOBBY_KIT` | `使命召唤OL\REF_LOBBY_KIT\codol_crypto.py`（961 行） | Python | `derive_session_keys`、`expand_key`、`build_handshake_reply`、`build_stage2`、`decrypt_task_frame`、`ticket_from_client_auth`、`session_key_from_ticket` |
 | `REF_LOBBY_KIT` | `nt10.py`（169 KB）、`lobby_server.py` | Python | 大厅服务端 |
-| Demonware lobby（1.1.1.13） | `CODOL-AlphaBuild_By_Antia(20261006)\...\CODOL_Server\lobby\demonware\`（`dw_wire.py`、`dw_auth.py`、`dw_session.py`、`dw_admission.py`、`tiger_sboxes.py`、`a22_tiger.py`） | Python | 3DES-CBC 帧（`0xDEADBEEF` magic），**无 HMAC**；面向 `C1.exe` 1.1.1.13 |
-| `DemonwareTests.cpp` | `ol-mod-olfinal\tests\backend\DemonwareTests.cpp`（150 KB） | C++ | `deriveSessionKeys` KAT 向量 |
+| Demonware lobby（恶性病毒禁止使用） | `CODOL-AlphaBuild_By_Antia(20261006)\...\CODOL_Server\lobby\demonware\`（`dw_wire.py`、`dw_auth.py`、`dw_session.py`、`dw_admission.py`、`tiger_sboxes.py`、`a22_tiger.py`） | Python | 3DES-CBC 帧（`0xDEADBEEF` magic），**无 HMAC**；面向 `C1.exe` 恶性病毒禁止使用 |
+| `DemonwareTests.cpp` | `恶性病毒禁止使用\tests\backend\DemonwareTests.cpp`（150 KB） | C++ | `deriveSessionKeys` KAT 向量 |
 
 ## 6. 依赖/归属结论
 
@@ -74,8 +74,8 @@ files["E27_MODULE_IDENTITY_AND_DEPENDENCY_MAP.md"]=r'''# E27 模块身份与依�
   ✗ Demonware 控制面模块（大厅/认证） ................ 不存在 [范围内 PROVEN]
 
 生态外（同工作区，面向其它构建）
-  ol-mod-olfinal (C++) / REF_LOBBY_KIT (Python) ... Demonware 对端 [存在]
-  CODOL_Server\lobby\demonware (Python) .......... 1.1.1.13 DW lobby [存在]
+  恶性病毒禁止使用 (C++) / REF_LOBBY_KIT (Python) ... Demonware 对端 [存在]
+  CODOL_Server\lobby\demonware (Python) .......... 恶性病毒禁止使用 DW lobby [存在]
 ```
 
 **裁定**：2697 服务端包**不含** Demonware 组件；Demonware 对端在生态外存在，但面向不同客户端构建。
@@ -128,11 +128,11 @@ files["E27_PROTOCOL_SIGNATURE_SEARCH.md"]=r'''# E27 协议标记定向搜索
 
 | 类 | 代表路径 | 性质 |
 |---|---|---|
-| **1. C++ 对端实现** | `_e1_regression\ol-mod-olfinal\src\backend\Demonware\Crypto.cpp` | `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)`（L206-207） |
+| **1. C++ 对端实现** | `_e1_regression\恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp` | `expandKey(secret,"CLIENTCHAL",16)` / `expandKey(secret,"BDDATA",72)`（L206-207） |
 | **2. Python 对端实现** | `REF_LOBBY_KIT\codol_crypto.py`、`GOLDEN-LOBBY-001\REF_LOBBY_KIT\*`、`REF_LOBBY_KIT_CAP009\*` | `derive_session_keys`、`expand_key`、帧编解码 |
 | **3. 历史逆向手册** | `CODOLServer\HANDOFF_20260930_REVERSE_MANUAL.md`、`KEY_CONTEXT_20260925.txt`、`_mainline\_kdf13d0.py` | `0xD5A4E0 "BDDATA"`、`0xD5A4E8 "CLIENTCHAL"`（**打包客户端** VA） |
 | **4. 本项目 E21-E27 交付物** | `E21..E27\*` | 我们自己的报告/脚本 |
-| **5. 其它研究** | `run_codol_001\strings_found.txt`、`_e1_regression\ol-mod-olfinal\.agents\research\dw3_feasibility.md` | 研究产物 |
+| **5. 其它研究** | `run_codol_001\strings_found.txt`、`_e1_regression\恶性病毒禁止使用\.agents\research\dw3_feasibility.md` | 研究产物 |
 
 ## 4. 关键对比：打包客户端字符串位置
 
@@ -177,7 +177,7 @@ files["E27_CLIENT_SERVER_PEER_CROSSWALK.md"]=r'''# E27 客户端—服务端对�
 
 ### 2.1 密钥派生（两侧一致）
 
-**C++**（`ol-mod-olfinal\src\backend\Demonware\Crypto.cpp`）：
+**C++**（`恶性病毒禁止使用\src\backend\Demonware\Crypto.cpp`）：
 
 ```cpp
 const auto transcriptHash = sha1(transcript);
@@ -233,7 +233,7 @@ u8  hmac8[8]       ( = HMAC-SHA1(key, frame[:-8])[:8] )
 | 检查 | 结果 |
 |---|---|
 | 对端实现引用的客户端地址 `0x9CE310`（`bdLobbyConnection::getMessageToDispatch`）在 **2697 恢复镜像** | **不匹配**：RVA `0x5CE310` 处为数据（`3B 11 12 13…`），非该函数 |
-| `dw_wire.py` 依据的 `C1.exe.i64` | 面向 **1.1.1.13 / 3.3.3.3**，非 2.6.9.7 |
+| `dw_wire.py` 依据的 `C1.exe.i64` | 面向 **恶性病毒禁止使用 / 3.3.3.3**，非 2.6.9.7 |
 | 2697 客户端是否 Demonware 客户端 | **是**：`bdLobby`(2)、`dwLobby`(1)、`dwRoom`(38)、`CLIENTCHAL`(1)、`BDDATA`(1) |
 | 2697 客户端是否 IW4 谱系 | **是**：`iw4\code_source`(3)、`com_memory.cpp`(1)、`codoMP_client_shipRetail.pdb`(1)、`IWffs100`(1) |
 | 2697 客户端 `0xDEADBEEF` | 存在，但为 **写入**（`0x686210 mov [ecx],0xDEADBEEF`），非 `getMessageToDispatch` 的读取比较 |
@@ -241,9 +241,9 @@ u8  hmac8[8]       ( = HMAC-SHA1(key, frame[:-8])[:8] )
 ## 5. 分层架构结论（本轮最重要产出）
 
 ```text
-CODOL 客户端（2.6.9.7 与 1.1.1.13 均适用）
+CODOL 客户端（2.6.9.7 与 恶性病毒禁止使用 均适用）
   ├── Demonware 控制面（大厅/认证）: TCP, 0xAB85 帧, AES-128-CBC + HMAC-SHA1,
-  │     CLIENTCHAL / BDDATA 密钥派生        ← 对端在生态外（ol-mod / REF_LOBBY_KIT）
+  │     CLIENTCHAL / BDDATA 密钥派生        ← 对端在生态外（恶性病毒禁止使用 / REF_LOBBY_KIT）
   └── iD-Tech 对局面: UDP 17733, 3 位 clc opcode,
         challengeResponse / 7F000001         ← 对端在 codol_dedrun.exe（E-26 已析）
 ```

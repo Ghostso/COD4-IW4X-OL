@@ -42,7 +42,7 @@
 
 | 项 | 值 | 等级 | 证据 |
 |---|---|---|---|
-| OOB 前缀 | `FF FF FF FF` | CONFIRMED（源码常量 + netchan 反证） | `ol-mod\qcommon\net_chan_mp.cpp:14`（`OobPrefix`） |
+| OOB 前缀 | `FF FF FF FF` | CONFIRMED（源码常量 + netchan 反证） | `恶性病毒禁止使用\qcommon\net_chan_mp.cpp:14`（`OobPrefix`） |
 | 连接命令 | `getchallenge` / `connect` / `gamestateupdate` / `heartbeat` | CONFIRMED | `sv_client_mp.cpp:511-518`（服务端路由） |
 | profile stats 前缀 | `<ProfileStatsPrefix> + chunkIndex + payload`，分块 | CONFIRMED | `sv_client_mp.cpp:522-556` |
 | challenge 校验对象 | `connect` 参数 vs 服务端挑战 | CONFIRMED | `sv_client_mp.cpp`（`SV_GetChallenge`/`SV_DirectConnect`） |

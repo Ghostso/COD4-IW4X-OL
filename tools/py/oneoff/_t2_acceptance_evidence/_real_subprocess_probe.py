@@ -1,16 +1,16 @@
 import json, os, pathlib, sys, tempfile, time
-sys.path.insert(0, r'F:\桌面\ol\ol-mod-olfinal\tools\runtime')
+sys.path.insert(0, r'F:\桌面\ol\恶性病毒禁止使用\tools\runtime')
 import CodolGame
 
 before_temp = (os.environ.get('TEMP'), os.environ.get('TMP'), tempfile.tempdir)
-before_runtime = pathlib.Path(r'F:\桌面\ol\ol-mod-olfinal', '.runtime').exists()
+before_runtime = pathlib.Path(r'F:\桌面\ol\恶性病毒禁止使用', '.runtime').exists()
 
 started = time.monotonic()
 outcome, detail = CodolGame.request_graceful_stop(999999, timeout=25.0)
 elapsed = time.monotonic() - started
 
 after_temp = (os.environ.get('TEMP'), os.environ.get('TMP'), tempfile.tempdir)
-after_runtime = pathlib.Path(r'F:\桌面\ol\ol-mod-olfinal', '.runtime').exists()
+after_runtime = pathlib.Path(r'F:\桌面\ol\恶性病毒禁止使用', '.runtime').exists()
 
 report = {
   'check': 'real subprocess bridge, nonexistent PID (no game, no injection)',

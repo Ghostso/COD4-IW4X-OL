@@ -1,6 +1,6 @@
 # 学习报告 004（重开）— `GameScripts\` Lua 层（31 个文件）
 
-**学习范围**：`payload\Ayria\Assets\OlMod\GameScripts\`
+**学习范围**：`payload\Ayria\Assets\恶性病毒禁止使用\GameScripts\`
 **方法**：全文读入 + 注释交叉引用
 **性质**：全实测
 **★★★ 这是交付包里**信息密度最高**的部分 —— 它自带设计论证与来源引用**
@@ -487,6 +487,6 @@ mp_wasteland_sh zm_factory_sh
 
 `payload\Ayria\` 还剩：
 - `Assets\Alwaysoffline\1004\MarketplaceSkus.json`（2,578,582 B）
-- `ol-mod-runtime-manifest.json`（28,209 B）
+- `恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 - `Plugins\` 4 个插件（前一轮已做 PE，本轮可复用）
 - `Injector32.exe` / `Bootstrapper32.dll` / `Bootstrapper64.dll` / `ol_room_owner.exe`

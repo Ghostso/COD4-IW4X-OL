@@ -1,7 +1,7 @@
 # T2_3_REGRESSION_REPORT — 离线回归验收
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **本轮性质**：离线验收。**未启动游戏、未附加 Frida、未读内存、未部署、未执行 reset/rebase/clean/commit/push。**
 **最终结论**：**有条件通过**（见 §8）。
 
@@ -14,7 +14,7 @@
 | F HEAD / 分支 | `2a75bdd8872bb9f54006382a924c3006ec9affc2` / `OLfinal-live` | 与 T-2.1 / T-2.2 一致 ✅ |
 | F `git status -uall` | **17** 条（12 M + 5 ??）；T-2.2 为 15 条 | +1 M（`requirements-codol.txt`）+1 ??（`config/codol-target-build.json`） |
 | T-2.2 交付物哈希 | `T2_2_RUNTIME_READINESS_REVIEW.md` `15E4DCE7…`；`T2_2_EXPERIMENT_PROTOCOL.md` `4512A5A1…`；`T2_2_SHA256_MANIFEST.txt` `3A955F80…` | 与 T-2.2 清单一致 ✅ |
-| D 历史副本 | `_e1_regression\ol-mod-olfinal`：HEAD 同、`statusCount=6` | **未修改** ✅ |
+| D 历史副本 | `_e1_regression\恶性病毒禁止使用`：HEAD 同、`statusCount=6` | **未修改** ✅ |
 | `build\stage` mtime | `2026-10-09 17:01:07` | **未变**，无部署 ✅ |
 
 ## 2. 测试执行（全部离线）

@@ -15,7 +15,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path("F:/桌面/ol/ol-mod-olfinal")
+ROOT = Path("F:/桌面/ol/恶性病毒禁止使用")
 EXE = ROOT / "build/bin/release/ol_transport_lifecycle_tests.exe"
 DEPS = ROOT / "build/deps/release/ol_transport_lifecycle_tests/windows/x86/release"
 DEP_FILE = DEPS / "ol_transport_lifecycle_tests.exe.d"

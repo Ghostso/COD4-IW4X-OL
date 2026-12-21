@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path(r"F:\桌面\ol\ol-mod-olfinal")
+ROOT = Path(r"F:\桌面\ol\恶性病毒禁止使用")
 
 T23 = {
     "tools/runtime/CodolGameServerControl.py": "DF7291F3CAE0EBD1CF415233A0FFF5A90EBE5106B79A20D167AA4DF8A9B5510E",

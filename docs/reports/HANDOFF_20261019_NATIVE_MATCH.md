@@ -194,7 +194,7 @@ CreateRemoteThread set_enabled 失败: err=5
 ### 2.1 真正的阻塞：FrameHook 是否装上
 
 `CodolGameServer::installFrameHook()` 的源码逻辑
-（`_e1_regression\ol-mod-olfinal\src\game_server\FrameHook.cpp`）：
+（`_e1_regression\恶性病毒禁止使用\src\game_server\FrameHook.cpp`）：
 
 1. `bindings.valid()`：要求主模块时间戳、`SizeOfImage`、若干函数前缀全部匹配；
 2. `bindings.module() + EngineBindings::ComFrameRva`（`0xFEA20`）作为 hook 目标；
@@ -222,8 +222,8 @@ ConfigureSession(type=4) -> SessionStart(type=3)
 
 但该脚本的 `SessionStart` payload **有明确的结构错误，需要先修**。
 
-`OlMod::DedicatedSession::valid(LoadoutRequest)` 的真实约束
-（`_e1_regression\ol-mod-olfinal\src\shared\DedicatedSession.cpp:293-335`）：
+`恶性病毒禁止使用::DedicatedSession::valid(LoadoutRequest)` 的真实约束
+（`_e1_regression\恶性病毒禁止使用\src\shared\DedicatedSession.cpp:293-335`）：
 
 ```text
 classMask 的每一位 == 该类是否存在；
@@ -471,11 +471,11 @@ REF_LOBBY_KIT + CODOLCombatServer.exe
 
 | 文件 | 用途 |
 | --- | --- |
-| `_e1_regression\ol-mod-olfinal\src\game_server\FrameHook.cpp` | FrameHook 5 字节 patch 实现 |
-| `_e1_regression\ol-mod-olfinal\src\game_server\EngineBindings.cpp` | `bindings.valid()` 的全部门槛 |
-| `_e1_regression\ol-mod-olfinal\src\game_server\Appmain.cpp` | `SessionStart` 队列、`configureGameState`、`map asset load` 链 |
-| `_e1_regression\ol-mod-olfinal\src\shared\DedicatedControl.hpp` | `MessageType`：`SessionStart=3` / `ConfigureSession=4` |
-| `_e1_regression\ol-mod-olfinal\src\shared\DedicatedSession.cpp` | `SessionStart` 负载 schema + `valid()` |
+| `_e1_regression\恶性病毒禁止使用\src\game_server\FrameHook.cpp` | FrameHook 5 字节 patch 实现 |
+| `_e1_regression\恶性病毒禁止使用\src\game_server\EngineBindings.cpp` | `bindings.valid()` 的全部门槛 |
+| `_e1_regression\恶性病毒禁止使用\src\game_server\Appmain.cpp` | `SessionStart` 队列、`configureGameState`、`map asset load` 链 |
+| `_e1_regression\恶性病毒禁止使用\src\shared\DedicatedControl.hpp` | `MessageType`：`SessionStart=3` / `ConfigureSession=4` |
+| `_e1_regression\恶性病毒禁止使用\src\shared\DedicatedSession.cpp` | `SessionStart` 负载 schema + `valid()` |
 
 ---
 
@@ -550,7 +550,7 @@ REF_LOBBY_KIT + CODOLCombatServer.exe
 - 当前 `cmdline = f'"{exe_path}" -q -qa'`；
 - `-qa` 是历史 dedicated 参数，本轮已证可起原生服；
 - 若下一轮要用 `combined`（大厅+对局同进程），必须改回 `-q` 并重测，
-  不要只改环境变量 `OLMOD_PROCESS_ROLE`。
+  不要只改环境变量 `恶性病毒禁止使用_PROCESS_ROLE`。
 
 ### 9.4 `start_native_dedicated_319.py` 的 SessionStart payload
 - 第 150-158 行：`classMask=0x03`，但 `range(5)` 给全部 5 个

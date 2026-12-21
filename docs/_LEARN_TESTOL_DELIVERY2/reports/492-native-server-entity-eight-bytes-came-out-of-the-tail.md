@@ -414,7 +414,7 @@ void SV_CopyNativeEntityStateToServerEntity(SvNativeServerEntity &destination, c
 ### 8.1 那段
 
 ```cpp
-// OLMOD(native-fixed-slot-admission): an unlinked, not-in-use native
+// 恶性病毒禁止使用(native-fixed-slot-admission): an unlinked, not-in-use native
 // slot is the current takeover boundary. This is project ownership,
 // not a recovered COD allocation function.
 return !readValue<std::uint8_t>(entity, IsLinkedOffset) &&

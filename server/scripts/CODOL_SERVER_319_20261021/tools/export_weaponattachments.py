@@ -2,7 +2,7 @@
 """Index 3.19 weaponattach metadata from common_mp_zone.bin.
 
 3.19 does not serialize the WeaponAttachment override array in the same shape
-as the 1.1.1.13 reference.  This tool therefore only records fields that are
+as the 恶性病毒禁止使用 reference.  This tool therefore only records fields that are
 directly visible and checksummed:
   visible prefix bytes, metadata offset, count, inline name, and raw tail.
 It deliberately does not invent {offset,type,value} records.

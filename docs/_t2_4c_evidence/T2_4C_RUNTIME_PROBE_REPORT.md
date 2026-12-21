@@ -1,7 +1,7 @@
 # T2_4C_RUNTIME_PROBE_REPORT — Stage C 真实 Frida 运行时无害探针
 
 **日期**：2026-10-10　**运行 ID**：`T24C-20261010T151037-fe775bfe`
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd…`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd…`，分支 `OLfinal-live`）
 **范围**：**仅 Stage C**。未启动、未附加、未注入、未读取、未终止任何 CODOL 进程。
 
 ## 0. 最终裁定

@@ -14,7 +14,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-RUNTIME = Path("F:/桌面/ol/ol-mod-olfinal/tools/runtime")
+RUNTIME = Path("F:/桌面/ol/恶性病毒禁止使用/tools/runtime")
 TZ = timezone(timedelta(hours=8))
 
 PROBE = """(function () {

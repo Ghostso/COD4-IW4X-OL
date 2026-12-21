@@ -121,7 +121,7 @@ Codol2697Protocol.cs:512
 | 索引上界 `0x1DD6`（`ValidateIndex`） | 目标镜像**未证** | **暂缓** |
 | 禁用字节 `0x25`/`0x92` | 目标镜像**未出现该规则** | **不适用**（仅服务器侧约束） |
 | `BuildGameState(version, map, field4, fieldC, field8, …)`（来源标注：服务端 RVA `0xA21B8`/`0xA0468`，属 **2697 服务端**） | 目标为 **3.19.26.22**，非 2697 | **OLD PROTOCOL**（不得套用） |
-| `protocol_mode = legacy3333`（默认） | 目标为 3.19.26.22 | **OLD PROTOCOL**（C-3333 抓包链） |
+| `protoc恶性病毒禁止使用e = legacy3333`（默认） | 目标为 3.19.26.22 | **OLD PROTOCOL**（C-3333 抓包链） |
 | `enable_experimental_snapshot2697 = 0` | — | **暂缓**（实为正确处置） |
 
 **判定：** 冻结服务器在 gamestate/configstring 上**没有任何一项**可被本轮升格为"目标协议已确认"。

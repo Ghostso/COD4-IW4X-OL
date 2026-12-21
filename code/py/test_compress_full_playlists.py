@@ -1,6 +1,6 @@
 import zlib, os
 
-src_path = r"_e1_regression\ol-mod-olfinal\assets\backend\1004\Server\mp_playlists_shipRetail_release.info"
+src_path = r"_e1_regression\恶性病毒禁止使用\assets\backend\1004\Server\mp_playlists_shipRetail_release.info"
 raw_text = open(src_path, "rb").read()
 print(f"Plaintext size: {len(raw_text)} bytes")
 

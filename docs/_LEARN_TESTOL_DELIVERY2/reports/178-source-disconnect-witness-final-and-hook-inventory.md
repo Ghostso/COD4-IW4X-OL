@@ -58,7 +58,7 @@ UnsupportedHost  "unsupported host"
 | `ClientRenderFrameHook.cpp/.hpp` | 渲染帧 call 尾跳 + Forge 上传链 | `CODOL_IMAGE_UPLOAD_HOOK=1` |
 | `ClientAnimtreeHook.cpp/.hpp` | 六个站点（resolve/build/populate/alloc×5/apply） | `CODOL_ANIMTREE_RESOLVE_HOOK=1`，仪器另需 `CODOL_ANIMTREE_TRACE=1` |
 | `ClientCommandTrace.cpp/.hpp` | 命令分派钩子 + playerstate 镜像线程 + fps 探针 | 由控制口按需调用 |
-| `DisconnectWitness.cpp/.hpp` | 三个软件钩子 + 硬件写断点 | `OLMOD_DISCONNECT_WITNESS=1` |
+| `DisconnectWitness.cpp/.hpp` | 三个软件钩子 + 硬件写断点 | `恶性病毒禁止使用_DISCONNECT_WITNESS=1` |
 | `ClientBatteryLookup.hpp` | 无钩子，纯 XOR 解引用 | 只读 |
 
 **六个文件里有五个打了补丁**，唯一的只读一个是 `ClientBatteryLookup`。

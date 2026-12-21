@@ -725,7 +725,7 @@ constexpr std::array<std::uint8_t, 3> UnlockAllReplacement{ **0xB0, 0x01, 0xC3**
 ### ★★★ `installUnlockAllPatch` 的五步
 
 ```cpp
-① `OLMOD_UNLOCK_ALL` 必须是 **`'1'`**（首字符）
+① `恶性病毒禁止使用_UNLOCK_ALL` 必须是 **`'1'`**（首字符）
 ② `validHostImage`（三重身份）
 ③ `UnlockAllPredicateRva + 24 >= SizeOfImage` ⇒ UnsupportedHost（★ **24** 而非 23）
 ④ 已是 `B0 01 C3` ⇒ **AlreadyPatched**
@@ -762,7 +762,7 @@ constexpr std::array<std::uint8_t, 2> ConfigReadGatePatched{   **0xEB, 0x34** };
 //
 // Default-on removes that asymmetry: the patched client reads both forms sensibly
 // (a plaintext file directly, an old encrypted one discarded exactly once), and
-// **OLMOD_PLAINTEXT_CONFIG=0** is there for anyone who wants the stock behaviour back.
+// **恶性病毒禁止使用_PLAINTEXT_CONFIG=0** is there for anyone who wants the stock behaviour back.
 ```
 
 ★★★★★ **⇒ 一个完整的陷阱链：**
@@ -777,7 +777,7 @@ constexpr std::array<std::uint8_t, 2> ConfigReadGatePatched{   **0xEB, 0x34** };
         ↓
 ★★★★★ ⇒ **一个遗忘的环境变量就让玩家丢失全部设置,而**没有任何错误提示**
         ↓
-★★★ ⇒ 改为**默认开启**,`OLMOD_PLAINTEXT_CONFIG=0` 恢复原行为
+★★★ ⇒ 改为**默认开启**,`恶性病毒禁止使用_PLAINTEXT_CONFIG=0` 恢复原行为
 ```
 
 ### ★★★★★ **"BOTH OR NEITHER"**（第 1466–1474 行，逐字）

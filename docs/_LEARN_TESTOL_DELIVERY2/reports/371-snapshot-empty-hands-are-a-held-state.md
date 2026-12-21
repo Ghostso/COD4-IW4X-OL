@@ -319,11 +319,11 @@ if (spawnAnimationRunner_ && client.spawnAnimationGeneration != playerState.spaw
     // from "once per frame" without any further reasoning.
     static std::uint32_t runs{};
     ++runs;
-    OlMod::RuntimeLog::write(..., "spawn-animation re-run " + runs + " gen=" +
+    恶性病毒禁止使用::RuntimeLog::write(..., "spawn-animation re-run " + runs + " gen=" +
         client.spawnAnimationGeneration + "->" + playerState.spawnGeneration + " t=" + commandTime);
     client.spawnAnimationGeneration = playerState.spawnGeneration;
     const auto spawnAnimation = spawnAnimationRunner_(client.nativePlayerState, snapshot_.serverTime);
-    OlMod::RuntimeLog::write(..., "spawn-animation result " +
+    恶性病毒禁止使用::RuntimeLog::write(..., "spawn-animation result " +
         (spawnAnimation ? (*spawnAnimation < 0 ? "NO ANIM FOR THE EVENT (-1)"
             : "duration=" + *spawnAnimation) : "CALL REFUSED OR FAULTED"));
 }

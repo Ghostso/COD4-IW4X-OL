@@ -123,8 +123,8 @@ ctest -C Debug --output-on-failure
 |---------|---------------------|----------------|
 | 3.19.26.22 / 1649370 | **Target** — sole arbiter of protocol & behavior | — |
 | 2.6.9.7 / 2697 | Family write-side reference | Not 3.19 wire golden |
-| 3.3.3.3 ol-mod | Family engineering reference | Not field or asset source |
-| 1.1.1.13 | Historical appendix | Not in field tables |
+| 3.3.3.3 恶性病毒禁止使用 | Family engineering reference | Not field or asset source |
+| 恶性病毒禁止使用 | Historical appendix | Not in field tables |
 | CoD4x 21.2 | External skeleton/algorithm reference | Not CODOL wire/asset |
 | IW4X | External boundary reference | Not wire/struct |
 
@@ -141,5 +141,5 @@ ctest -C Debug --output-on-failure
 
 - CoD4x 21.2: server skeleton, socket/OOB/RCON/plugin ABI
 - IW4X: host extension boundary, auth envelope, demo sink
-- ol-mod 3.3.3.3: module layering, ownership model
+- 恶性病毒禁止使用 3.3.3.3: module layering, ownership model
 - 2697 dedrun: family write-side structure

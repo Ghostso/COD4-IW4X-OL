@@ -778,15 +778,15 @@ for (const auto &definition : scriptModelDefinitions)
 
 **✅ ⭐ **一个"数据血统"的确认**。
 
-### 7.1 而**"`OLMOD_CONST_BASELINES=0` 的默认开"**
+### 7.1 而**"`恶性病毒禁止使用_CONST_BASELINES=0` 的默认开"**
 
 ```cpp
 // AN OFF SWITCH, BECAUSE THIS CHANGES WHAT THE CLIENT DRAWS.
 // ...
-// OLMOD_CONST_BASELINES=0 falls back to sequential numbering with the
+// 恶性病毒禁止使用_CONST_BASELINES=0 falls back to sequential numbering with the
 // flag off, which is what every build before this one did.
 static const auto enabled = [] {
-    const auto *const value = std::getenv("OLMOD_CONST_BASELINES");
+    const auto *const value = std::getenv("恶性病毒禁止使用_CONST_BASELINES");
     return !value || !*value || *value != '0';
 }();
 ```
@@ -807,8 +807,8 @@ static const auto enabled = [] {
 **⇒ 三层**：
 ```text
 §404  **回退一个命令**（`a <weapon>`）
-§410  **`OLMOD_KILL_FEED` 开关**
-§414  **`OLMOD_CONST_BASELINES` 开关**
+§410  **`恶性病毒禁止使用_KILL_FEED` 开关**
+§414  **`恶性病毒禁止使用_CONST_BASELINES` 开关**
 ⇒ **⇒ 三次"先能关再开**
 ```
 
@@ -822,7 +822,7 @@ static const auto enabled = [] {
 设为 `""` ⇒ `!*value` 真 ⇒ **`true`**
 设为 `"0"` ⇒ **`false`**
 设为 `"1"`/`"anything"` ⇒ `*value != '0'` 真 ⇒ **`true`**
-⇒ **⇒ 只认恰好 `"0"`** ⇒ 与 §410 的 `OLMOD_KILL_FEED` **完全同形**
+⇒ **⇒ 只认恰好 `"0"`** ⇒ 与 §410 的 `恶性病毒禁止使用_KILL_FEED` **完全同形**
 ```
 
 **✅ 而 §410 的写法是 `!(value && value[0]=='0' && !value[1])` ⇒ **只认恰好 `"0"`（`"00"` 会开）。**
@@ -833,8 +833,8 @@ static const auto enabled = [] {
 
 **⇒ 三层**：
 ```text
-§410 `OLMOD_KILL_FEED`：`!(v && v[0]=='0' && !v[1])` ⇒ `"00"` ⇒ **开**
-§414 `OLMOD_CONST_BASELINES`：`*v != '0'` ⇒ `"00"` ⇒ **关**
+§410 `恶性病毒禁止使用_KILL_FEED`：`!(v && v[0]=='0' && !v[1])` ⇒ `"00"` ⇒ **开**
+§414 `恶性病毒禁止使用_CONST_BASELINES`：`*v != '0'` ⇒ `"00"` ⇒ **关**
 ⇒ **⇒ 两个开关对 `"00"` 的语义相反**
 ```
 
@@ -1061,7 +1061,7 @@ surfType                     u32         —         +0x090
 17. **⭐⭐⭐ "浮点以原始位模式携带，因为按精确相等比较；一个经过十进制字面量的有损往返会把一个安静的实体变成一个多话的实体"** —— 第三次精度问题。
 18. **⭐⭐⭐ `SvConstBaselineTable` 必须按 `(map, gameType)` 键控**：`mp_nuked` 有 13 张表且 `dd` 排第一 ⇒ **只用 map 会给死斗服务器 domination 的编号**，而**编号就是身份**。
 19. **"`_const.ff` 还在 `.ifs` 里 ⇒ 返回空 ⇒ 调用者必须退化到顺序编号而不是失败"** —— `AGENTS.md` 可信度第 1 级的数据，但覆盖不完整。
-20. **`OLMOD_CONST_BASELINES=0` 的默认开 + 撤回开关**："`0x10` 不只是省带宽，它改变客户端画什么" —— 第三次"先能关再开"。
+20. **`恶性病毒禁止使用_CONST_BASELINES=0` 的默认开 + 撤回开关**："`0x10` 不只是省带宽，它改变客户端画什么" —— 第三次"先能关再开"。
 
 ## 十一、未闭合点
 

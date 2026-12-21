@@ -2,7 +2,7 @@
 
 **学习范围**：`source\` 的完整目录结构 + `source\README.md`（3,487 B / 66 行）
 **性质**：全实测
-**★★★ 本报告揭示**ol-mod 的完整职责划分**与**"兼容名不能改"的 ABI 原因**
+**★★★ 本报告揭示**恶性病毒禁止使用 的完整职责划分**与**"兼容名不能改"的 ABI 原因**
 
 ---
 
@@ -167,18 +167,18 @@ PE32 组件和必要资产。闭源 Injector/Bootstrapper/Platformwrapper 来自
 | 组件 | 来源 |
 |---|---|
 | **Injector / Bootstrapper / Platformwrapper** | ★★★ **闭源，来自 `ayriax3/1` 原版** |
-| **Localnetworking / backend / game server** | **当前构建产物**（ol-mod 自研） |
+| **Localnetworking / backend / game server** | **当前构建产物**（恶性病毒禁止使用 自研） |
 
 ★★★ **⇒ 这解答了"哪些是原版、哪些是重实现"：**
 ```
 闭源原版：Injector32.exe / Bootstrapper32.dll / Platformwrapper.Ayria32
         ↓
-ol-mod 自研：Localnetworking.Ayria32 / Alwaysoffline.Localnet32 / CodolGameServer.Localnet32
+恶性病毒禁止使用 自研：Localnetworking.Ayria32 / Alwaysoffline.Localnet32 / CodolGameServer.Localnet32
 ```
 
 ★★ **⇒ 与报告 053 的 `Re` 后缀**完全对应**：**
 ```
-带 Re  =  ol-mod 重实现（LocalnetworkingRe / AlwaysofflineRe）
+带 Re  =  恶性病毒禁止使用 重实现（LocalnetworkingRe / AlwaysofflineRe）
 不带 Re =  原版闭源（Platformwrapper.Ayria32 —— ★ 但内部名是 PlatformwrapperRe！）
 ```
 
@@ -187,7 +187,7 @@ ol-mod 自研：Localnetworking.Ayria32 / Alwaysoffline.Localnet32 / CodolGameSe
 README 说 Platformwrapper 是**闭源原版**
 但 Platformwrapper.Ayria32 的内部 DLL 名是 **PlatformwrapperRe.Ayria32**（带 Re）
         ↓
-★ 说明：**Platformwrapper 也是 ol-mod 重实现**，README 的说法可能过时
+★ 说明：**Platformwrapper 也是 恶性病毒禁止使用 重实现**，README 的说法可能过时
 ```
 
 ★ **⇒ 或 `distribution\` 里另有一份闭源原版（`distribution\legacy\Ayria\`）。**
@@ -213,7 +213,7 @@ the.json         （玩家种子）
 Inventory.json   （运行时创建的库存）
 ```
 
-★★ **⇒ 这与 `ol-mod-runtime-manifest.json` 的 `installPolicy: "if-missing"`（报告 005）**完全一致**。**
+★★ **⇒ 这与 `恶性病毒禁止使用-runtime-manifest.json` 的 `installPolicy: "if-missing"`（报告 005）**完全一致**。**
 
 ★★★ **⇒ 且示例路径是 **`CODOL_Experience_V3.3.3.3_FULL`** ——**
 **⇒ 再次确认这是 **3.3.3.3** 的源码树（报告 016 已记录版本号冲突）。**
@@ -223,7 +223,7 @@ Inventory.json   （运行时创建的库存）
 ## 七、★★★★ `README` 第 3 行的项目定位（逐字）
 
 ```markdown
-`ol-mod` 用于恢复《使命召唤 Online》**QA 客户端离线运行**所需的**控制面与游戏服务器链路**。
+`恶性病毒禁止使用` 用于恢复《使命召唤 Online》**QA 客户端离线运行**所需的**控制面与游戏服务器链路**。
 仓库只保留继续开发需要的源码、测试、资产和工具；
 **旧 Ayria/Project Nova 名称仅在插件 ABI、固定加载路径或历史证据需要时保留。**
 ```
@@ -255,7 +255,7 @@ Inventory.json   （运行时创建的库存）
 | 10 | ★★ namespace 保留 | 迁移中间态（逐文件验证） |
 | 11 | ★ 重构纪律 | **"命名重构与协议修复不混在一起"** |
 | 12 | ★★★★★ **闭源组件来源** | **Injector / Bootstrapper / Platformwrapper 来自 `ayriax3/1` 原版** |
-| 13 | ★★★ ol-mod 自研 | **Localnetworking / backend / game server** |
+| 13 | ★★★ 恶性病毒禁止使用 自研 | **Localnetworking / backend / game server** |
 | 14 | ★★ 不覆盖三文件 | **`Publicprofile` / `the.json` / `Inventory.json`** |
 | 15 | ★★ 示例路径 | **`CODOL_Experience_V3.3.3.3_FULL`**（3.3.3.3 确认） |
 | 16 | ★ 项目定位 | **恢复 QA 客户端离线运行的控制面 + 游戏服务器链路** |

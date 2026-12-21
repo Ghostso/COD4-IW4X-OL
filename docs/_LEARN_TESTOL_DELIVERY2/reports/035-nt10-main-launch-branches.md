@@ -88,22 +88,22 @@ runtime sequence 26 返回**同样的 28 个对象**
 ### 1.4 ★★ 最终设置（第 1673 行）
 
 ```python
-os.environ["OLMOD_MARKETPLACE_ANSWER_230"] = "0"
+os.environ["恶性病毒禁止使用_MARKETPLACE_ANSWER_230"] = "0"
 ```
 
 ---
 
-## 二、★★★★ `OLMOD_PLATFORM_USER_ID`（第 1674–1681 行）
+## 二、★★★★ `恶性病毒禁止使用_PLATFORM_USER_ID`（第 1674–1681 行）
 
 ```python
 # ★ 2026-10-05 19:5x：把 platform user id 也交给**客户端进程**。
 #
 # `runtime.md:108-110` 逐字："CODOL 当前自然认证使用 task 32，该 payload **只携带
 # session key、不携带 XUID**；backend 的 `AuthSession` 因此**必须以同一
-# `OLMOD_PLATFORM_USER_ID` 初始化身份**，再由对应玩家目录解析名字。"
+# `恶性病毒禁止使用_PLATFORM_USER_ID` 初始化身份**，再由对应玩家目录解析名字。"
 # 值取 `Platform.json` 的 `platformUserId`（= 01100001DEADC0DE），
 # 与客户端自己上报的 OpenID 同一个数。
-os.environ["OLMOD_PLATFORM_USER_ID"] = "01100001DEADC0DE"
+os.environ["恶性病毒禁止使用_PLATFORM_USER_ID"] = "01100001DEADC0DE"
 ```
 
 ### ★★★★★ 关键信息
@@ -112,7 +112,7 @@ os.environ["OLMOD_PLATFORM_USER_ID"] = "01100001DEADC0DE"
 |---|---|---|
 | 1 | 认证 task | **32** |
 | 2 | ★★★ payload 内容 | **只携带 session key，不携带 XUID** |
-| 3 | ⇒ 后果 | backend 的 `AuthSession` 必须**以同一 `OLMOD_PLATFORM_USER_ID` 初始化身份** |
+| 3 | ⇒ 后果 | backend 的 `AuthSession` 必须**以同一 `恶性病毒禁止使用_PLATFORM_USER_ID` 初始化身份** |
 | 4 | ★ 值 | **`01100001DEADC0DE`**（= `Platform.json` 的 `platformUserId`） |
 | 5 | ★★ 一致性 | **与客户端自己上报的 OpenID 同一个数** |
 
@@ -134,12 +134,12 @@ backend 拿不到身份
 ## 三、★★★ 六条启动日志（第 1682–1688 行）
 
 ```python
-log("[A] OLMOD_UNLOCK_ALL=1（★ 19:4x 从 0 改回：8/1 校验那一刻 203 还没来，谓词是唯一拥有权来源）")
-log("[A] OLMOD_MARKETPLACE_ANSWER_230=0（230 必须空应答；非空=卡连接中，24,826 B / 524,298 B 两次实证）")
-log("[A] OLMOD_MARKETPLACE_MAX_ITEMS=5361 + MAX_REPLY_BYTES=524288（只钳 203；5361 件/332,450 B 是已实测成功点）")
-log("[A] OLMOD_PLATFORM_USER_ID=01100001DEADC0DE（与客户端同值，runtime.md:108-110）")
-log("[A] OLMOD_LSG_SECRETS=%s（清 OLMOD_EXTERNAL_AUTH3 / 不设 OLMOD_CLAIM_LEGACY_AUTH）" % _secrets)
-log("[A] OLMOD_SERVE_PRIVATE_PROFILE=1（下发 secure 档案 → 满级）")
+log("[A] 恶性病毒禁止使用_UNLOCK_ALL=1（★ 19:4x 从 0 改回：8/1 校验那一刻 203 还没来，谓词是唯一拥有权来源）")
+log("[A] 恶性病毒禁止使用_MARKETPLACE_ANSWER_230=0（230 必须空应答；非空=卡连接中，24,826 B / 524,298 B 两次实证）")
+log("[A] 恶性病毒禁止使用_MARKETPLACE_MAX_ITEMS=5361 + MAX_REPLY_BYTES=524288（只钳 203；5361 件/332,450 B 是已实测成功点）")
+log("[A] 恶性病毒禁止使用_PLATFORM_USER_ID=01100001DEADC0DE（与客户端同值，runtime.md:108-110）")
+log("[A] 恶性病毒禁止使用_LSG_SECRETS=%s（清 恶性病毒禁止使用_EXTERNAL_AUTH3 / 不设 恶性病毒禁止使用_CLAIM_LEGACY_AUTH）" % _secrets)
+log("[A] 恶性病毒禁止使用_SERVE_PRIVATE_PROFILE=1（下发 secure 档案 → 满级）")
 ```
 
 ★★★ **⇒ 六行日志，每行都带**理由**：**
@@ -184,7 +184,7 @@ a.root             ← lpDirectory
 ★ **⇒ 注释（第 1412–1414 行）说明了为什么必须用 `ShellExecuteW`：**
 > 实测 `subprocess.Popen` 会让注入器报 `"Could not create process. Error: 2"`
 > （`ERROR_FILE_NOT_FOUND`），而 `UseShellExecute=true` 就成功
-> （**老外 `Launch_OLMod.bat` 正是这么写的**）。
+> （**老外 `Launch_恶性病毒禁止使用.bat` 正是这么写的**）。
 
 ### 4.2 ★★★ pid 重找（第 1697–1705 行）
 
@@ -312,9 +312,9 @@ h = k32.OpenProcess(PROC_ALL, False, pid)
 | 5 | ★★★★★ **最终结论** | **不是"回得太大"，而是"回非空对象就卡"** |
 | 6 | 真解方向 | **在 `8/1` 之前让 203 库存就位，230 继续回空** |
 | 7 | ★★★ 认证 task | **32**，payload **只携带 session key，不携带 XUID** |
-| 8 | ★★ `OLMOD_PLATFORM_USER_ID` | **`01100001DEADC0DE`**（与 OpenID 同值） |
+| 8 | ★★ `恶性病毒禁止使用_PLATFORM_USER_ID` | **`01100001DEADC0DE`**（与 OpenID 同值） |
 | 9 | ★★ `ShellExecuteW` | 6 参数，**`<= 32` 即失败** |
-| 10 | ★★ 为什么不用 Popen | Popen 报 `Error: 2`；老外 `Launch_OLMod.bat` 用 ShellExecute |
+| 10 | ★★ 为什么不用 Popen | Popen 报 `Error: 2`；老外 `Launch_恶性病毒禁止使用.bat` 用 ShellExecute |
 | 11 | ★ 注入后 pid 等待 | **60 × 0.25s = 15 秒** |
 | 12 | 存活观察 | **16 × 0.25s = 4 秒** |
 | 13 | ★★★ 非注入分支 | `p.pid` / `p.poll()`（**与注入分支完全不同**） |
@@ -336,7 +336,7 @@ h = k32.OpenProcess(PROC_ALL, False, pid)
 
 ### 2. ★★★★ 真解方向改判为"**在 `8/1` 之前让 203 库存就位**"
 
-### 3. ★★★★★ `task 32` 的 payload **不含 XUID** ⇒ 必须显式给 `OLMOD_PLATFORM_USER_ID`
+### 3. ★★★★★ `task 32` 的 payload **不含 XUID** ⇒ 必须显式给 `恶性病毒禁止使用_PLATFORM_USER_ID`
 
 ### 4. ★★★ **早期句柄到 t=6s 仍可读写，后开的被 ACE 拒绝**
 

@@ -241,7 +241,7 @@ if (!gameState.splashSound) {
 ## 六、**高低两带的回退**（本组第三重要）
 
 ```php
-// OLMOD(killstreak-announcer): the UAV earn/use pair. Try the
+// 恶性病毒禁止使用(killstreak-announcer): the UAV earn/use pair. Try the
 // LOW-BAND alias name first (same resolver as every sound above;
 // a miss returns nothing), then fall back to the MEASURED
 // high-band announcer constants: p 1277 uk_1mc_achieve_uav lands
@@ -310,8 +310,8 @@ for (const auto &request : requests)
     // An override wins over both the CCS answer and the constant, so a
     // wrong guess costs one restart instead of one build.
     const char *overrideName = nullptr;
-    if (request.name == "ab_1mc_lead_taken_01") overrideName = "OLMOD_LEAD_TAKEN";
-    else if (request.name == "uk_1mc_lead_lost_01") overrideName = "OLMOD_LEAD_LOST";
+    if (request.name == "ab_1mc_lead_taken_01") overrideName = "恶性病毒禁止使用_LEAD_TAKEN";
+    else if (request.name == "uk_1mc_lead_lost_01") overrideName = "恶性病毒禁止使用_LEAD_LOST";
     ...
 }
 ```
@@ -358,11 +358,11 @@ uk_1mc_winning_fight_01
 
 **⇒ 与 §288 开头"52 个 `announcer play p 106` 行和静默"一致。**
 
-## 八、`OLMOD_LEAD_TAKEN` 等的**三个覆盖变量**
+## 八、`恶性病毒禁止使用_LEAD_TAKEN` 等的**三个覆盖变量**
 
 ```text
-OLMOD_LEAD_TAKEN
-OLMOD_LEAD_LOST
+恶性病毒禁止使用_LEAD_TAKEN
+恶性病毒禁止使用_LEAD_LOST
 （第三个待读）
 ```
 

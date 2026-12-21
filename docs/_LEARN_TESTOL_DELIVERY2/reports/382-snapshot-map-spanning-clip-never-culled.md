@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```php
-// OLMOD(broadphase-defeating-clip 2026-08-26): a map-spanning clip brush
+// 恶性病毒禁止使用(broadphase-defeating-clip 2026-08-26): a map-spanning clip brush
 // (mp_nuked entity 95: half=2221,1640 ceiling playerclip at Z 255..329) is
 // never culled by out.exe's per-entity broadphase, so EVERY player trace
 // descends its clipmap -- measured as ~half the per-frame clientThink cost
@@ -196,7 +196,7 @@ playerMovement         collision + 全部（**含 actor 的 packed solid**）
 // CODREF(sv_trace): out.exe 0x46DAE0 clips packed type19
 // capsules with contents1; 0x46D6E0 supplies their inset bounds.
 // 0x413E60's start-solid retry removes 02004000, not bit1.
-// OLMOD(zm-player-collision): build this Pmove-only projection
+// 恶性病毒禁止使用(zm-player-collision): build this Pmove-only projection
 // once per collision rebuild. Do not alter the bullet mirror or
 // actor navigation (shared spawn positions may overlap).
 if (entity.networkState.eType == EntityTypeActor && entity.mapClassName == "zombie_actor") {

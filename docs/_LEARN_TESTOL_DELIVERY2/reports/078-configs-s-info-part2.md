@@ -626,6 +626,6 @@ actor_zombie_finalboss_bodypart_3=1
 
 - `mp_playlists_shipRetail_release.info`（3,970 行）—— 与 `configs_s.info` 的 playlist 号交叉验证
 - `coop_training_mp_cargoship.lua`（4,683 行）—— `coop.lua` 让渡的那一层
-- `ol-mod-runtime-manifest.json`（28,209 B）
+- `恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 - `maps\*.lua`（18 个）
 - 其余 payload 文件与 bundle 收尾

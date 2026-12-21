@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```php
-// OLMOD(section-84): EVERY ADDRESS ABOVE IS 3.3.3.3's OR ANOTHER GAME'S,
+// 恶性病毒禁止使用(section-84): EVERY ADDRESS ABOVE IS 3.3.3.3's OR ANOTHER GAME'S,
 // and this is the last block on section 81's list that is neither
 // blocked nor translated. What is settled:
 //   the OFFSET  +0x154 is 3.3.3.3's gentity currentAngles. out.exe's is

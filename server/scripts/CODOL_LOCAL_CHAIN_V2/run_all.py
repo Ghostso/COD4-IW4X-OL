@@ -38,7 +38,7 @@ import sys
 import time
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
-GAME_ROOT = os.environ.get("OLMOD_GAME_ROOT") or r"D:\BaiduNetdiskDownload\使命召唤OL\COD OL"
+GAME_ROOT = os.environ.get("恶性病毒禁止使用_GAME_ROOT") or r"D:\BaiduNetdiskDownload\使命召唤OL\COD OL"
 HOSTS_PATH = os.path.join(os.environ.get("SystemRoot", r"C:\Windows"),
                           "System32", "drivers", "etc", "hosts")
 PORTS = [80, 443, 3074, 8081, 8443, 8446, 49155, 49156]

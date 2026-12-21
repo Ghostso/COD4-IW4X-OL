@@ -14,7 +14,7 @@ sys.path.insert(0,str(G2/'_tools'))
 import indep_primitives as OWN
 sys.path.insert(0,str(ROOT/'REF_LOBBY_KIT'))
 import codol_crypto as CC
-DEMONWARE_TESTS=ROOT/'_e1_regression'/'ol-mod-olfinal'/'tests'/'backend'/'DemonwareTests.cpp'
+DEMONWARE_TESTS=ROOT/'_e1_regression'/'恶性病毒禁止使用'/'tests'/'backend'/'DemonwareTests.cpp'
 MAX_REFERENCE_FRAME=0x100000
 MAX_CLIENT_FRAME_EXCLUSIVE=0xFFFFFF
 MARK1,MARK2,MSG_TASK=0xAB,0x85,0x86
@@ -27,8 +27,8 @@ r'D:\BaiduNetdiskDownload\使命召唤OL\CODOL-KEYFLOW-INDEPENDENT-VERIFY-001\_t
 r'D:\BaiduNetdiskDownload\使命召唤OL\CODOL-KEYFLOW-INDEPENDENT-VERIFY-001\_tools\indep_protocol.py':'2467efa6ab93edfbf6f0c7ae200c84599c49cacf492bea892d8f3d94b830dd35',
 r'D:\BaiduNetdiskDownload\使命召唤OL\CODOL-KEYFLOW-INDEPENDENT-VERIFY-001\_tools\run_kat.py':'43a0fb06e99d6c9e376bd8b0a90ffce3fc7e8d5d255f24c3050ed2d16eb83ea1',
 r'D:\BaiduNetdiskDownload\使命召唤OL\CODOL-KEYFLOW-INDEPENDENT-VERIFY-001\_data\kat_execution_log.json':'f07fe62fd5e977d3dbd1c8a8b75feb793f0074aaf269e84e71e45db95ca739c5',
-r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\tests\backend\DemonwareTests.cpp':'230853f08f049ed7532f3e9cf180fd3e4490b25f891b101b14a0003c524e9e2f',
-r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\src\backend\Demonware\LobbyProtocol.cpp':'8ace124d7f8e2edf230d2c6618cd447c3eddf37fc5c4bd9fd6b89a2a05485dc9',
+r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\tests\backend\DemonwareTests.cpp':'230853f08f049ed7532f3e9cf180fd3e4490b25f891b101b14a0003c524e9e2f',
+r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\src\backend\Demonware\LobbyProtocol.cpp':'8ace124d7f8e2edf230d2c6618cd447c3eddf37fc5c4bd9fd6b89a2a05485dc9',
 r'D:\BaiduNetdiskDownload\使命召唤OL\REF_LOBBY_KIT\codol_crypto.py':'e836c63af75dd82ef6f3b07ef63fae48b044b3b5047336127093c92b07644607'}
 MANIFESTS=[
 (ROOT/'CODOL-KEYFLOW-INDEPENDENT-VERIFY-001'/'SHA256SUMS_KEYFLOW_INDEPENDENT_001.txt',11),

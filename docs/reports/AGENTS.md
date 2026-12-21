@@ -67,7 +67,7 @@
 ### 1.3 新增：会话描述符的黄金向量自测（为什么这不是"自测自"）
 
 自测的**对照物不是本版自己**，而是**已冻结的参考实现**
-`REF_LOBBY_KIT/codol_crypto.py`（它又源自 ol-mod `MatchmakingService.cpp`
+`REF_LOBBY_KIT/codol_crypto.py`（它又源自 恶性病毒禁止使用 `MatchmakingService.cpp`
 与三方 C# `CodolLocalLobbyServer.cs`）。生成器在**本机实际执行**该参考实现并固化字节，
 C# 侧再逐字节比对。
 
@@ -177,14 +177,14 @@ ServerHost.Initialize (Phase.Config)
 | 快照 index-skip 字段序列 **29/29** 对齐 | `playerstate-motion-trace.json`（`completed=True, totalBits=497`） |
 | **战斗地址来自 21/5 session 对象**（不是 mmbook accepted） | `MVP-PVE-MATCH-ENTRY-009` §8 `ENDPOINT_SOURCE = CONFIRMED` |
 | 会话描述符 3 种字节形态（37B / 258B / 268B / 237B） | 本轮：与冻结参考实现**逐字节一致** |
-| 客户端**不**硬编码 28960（字符串 0 命中） | `OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030` §9 |
+| 客户端**不**硬编码 28960（字符串 0 命中） | `恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030` §9 |
 
 ### 3.2 推断（有间接证据，未闭合）
 
 | 项 | 推断 | 为什么未闭合 |
 |---|---|---|
 | 客户端 battle UDP socket 创建点 | 位于 0xE3xxxx 模块（DTLS/ECDH/secp224 字符串所在段） | `CLIENT-BOOKING-BATTLE-TRIGGER-014` §5/§6：matching/lobby → battle **无直接 call**，是跨模块间接触发 |
-| `mmbook accepted` 的正确 PvE 应答格式 | 应为"裸 blob = u32(15) + 文本，带内层长度前缀" | ol-mod 存档断言支持，但本机**没有** ol-mod 源码，也从未抓到真实 PvE 应答 |
+| `mmbook accepted` 的正确 PvE 应答格式 | 应为"裸 blob = u32(15) + 文本，带内层长度前缀" | 恶性病毒禁止使用 存档断言支持，但本机**没有** 恶性病毒禁止使用 源码，也从未抓到真实 PvE 应答 |
 | 会话对象地址块该用 24B 还是 67B | 靶场用 67B（`0xB95C50` 要求 0x43），普通场景未定 | 两种布局都只对齐了参考实现，**未**经客户端验证 |
 
 ### 3.3 未知（阻塞项）
@@ -316,7 +316,7 @@ source_fingerprint = SHA256( 每源文件: 相对路径(归一化 '/') + 0x00 + 
 **本版新增的会话描述符移植链**（详见
 [LICENSE_POLICY_REUSE.md](CODOL-Combat-Server-v0.1/docs/LICENSE_POLICY_REUSE.md) §2.4）：
 本版移植的是 **`REF_LOBBY_KIT/codol_crypto.py` 那份可在本机执行的冻结参考实现**，
-而不是直接读 ol-mod 源码（**ol-mod 源码不在本机**：原包 `E:\handoff2\ol-mod-olfinal.zip` 已不存在）。
+而不是直接读 恶性病毒禁止使用 源码（**恶性病毒禁止使用 源码不在本机**：原包 `E:\handoff2\恶性病毒禁止使用.zip` 已不存在）。
 
 已遵守：未修改上游工作树（`git status` 均干净）、未移除任何版权声明、**未提交、未推送**。
 
@@ -337,7 +337,7 @@ source_fingerprint = SHA256( 每源文件: 相对路径(归一化 '/') + 0x00 + 
      这正是"连上也会静默丢包"的种子。
 
 3. **拿到真实 PvE booking 应答样本**（否则 PvE 路线一定停住）
-   - 只有两条来源：官方 pcap，或 ol-mod 源码（本机没有）。
+   - 只有两条来源：官方 pcap，或 恶性病毒禁止使用 源码（本机没有）。
    - 在此之前，靶场路线（三方唯一验证过、不经 gcloudvoice）仍是确定性更高的验证路径。
 
 4. **在获得明确运行授权后**，安排隔离环境端到端：启动战斗服 → 启动大厅（消费导出的描述符）
@@ -356,6 +356,6 @@ source_fingerprint = SHA256( 每源文件: 相对路径(归一化 '/') + 0x00 + 
 | 许可证与复用说明 | [LICENSE_POLICY_REUSE.md](CODOL-Combat-Server-v0.1/docs/LICENSE_POLICY_REUSE.md) |
 | 构建环境探测 | [TOOLCHAIN_ENVIRONMENT.md](CODOL-Combat-Server-v0.1/docs/TOOLCHAIN_ENVIRONMENT.md) |
 | 战斗协议规格（实机抓包） | [BATTLE_SERVER_PROTOCOL.md](REF_LOBBY_KIT/BATTLE_SERVER_PROTOCOL.md) |
-| booking→battle 静态交叉审计 | [OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030.md](DEV-BOOKING/OLMOD-CODOL-BOOKING-BATTLE-BRIDGE-030.md) |
+| booking→battle 静态交叉审计 | [恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030.md](DEV-BOOKING/恶性病毒禁止使用-CODOL-BOOKING-BATTLE-BRIDGE-030.md) |
 | PvE 入场阻塞点分析 | [MVP-PVE-MATCH-ENTRY-009.md](DEV-BOOKING/MVP-PVE-MATCH-ENTRY-009.md) |
 | accepted→battle 触发静态追踪 | [CLIENT-BOOKING-BATTLE-TRIGGER-014.md](DEV-BOOKING/CLIENT-BOOKING-BATTLE-TRIGGER-014.md) |

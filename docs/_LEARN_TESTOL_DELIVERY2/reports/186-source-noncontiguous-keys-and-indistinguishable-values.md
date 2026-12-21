@@ -147,7 +147,7 @@ sub_619E90 以步长 4 走 SOURCE、以步长 12 走 DESTINATION
 ## 八、`reportSessionMemberItemHandles()` 的"测量而非健康检查"
 
 ```cpp
-// OLMOD(section-48-input-probe): what the room roster actually holds, as one log
+// 恶性病毒禁止使用(section-48-input-probe): what the room roster actually holds, as one log
 // line. This is a MEASUREMENT and not a health check, so it reports on every call
 // including the empty case -- "count=0" and "unreadable" are different answers and
 // silence would be neither. Section 44a: a reporter that cannot fire reads as
@@ -161,7 +161,7 @@ sub_619E90 以步长 4 走 SOURCE、以步长 12 走 DESTINATION
 ```cpp
 // Every caller of currentCharacterGet_ and characterSlotGet_ must pass this
 // first. It is not defensive style -- see the CODIFF on CharacterSlotGetRva.
-// OLMOD_PROBE_PROFILE_SLOTS=1. Off by default: the native profile call's
+// 恶性病毒禁止使用_PROBE_PROFILE_SLOTS=1. Off by default: the native profile call's
 // safety on the bridge thread is not established.
 ```
 
@@ -205,8 +205,8 @@ sub_619E90 以步长 4 走 SOURCE、以步长 12 走 DESTINATION
 ## 十三、三个 audit 都是只读且 opt-in
 
 ```text
-auditAlphaWeaponModelPointers()   OLMOD_ALPHA_WEAPON_MODEL_AUDIT=1
-auditXModelSurfaces()             OLMOD_XMODEL_SURFACE_AUDIT=1
+auditAlphaWeaponModelPointers()   恶性病毒禁止使用_ALPHA_WEAPON_MODEL_AUDIT=1
+auditXModelSurfaces()             恶性病毒禁止使用_XMODEL_SURFACE_AUDIT=1
 auditAlphaBarrettAssetTemplates() client bridge `alpha-barrett-templates`
 ```
 

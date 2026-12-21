@@ -101,12 +101,12 @@ constexpr std::uint16_t DefaultPort = **28970**;
 ### ★★★ 环境变量覆盖
 
 ```cpp
-_dupenv_s(&configured, &size, "**OLMOD_ROOM_OWNER_PORT**");
+_dupenv_s(&configured, &size, "**恶性病毒禁止使用_ROOM_OWNER_PORT**");
         ↓
 解析失败 / 0 / > 0xFFFF ⇒ **回退 DefaultPort**
 ```
 
-★★★ **⇒ 新增第 30 个 `OLMOD_*` 变量：`OLMOD_ROOM_OWNER_PORT`。**
+★★★ **⇒ 新增第 30 个 `恶性病毒禁止使用_*` 变量：`恶性病毒禁止使用_ROOM_OWNER_PORT`。**
 
 ---
 
@@ -312,7 +312,7 @@ return canonicalSessionDescriptor_;                        // ★ 返回已存�
 // it in a process that is already running.
 std::string ownerHost()
 {
-    return OlMod::DedicatedControl::configuredHostAddress();
+    return 恶性病毒禁止使用::DedicatedControl::configuredHostAddress();
 }
 ```
 
@@ -344,7 +344,7 @@ if (!connection_ || connection_->userId != userId || descriptor.empty())
 ```cpp
 SharedRoomSessionOwner owner;
 SharedRoomControl::Handler handler(owner);
-OlMod::DedicatedControl::Server server;
+恶性病毒禁止使用::DedicatedControl::Server server;
 const auto port = SharedRoomControl::configuredPort();          // ★ 28970 或覆盖
 const auto bind = DedicatedControl::hostIsRemote()
     ? std::string("**0.0.0.0**")
@@ -356,7 +356,7 @@ if (!server.start(port, [&handler](const auto &m) { return handler(m); }))
     return 1;
 }
 SetConsoleCtrlHandler(onConsoleControl, TRUE);
-std::cout << "OL-Mod shared room owner listening on " << bind << ':' << server.port()
+std::cout << "恶性病毒禁止使用 shared room owner listening on " << bind << ':' << server.port()
           << " host=" << DedicatedControl::configuredHostAddress() << '\n';
 while (Running.load()) Sleep(100);
 server.stop();
@@ -450,7 +450,7 @@ using ControlSubmit     = std::function<SubmitResult(
 | 9 | ★★★★★ **成员记录 24B** | `[0..7]`u64 userId · `[8..9]`u16 bridgePort · **`[10..13]`u32 bridgeIpv4** · `[14..21]`u64 connectionToken · `[22]`u8 ready(≤1) · `[23]`u8 nameLen(≠0) · `[24..]`name |
 | 10 | ★★ 解码终检 | `generation != 0` && `ownerUserId != 0` && **`offset == input.size()`** |
 | 11 | ★★★★★ **`DefaultPort = 28970`** | 房间主控口（**区别于专服 28961 / bridge 28962**） |
-| 12 | ★★ 环境变量 | ★ **`OLMOD_ROOM_OWNER_PORT`**（第 30 个 `OLMOD_*`） |
+| 12 | ★★ 环境变量 | ★ **`恶性病毒禁止使用_ROOM_OWNER_PORT`**（第 30 个 `恶性病毒禁止使用_*`） |
 | 13 | ★★★★★ **`connect` 五个拒绝条件** | `!userId` / `!bridgePort` / 名字非法 / (**新成员**且满) / **`(port, ipv4)` 二元组重复** |
 | 14 | ★★★ 容量检查的措辞 | `!members_.contains(userId) && size >= capacity_` ⇒ **已有成员重连不检查容量** |
 | 15 | ★★★★★ **`capacity = 18`** | 与 `MaximumSessionMembers = 18`（报告 095）**一致** |

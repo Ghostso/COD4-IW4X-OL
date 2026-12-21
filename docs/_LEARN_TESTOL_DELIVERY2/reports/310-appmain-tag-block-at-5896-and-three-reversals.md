@@ -124,7 +124,7 @@
 
 **⇒ "『索引 0 是一个找不到的查找而 DObj 构建对整个玩家失败』是**推理，从未是测量**，而线上不同意它。"**
 
-**⇒ 所以**默认开**（`OLMOD_OUTFIT_ATTACHMENTS` 默认开）。**
+**⇒ 所以**默认开**（`恶性病毒禁止使用_OUTFIT_ATTACHMENTS` 默认开）。**
 
 ### 4.3 第三版：**通道认错了**
 
@@ -191,11 +191,11 @@ cha / fpa / boo / fja / han / hea / ves / heg / elp / knp / pat / eye
 
 **⇒ 所以"开镜失效"可能有两个原因。**
 
-## 五、`OLMOD_OUTFIT_ATTACHMENTS` 的**默认关**
+## 五、`恶性病毒禁止使用_OUTFIT_ATTACHMENTS` 的**默认关**
 
 ```cpp
 static const bool OutfitAttachmentsEnabled = [] {
-    const auto *const value = std::getenv("OLMOD_OUTFIT_ATTACHMENTS");
+    const auto *const value = std::getenv("恶性病毒禁止使用_OUTFIT_ATTACHMENTS");
     return value && *value == '1';
 }();
 if (!OutfitAttachmentsEnabled)
@@ -210,7 +210,7 @@ if (!OutfitAttachmentsEnabled)
 
 ### 5.2 而**默认关**是因为通道认错
 
-**⇒ 与 §308 的 `OLMOD_VIEWHANDS_TF141` **默认开**相反。**
+**⇒ 与 §308 的 `恶性病毒禁止使用_VIEWHANDS_TF141` **默认开**相反。**
 
 **⚠ 两个相邻的开关默认相反** —— 因为一个是**必需的覆盖**（否则崩），一个是**错误的通道**（否则不渲染）。**
 
@@ -264,7 +264,7 @@ Server.setCapsuleTraceRunner(...)                   // 9
 ### 7.1 而 `setZmBoardTrajectoryEvaluator` 的**中文注释**
 
 ```php
-// OLMOD(multiplayer_offhand_projectile): 这个求值器是**通用**的
+// 恶性病毒禁止使用(multiplayer_offhand_projectile): 这个求值器是**通用**的
 // (EngineBindings::evaluateTrajectory 走保留的 0x410BD0 plain trajectory
 // evaluator)，不是 zm 专属。它原先只装在 `if (request->gameType == "zm")`
 // 块里 ⇒ MP 的投掷物（手雷/闪光/烟雾）没有求值器可用，步进器会在第一帧
@@ -328,7 +328,7 @@ Server.setSharedPmoveRunner([](nativePlayerState, commandState, resolvedLoadout,
 9. **12 个前缀槽**（`cha/fpa/boo/fja/han/hea/ves/heg/elp/knp/pat/eye`）—— 而 §300 只查了 8 个，**漏了 `elp_`/`knp_`/`pat_`/`eye_`**。
 10. **`netfields 21..32` = 12 = `optionMask[12]` = 12 个前缀槽** —— 三层算术闭合。
 11. **§181f 的"给瞄准镜的标签挡住机瞄"就在这个区域** —— 开镜失效的**第二个候选**原因。
-12. **`OLMOD_OUTFIT_ATTACHMENTS` 默认关**（与 `OLMOD_VIEWHANDS_TF141` 默认开**相反**）。
+12. **`恶性病毒禁止使用_OUTFIT_ATTACHMENTS` 默认关**（与 `恶性病毒禁止使用_VIEWHANDS_TF141` 默认开**相反**）。
 13. **`outfit attachments` 报告的三分**（已存在 / 注册成功 / 注册失败）。
 14. **九个 runner 注入**，其中 `setZmBoardTrajectoryEvaluator` 是**通用的而不是 zm 专属**。
 15. **"MP 的投掷物没有求值器可用 ⇒ 步进器在第一帧就把它们退役"** —— 一个已修的 gap。

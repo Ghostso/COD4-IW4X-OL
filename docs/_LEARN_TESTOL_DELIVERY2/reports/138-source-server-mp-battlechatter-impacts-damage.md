@@ -76,7 +76,7 @@ male:   base + 2*52 + line
 - `Everyone` 排除 speaker 自己；
 - `EveryoneIncludingSpeaker` 包括 speaker，是当前产品默认，而不是零售忠实行为。
 
-`OLMOD_BATTLECHATTER_TEAM=1` 和 `OLMOD_BATTLECHATTER_EXCLUDE_SELF=1` 在上层用于恢复忠实模式。默认“所有人+自己”是源码注释明确记录的用户选择，不应误报成 IW4 原规则。
+`恶性病毒禁止使用_BATTLECHATTER_TEAM=1` 和 `恶性病毒禁止使用_BATTLECHATTER_EXCLUDE_SELF=1` 在上层用于恢复忠实模式。默认“所有人+自己”是源码注释明确记录的用户选择，不应误报成 IW4 原规则。
 
 **表现限制**：per-client `p` 是本地声，无方向和连续衰减；服务端半径只是全有/全无数值门槛。选 `p` 而非 world entity 是为了能做 per-client team/self 筛选，因为当前快照没有恢复完整的 per-client visibility stage。
 
@@ -96,7 +96,7 @@ male:   base + 2*52 + line
 
 ### 2.1 不是恢复出的原生 `ClientImpacts`
 
-头文件反复强调这些是 ol-mod 的 typed candidate/callback/script schema，不是 CODOL `pmove_t`、`gentity_s`、`entityHandler_t` 或 script VM 布局。参考 BO1/Ghosts/BO2 的共同结构，CODOL 原生 server callback owner 尚未恢复。
+头文件反复强调这些是 恶性病毒禁止使用 的 typed candidate/callback/script schema，不是 CODOL `pmove_t`、`gentity_s`、`entityHandler_t` 或 script VM 布局。参考 BO1/Ghosts/BO2 的共同结构，CODOL 原生 server callback owner 尚未恢复。
 
 三层输出：
 

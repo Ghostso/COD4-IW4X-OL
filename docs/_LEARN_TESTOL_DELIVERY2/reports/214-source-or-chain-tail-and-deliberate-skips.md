@@ -126,8 +126,8 @@ carries CURRENT_CHARACTER_GET_RVA = 0x2B87C0 and calls it every run.
 ```cpp
 if (!std::equal(...) || ... 60 项 ...)
 {
-    OlMod::RuntimeLog::write(
-        OlMod::RuntimeLog::Channel::GameServer,
+    恶性病毒禁止使用::RuntimeLog::write(
+        恶性病毒禁止使用::RuntimeLog::Channel::GameServer,
         "engine binding validation failed stage=function_prefixes");
     return false;
 }

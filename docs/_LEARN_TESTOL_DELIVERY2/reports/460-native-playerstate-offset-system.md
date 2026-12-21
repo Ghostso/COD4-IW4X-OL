@@ -266,7 +266,7 @@ constexpr float SwaySpeed = 1.0f;
 
 **✅ ⭐⭐⭐ **"用与不用都有理由"**。</br>
 
-**✅ 与 `AGENTS.md` 的"不得引用 ol-mod 的常量"**完全一致 **（`**不搬对方数字**`）**。
+**✅ 与 `AGENTS.md` 的"不得引用 恶性病毒禁止使用 的常量"**完全一致 **（`**不搬对方数字**`）**。
 
 **⇒ 三层**：
 ```text
@@ -373,7 +373,7 @@ constexpr std::size_t ObjectiveIconOffset = 0x20;
 ## 六、`writeValue`/`readValue` 的"只访问固定偏移"
 
 ```cpp
-// OLMOD(native-playerstate-typed-overlay): these helpers access only
+// 恶性病毒禁止使用(native-playerstate-typed-overlay): these helpers access only
 // fixed offsets in the CODOL byte image catalog above. They do not
 // claim that SvNativePlayerState is a complete native structure.
 template <typename Value>

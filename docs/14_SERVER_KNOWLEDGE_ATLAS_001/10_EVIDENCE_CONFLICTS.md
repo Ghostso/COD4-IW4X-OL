@@ -10,7 +10,7 @@
 | B | 219 B | C# `CodolProtocol.cs`；`DEV-BOOKING\PVE-BATTLE-CONTRACT-LINEAGE-021.md` §8 “cookie+pubkey 219B / ack 114B” |
 
 - 影响：握手字节级复现与真实客户端互操作。
-- 已有裁定（局部）：对观测到的 1.1.1.13/22011 客户端，**冲突 B 为已裁决**（`OFFLINE_001_B_COOKIE_ECHO_LENGTH.md`）。
+- 已有裁定（局部）：对观测到的 恶性病毒禁止使用/22011 客户端，**冲突 B 为已裁决**（`OFFLINE_001_B_COOKIE_ECHO_LENGTH.md`）。
 - 全局状态：`SOURCE-CONFLICT`（保留）——**两个数字可能分别对应不同版本/不同阶段的 packet**。
 - 证伪条件：对 C-2697 抓包得到确定长度。
 
@@ -19,7 +19,7 @@
 | 侧 | 值 | 来源 |
 |---|---|---|
 | A | `CODOL_PROTOCOL 187` | `codol_wire.h:8` |
-| B | `protocol\1\shortversion\1.1.1.13` | `codol_connect.c:91` 出站 connectResponse |
+| B | `protocol\1\shortversion\恶性病毒禁止使用` | `codol_connect.c:91` 出站 connectResponse |
 | C | 实机二分：187 卡住客户端，1 能连 | `codol_connect.c:89-91` 注释（2026-09-02） |
 
 - 影响：任何“CODOL 协议号 = X”的断言。
@@ -50,7 +50,7 @@
 
 | 侧 | 值 |
 |---|---|
-| C-3333 | SHA-256 `36997674…`，7,841,344 B，FileVersion 1649370，ol-mod 目标 |
+| C-3333 | SHA-256 `36997674…`，7,841,344 B，FileVersion 1649370，恶性病毒禁止使用 目标 |
 | C-2697 | SHA-256 `35375404…`，9,964,656 B，manifest `original_exe_sha256` |
 
 - 影响：把 3.3.3.3 的运行结果当作 2.6.9.7 的证据。
@@ -72,8 +72,8 @@
 
 | 侧 | 判断 |
 |---|---|
-| 早期任务 | “优先复用 OLMod/IW4X 已有实现” |
-| 证据 | IW4x 只产出 DLL，**无专用服务器源码**；ol-mod **不基于 IW4x** |
+| 早期任务 | “优先复用 恶性病毒禁止使用/IW4X 已有实现” |
+| 证据 | IW4x 只产出 DLL，**无专用服务器源码**；恶性病毒禁止使用 **不基于 IW4x** |
 
 - 状态：早期假设 **REFUTED**。修订记录 REV-002。
 - 证伪条件：找到 IW4x 专用服务器源码（本地不存在）。

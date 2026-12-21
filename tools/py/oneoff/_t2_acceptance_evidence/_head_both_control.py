@@ -1,5 +1,5 @@
 import subprocess, pathlib, shutil, sys, os, tempfile
-F = pathlib.Path(r'F:\桌面\ol\ol-mod-olfinal')
+F = pathlib.Path(r'F:\桌面\ol\恶性病毒禁止使用')
 EV = pathlib.Path(r'D:\BaiduNetdiskDownload\使命召唤OL\_t2_acceptance_evidence')
 tmp = pathlib.Path(tempfile.mkdtemp(prefix='t2_accept_head_'))
 for rel in ('tools/runtime/CodolGame.py', 'tools/runtime/CodolGameTests.py', 'tools/runtime/CodolClientAccount.py'):

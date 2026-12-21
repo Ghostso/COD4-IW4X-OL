@@ -54,7 +54,7 @@ bool EngineBindings::bind()
     module_ = reinterpret_cast<std::uint8_t *>(GetModuleHandleW(nullptr));
 
     // [新增] 纯只读采样：位于一切判定之前，无返回值、无分支依赖、不修改任何状态
-    sampleHostImageIdentity(module_);      // 受 OLMOD_COMBAT_P0_SAMPLE=1 显式开关控制
+    sampleHostImageIdentity(module_);      // 受 恶性病毒禁止使用_COMBAT_P0_SAMPLE=1 显式开关控制
 
     if (!module_) return false;            // 原有逻辑逐字不变
     ...                                    // 以下全部保持原样
@@ -65,7 +65,7 @@ bool EngineBindings::bind()
 |---|---|
 | **可达性** | 位于 `module_` 赋值之后、任何 `return false` 之前 ⇒ 无论门禁通过与否都执行。不依赖 `bind()` 的结果。 |
 | **幂等** | 每次 `bind()` 调用至多写一行/两行；`bind()` 由 `initialize()` 的 `StartupMutex`+`Installed` 保护，正常只执行一次。 |
-| **默认行为不变** | 由**显式环境变量**控制（建议 `OLMOD_COMBAT_P0_SAMPLE=1`）。**未设置时不得输出任何新行、不得改变任何判定**。 |
+| **默认行为不变** | 由**显式环境变量**控制（建议 `恶性病毒禁止使用_COMBAT_P0_SAMPLE=1`）。**未设置时不得输出任何新行、不得改变任何判定**。 |
 | **不放宽门禁** | 采样**只记录**，**不**参与 `if` 判断，**不**提供任何"跳过尺寸检查"的路径。 |
 | **不破坏既有日志** | 追加新行，不改 `Appmain.cpp:7135` 的 `engine binding failed` 文本，不改 `FrameHook.cpp` 的 `reason=` 文案。 |
 | **不改 ABI** | 不新增导出、不改既有导出签名。 |

@@ -4,12 +4,12 @@
 
 本报告学习 `EngineBindings.cpp` 11697–12050 行。
 
-## 二、`OLMOD_ALPHA_WEAPONS` 的**双重判据**
+## 二、`恶性病毒禁止使用_ALPHA_WEAPONS` 的**双重判据**
 
 ```cpp
 const auto enabled = [] {
     std::array<char, 8> value{};
-    const auto size = GetEnvironmentVariableA("OLMOD_ALPHA_WEAPONS", value.data(), 8);
+    const auto size = GetEnvironmentVariableA("恶性病毒禁止使用_ALPHA_WEAPONS", value.data(), 8);
     return size == 1 && value[0] == '1';
 }();
 ```
@@ -18,13 +18,13 @@ const auto enabled = [] {
 
 **`GetEnvironmentVariableA` 返回的是**不含 NUL 的长度** ⇒ `size == 1` 意味着值恰好是一个字符。**
 
-**所以 `OLMOD_ALPHA_WEAPONS=1` 才启用；`=10`、`= 1`（带空格）都不启用** ✓
+**所以 `恶性病毒禁止使用_ALPHA_WEAPONS=1` 才启用；`=10`、`= 1`（带空格）都不启用** ✓
 
 ### 2.2 而第二个变量用的是 `nullptr, 0`
 
 ```cpp
 const auto convertedBarrettEnabled =
-    GetEnvironmentVariableA("OLMOD_ALPHA_BARRETT_METADATA", nullptr, 0) > 1;
+    GetEnvironmentVariableA("恶性病毒禁止使用_ALPHA_BARRETT_METADATA", nullptr, 0) > 1;
 ```
 
 **同一个 API 两种用法**：
@@ -44,7 +44,7 @@ const auto convertedBarrettEnabled =
 const auto markAlphaBaseWeapon = [this](const std::uint32_t index) {
     if (!module_ || !index || index >= BaseWeaponAssetCount)
         return false;
-    if (OlMod::processRole() == OlMod::ProcessRole::Client)
+    if (恶性病毒禁止使用::processRole() == 恶性病毒禁止使用::ProcessRole::Client)
         return true;                          // ← 【直接返回 true，不标记】
     auto *const type = module_ + ConfigStringTypesRva + WeaponConfigStringBase + index;
     if (!readableSpan(type, sizeof(*type))) return false;

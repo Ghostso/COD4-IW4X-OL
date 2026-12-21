@@ -30,7 +30,7 @@ KAT = {
     'decrypt':       '71120733ba54e6ff13ded72c69deca7f',
     'encrypt':       'b1adf0f2663cde670df4f20fbe37fc2e',
 }
-KAT_SRC = 'DemonwareTests.cpp:2455-2478 (ol-mod 记录的第三方 KAT)'
+KAT_SRC = 'DemonwareTests.cpp:2455-2478 (恶性病毒禁止使用 记录的第三方 KAT)'
 
 def H(b): return hashlib.sha256(b).hexdigest()
 def fd(a, b):

@@ -1,4 +1,4 @@
-# 学习报告 037 — 逐字节：版本门禁的真实入口是 `OLMOD_ALLOW_UNSIGNED_FASTFILES`
+# 学习报告 037 — 逐字节：版本门禁的真实入口是 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES`
 
 **方法**：读 `0x1051C980` / `0x1051C9A0` + 修正报告 036 的调用顺序
 **性质**：全实测
@@ -9,7 +9,7 @@
 ## 一、★★★ 两条字符串的真实内容（实测）
 
 ```
-VA 0x1051C980  raw 0x51BD80  len=30  "OLMOD_ALLOW_UNSIGNED_FASTFILES"
+VA 0x1051C980  raw 0x51BD80  len=30  "恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES"
 VA 0x1051C9A0  raw 0x51BDA0  len= 1  "1"
 ```
 
@@ -31,7 +31,7 @@ VA 0x1051C9A0  raw 0x51BDA0  len= 1  "1"
 0004F6E9  53                    push ebx
 0004F6EA  56                    push esi
 0004F6EB  57                    push edi
-0004F6EC  68 80 C9 51 10        push 1051C980h         ← "OLMOD_ALLOW_UNSIGNED_FASTFILES"
+0004F6EC  68 80 C9 51 10        push 1051C980h         ← "恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES"
 0004F6F1  E8 6B B9 3D 00        call 0x42B061          ← ★ GetEnvironmentVariable 封装
 0004F6F6  8B C8                 mov  ecx, eax
 0004F6F8  83 C4 04              add  esp, 4
@@ -76,7 +76,7 @@ VA 0x1051C9A0  raw 0x51BDA0  len= 1  "1"
 ★★★ **⇒ 完整门槛是**三重**：**
 
 ```
-门 1：OLMOD_ALLOW_UNSIGNED_FASTFILES == "1"     ← 环境变量（默认不存在 ⇒ 分支 A）
+门 1：恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES == "1"     ← 环境变量（默认不存在 ⇒ 分支 A）
 门 2：客户端是 i386 + TimeDateStamp 0x6096930A + SizeOfImage 0x0E659000
 门 3：（后续未读的部分）
 ```
@@ -96,14 +96,14 @@ VA 0x1051C9A0  raw 0x51BDA0  len= 1  "1"
 | `0x4F8C3` | TimeDateStamp 不符 | `unexpected_bytes` |
 | `0x4F8C3` | SizeOfImage 不符 | `unexpected_bytes` |
 
-★★★ **⇒ 只要不设 `OLMOD_ALLOW_UNSIGNED_FASTFILES=1`，
+★★★ **⇒ 只要不设 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES=1`，
 这个补丁**永远不会尝试**，状态恒为 `not_requested`。**
 
 ★★ **这是**安全默认**设计：不打补丁也能工作（只是某些功能受限）。**
 
 ---
 
-## 四、★★★ `OLMOD_ALLOW_UNSIGNED_FASTFILES` 是什么
+## 四、★★★ `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES` 是什么
 
 ### 名字解析
 
@@ -133,7 +133,7 @@ FASTFILES         快速文件（.ff 格式！）
 
 | 项 | 报告 036 | 本报告修正 |
 |---|---|---|
-| 两条字符串 | 客户端文件名/路径 | ★★★ **`OLMOD_ALLOW_UNSIGNED_FASTFILES` = `"1"`** |
+| 两条字符串 | 客户端文件名/路径 | ★★★ **`恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES` = `"1"`** |
 | 校验顺序 | 先校验文件名再校验 PE | ★ **先检查环境变量，再校验 PE** |
 | 门禁性质 | 单纯版本门禁 | ★★★ **环境变量 + 版本双重门禁** |
 | 默认行为 | 隐含"会校验" | ★★★ **默认不校验**（变量不存在直接返回） |
@@ -143,7 +143,7 @@ FASTFILES         快速文件（.ff 格式！）
 ## 六、★★★ 关键含义：`0x4F6E0` 默认是**空操作**
 
 ```
-OLMOD_ALLOW_UNSIGNED_FASTFILES 未设
+恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES 未设
         ↓
 0x4F6E0 走 0x4F8CF（分支 A）
         ↓
@@ -167,7 +167,7 @@ OLMOD_ALLOW_UNSIGNED_FASTFILES 未设
 
 | # | 项 | 值 |
 |---|---|---|
-| 1 | `0x1051C980` | `OLMOD_ALLOW_UNSIGNED_FASTFILES`（30 字节） |
+| 1 | `0x1051C980` | `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES`（30 字节） |
 | 2 | `0x1051C9A0` | `"1"`（1 字节） |
 | 3 | 环境变量不存在 | → `0x4F8CF` |
 | 4 | 环境变量 ≠ "1" | → `0x4F8CF` |
@@ -185,7 +185,7 @@ OLMOD_ALLOW_UNSIGNED_FASTFILES 未设
 ### 1. ★★★ 修正：`0x4F6E0` 是 `ALLOW_UNSIGNED_FASTFILES` 的处理器
 
 ```
-门 1：环境变量 OLMOD_ALLOW_UNSIGNED_FASTFILES == "1"
+门 1：环境变量 恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES == "1"
 门 2：客户端 PE 指纹（i386 + 时间戳 + 镜像大小）
 门 3：（未读完的部分 = 实际打补丁）
 ```
@@ -198,7 +198,7 @@ OLMOD_ALLOW_UNSIGNED_FASTFILES 未设
 
 ### 3. ★★ 对我们任务的影响：**零**
 
-★★ **换战斗服不需要 `OLMOD_ALLOW_UNSIGNED_FASTFILES`。**
+★★ **换战斗服不需要 `恶性病毒禁止使用_ALLOW_UNSIGNED_FASTFILES`。**
 **⇒ 这个门禁与我们无关。**
 
 ### 4. ★★★ 我连续犯了 5 次地址/索引错误

@@ -284,16 +284,16 @@ text = "".join(ch for ch in value if ord(ch) >= 32 and ord(ch) != 127)[:16]
 > 老外的设计里这条应答由他的 `legacyAuth`（`PendingStreamServer`，**明文流**）产生，
 > 名字取自 `PlayerIdentityStore`。
 > **但那个明文流服务器与本客户端的 TLS 不兼容**
-> （`Servers.cpp:153-181` 那个 `OLMOD_CLAIM_LEGACY_AUTH` 门就是为此加的），
+> （`Servers.cpp:153-181` 那个 `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` 门就是为此加的），
 > 所以这条 TLS 应答由本 shim 出 —— **那就必须把名字接到同一个权威档案上**。
 
 ★★ **这解释了为什么有两个 auth 实现**：
 - 老外的 `Auth3Protocol.cpp` 走**明文流**（`legacyAuth`）
 - 本客户端**要 TLS**，不兼容
 - 所以本包用 Python `ssl` 出 TLS 应答（`fake_auth_tls.py`）
-- 为此还加了 `OLMOD_CLAIM_LEGACY_AUTH` 环境变量门让插件**让出**这条路
+- 为此还加了 `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` 环境变量门让插件**让出**这条路
 
-★ **这与 `OLMOD_CLAIM_LOBBY` 是同一个设计模式**：
+★ **这与 `恶性病毒禁止使用_CLAIM_LOBBY` 是同一个设计模式**：
 "插件默认想管，但可以设环境变量让它让出，交给 Python 侧管"。
 
 ---

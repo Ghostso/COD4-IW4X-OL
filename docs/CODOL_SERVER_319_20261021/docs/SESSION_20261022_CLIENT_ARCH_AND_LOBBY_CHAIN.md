@@ -990,7 +990,7 @@ IWff0100 容器
 这解释了为什么按连续流解永远得不到合法 deflate。
 
 来源：
-- 格式与打包器：`_e1_regression\ol-mod-olfinal\tools\reverse\OlfinalFastfile.py`（其 `unpack_zone()` 即规范）
+- 格式与打包器：`_e1_regression\恶性病毒禁止使用\tools\reverse\OlfinalFastfile.py`（其 `unpack_zone()` 即规范）
 - 密钥：与 **IW4X `Components\Modules\FastFiles.cpp` 的 `ZoneKey`** 同源；IW4X 的
   `AuthLoadInflateDecryptBaseFunc` / `AuthLoadInflateCompare` / `InflateInitDecrypt` 就是这套逐块 CTR + inflate
 
@@ -1128,7 +1128,7 @@ default:   if (to) { bit1; write (to ^ from), abs(bits) 位 } else bit0;
 | 构建 | `E:\BuildTools\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe --build build --config Debug` |
 | 快件解密器(Layer1) | `_PLAINTEXT_PROJECT\tools\codol_ff_decrypt.py` |
 | 快件解包工具(Layer1+2) | `CODOL_SERVER_319_20261021\tools\codol_ff_unpack.py` |
-| 快件打包/解包规范 | `_e1_regression\ol-mod-olfinal\tools\reverse\OlfinalFastfile.py` |
+| 快件打包/解包规范 | `_e1_regression\恶性病毒禁止使用\tools\reverse\OlfinalFastfile.py` |
 | IW4X 引擎核心 | `IW4X\iw4x-client\src\Components\Modules\FastFiles.cpp`、`src\Game\Structs.hpp` |
 | CoD4x 编码/碰撞 | `CoD4x_Server-21.2\src\msg.c`（MSG_WriteDeltaField）、`cm_local.h`、`cm_load_obj.cpp`、`cm_trace.c` |
 | 3.19 字段表 | `CODOL-BATTLE-SERVER-CLIENT-PARSER-SEMANTICS-046\_extracted\reference\playerstate-fields.json` |
@@ -1293,7 +1293,7 @@ call 0x4e88d0        ; Info_GetConfigValue
 netfield 表 @0x00DA8078: {offset=0x140, width=11}
 @0x0054BD7A: mov ecx,[ebx+0x140]; mov [edi+0x398],ecx
 ```
-与 ol-mod `sv_snapshot_mp.cpp` 的 `ClientInfoLivingWeaponField = 0` 完全一致。
+与 恶性病毒禁止使用 `sv_snapshot_mp.cpp` 的 `ClientInfoLivingWeaponField = 0` 完全一致。
 **已加入 `snapshot.c`，值恒 0（无 ET6 实体）。**
 
 ## 2. 本轮代码改动（全部编译通过）

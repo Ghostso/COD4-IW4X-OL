@@ -2,7 +2,7 @@
 
 **学习范围**：`shared\DedicatedControl.hpp` 全文
 **性质**：全实测（**逐行读完**）
-**★★★★★ 本报告收录五个重大发现**：①**17 种控制消息（含 3 种退役/未用）** ②**端口 28961/28962 与 `OLMOD_HOST_ADDRESS` 远程机制** ③**`GameplayClientStatus` 的 60+ 个诊断字段** ④**Frida 探针会杀死专服的实测教训** ⑤**公告员 392 行音效库与 `uk_1mc_timesup`**
+**★★★★★ 本报告收录五个重大发现**：①**17 种控制消息（含 3 种退役/未用）** ②**端口 28961/28962 与 `恶性病毒禁止使用_HOST_ADDRESS` 远程机制** ③**`GameplayClientStatus` 的 60+ 个诊断字段** ④**Frida 探针会杀死专服的实测教训** ⑤**公告员 392 行音效库与 `uk_1mc_timesup`**
 
 ---
 
@@ -129,7 +129,7 @@
 // which is what this project's runtime tools are for.
 //
 // A MALFORMED BINARY COMMAND CAN DESYNC OR CRASH A CLIENT, so this is
-// refused unless **`OLMOD_ALLOW_RAW_COMMAND=1`**. Payload is the raw bytes
+// refused unless **`恶性病毒禁止使用_ALLOW_RAW_COMMAND=1`**. Payload is the raw bytes
 // INCLUDING the verb.
 ```
 
@@ -139,22 +139,22 @@
 ② ★★★ 策略："replaying them and watching the screen turns an
    **unbounded reverse-engineering job into a bounded experiment**"
 ③ ★★★ **安全门控**：畸形二进制命令**会让客户端失步或崩溃**
-   ⇒ 除非 **`OLMOD_ALLOW_RAW_COMMAND=1`**,否则拒绝
+   ⇒ 除非 **`恶性病毒禁止使用_ALLOW_RAW_COMMAND=1`**,否则拒绝
    ⇒ 载荷是**原始字节（含动词）**
 ```
 
-★ **⇒ 这与既有 memory 的"`OLMOD_*` 配置面"呼应 —— 又一个环境变量门控。**
+★ **⇒ 这与既有 memory 的"`恶性病毒禁止使用_*` 配置面"呼应 —— 又一个环境变量门控。**
 
 ### ★★★ 消息 7 `SetNoclip` 的注释（第 31–35 行）
 
 ```
 // A player holding the noclip key. Sent by the CLIENT plugin, which
-// already carries OLMOD_DEDICATED_CONTROL_PORT and the platform user
+// already carries 恶性病毒禁止使用_DEDICATED_CONTROL_PORT and the platform user
 // id, and reaches a remote dedicated unchanged because the control
-// listener binds 0.0.0.0 whenever OLMOD_HOST_ADDRESS is not loopback.
+// listener binds 0.0.0.0 whenever 恶性病毒禁止使用_HOST_ADDRESS is not loopback.
 ```
 
-★★ **⇒ 两个环境变量：`OLMOD_DEDICATED_CONTROL_PORT` / `OLMOD_HOST_ADDRESS`。**
+★★ **⇒ 两个环境变量：`恶性病毒禁止使用_DEDICATED_CONTROL_PORT` / `恶性病毒禁止使用_HOST_ADDRESS`。**
 
 ### ★★★ 消息 8 `UpdateLoadout` 的注释（第 36–39 行）
 
@@ -374,10 +374,10 @@ struct GameplayStatus
 
 ---
 
-## 六、★★★★★ **`OLMOD_HOST_ADDRESS` 的远程机制**（第 323–329 行，逐字）
+## 六、★★★★★ **`恶性病毒禁止使用_HOST_ADDRESS` 的远程机制**（第 323–329 行，逐字）
 
 ```cpp
-// OLMOD_HOST_ADDRESS names the ONE machine that runs the room owner, the
+// 恶性病毒禁止使用_HOST_ADDRESS names the ONE machine that runs the room owner, the
 // dedicated and the game socket. Unset means 127.0.0.1, so an environment
 // that does not mention it behaves exactly as it did before remote play
 // existed. Every peer -- host included -- sets the SAME value.
@@ -385,7 +385,7 @@ struct GameplayStatus
 
 ★★★★★ **⇒ 三个精确要点：**
 ```
-① `OLMOD_HOST_ADDRESS` 指定**唯一一台**机器（跑 room owner + dedicated + game socket）
+① `恶性病毒禁止使用_HOST_ADDRESS` 指定**唯一一台**机器（跑 room owner + dedicated + game socket）
 ② ★★ **未设置 = 127.0.0.1** ⇒ 不设就**与引入远程play之前完全一致**（向后兼容）
 ③ ★★★ **每个 peer（含 host 自己）都设同一个值**
 ```
@@ -396,13 +396,13 @@ struct GameplayStatus
 
 | 变量 | 用途 |
 |---|---|
-| **`OLMOD_HOST_ADDRESS`** | ★★ 主机地址（默认 `127.0.0.1`） |
-| **`OLMOD_DEDICATED_CONTROL_PORT`** | 控制端口 |
-| **`OLMOD_ALLOW_RAW_COMMAND`** | ★★★ 允许原始命令重放（默认拒） |
+| **`恶性病毒禁止使用_HOST_ADDRESS`** | ★★ 主机地址（默认 `127.0.0.1`） |
+| **`恶性病毒禁止使用_DEDICATED_CONTROL_PORT`** | 控制端口 |
+| **`恶性病毒禁止使用_ALLOW_RAW_COMMAND`** | ★★★ 允许原始命令重放（默认拒） |
 
-★★ **⇒ 加上报告（`OLMOD_CONSOLE_LOG` / `OLMOD_DEDICATED_CONTROL_PORT` / `OLMOD_UNLOCK_ALL` /
-`OLMOD_SYNTHETIC_DNS` / `OLMOD_ZM_COOP_SPAWN_ZONES` / `OLMOD_DUMP_MODEL_BAND`），
-`OLMOD_*` 面已积累 **8+ 个**。**
+★★ **⇒ 加上报告（`恶性病毒禁止使用_CONSOLE_LOG` / `恶性病毒禁止使用_DEDICATED_CONTROL_PORT` / `恶性病毒禁止使用_UNLOCK_ALL` /
+`恶性病毒禁止使用_SYNTHETIC_DNS` / `恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES` / `恶性病毒禁止使用_DUMP_MODEL_BAND`），
+`恶性病毒禁止使用_*` 面已积累 **8+ 个**。**
 
 ### ★★★ `Server` 类的接口（第 280–297 行）
 
@@ -451,7 +451,7 @@ private:
 | 4 | ★★★★★ **消息 13 退役** | **"live character swap was rejected -- native CODOL never had it. Do not reuse this number."**（2026-10-10 甲方裁定） |
 | 5 | ★★★★★ **消息 9 的背景** | 动机：每次测量都要 **full restart + 玩家重新排队**；**只触发不返回**（结果写日志/CSV）；★ 必须在 **detached 线程**（否则占住 loadout capture 的线程,"**which is exactly what stalled a match earlier**"） |
 | 6 | ★★★★★ **消息 10 的背景** | 公告员音效库 **392 行**（出处 `191n`）；零售只证明**何时**发送、不证明**内容**；★ 例：剩余**恰好 30 秒**时发 **`uk_1mc_timesup`**,但无法从文件名判断语义 |
-| 7 | ★★★★★ **消息 11 的背景** | **击杀提示尚未解码**；用重放把"**unbounded reverse-engineering job**"变成"**bounded experiment**"；★ 畸形命令会让客户端**失步或崩溃** ⇒ 必须 **`OLMOD_ALLOW_RAW_COMMAND=1`** |
+| 7 | ★★★★★ **消息 11 的背景** | **击杀提示尚未解码**；用重放把"**unbounded reverse-engineering job**"变成"**bounded experiment**"；★ 畸形命令会让客户端**失步或崩溃** ⇒ 必须 **`恶性病毒禁止使用_ALLOW_RAW_COMMAND=1`** |
 | 8 | ★★ 消息 8 载荷 | **`u64 userId + encode(LoadoutRequest)`**（复用报告 093 的编码） |
 | 9 | ★★★★★ **`NoclipRequest` 设计** | **EDGE PLUS KEEP-ALIVE, NOT LEVEL**：按下/松开各 1 条 + **每 500 ms** 重复；`holdMilliseconds` 让**丢失的 key-up 会超时** ⇒ 防止"**stuck in the air forever**" |
 | 10 | ★★★★★ **`GameplayClientStatus` 60+ 字段** | 身份网络 11 / UDP 统计 7 / **usercmd 流水线 14** / 最后派发输入 7 / 快照掩码 2 / **Schema 5 定位命中 17** / 目标与命令 2 |
@@ -461,16 +461,16 @@ private:
 | 14 | ★★★★★ **`bulletHitEntityNum = 2047`** | ★ **`2047` = `0x7FF` = 11 位全 1** ⇒ 与 memory 的"idx61 恒 2047 / `OnGround?2046:2047`"是**同一哨兵** ⇒ **2047 = 11 位实体号的"无"值** |
 | 15 | ★★★★ **`GameplaySdStatus` 18 字段** | 回合 6 + 炸弹 2 + 人数 4 + 角色 3 + 站点 1 + 时间 2 |
 | 16 | ★★★ `GameplayStatus` | `serverTime` + `sd` + `clients[]` |
-| 17 | ★★★★★ **`OLMOD_HOST_ADDRESS`** | 指定**唯一一台**机器；★ **未设置 = `127.0.0.1`**（向后兼容）；**每个 peer 都设同值** |
+| 17 | ★★★★★ **`恶性病毒禁止使用_HOST_ADDRESS`** | 指定**唯一一台**机器；★ **未设置 = `127.0.0.1`**（向后兼容）；**每个 peer 都设同值** |
 | 18 | ★★ `Server` 类 | 标准 **pImpl**（`struct State; unique_ptr<State>`） |
 | 19 | ★ `submit()` 默认超时 | **500 ms** |
-| 20 | ★★ `OLMOD_*` 面累计 | 本文件贡献 3 个（`OLMOD_HOST_ADDRESS` / `OLMOD_DEDICATED_CONTROL_PORT` / `OLMOD_ALLOW_RAW_COMMAND`） |
+| 20 | ★★ `恶性病毒禁止使用_*` 面累计 | 本文件贡献 3 个（`恶性病毒禁止使用_HOST_ADDRESS` / `恶性病毒禁止使用_DEDICATED_CONTROL_PORT` / `恶性病毒禁止使用_ALLOW_RAW_COMMAND`） |
 
 ---
 
 ## 八、结论
 
-### 1. ★★★★★ **`DedicatedControl` 是 ol-mod 自建的**控制协议**（不是零售的）
+### 1. ★★★★★ **`DedicatedControl` 是 恶性病毒禁止使用 自建的**控制协议**（不是零售的）
 
 ```
 **17 种消息**（15 个在用 / 1 退役 / 2 空号）
@@ -502,7 +502,7 @@ private:
 
 ### 4. ★★★★ **`NoclipRequest` 的"边缘 + 保活"设计**（防丢包导致永久悬空）
 
-### 5. ★★★ **`OLMOD_HOST_ADDRESS` 未设即回环**（明确的向后兼容承诺）
+### 5. ★★★ **`恶性病毒禁止使用_HOST_ADDRESS` 未设即回环**（明确的向后兼容承诺）
 
 ### 6. ★★★ **消息 13 的退役裁定**（"native CODOL never had it"）
 

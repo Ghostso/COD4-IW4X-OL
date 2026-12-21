@@ -32,7 +32,7 @@ port                 端口
 
 ```php
 const auto source = Server.gameplayPresentationStatus();
-OlMod::DedicatedControl::GameplayStatus status{
+恶性病毒禁止使用::DedicatedControl::GameplayStatus status{
     .serverTime = source.serverTime,
     .sd = { ... 十八个字段 ... },
 };
@@ -99,7 +99,7 @@ const auto optionalClient = [](const std::optional<uint32> value) {
 ## 五、`schema 5` 与 **Frida 的失败**（本组最重要的一段）
 
 ```php
-// OLMOD(locational-hit-readout): schema 5. Frida cannot sample this
+// 恶性病毒禁止使用(locational-hit-readout): schema 5. Frida cannot sample this
 // - CodolGameServerControl.py --pid <dedicated> terminated the
 // dedicated two runs out of three - so the authoritative origin and
 // the last committed bullet trace travel over the control socket

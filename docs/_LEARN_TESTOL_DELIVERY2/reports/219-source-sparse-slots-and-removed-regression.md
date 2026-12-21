@@ -104,7 +104,7 @@ for (index = 0; index < record.size(); ++index)
 ### 4.1 为什么必须解码引擎写的结果
 
 ```cpp
-// OLMOD(section-67-record-witness): DECODE WHAT THE ENGINE PUT THERE. Two of the
+// 恶性病毒禁止使用(section-67-record-witness): DECODE WHAT THE ENGINE PUT THERE. Two of the
 // five names the first live run produced were the wrong family -- fpa_goose and
 // boo_empty where the client's own tables say fpa_infbasea and boo_infbasea --
 // and changing the variant selector moved the SUFFIXES without moving those two,

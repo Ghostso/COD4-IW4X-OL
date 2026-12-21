@@ -61,7 +61,7 @@
 为记录"为何必须显式命名目标"，我额外执行了一次**不带目标**的 `xmake build --dry-run`。**xmake 在该 `--dry-run` 下仍然执行了默认目标 `ol_deploy` 的 `after_build` 钩子**，输出（经我的 `Select-String` 过滤后仅保留 2 行）：
 
 ```
-At F:\桌面\ol\ol-mod-olfinal\tools\distribution\InstallCodolRuntime.ps1:13 char:14
+At F:\桌面\ol\恶性病毒禁止使用\tools\distribution\InstallCodolRuntime.ps1:13 char:14
 + FullyQualifiedErrorId : PathNotFound,Microsoft.PowerShell.Commands.ResolvePathCommand
 ```
 

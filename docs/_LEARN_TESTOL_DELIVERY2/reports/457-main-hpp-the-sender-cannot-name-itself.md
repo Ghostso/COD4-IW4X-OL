@@ -12,7 +12,7 @@
 // NOCLIP, ADDRESSED BY WHOEVER SENT THE REQUEST.
 //
 // **THE SENDER CANNOT NAME ITSELF BY XUID AND THIS IS MEASURED, NOT
-// ASSUMED.** The client plugin knows OLMOD_PLATFORM_USER_ID
+// ASSUMED.** The client plugin knows 恶性病毒禁止使用_PLATFORM_USER_ID
 // (0x01100001DEADC0DE) and the server knows the xuid out.exe put in its
 // connect string, which is the C# AuthServer's sequentially issued
 // account id -- a live match ran with xuid=69420 and xuid=69422 against
@@ -31,7 +31,7 @@
 ```text
 1. **`noclip`，由【发出请求的那个人**】寻址**
 2. ⇒ **⚠ 【那个发送者【不能用 xuid 命名自己**，而这是【测出来的，不是假设的**】】**
-3. ⇒ **客户端插件知道 `OLMOD_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）**
+3. ⇒ **客户端插件知道 `恶性病毒禁止使用_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）**
 4. ⇒ **而服务器知道 `out.exe` 放进它 `connect` 串里的那个 xuid**
 5. ⇒ **⇒ 那是【C# AuthServer 【顺序发出的账号 id**】**
 6. ⇒ **⇒ 一场实机跑过 `xuid=69420` 与 `xuid=69422` 对平台 id `...C0DE` 与 `...C0DF`**
@@ -52,7 +52,7 @@
 
 **⇒ 三层**：
 ```text
-插件侧 ⇒ **`OLMOD_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）**
+插件侧 ⇒ **`恶性病毒禁止使用_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）**
 服务端 ⇒ **`xuid`（C# AuthServer 的顺序账号 id，`69420` 等）**
 ⇒ **⇒ 所以【两个数字【没有**映射】
 ```
@@ -385,7 +385,7 @@ bool configureWorldSpawn(
 
 ## 七、关键结论
 
-1. **⭐⭐⭐ "那个发送者不能用 xuid 命名自己，而这是测出来的，不是假设的：客户端插件知道 `OLMOD_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）而服务器知道 `out.exe` 放进它 `connect` 串里的 xuid（C# AuthServer 顺序发出的账号 id）—— 一场实机跑过 `xuid=69420`/`69422` 对平台 id `...C0DE`/`...C0DF`，它们是不同的数字而两个进程里没有一个同时持有两者"`**。
+1. **⭐⭐⭐ "那个发送者不能用 xuid 命名自己，而这是测出来的，不是假设的：客户端插件知道 `恶性病毒禁止使用_PLATFORM_USER_ID`（`0x01100001DEADC0DE`）而服务器知道 `out.exe` 放进它 `connect` 串里的 xuid（C# AuthServer 顺序发出的账号 id）—— 一场实机跑过 `xuid=69420`/`69422` 对平台 id `...C0DE`/`...C0DF`，它们是不同的数字而两个进程里没有一个同时持有两者"`**。
 2. **⭐⭐⭐ "两条路径给同一个数（§408）vs 两条路径没有映射（§457）"** —— 一个极精确的对照。
 3. **⭐⭐ "按 peer 地址解析，那是两半都共享的东西：一个控制请求与该客户端的游戏连接从同一台机器到达 ⇒ 对每一个远端玩家精确，只在与彼此同机的客户端之间歧义"`**。
 4. **⭐⭐⭐ "在那个歧义中它取最低的 Active 槽并【说出来】**"（`NoclipResolution::ambiguous`）—— 第三次"暴露不确定性"（与 §405/§423 同族）；而 **`NoclipResolution` 的三元组让调用者能校验**。
@@ -400,7 +400,7 @@ bool configureWorldSpawn(
 ## 八、未闭合点
 
 - `sendRawCommand` 的 `.hpp` 注释是否应该更新（我判断是的）。
-- `OLMOD_PLATFORM_USER_ID` 的固定值 `0x01100001DEADC0DE`。
+- `恶性病毒禁止使用_PLATFORM_USER_ID` 的固定值 `0x01100001DEADC0DE`。
 - `V1.101` 工作流 C 的完整记录。
 - `configureWorldSpawn` 第一个重载的调用者。
 - `sv_main_mp.hpp` 1100 行之后未读取（**共 `1793` 行**）。

@@ -1,6 +1,6 @@
 import re
 
-with open(r"_e1_regression\ol-mod-olfinal\src\game_server\server_mp\sv_snapshot_mp.cpp", "r", encoding="utf-8") as f:
+with open(r"_e1_regression\恶性病毒禁止使用\src\game_server\server_mp\sv_snapshot_mp.cpp", "r", encoding="utf-8") as f:
     text = f.read()
 
 pos = text.find("void SvSnapshotBuilder::writePlayerState")

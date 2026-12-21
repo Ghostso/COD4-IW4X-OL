@@ -74,14 +74,14 @@ Injector32.exe 对**参数个数**敏感
 #   旁证：`runtime.md:57`「第二进程还使用 CODOL `WinMain` 原生支持的 `-qa` 参数
 #   越过 TCLS-only 启动门槛，不另行 patch `WIN_NO_TCLS` 分支」；
 #   另有 `ClientProcessPatches.cpp:1766` `publishTclsMapping()`
-#   （`TCLS_SHAREDMEMEMORY<pid>` 共享内存，`OLMOD_TCLS_BLOB`，默认关）。
+#   （`TCLS_SHAREDMEMEMORY<pid>` 共享内存，`恶性病毒禁止使用_TCLS_BLOB`，默认关）。
 ```
 
 ★★★ **⇒ 两条独立证据：**
 ```
 ① runtime.md:57 —— 用原生 -qa 越过 TCLS-only 门槛（不 patch WIN_NO_TCLS）
 ② ClientProcessPatches.cpp:1766 publishTclsMapping()
-   → TCLS_SHAREDMEMEMORY<pid> 共享内存，OLMOD_TCLS_BLOB，默认关
+   → TCLS_SHAREDMEMEMORY<pid> 共享内存，恶性病毒禁止使用_TCLS_BLOB，默认关
 ```
 
 ★★ **⇒ 第 ② 条印证了记忆里"`OpenFileMapping TCLS_SHAREDMEMEMORY<pid>` 是全流程的钥匙"。**
@@ -99,7 +99,7 @@ Injector32.exe 对**参数个数**敏感
 #    (nt10.py:732-759) and uses it verbatim -- decrypt <- aes_out, requestHmac <- hmac_out,
 #    encrypt <- aes_in, responseHmac <- hmac_in, responseId <- challenge"
 #   "We keep that whole channel and change only who writes the file: ... this backend
-#    simply consumes the same file." / "Path: OLMOD_LSG_SECRETS, defaulting to ./secrets.txt."
+#    simply consumes the same file." / "Path: 恶性病毒禁止使用_LSG_SECRETS, defaulting to ./secrets.txt."
 # ⇒ **这就是 `[100] 无法连接大厅服务` 的正解**：不是把 backend 删掉，而是把这份密钥喂给它。
 #   默认值 "./secrets.txt" 是相对客户端 CWD(D:\repo\03-live\client\TESTOL) 的 ⇒ 必须给绝对路径。
 ```
@@ -113,7 +113,7 @@ Injector32.exe 对**参数个数**敏感
 
 ★★ **⇒ 且揭示了一个**陷阱**：**
 ```
-OLMOD_LSG_SECRETS 默认 "./secrets.txt"
+恶性病毒禁止使用_LSG_SECRETS 默认 "./secrets.txt"
         ↓
 相对**客户端 CWD**（D:\repo\03-live\client\TESTOL）
         ↓
@@ -124,10 +124,10 @@ OLMOD_LSG_SECRETS 默认 "./secrets.txt"
 
 ```python
 # 三个变量的取舍（依据 1A-DSH\HANDOFF-20261005-1510.md §3）：
-#   · OLMOD_LSG_SECRETS      = 绝对路径（必设，否则 backend 派生不出正确密钥 ⇒ [100]）
-#   · OLMOD_EXTERNAL_AUTH3   必须**清掉**：它会让 backend 放弃 claim `lsg.`/`lobby.`
+#   · 恶性病毒禁止使用_LSG_SECRETS      = 绝对路径（必设，否则 backend 派生不出正确密钥 ⇒ [100]）
+#   · 恶性病毒禁止使用_EXTERNAL_AUTH3   必须**清掉**：它会让 backend 放弃 claim `lsg.`/`lobby.`
 #                            （Servers.cpp:164-169）⇒ 大厅又回到我方 Python，白装
-#   · OLMOD_CLAIM_LEGACY_AUTH 不设：Servers.cpp 里我加的默认门 = **不抢认证**
+#   · 恶性病毒禁止使用_CLAIM_LEGACY_AUTH 不设：Servers.cpp 里我加的默认门 = **不抢认证**
 #                            ⇒ `formal-zone-auth.codol.qq.com` 继续由我方 fake_auth_tls.py 服务
 ```
 
@@ -135,15 +135,15 @@ OLMOD_LSG_SECRETS 默认 "./secrets.txt"
 
 | 变量 | 动作 | 原因 |
 |---|---|---|
-| **`OLMOD_LSG_SECRETS`** | **设为绝对路径** | 必设，否则 backend 派生不出密钥 ⇒ **`[100]`** |
-| **`OLMOD_EXTERNAL_AUTH3`** | ★★★ **必须清掉**（`pop`） | 会让 backend **放弃 claim `lsg.`/`lobby.`**（`Servers.cpp:164-169`）⇒ 大厅又回到我方 Python，**白装** |
-| **`OLMOD_CLAIM_LEGACY_AUTH`** | ★ 不设 | 默认门 = **不抢认证** ⇒ `formal-zone-auth` 继续由 `fake_auth_tls.py` 服务 |
+| **`恶性病毒禁止使用_LSG_SECRETS`** | **设为绝对路径** | 必设，否则 backend 派生不出密钥 ⇒ **`[100]`** |
+| **`恶性病毒禁止使用_EXTERNAL_AUTH3`** | ★★★ **必须清掉**（`pop`） | 会让 backend **放弃 claim `lsg.`/`lobby.`**（`Servers.cpp:164-169`）⇒ 大厅又回到我方 Python，**白装** |
+| **`恶性病毒禁止使用_CLAIM_LEGACY_AUTH`** | ★ 不设 | 默认门 = **不抢认证** ⇒ `formal-zone-auth` 继续由 `fake_auth_tls.py` 服务 |
 
 ★★★ **⇒ 这是**极其精妙的配置权衡**：**
 ```
-OLMOD_LSG_SECRETS      →  设（喂密钥）
-OLMOD_EXTERNAL_AUTH3   →  ★ 清掉（否则 backend 让出大厅）
-OLMOD_CLAIM_LEGACY_AUTH →  ★ 不设（否则 backend 抢认证）
+恶性病毒禁止使用_LSG_SECRETS      →  设（喂密钥）
+恶性病毒禁止使用_EXTERNAL_AUTH3   →  ★ 清掉（否则 backend 让出大厅）
+恶性病毒禁止使用_CLAIM_LEGACY_AUTH →  ★ 不设（否则 backend 抢认证）
 ```
 
 ★★ **⇒ 目标：**backend 管大厅 + 我方 Python 管认证**。**
@@ -153,9 +153,9 @@ OLMOD_CLAIM_LEGACY_AUTH →  ★ 不设（否则 backend 抢认证）
 ```python
 _secrets = globals().get("SECRETS_PATH") or os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "secrets.txt")
-os.environ["OLMOD_LSG_SECRETS"] = _secrets
-os.environ.pop("OLMOD_EXTERNAL_AUTH3", None)
-os.environ.pop("OLMOD_CLAIM_LEGACY_AUTH", None)
+os.environ["恶性病毒禁止使用_LSG_SECRETS"] = _secrets
+os.environ.pop("恶性病毒禁止使用_EXTERNAL_AUTH3", None)
+os.environ.pop("恶性病毒禁止使用_CLAIM_LEGACY_AUTH", None)
 ```
 
 ★★★ **⇒ 三行代码完全对应三条取舍。**
@@ -163,7 +163,7 @@ os.environ.pop("OLMOD_CLAIM_LEGACY_AUTH", None)
 
 ---
 
-## 四、★★★★★ `OLMOD_SERVE_PRIVATE_PROFILE` 的**三轮实测**（第 1455–1474 行）
+## 四、★★★★★ `恶性病毒禁止使用_SERVE_PRIVATE_PROFILE` 的**三轮实测**（第 1455–1474 行）
 
 ### 4.1 ★★★ 背景（第 1455–1457 行）
 
@@ -257,7 +257,7 @@ os.environ.pop("OLMOD_CLAIM_LEGACY_AUTH", None)
 ### 4.5 ★★ 最终设置（第 1474 行）
 
 ```python
-os.environ["OLMOD_SERVE_PRIVATE_PROFILE"] = "1"
+os.environ["恶性病毒禁止使用_SERVE_PRIVATE_PROFILE"] = "1"
 ```
 
 ★★ **⇒ 尽管前面说"永久置 0"，这里设的是 **`"1"`** ——**
@@ -265,7 +265,7 @@ os.environ["OLMOD_SERVE_PRIVATE_PROFILE"] = "1"
 
 ---
 
-## 五、★★★★★ `OLMOD_PUBLIC_PROFILE_MODE` 的**四种发法**（第 1475–1513 行）
+## 五、★★★★★ `恶性病毒禁止使用_PUBLIC_PROFILE_MODE` 的**四种发法**（第 1475–1513 行）
 
 ### 5.1 ★★★ 背景事故（第 1477–1480 行，逐字）
 
@@ -332,7 +332,7 @@ owner = 0xE7C8A98A6B4C2D0E   ← ★★★ Demonware 账号 ID
 #   前导**；`prefixed` 则用了平台 id（不是它请求的 DW id）⇒ 被静默丢弃。
 #   正确发法 = **正确 owner + 规范体**，缺一不可 —— `canonical` 把两半补齐。
 #   （10-05 的 off/body 两轮实验记录保留在上面，不删。）
-os.environ["OLMOD_PUBLIC_PROFILE_MODE"] = "canonical"
+os.environ["恶性病毒禁止使用_PUBLIC_PROFILE_MODE"] = "canonical"
 ```
 
 ★★★★★ **⇒ 最终定案：**
@@ -362,9 +362,9 @@ canonical 把两半补齐
 | 6 | 测量 build | **`1649370`** |
 | 7 | ★★ 旁证 | `runtime.md:57` / `ClientProcessPatches.cpp:1766 publishTclsMapping()` |
 | 8 | ★★★★★ **`[100]` 正解** | **不是删 backend，而是把密钥喂给它** |
-| 9 | ★★ `OLMOD_LSG_SECRETS` | **必须绝对路径**（默认相对 CWD） |
-| 10 | ★★★ `OLMOD_EXTERNAL_AUTH3` | **必须清掉**（否则 backend 让出大厅） |
-| 11 | ★★★ `OLMOD_CLAIM_LEGACY_AUTH` | **不设**（否则抢认证） |
+| 9 | ★★ `恶性病毒禁止使用_LSG_SECRETS` | **必须绝对路径**（默认相对 CWD） |
+| 10 | ★★★ `恶性病毒禁止使用_EXTERNAL_AUTH3` | **必须清掉**（否则 backend 让出大厅） |
+| 11 | ★★★ `恶性病毒禁止使用_CLAIM_LEGACY_AUTH` | **不设**（否则抢认证） |
 | 12 | ★ 等级位置 | **secure 档案**（`service 8 task 2`） |
 | 13 | ★★★★★ `8/2` 三轮实测 | ① `80/119` ② `80/173` ③ 32,983 B 真件 |
 | 14 | ★★★ 结论 | **`8/2` 回非空档案 ⇒ 客户端就死** |

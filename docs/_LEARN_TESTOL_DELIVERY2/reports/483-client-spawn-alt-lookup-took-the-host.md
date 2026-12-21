@@ -391,7 +391,7 @@ for (const auto &base : { loadout.primary, loadout.secondary })
 ### 6.1 那段
 
 ```cpp
-// OLMOD(section-84): +0x98 is 3.3.3.3's. On out.exe the field is at
+// 恶性病毒禁止使用(section-84): +0x98 is 3.3.3.3's. On out.exe the field is at
 // +0xAC -- read off its own height family, seven functions at
 // 0x004104B0..0x004105D0 that all do `fld [eax+0ACh]` and multiply
 // by 15/70/50/30/60/40/11, the same seven constants in the same

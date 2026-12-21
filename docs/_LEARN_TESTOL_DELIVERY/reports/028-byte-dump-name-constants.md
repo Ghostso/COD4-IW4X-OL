@@ -55,10 +55,10 @@ launch_chain.py:377               "Easily_"       ← ★★★ 失配
 
 ★★★ **`launch_chain.py` 的 `"Easily_"` 破坏了这个同步 ⇒ 进不去服。**
 
-### 名字 2：**统计名**（`OLMOD_STATS_SELF_NAME`）—— 榜单显示
+### 名字 2：**统计名**（`恶性病毒禁止使用_STATS_SELF_NAME`）—— 榜单显示
 
 ```
-位置：Alwaysoffline @0x3B5C28 = "OLMOD_STATS_SELF_NAME"
+位置：Alwaysoffline @0x3B5C28 = "恶性病毒禁止使用_STATS_SELF_NAME"
 默认值：'Lifetime' 在 0x3B5C40（紧邻，是默认值的一部分）
 用途：Stats/Friends2 的生涯榜名字
 要求：★ 与认证名**无关**
@@ -67,19 +67,19 @@ launch_chain.py:377               "Easily_"       ← ★★★ 失配
 ### ★★★ 逐字节证据（`0x3B5BF8..0x3B5C60`）
 
 ```
-0x3B5BF8  26  "OLMOD_STATS_SELF_PRESTIGE"
-0x3B5C14  18  "OLMOD_STATS_SELF_ID"
-0x3B5C28  20  "OLMOD_STATS_SELF_NAME"
+0x3B5BF8  26  "恶性病毒禁止使用_STATS_SELF_PRESTIGE"
+0x3B5C14  18  "恶性病毒禁止使用_STATS_SELF_ID"
+0x3B5C28  20  "恶性病毒禁止使用_STATS_SELF_NAME"
 0x3B5C3C  (4 字节重叠)  ← "Lifetime" 从这里开始（0x3B5C40 的 'L' 在 0x3B5C3C+4）
-0x3B5C4C  15  "OLMOD_STATS_SELF_XP"
+0x3B5C4C  15  "恶性病毒禁止使用_STATS_SELF_XP"
 0x3B5C60  22  "Stats::readStatsByRank"
 0x3B5C78  24  "Stats::readStatsForEntity"
 0x3B5C94  4   "clan"
 0x3B5C9C  46  "Stats 4/4: args unparsable; answering empty (unchanged)."
 ```
 
-★★★ **`Lifetime` 就在 `OLMOD_STATS_SELF_NAME` 之后 4 字节处** ——
-**它是 `OLMOD_STATS_SELF_NAME` 的**默认值**！
+★★★ **`Lifetime` 就在 `恶性病毒禁止使用_STATS_SELF_NAME` 之后 4 字节处** ——
+**它是 `恶性病毒禁止使用_STATS_SELF_NAME` 的**默认值**！
 
 ★★ **⇒ `Lifetime` 是**统计榜的默认显示名**，与认证名无关。**
 
@@ -115,7 +115,7 @@ launch_chain.py:377               "Easily_"       ← ★★★ 失配
 
 ┌──────────────────────────────────────────────────────────────┐
 │ 名字 2：统计名  "Lifetime"（默认）                            │
-│   来源：OLMOD_STATS_SELF_NAME 的默认值（@0x3B5C40）           │
+│   来源：恶性病毒禁止使用_STATS_SELF_NAME 的默认值（@0x3B5C40）           │
 │   消费：Stats/Friends2 生涯榜                                 │
 │   ★ 与名字 1/3 无关，可独立设置                               │
 └──────────────────────────────────────────────────────────────┘
@@ -131,10 +131,10 @@ launch_chain.py:377               "Easily_"       ← ★★★ 失配
 
 ```python
 # 现状
-display_name = os.environ.get("OLMOD_DISPLAY_NAME", "Easily_")
+display_name = os.environ.get("恶性病毒禁止使用_DISPLAY_NAME", "Easily_")
 
 # 改为
-display_name = os.environ.get("OLMOD_DISPLAY_NAME", "SGamingSH0X")
+display_name = os.environ.get("恶性病毒禁止使用_DISPLAY_NAME", "SGamingSH0X")
 ```
 
 ★★ **优点**：一行改动，与二进制常量对齐。
@@ -143,8 +143,8 @@ display_name = os.environ.get("OLMOD_DISPLAY_NAME", "SGamingSH0X")
 ### 方案 B：设环境变量（零改动）
 
 ```cmd
-set OLMOD_DISPLAY_NAME=SGamingSH0X
-set OLMOD_DISPLAY_NAME_ENC=utf-8
+set 恶性病毒禁止使用_DISPLAY_NAME=SGamingSH0X
+set 恶性病毒禁止使用_DISPLAY_NAME_ENC=utf-8
 ```
 
 ★★ **优点**：**不改任何文件**。
@@ -179,12 +179,12 @@ set OLMOD_DISPLAY_NAME_ENC=utf-8
 
 | # | 位置 | 内容 | 结论 |
 |---|---|---|---|
-| 1 | `launch_chain.py:377` | `os.environ.get("OLMOD_DISPLAY_NAME", "Easily_")` | ★★★ 失配源 |
+| 1 | `launch_chain.py:377` | `os.environ.get("恶性病毒禁止使用_DISPLAY_NAME", "Easily_")` | ★★★ 失配源 |
 | 2 | `launch_chain.py` 全文 | `SGamingSH0X` **0 次** | ★★★ 完全缺失 |
 | 3 | `Alwaysoffline @0x3B2F50` | `SGamingSH0X` | ★★★ 二进制权威值 |
-| 4 | `Alwaysoffline @0x3B5C28` | `OLMOD_STATS_SELF_NAME` | 统计名变量 |
+| 4 | `Alwaysoffline @0x3B5C28` | `恶性病毒禁止使用_STATS_SELF_NAME` | 统计名变量 |
 | 5 | `Alwaysoffline @0x3B5C40` | `Lifetime` | ★ 统计名默认值 |
-| 6 | `Alwaysoffline @0x3B2F64` | `OLMOD_PLATFORM_USER_ID` | 平台 ID |
+| 6 | `Alwaysoffline @0x3B2F64` | `恶性病毒禁止使用_PLATFORM_USER_ID` | 平台 ID |
 | 7 | `launch_chain.py:158`（force_display_name.py） | `AdministraClient` | 扫描串默认值 |
 
 ---
@@ -199,7 +199,7 @@ set OLMOD_DISPLAY_NAME_ENC=utf-8
 launcher  "Easily_"        ← 唯一失配
 ```
 
-**修法：设 `OLMOD_DISPLAY_NAME=SGamingSH0X`（零文件改动）。**
+**修法：设 `恶性病毒禁止使用_DISPLAY_NAME=SGamingSH0X`（零文件改动）。**
 
 ### 2. ★★★ 三个名字必须分清
 
@@ -233,6 +233,6 @@ launcher  "Easily_"        ← 唯一失配
 - [ ] ★★★ **`force_display_name.py` 的 `--needle` 在 `launch_chain.py` 里能否传**
       （当前 `L388` 只有 `--watch` / `--apply` / `--encoding`）
 - [ ] ★★ **本机账户名对应的客户端自造名**（需要实际启动客户端确认）
-- [ ] ★★ **`OLMOD_STATS_SELF_NAME` 的默认值完整字节**（`Lifetime` + 什么？）
+- [ ] ★★ **`恶性病毒禁止使用_STATS_SELF_NAME` 的默认值完整字节**（`Lifetime` + 什么？）
 - [ ] ★ **`Stats::readStatsByRank` / `readStatsForEntity` 的实现**
-- [ ] ★ **`OLMOD_STATS_*` 共 8 个变量的完整清单**（报告 026 已列 34 个中的 8 个）
+- [ ] ★ **`恶性病毒禁止使用_STATS_*` 共 8 个变量的完整清单**（报告 026 已列 34 个中的 8 个）

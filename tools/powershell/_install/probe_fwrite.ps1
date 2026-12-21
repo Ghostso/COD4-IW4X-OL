@@ -3,7 +3,7 @@ $ws = 'D:\BaiduNetdiskDownload\使命召唤OL'
 $log = Join-Path $ws '_probe_fwrite.log'
 Set-Content -LiteralPath $log -Value 'START' -Encoding UTF8
 function L($m) { Add-Content -LiteralPath $log -Value $m -Encoding UTF8 }
-$repo = 'F:\桌面\ol\ol-mod-olfinal'
+$repo = 'F:\桌面\ol\恶性病毒禁止使用'
 L ('whoami=' + (whoami))
 L ('repo exists=' + (Test-Path $repo))
 try {

@@ -3,7 +3,7 @@
 **任务**：COMBAT-P1-B1（**仅授权 B-1**）
 **日期**：2026-10-11
 **授权范围**：仅新增 `EngineBindings::bind()` 门禁前的**可选只读采样代码**。未构建、未部署、未启动/附加/注入任何进程。
-**修改对象**：**F**（活动基准）`F:\桌面\ol\ol-mod-olfinal\src\game_server\EngineBindings.cpp`
+**修改对象**：**F**（活动基准）`F:\桌面\ol\恶性病毒禁止使用\src\game_server\EngineBindings.cpp`
 **未触碰**：D（冻结副本）、`EngineBindings.hpp`、任何 RVA/ABI/守卫/协议常量/网络逻辑、任何导出、`GOLDEN-LOBBY-001`、`REF_LOBBY_KIT`、既有日志与历史证据。
 
 ---
@@ -13,7 +13,7 @@
 | 检查项 | 结果 |
 |---|---|
 | `COMBAT_P1_B1_SOURCE_DIFF.md` / `_SAFETY_REVIEW.md` / `_TEST_PLAN.md` / `_SHA256_MANIFEST.txt` | **均不存在**（工作区根、F、D 三处递归检索 0 命中） |
-| 源码中是否已有采样代码（`OLMOD_COMBAT_P0_SAMPLE` / `image-sample` / `SampleHostImageIdentity` / `HostImageSample`） | **0 命中**（F 与 D 均查） |
+| 源码中是否已有采样代码（`恶性病毒禁止使用_COMBAT_P0_SAMPLE` / `image-sample` / `SampleHostImageIdentity` / `HostImageSample`） | **0 命中**（F 与 D 均查） |
 | `EngineBindings.cpp` 实施前工作区状态 | 工作区 blob == HEAD blob（`cc679b5db6635f975f8f7861e63547413a2a2002`），**未修改** |
 ⇒ 未发现既有 B-1 交付物或源码差异，因此在**本轮**实施。
 
@@ -52,7 +52,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
         module_ = reinterpret_cast<std::uint8_t *>(GetModuleHandleW(nullptr));
 
         // AUTHORISED COMBAT-P1 B-1 DIAGNOSTIC. Read-only and opt-in: returns immediately
-        // unless OLMOD_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
+        // unless 恶性病毒禁止使用_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
         // consulted by any condition below; the gate and every guard are unchanged.
         SampleHostImageIdentity(module_);
 
@@ -75,7 +75,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3645|     }
 3646| 
 3647|     // ============================================================================
-3648|     // OLMOD(combat-p1-b1-readonly-image-sample): AUTHORISED DIAGNOSTIC; OFF BY DEFAULT.
+3648|     // 恶性病毒禁止使用(combat-p1-b1-readonly-image-sample): AUTHORISED DIAGNOSTIC; OFF BY DEFAULT.
 3649|     //
 3650|     // Why it exists: on the 2026-10-10 runs, EngineBindings::bind() returned false at one
 3651|     // of three SILENT early returns (module / DOS magic / the single NT "if"), so the log
@@ -84,7 +84,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3654|     // own PE headers and two RVA byte ranges, then writes one log line per item.
 3655|     //
 3656|     // It is deliberately NOT part of the binding decision:
-3657|     //   * gated on the environment variable OLMOD_COMBAT_P0_SAMPLE == "1";
+3657|     //   * gated on the environment variable 恶性病毒禁止使用_COMBAT_P0_SAMPLE == "1";
 3658|     //   * when that variable is absent or not exactly "1", it returns BEFORE reading or
 3659|     //     logging anything, so bind() behaviour is unchanged;
 3660|     //   * it never writes memory, never changes page protection, never publishes a
@@ -95,7 +95,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3665|     // ============================================================================
 3666|     namespace
 3667|     {
-3668|         constexpr const char *HostImageSampleSwitch = "OLMOD_COMBAT_P0_SAMPLE";
+3668|         constexpr const char *HostImageSampleSwitch = "恶性病毒禁止使用_COMBAT_P0_SAMPLE";
 3669|         constexpr std::uint32_t HostImageSampleComFrameRva = 0x000FEA20;
 3670|         constexpr std::uint32_t HostImageSampleClientPatchRva = 0x0008371A;
 3671|         // Probe expectation copied from ClientProcessPatches.cpp:207-211
@@ -134,7 +134,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3704| 
 3705|         void HostImageSampleLog(const std::string &message)
 3706|         {
-3707|             OlMod::RuntimeLog::write(OlMod::RuntimeLog::Channel::GameServer, message);
+3707|             恶性病毒禁止使用::RuntimeLog::write(恶性病毒禁止使用::RuntimeLog::Channel::GameServer, message);
 3708|         }
 3709| 
 3710|         // SEH-guarded byte copy. No object with a destructor may live inside __try
@@ -367,7 +367,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3937| 
 3938|     bool EngineBindings::bind()
 3939|     {
-3940|         // OLMOD(engine-binding-transaction): resolved pointers are staged in
+3940|         // 恶性病毒禁止使用(engine-binding-transaction): resolved pointers are staged in
 3941|         // this long-lived adapter, but validity is published only after build,
 3942|         // prefix, runtime-slot, message, and glass-bridge checks all succeed.
 3943|         // A failed rebind must also revoke a previously committed publication.
@@ -375,7 +375,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 3945|         module_ = reinterpret_cast<std::uint8_t *>(GetModuleHandleW(nullptr));
 3946| 
 3947|         // AUTHORISED COMBAT-P1 B-1 DIAGNOSTIC. Read-only and opt-in: returns immediately
-3948|         // unless OLMOD_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
+3948|         // unless 恶性病毒禁止使用_COMBAT_P0_SAMPLE == "1". Its output goes to the log only and is NOT
 3949|         // consulted by any condition below; the gate and every guard are unchanged.
 3950|         SampleHostImageIdentity(module_);
 3951| 
@@ -402,7 +402,7 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 
 | 情形 | 行为 |
 |---|---|
-| `OLMOD_COMBAT_P0_SAMPLE` **不存在** | `GetEnvironmentVariableA` 返回 0 ⇒ **立即 return**：不读内存、不写日志、不建字符串、不调用任何 Win32 查询 API |
+| `恶性病毒禁止使用_COMBAT_P0_SAMPLE` **不存在** | `GetEnvironmentVariableA` 返回 0 ⇒ **立即 return**：不读内存、不写日志、不建字符串、不调用任何 Win32 查询 API |
 | 设为 `"0"` / `""` / `"true"` / `"1 "` / 长度 ≠ 1 | **立即 return**（只接受**恰好**一个字符 `'1'`） |
 | 设为 `"1"` | 进入采样；仍**只读**、只写日志、返回值忽略 |
 
@@ -456,8 +456,8 @@ hunk 2: @@ -3653,4 +3944,10 @@ namespace CodolGameServer
 **完整差异可复现命令（只读）**
 
 ```
-git -C "F:\桌面\ol\ol-mod-olfinal" diff -U3 -- src/game_server/EngineBindings.cpp
-git -C "F:\桌面\ol\ol-mod-olfinal" hash-object src/game_server/EngineBindings.cpp
+git -C "F:\桌面\ol\恶性病毒禁止使用" diff -U3 -- src/game_server/EngineBindings.cpp
+git -C "F:\桌面\ol\恶性病毒禁止使用" hash-object src/game_server/EngineBindings.cpp
 ```
 
 ---

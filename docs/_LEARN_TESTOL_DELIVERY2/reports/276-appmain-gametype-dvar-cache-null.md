@@ -9,7 +9,7 @@
 ### 2.1 那段完整因果
 
 ```php
-// OLMOD(section-79-ui-dvar-cache): THE CLIENT'S GAMETYPE DVAR CACHE, AND WHY
+// 恶性病毒禁止使用(section-79-ui-dvar-cache): THE CLIENT'S GAMETYPE DVAR CACHE, AND WHY
 // A LEVEL LOAD FAULTS WITHOUT IT.
 //
 // Every cycle that lost the client died at 0x0043204F with edx = 0, which is
@@ -93,7 +93,7 @@ return !(size == 1 && value[0] == '0');
 ## 四、**"必须能看到引擎赢"**（本组第二重要）
 
 ```php
-// OLMOD(section-79d): AND IT MUST BE ABLE TO SEE THE ENGINE WIN.
+// 恶性病毒禁止使用(section-79d): AND IT MUST BE ABLE TO SEE THE ENGINE WIN.
 // The first version repaired on the first frame the cache was NULL, which
 // makes the question "does the engine ever fill it on its own?" permanently
 // unanswerable -- the repair always gets there first. Hold off for a while,
@@ -269,7 +269,7 @@ snprintf(done, ..., "client gametype dvar cache repair RETURNED cache=0x%08X", a
 ## 七、`clientUiDvarRepairDelayMs` 的**第七种解析**
 
 ```php
-const auto size = GetEnvironmentVariableA("OLMOD_CLIENT_UI_DVAR_REPAIR_DELAY_MS", value.data(), 16);
+const auto size = GetEnvironmentVariableA("恶性病毒禁止使用_CLIENT_UI_DVAR_REPAIR_DELAY_MS", value.data(), 16);
 if (size == 0 || size >= value.size()) return 30000u;
 const auto parsed = std::strtoul(value.data(), nullptr, 10);
 return (uint32)parsed;
@@ -308,8 +308,8 @@ const auto read = [](const char *name, uint16 &output) {
     output = (uint16)parsed;
     return true;
 };
-if (!read("OLMOD_GLASS_DAMAGE_TO_WEAKEN", thresholds.weaken) ||
-    !read("OLMOD_GLASS_DAMAGE_TO_DESTROY", thresholds.destroy) ||
+if (!read("恶性病毒禁止使用_GLASS_DAMAGE_TO_WEAKEN", thresholds.weaken) ||
+    !read("恶性病毒禁止使用_GLASS_DAMAGE_TO_DESTROY", thresholds.destroy) ||
     thresholds.weaken > thresholds.destroy)
     return nullopt;
 ```
@@ -431,7 +431,7 @@ attemptCount < 3
 5. **"如果这永远停止打印，修复是应该删除的死代码"** —— 明确的自删除条件。
 6. **`by=THE ENGINE` / `by=repair`** —— 一行日志回答"谁填的"。
 7. **"故意在调用前记录"** —— 与 §249 同族；而 `repaired = true` 也在调用前。
-8. **`OLMOD_CLIENT_UI_DVAR_REPAIR_DELAY_MS` 的 `strtoul` 不检查** —— `"abc"` ⇒ 0 ⇒ 立即修复（破坏设计）。
+8. **`恶性病毒禁止使用_CLIENT_UI_DVAR_REPAIR_DELAY_MS` 的 `strtoul` 不检查** —— `"abc"` ⇒ 0 ⇒ 立即修复（破坏设计）。
 9. **同一个文件里 `glassDamageThresholds` 用正确的 `from_chars` + 全消费** —— 对照组。
 10. **玻璃默认 `25/100` 是从 Ghosts 借来的**，等 `glass_map`（type 17）。
 11. **`runDObjLocationalProbe` 的三段射线**，而 §272 的 `fraction=0.437363 partGroup=5` 是段 2 且数学闭合（命中在轴内 8 单位）。

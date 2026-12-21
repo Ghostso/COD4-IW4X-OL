@@ -174,7 +174,7 @@ marketplace 服务一旦解析失败，客户端是**整块停止工作**，根�
 
 * 三方 C# `CodolLocalLobbyServer.cs` 的 `gameStartData` 是**不透明抓包常量**，
   且其 `lsg.log` 里**根本没有 `service=11`** —— 他们自己没验证过房间/剧情路径；
-* ol-mod `Servers.cpp:340-365`：`RoomEvent::Ready` → `sharedRoomClient_.setReady(...)`；
+* 恶性病毒禁止使用 `Servers.cpp:340-365`：`RoomEvent::Ready` → `sharedRoomClient_.setReady(...)`；
   booking → `sharedRoomClient_.setReady(...) + bookingDispatcher_.submit(...)`；
   `sharedRoomClient_.connect(identity, DedicatedControl::configuredClientBridgePort())`
   走的是**另一个端口**，不是 3074，也不是 28960。
@@ -215,16 +215,16 @@ Copy-Item "F:\桌面\ol\新建文件夹\evidence\firingrange-gamestate.bin" `
 需要的素材（**不在本机**）：
 
 ```
-ol-mod  src/game_server/                     整套战斗服（sv_main_mp / sv_snapshot_mp /
+恶性病毒禁止使用  src/game_server/                     整套战斗服（sv_main_mp / sv_snapshot_mp /
                                              sv_collision_mp / NativePmoveBindings …）
         .agents/research/playable_architecture.md
         src/network/DedicatedControl.*        ★ 端口 + 帧格式在这里
 ```
 
-原包 `E:\handoff2\ol-mod-olfinal.zip` **在本机已不存在**（E: 盘已清理）。
-`F:\桌面\ol\新建文件夹\` 只有三方 C# 参考 + 录像证据，**没有 ol-mod 源码**。
+原包 `E:\handoff2\恶性病毒禁止使用.zip` **在本机已不存在**（E: 盘已清理）。
+`F:\桌面\ol\新建文件夹\` 只有三方 C# 参考 + 录像证据，**没有 恶性病毒禁止使用 源码**。
 
-⇒ 要推进这条线，需要先拿到 ol-mod 仓库（或其 `src/game_server/` +
+⇒ 要推进这条线，需要先拿到 恶性病毒禁止使用 仓库（或其 `src/game_server/` +
 `.agents/research/`）。在没有它之前，**不要凭猜实现 booking 帧格式**
 （与 SKU 页同类风险：错格式会让整条匹配链死掉且本会话不恢复）。
 
@@ -246,7 +246,7 @@ ol-mod  src/game_server/                     整套战斗服（sv_main_mp / sv_s
    → 需要 hook 客户端解析器，别再猜键名（TAKEOVER §12.4）
 
 ④ dedicated booking 控制面（§3.2）
-   前提：先拿到 ol-mod src/game_server/
+   前提：先拿到 恶性病毒禁止使用 src/game_server/
 
 ⑤ 未映射服务 3/* 9/* 10/20 28/* 29/10 102/*（P3）
 ```

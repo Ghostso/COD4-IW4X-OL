@@ -110,11 +110,11 @@ D:\BaiduNetdiskDownload\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By 
 
 ---
 
-## 3. 参考样本：1.1.1.13 服务端（1113）
+## 3. 参考样本：恶性病毒禁止使用 服务端（1113）
 
 | 项目 | 值 | 证据 |
 |---|---|---|
-| 完整路径 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\dedicated\bin\codol_dedrun.exe` | VERIFIED |
+| 完整路径 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\dedicated\bin\codol_dedrun.exe` | VERIFIED |
 | 同目录 `codol_dedrun_next.exe` | 与主 EXE 字节一致 | VERIFIED |
 | 大小 | 8,622,389 字节 | VERIFIED |
 | SHA-256 | `a96c5dfb5386f166a0e1d4262b8fdecf9835b856cf1a863f891ead4eda5cb6e9` | VERIFIED |

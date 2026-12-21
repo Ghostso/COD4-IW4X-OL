@@ -9,8 +9,8 @@ import sys
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path(r"F:\桌面\ol\ol-mod-olfinal")
-DCOPY = Path(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal")
+ROOT = Path(r"F:\桌面\ol\恶性病毒禁止使用")
+DCOPY = Path(r"D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用")
 RESULTS = EVIDENCE / "T2_4C_RESULTS.json"
 
 EXPECTED_T23 = {

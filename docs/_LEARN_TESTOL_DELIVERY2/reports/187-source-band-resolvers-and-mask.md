@@ -65,12 +65,12 @@ captureNativeProtectedPlayerStateFlags(state, fallbackPlaintextFlags)
 注释给出三条关键：
 
 1. **"明文写它们会把每个玩家都发布成 ET_INVISIBLE"** —— 必须通过引擎的 SET 访问器；
-2. **"引擎的存储【替换】ol-mod 读 otherFlags 的那个明文字"** ⇒ 调用者必须在原生调用返回后用 `capture...` 交还；
+2. **"引擎的存储【替换】恶性病毒禁止使用 读 otherFlags 的那个明文字"** ⇒ 调用者必须在原生调用返回后用 `capture...` 交还；
 3. **"引擎在那个字里保存状态，所以盲写会丢掉它放在那里的东西"** —— 这是 read 存在的理由。
 
 `captureNativeProtectedPlayerStateFlags` 的注释：
 
-> 原生阶段之后：通过 getter 把引擎更新过的标志取回来，把**它**留在 `ps+0x10` 作为 ol-mod 的明文视图。**读失败就回退到被保护的那个值**，那正是旧行为。
+> 原生阶段之后：通过 getter 把引擎更新过的标志取回来，把**它**留在 `ps+0x10` 作为 恶性病毒禁止使用 的明文视图。**读失败就回退到被保护的那个值**，那正是旧行为。
 
 ## 六、死亡/出生/通用动画的三个入口
 

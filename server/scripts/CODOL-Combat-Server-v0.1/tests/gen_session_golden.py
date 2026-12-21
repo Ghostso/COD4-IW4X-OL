@@ -8,7 +8,7 @@
 派生的一半输入。字节错了客户端就是静默失败——没有报错，只有"连不上"。
 
 因此本版把描述符字节固化成**黄金向量**，并从**已冻结的参考实现**
-（REF_LOBBY_KIT/codol_crypto.py，其来源是 ol-mod MatchmakingService.cpp 与
+（REF_LOBBY_KIT/codol_crypto.py，其来源是 恶性病毒禁止使用 MatchmakingService.cpp 与
 三方 C# CodolLocalLobbyServer.cs）直接生成，避免任何手工转录错误。
 
 用法
@@ -48,8 +48,8 @@ TEMPLATE = '''// CODOL Combat Server v0.1 -- 会话描述符黄金向量（自�
 //   CA_GOLDEN  = bd_common_addr((127,0,0,1), 28960)                 -> 37B
 //   REC_GOLDEN = build_session_record(0x1122334455667788, ...)       -> 258B
 //   FR_GOLDEN  = build_mission_session_object(True)                  -> 268B
-//   NM_GOLDEN  = build_mission_session_object(False)                 -> 237B
-// 上游迁移来源: ol-mod MatchmakingService.cpp:284-310 / :514-558 / :614-629
+//   NM_GOLDEN  = build_mission_session_object(False, address67=True)  -> 280B
+// 上游迁移来源: 恶性病毒禁止使用 MatchmakingService.cpp:284-310 / :514-558 / :614-629
 //               三方 C# CodolLocalLobbyServer.cs:420-488 BuildMissionSessionObject
 namespace Codol.Combat.Codol
 {
@@ -74,11 +74,11 @@ def main():
         game_type=0, max_players=18, current_players=1,
         map_name="mp_crash_tropical", security_key=bytes(range(16)))
     fr = cc.build_mission_session_object(True)
-    nm = cc.build_mission_session_object(False)
+    nm = cc.build_mission_session_object(False, address67=True, map_override="coop_training_mp_cargoship")
     ca = cc.bd_common_addr((127, 0, 0, 1), 28960)
 
     for name, v, want in (("CA", ca, 37), ("REC", rec, 258),
-                          ("FR", fr, 268), ("NM", nm, 237)):
+                          ("FR", fr, 268), ("NM", nm, 280)):
         if len(v) != want:
             raise SystemExit("%s 长度 %d != 期望 %d（参考实现已变，需重新对齐）"
                              % (name, len(v), want))

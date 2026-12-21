@@ -130,7 +130,7 @@ const auto report = [](const char *const term, const std::string &value) {
     if (details != reported)
     {
         reported = details;
-        OlMod::RuntimeLog::write(..., "entitystate projection refused " + details);
+        恶性病毒禁止使用::RuntimeLog::write(..., "entitystate projection refused " + details);
     }
     return std::optional<SvNativeEntityStateProjection>{};
 };

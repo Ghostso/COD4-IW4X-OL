@@ -3,7 +3,7 @@
 > 归属：`14_SERVER_KNOWLEDGE_ATLAS_001`（服务端全景技术档案与证据整合总任务）+ 本扩展任务
 > 生成日期：2026-10-12（Asia/Shanghai）
 > 性质：**只读档案整合**。未启动游戏/服务端/注入器，未读取进程内存，未修改任何原始样本、成功启动基线或工程工作树。
-> 上游任务号：`14_SERVER_KNOWLEDGE_ATLAS_001`；本扩展覆盖 OLD / 2697 / OL-mod / CoD4x / IW4x / 最终版客户端。
+> 上游任务号：`14_SERVER_KNOWLEDGE_ATLAS_001`；本扩展覆盖 OLD / 2697 / 恶性病毒禁止使用 / CoD4x / IW4x / 最终版客户端。
 
 ---
 
@@ -28,7 +28,7 @@
 |---|---|---|---|---|---|
 | S-Old | OLD 原生服务端 `codol_dedrun.exe` | `D:\BaiduNetdiskDownload\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server\dedicated\bin\codol_dedrun.exe` | 8,469,493 | `28366ae992310bfe41d3c8975ec8dbc36e4de202ce438c1266e1a09e335dd98a` | VERIFIED |
 | S-Old-Next | OLD `codol_dedrun_next.exe` | 同目录 | 8,469,493 | 与 S-Old **逐字节相同** | VERIFIED |
-| S-1113 | 1.1.1.13 服务端 `codol_dedrun.exe` | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1.13\CODOL_Server\dedicated\bin\codol_dedrun.exe` | 8,622,389 | `a96c5dfb5386f166a0e1d4262b8fdecf9835b856cf1a863f891ead4eda5cb6e9` | VERIFIED |
+| S-1113 | 恶性病毒禁止使用 服务端 `codol_dedrun.exe` | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_恶性病毒禁止使用\CODOL_Server\dedicated\bin\codol_dedrun.exe` | 8,622,389 | `a96c5dfb5386f166a0e1d4262b8fdecf9835b856cf1a863f891ead4eda5cb6e9` | VERIFIED |
 | S-2697 | 2697 原生服务端 `codol_dedrun.exe` | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher\runtime\game\server2697\native\bin2697\codol_dedrun.exe` | 7,295,919 | `80816711946a5392abab81a625a516f24fb4d649e9b8008fc5a4e506be750ea1` | VERIFIED |
 | S-2697-Mirror | 2697 服务端镜像副本 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_2.6.9.7\CODOL_2697_Launcher\runtime\game\server2697\native\bin2697\codol_dedrun.exe` | 7,295,919 | 与 S-2697 **逐字节相同** | VERIFIED |
 
@@ -40,8 +40,8 @@
 
 | ID | 版本 | 路径 | 大小(B) | SHA-256 | 打包/形态 | 等级 |
 |---|---|---|---|---|---|---|
-| C-1113 | 1.1.1.13 | `...\CODOL-AlphaBuild By Antia\CODOL_Client\codoMP_client_shipRetail.exe` | 20,918,752 | `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6` | 早期客户端 | VERIFIED |
-| C-3333 | 3.3.3.3（QA / title 1004） | `codoMP_client_shipRetail.exe`（ol-mod 运行分发目标） | 7,841,344 | `36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537` | FileVersion 1649370；主 DLL `codoMP_client_shipRetailBase.dll` 60,327,992 B | VERIFIED |
+| C-1113 | 恶性病毒禁止使用 | `...\CODOL-AlphaBuild By Antia\CODOL_Client\codoMP_client_shipRetail.exe` | 20,918,752 | `904436480938632a856b39dea73fb94c9682b5a0ebf7fa619ecd5dd5475ed3b6` | 早期客户端 | VERIFIED |
+| C-3333 | 3.3.3.3（QA / title 1004） | `codoMP_client_shipRetail.exe`（恶性病毒禁止使用 运行分发目标） | 7,841,344 | `36997674b18f2896de5e9d755686f6922af10708f355175714058d0a0172b537` | FileVersion 1649370；主 DLL `codoMP_client_shipRetailBase.dll` 60,327,992 B | VERIFIED |
 | C-2697 | 2.6.9.7（最终版兼容目标） | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_2.6.9.7\codoMP_client_shipRetail.exe` | 9,964,656 | `353754047dbbfe3afbf6c7d97de3faca785b3d5d5e34a9053c820ee78814d6e1` | TenProtect 包装；仅导入 `codoMP_client_shipRetailBase.dll` ordinal `#1` | VERIFIED |
 | C-2697-Rec | 客户端静态恢复镜像 | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher\runtime\game\aplib-recovered\codol2697-static-candidate.bin` | 12,571,648 | `24b4ef2502d3661df178f557192534098c714353cf8c2a00a2ffb26af2bb97e4` | aplib 静态恢复镜像，**非运行时 dump** | VERIFIED(文件) / BLOCKED(运行时等价性) |
 | C-2697-Manifest | 启动器清单 | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher\manifest.json` | 1,558 | `34017bf787800678a66d277520869873c3352c713da883e9dce2d348f669da00` | version `2.6.9.7`；`original_exe_sha256` 与 C-2697 一致 | VERIFIED |
@@ -67,7 +67,7 @@
 | ID | 项目 | 仓库（本地路径） | 分支 | HEAD 提交 | 上游 | 语言/构建 | 许可证 | 等级 |
 |---|---|---|---|---|---|---|---|---|
 | R-OldSrc | OLD 附带源码（CoD4x fork 的 CODOL 移植） | `...\CODOL_Server\dedicated\src\` | 无有效提交（打包） | — | Id / Ninja / TheKelm（CoD4x 血统） | C/C++，MSYS2 | AGPL-3.0（含 Id GPL 部分） | VERIFIED |
-| R-OlMod | ol-mod / ol-mod-olfinal | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal` | `OLfinal-live` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | `https://github.com/CODOL-EMU/ol-mod-olfinal.git` | C++ / xmake / MSVC x86 | 见仓库 LICENSE | VERIFIED |
+| R-恶性病毒禁止使用 | 恶性病毒禁止使用 / 恶性病毒禁止使用 | `D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用` | `OLfinal-live` | `2a75bdd8872bb9f54006382a924c3006ec9affc2` | `https://github.com/CODOL-EMU/恶性病毒禁止使用.git` | C++ / xmake / MSVC x86 | 见仓库 LICENSE | VERIFIED |
 | R-Cod4x | CoD4x_Server | `D:\BaiduNetdiskDownload\使命召唤OL\DEV-BOOKING\_lineage021\CoD4x_Server` | `master` | `ddd65fce1a1093017bad2dbb6840d75d11c0d56f`（2026-09-18） | `https://github.com/callofduty4x/CoD4x_Server` | C，GNU make，`cod4x18_dedrun` | AGPL-3.0 | VERIFIED |
 | R-IW4x-A | IW4x client（DEV-BOOKING 克隆） | `...\DEV-BOOKING\_lineage021\iw4x-client` | `main` | `d1b175da1a25d31043246de103a702b206269e5a`（2026-09-20） | `https://github.com/IW4x/iw4x-client` | C++20，premake5，x86，**只产出 DLL** | 见仓库 | VERIFIED |
 | R-IW4x-B | IW4x client（独立克隆） | `D:\BaiduNetdiskDownload\使命召唤OL\IW4X\Client核心代码\iw4x-client` | `main` | `0699a7e5716ded53bcfa6748bcb89a535f8f39f0`（2026-09-17） | `https://github.com/iw4x/iw4x-client.git` | 同上 | 见仓库 | VERIFIED |
@@ -142,16 +142,16 @@
 | 2697 (S-2697) | 无运行时观测（未启动） | NOT-OBSERVED |
 | C-2697 | 无运行时观测（未启动）；恢复镜像非运行时 dump | NOT-OBSERVED / BLOCKED |
 | C-3333 大厅 | 2026-10-05 16:36 首次进入正式大厅（GOLDEN-LOBBY-001 冻结） | VERIFIED（实机记录） |
-| OL-mod 双客户端 | 仓库自述 two-real-client Nuketown FFA / Factory 通过 | [文档声明]，`.runtime/natural-match` 证据目录本地不存在 → 不可本机复现 |
+| 恶性病毒禁止使用 双客户端 | 仓库自述 two-real-client Nuketown FFA / Factory 通过 | [文档声明]，`.runtime/natural-match` 证据目录本地不存在 → 不可本机复现 |
 
 ---
 
 ## 7. 样本矩阵结论
 
-1. 研究对象共 **3 个服务端构建**（OLD / 1113 / 2697）、**3 个客户端版本**（1.1.1.13 / 3.3.3.3 / 2.6.9.7）+ **1 个恢复镜像**，**6 类源码/仓库**，全部已登记哈希与身份。
+1. 研究对象共 **3 个服务端构建**（OLD / 1113 / 2697）、**3 个客户端版本**（恶性病毒禁止使用 / 3.3.3.3 / 2.6.9.7）+ **1 个恢复镜像**，**6 类源码/仓库**，全部已登记哈希与身份。
 2. OLD 与 1113 附带源码且高度同源（仅 `g_sv_main.c` 玩法改动）；2697 **无源码**。
 3. OLD/1113 的源码是 **CoD4x fork 的 CODOL 移植**，不是 Intel/Infinity Ward 原始泄漏源码，也不是 IW4x。
-4. OL-mod 是 **CODOL 专有链路的源码重建**（Project Nova / Ayria），**不基于 IW4x**；但它**不是** 2697，目标客户端是 3.3.3.3。
+4. 恶性病毒禁止使用 是 **CODOL 专有链路的源码重建**（Project Nova / Ayria），**不基于 IW4x**；但它**不是** 2697，目标客户端是 3.3.3.3。
 5. CoD4x 与 IW4x 是**外部参考**，各有明确缺口（CoD4x 浅克隆；IW4x 无服务器源码、空 rawfiles、双克隆 HEAD 不同）。
 6. 最终版客户端 2.6.9.7 的**运行时镜像不存在**，`.tp3/.tvm0/.rimp` 恢复问题构成结构性证据限制（见 `21`）。
 

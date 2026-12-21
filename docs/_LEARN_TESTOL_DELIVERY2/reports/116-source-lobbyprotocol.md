@@ -30,7 +30,7 @@
 //     challenge <hex8>     aes_out <hex16>   aes_in <hex16>
 //     hmac_out  <hex20>    hmac_in  <hex20>
 //
-// Path: **`OLMOD_LSG_SECRETS`**, defaulting to `./secrets.txt`.
+// Path: **`恶性病毒禁止使用_LSG_SECRETS`**, defaulting to `./secrets.txt`.
 // A near-miss against the AuthSession derivation was worth **503,664 combinations
 // with zero hits** (tools/lsg_probe/derive_sweep.py), so this is not a shortcut --
 // it is **the only source that reproduces the client's keys**.
@@ -91,12 +91,12 @@ hmac_out  <hex20>    hmac_in  <hex20>
 ```cpp
 std::string lobbySecretsPath()
 {
-    const auto *path = std::getenv("**OLMOD_LSG_SECRETS**");
+    const auto *path = std::getenv("**恶性病毒禁止使用_LSG_SECRETS**");
     return path && *path ? std::string(path) : std::string("**secrets.txt**");
 }
 ```
 
-★★ **⇒ `OLMOD_*` 累计 **22 个**。**
+★★ **⇒ `恶性病毒禁止使用_*` 累计 **22 个**。**
 
 ---
 
@@ -283,7 +283,7 @@ std::optional<std::array<std::uint8_t, 24>> sessionKeyFromClientAuth(
 // comment says the ticket is "minted and the client forwarded verbatim".
 //
 // Deriving the keys from this backend's AuthSession instead was **the whole [100] bug**:
-// with `OLMOD_CLAIM_LOBBY=1` this backend owns the lobby while the C# AuthServer owns
+// with `恶性病毒禁止使用_CLAIM_LOBBY=1` this backend owns the lobby while the C# AuthServer owns
 // auth, so that AuthSession is **empty**, deriveSessionKeys produced the **wrong
 // decrypt/HMAC pair**, and the client's first encrypted 0x86 threw in
 // processServiceMessage and **dropped the connection**. **Two clients also get DIFFERENT
@@ -296,7 +296,7 @@ std::optional<std::array<std::uint8_t, 24>> sessionKeyFromClientAuth(
    ⇒ 客户端**逐字转发**（`LobbyServer/Client.cs:339`：`var sessionKey = authInfoData[..24];`）
         ↓
 ② ★★★ **整个 [100] bug 的根源**：从 AuthSession 派生
-   ⇒ 在 `OLMOD_CLAIM_LOBBY=1` 下 AuthSession 是**空的** ⇒ 派生出**错误的密钥对**
+   ⇒ 在 `恶性病毒禁止使用_CLAIM_LOBBY=1` 下 AuthSession 是**空的** ⇒ 派生出**错误的密钥对**
    ⇒ 客户端第一个加密 0x86 抛异常 ⇒ **断连**
         ↓
 ③ ★★★★★ **"Two clients also get DIFFERENT keys, so no single shared value could ever
@@ -649,7 +649,7 @@ if (response->suppressReply)
 | 2 | ★★★ **交叉命名** | `aes_out`→`decrypt`、`aes_in`→`encrypt`（**从客户端视角命名**） |
 | 3 | ★★ 7 行格式 | `pid` / `state` / `challenge`(**hex8**) / `aes_out`(**hex16**) / `aes_in`(**hex16**) / `hmac_out`(**hex20**) / `hmac_in`(**hex20**) |
 | 4 | ★★★★★ **503,664 组合零命中** | `tools/lsg_probe/derive_sweep.py` ⇒ **从 AuthSession 派生这条路被彻底排除** |
-| 5 | ★★ 路径 | **`OLMOD_LSG_SECRETS`**（默认 `./secrets.txt`）⇒ `OLMOD_*` 累计 **22 个** |
+| 5 | ★★ 路径 | **`恶性病毒禁止使用_LSG_SECRETS`**（默认 `./secrets.txt`）⇒ `恶性病毒禁止使用_*` 累计 **22 个** |
 | 6 | ★★★ **`0xC8` 头 = 28 字节** | 偏移 0 与 4 **都是 `0xC8`**；`transcript_` 只取 `frame.begin()+8` 之后 |
 | 7 | ★★★★★ **`0x81` 两版三处差异** | 偏移 4：**`AB`→`00`**；偏移 6：**`D2`→`DC`**；偏移 18–25：**冻结常量 → 回显 `hello[20:28]`** |
 | 8 | ★★★ `0x81` 的 26 字节 | `16 00 00 00` + `00` + `81` + `DC 00 00 00` + **8 随机** + **`hello[20:28]`** |
@@ -658,7 +658,7 @@ if (response->suppressReply)
 | 11 | ★★★ 四个常量 | `AuthInfoOffset` **6** / `AuthInfoBytes` **139** / `AuthInfoDataBytes` **128** / key **24** |
 | 12 | ★★★ 139 的由来 | **1107 位 / 8 = 138.375** ⇒ 向上取整 **139** ✓ |
 | 13 | ★★★★★ **session key 的来源** | **auth server 发 128 字节 ticket,前 24 字节是密钥**,客户端**逐字转发**（`Client.cs:339`） |
-| 14 | ★★★★★ **`[100]` bug 的根源** | 从 AuthSession 派生 ⇒ `OLMOD_CLAIM_LOBBY=1` 下 **AuthSession 为空** ⇒ 错误密钥 ⇒ **断连** |
+| 14 | ★★★★★ **`[100]` bug 的根源** | 从 AuthSession 派生 ⇒ `恶性病毒禁止使用_CLAIM_LOBBY=1` 下 **AuthSession 为空** ⇒ 错误密钥 ⇒ **断连** |
 | 15 | ★★★★★ **"两客户端密钥不同"** | "**no single shared value could ever have worked**" |
 | 16 | ★★★★★ **`0x83` 两次失败** | run2：`5E8=0 C8=1`→`5E8=2 C8=2`→**`5E8=0 C8=4`**（发了**上一轮**的 `725FFE7FF73D29B6`）；run3：`5E8=2`→`5E8=3`→**`5E8=0 C8=4`**（发了**派生**的 `72AB8E3A22892AB9`） |
 | 17 | ★★★★ **失败签名** | **`5E8=0 C8=4`** = 握手被客户端中止；客户端比对 **`sub+0x5FC`** |
@@ -693,7 +693,7 @@ if (response->suppressReply)
 
 ### 3. ★★★★★ **session key 就在客户端的 auth 帧里（128 字节 ticket 的前 24 字节）**
 
-★ **⇒ 而从 AuthSession 派生是**整个 `[100]` bug 的根源**（`OLMOD_CLAIM_LOBBY=1` 下为空）。**
+★ **⇒ 而从 AuthSession 派生是**整个 `[100]` bug 的根源**（`恶性病毒禁止使用_CLAIM_LOBBY=1` 下为空）。**
 
 ### 4. ★★★★★ **`0x83` 必须回显客户端自己的 challenge,但**不能在它之前等待**
 

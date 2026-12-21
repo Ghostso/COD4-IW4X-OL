@@ -91,7 +91,7 @@ if re.search(rb"mmbook[^\x00]{0,120}", body):
 
 ★★★ **必须检查 `FR_BOOKING_ACCEPTED` 是否包含 `"mmbook accepted"` 字符串 + 正确的 u64 ID。**
 
-★ 如果 `FR_BOOKING_ACCEPTED` 是 ol-mod 的抓包常量，那它的 ID 与本 build 客户端记录的 `MMI+0x168/16C` 必然不匹配。
+★ 如果 `FR_BOOKING_ACCEPTED` 是 恶性病毒禁止使用 的抓包常量，那它的 ID 与本 build 客户端记录的 `MMI+0x168/16C` 必然不匹配。
 
 ⇒ **门 4/5 永远不过 ⇒ StartGame 永远发不出去 ⇒ 房间开局失败。**
 

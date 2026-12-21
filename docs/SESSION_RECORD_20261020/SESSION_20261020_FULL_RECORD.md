@@ -313,7 +313,7 @@ SHA-256   EF75220DE1D6973F34C7069F5BF211B11BD61520C6C0DE1882F7359FA5BC6A20
 
 ### 4.6 身份门禁（unknown executable image）
 
-源码位置：`_e1_regression\ol-mod-olfinal\src\game_server\EngineBindings.hpp`
+源码位置：`_e1_regression\恶性病毒禁止使用\src\game_server\EngineBindings.hpp`
 
 ```
 ExpectedTimestamp = 0x6096930A
@@ -475,8 +475,8 @@ python -X utf8 'D:\BaiduNetdiskDownload\使命召唤OL\STRIP_PROTECTION_001\buil
 | IIPS 原理 | `backup_reverse_engineering\CODOLServer\IIPS_PIPELINE_FULL_REVERSE.md` |
 | IIPS 启动闸门 | `backup_reverse_engineering\CODOLServer\HANDOFF_20260927_IIPS_GATE_RESOLVED.md` |
 | `.tvm0` 与密钥 | `backup_reverse_engineering\CODOLServer\SUBAGENT_VM_ISA.md` |
-| 身份门禁源码 | `_e1_regression\ol-mod-olfinal\src\game_server\EngineBindings.hpp` |
-| 拒绝补丁日志 | `_e1_regression\ol-mod-olfinal\src\backend\Appmain.cpp:28` |
+| 身份门禁源码 | `_e1_regression\恶性病毒禁止使用\src\game_server\EngineBindings.hpp` |
+| 拒绝补丁日志 | `_e1_regression\恶性病毒禁止使用\src\backend\Appmain.cpp:28` |
 | 候选镜像清单 | `STRIP_PROTECTION_001\logs\candidate.json` |
 | 原文件备份 | `_BACKUP_ORIGINAL_20261020_214323\codoMP_client_shipRetail.exe` |
 

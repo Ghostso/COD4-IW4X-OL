@@ -547,7 +547,7 @@ if (directedLeg && SV_ZmUnsupportedGroundTransition(
 ## 十一、`windowOwnsLeg` 的**"从这条腿解析移动所有者，不是那个更早的标志"**
 
 ```php
-// OLMOD(zm-grounded-transition): route advancement above can change
+// 恶性病毒禁止使用(zm-grounded-transition): route advancement above can change
 // the leg after assignedWindowEdge was computed for replanning.
 // Resolve the movement owner from this leg, not that earlier flag.
 const auto windowOwner = route.spawnBarrier ? zmBarriers_.find(*route.spawnBarrier) : zmBarriers_.end();

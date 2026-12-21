@@ -2,7 +2,7 @@
 
 **学习范围**：`backend\Demonware\MatchmakingService.cpp` 全文（**1,174 行逐行读完**）
 **性质**：全实测
-**★★★★★ 本报告收录七个重大发现**：①**`bdCommonAddr` 37B→67B 的三条独立证据** ②**会话记录尾部的 20 个字段（含 `version 796`）** ③**kind 1 vs kind 3 的硬性设计区分** ④**`Session.SecurityKey` 全零的实测** ⑤**一次 `resource deadlock` 的死锁修复** ⑥**`OLMOD_GAME_ENDPOINT` / `OLMOD_GAME_SECURITY_ID` / `OLMOD_GAME_SECURITY_KEY`** ⑦**RoomHostUid 的正确值**
+**★★★★★ 本报告收录七个重大发现**：①**`bdCommonAddr` 37B→67B 的三条独立证据** ②**会话记录尾部的 20 个字段（含 `version 796`）** ③**kind 1 vs kind 3 的硬性设计区分** ④**`Session.SecurityKey` 全零的实测** ⑤**一次 `resource deadlock` 的死锁修复** ⑥**`恶性病毒禁止使用_GAME_ENDPOINT` / `恶性病毒禁止使用_GAME_SECURITY_ID` / `恶性病毒禁止使用_GAME_SECURITY_KEY`** ⑦**RoomHostUid 的正确值**
 
 ---
 
@@ -358,11 +358,11 @@ return std::vector<std::uint8_t>(found + marker.size(), found + marker.size() + 
 
 ```cpp
 // ★ 2026-10-20 本地整合·阶段1（单变量）：外部战斗服的 16 字节会话密钥。
-// OLMOD_GAME_SECURITY_KEY=<32 hex> ⇒ 直接返回这 16 字节（= 他们 DS 的
+// 恶性病毒禁止使用_GAME_SECURITY_KEY=<32 hex> ⇒ 直接返回这 16 字节（= 他们 DS 的
 // run/ds/home/securitykey.bin 内容）；不设则走原 marker 解析。
 ```
 
-★★★ **⇒ `OLMOD_GAME_SECURITY_KEY`（32 个十六进制字符 = 16 字节）**
+★★★ **⇒ `恶性病毒禁止使用_GAME_SECURITY_KEY`（32 个十六进制字符 = 16 字节）**
 **⇒ 且注明来源：**他们 DS 的 `run/ds/home/securitykey.bin`**。**
 
 ---
@@ -440,18 +440,18 @@ armForcedAllocationPatch();
 
 ---
 
-## 六、★★★★★ **`OLMOD_GAME_ENDPOINT` 与三个环境变量**
+## 六、★★★★★ **`恶性病毒禁止使用_GAME_ENDPOINT` 与三个环境变量**
 
 ### 6.1 ★★★★★ 完整解析（第 251–288 行）
 
 ```cpp
 // ★ 2026-10-20 本地整合·阶段1（单变量）：外部战斗服端点。
-// OLMOD_GAME_ENDPOINT="127.0.0.2:28960" ⇒ FIND_SERVERS 直接下发它，
+// 恶性病毒禁止使用_GAME_ENDPOINT="127.0.0.2:28960" ⇒ FIND_SERVERS 直接下发它，
 // 与本进程是否加载 CodolGameServer.Localnet32 无关（= 他们的原生 DS）。
 // 不设该变量 ⇒ 原分支不变。
 char endpointText[64]{};
 const auto endpointSize = GetEnvironmentVariableA(
-    "OLMOD_GAME_ENDPOINT", endpointText, sizeof(endpointText));
+    "恶性病毒禁止使用_GAME_ENDPOINT", endpointText, sizeof(endpointText));
 ...
 if (std::sscanf(host.c_str(), "%u.%u.%u.%u%n",
         &octets[0], &octets[1], &octets[2], &octets[3], &consumed) == 4 &&
@@ -472,17 +472,17 @@ if (std::sscanf(host.c_str(), "%u.%u.%u.%u%n",
 
 | 变量 | 格式 | 用途 |
 |---|---|---|
-| **`OLMOD_GAME_ENDPOINT`** | ★ **`"127.0.0.2:28960"`** | ★★★ **外部战斗服端点** ⇒ `FIND_SERVERS` 直接下发 |
-| **`OLMOD_GAME_SECURITY_KEY`** | ★ **32 个十六进制字符** | 16 字节会话密钥（来自他们的 `securitykey.bin`） |
-| **`OLMOD_GAME_SECURITY_ID`** | ★ **16 个十六进制字符** | ★★ **`bdSecurityID`**（见下） |
+| **`恶性病毒禁止使用_GAME_ENDPOINT`** | ★ **`"127.0.0.2:28960"`** | ★★★ **外部战斗服端点** ⇒ `FIND_SERVERS` 直接下发 |
+| **`恶性病毒禁止使用_GAME_SECURITY_KEY`** | ★ **32 个十六进制字符** | 16 字节会话密钥（来自他们的 `securitykey.bin`） |
+| **`恶性病毒禁止使用_GAME_SECURITY_ID`** | ★ **16 个十六进制字符** | ★★ **`bdSecurityID`**（见下） |
 
 ★★★ **⇒ 这是**"本地整合"的三个开关** ⇒ 用于对接**外部的原生 DS**。**
-**⇒ 与报告 106 的 `OLMOD_PLATFORM_USER_ID` 一起 ⇒ `OLMOD_*` 累计 **18 个**。**
+**⇒ 与报告 106 的 `恶性病毒禁止使用_PLATFORM_USER_ID` 一起 ⇒ `恶性病毒禁止使用_*` 累计 **18 个**。**
 
-### ★★★★★ `OLMOD_GAME_SECURITY_ID` 的**逆变换**（第 33–88 行，逐字）
+### ★★★★★ `恶性病毒禁止使用_GAME_SECURITY_ID` 的**逆变换**（第 33–88 行，逐字）
 
 ```cpp
-// ★ 2026-10-20 第三十轮：`OLMOD_GAME_SECURITY_ID=<16 hex>` = **希望 DS 看到的那个值**。
+// ★ 2026-10-20 第三十轮：`恶性病毒禁止使用_GAME_SECURITY_ID=<16 hex>` = **希望 DS 看到的那个值**。
 //   实测变换（甲方两次报错回代）：打印值 = reverse( reverse(M字节) XOR 我方id的LE字节 )，
 //   M = **0x53525652564F4443**（本文件 886/988 行的 `processSessionNumericId() ^ M`）。
 //   ⇒ 这里直接做**逆变换**，调用方只填想要的值，不再需要自己算逆象。
@@ -620,13 +620,13 @@ return ServiceResponse{ .error = **1000**, .task = request.task };    // ★ 参
 | 17 | ★★★★★ **一次死锁** | 内层又锁非递归 `localMutex_` ⇒ **`std::system_error("resource deadlock would occur")`** ⇒ **整个 LSG 帧被丢弃** ⇒ **kind 3 一条应答都发不出去** ⇒ 客户端停在「**正在快速加入**」 |
 | 18 | ★★★★ **冷启动武装补漏** | **20:37:51** 首次进房先问 kind 3 ⇒ 0 对象 ⇒ `armForcedAllocationPatch()` 未调用；**20:39:29** 60 s 后 kind 1 带完整候选（**`1308430000 7F000001 2071`** = Blob 67 + **127.0.0.1** + **28960**）但**从不武装** ⇒ 补上 |
 | 19 | ★★★ 端口印证 | `0x7120` = **28,960** ✓ 与"永不拨 28960"吻合 |
-| 20 | ★★★★★ **三个外部战斗服变量** | **`OLMOD_GAME_ENDPOINT`**（`"127.0.0.2:28960"`）/ **`OLMOD_GAME_SECURITY_KEY`**（32 hex）/ **`OLMOD_GAME_SECURITY_ID`**（16 hex） |
-| 21 | ★★★★ **`OLMOD_GAME_SECURITY_ID` 的逆变换** | 变换 `sessionId = processSessionNumericId() ^ M`,`M = **0x53525652564F4443**`；逆变换 `preimage[i] = desired[7-i] ^ reversedMagic[i]` |
+| 20 | ★★★★★ **三个外部战斗服变量** | **`恶性病毒禁止使用_GAME_ENDPOINT`**（`"127.0.0.2:28960"`）/ **`恶性病毒禁止使用_GAME_SECURITY_KEY`**（32 hex）/ **`恶性病毒禁止使用_GAME_SECURITY_ID`**（16 hex） |
+| 21 | ★★★★ **`恶性病毒禁止使用_GAME_SECURITY_ID` 的逆变换** | 变换 `sessionId = processSessionNumericId() ^ M`,`M = **0x53525652564F4443**`；逆变换 `preimage[i] = desired[7-i] ^ reversedMagic[i]` |
 | 22 | ★★ 默认 sessionId | **纳秒时间戳** + `srand(time & 0xFEFEFEFE)` + **链式异或**（`id[i] ^= id[i-1]`,索引随机跳跃） |
 | 23 | ★★★ **8 个任务 × 2 个服务** | task **1/2/3/5/9/10/12/16**（★ **16 与 5 同一函数**）；服务 **`0x15`** 与 **`0x8A`** |
 | 24 | ★★ `createSession` 响应 | **一个 8 字节 Blob**（`processSessionId()`） |
 | 25 | ★ 错误码 | 统一 **`1000`**（5 处） |
-| 26 | ★★ `OLMOD_*` 累计 | **18 个** |
+| 26 | ★★ `恶性病毒禁止使用_*` 累计 | **18 个** |
 
 ---
 

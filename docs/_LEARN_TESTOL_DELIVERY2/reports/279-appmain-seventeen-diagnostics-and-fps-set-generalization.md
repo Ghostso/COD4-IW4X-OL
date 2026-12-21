@@ -8,7 +8,7 @@
 
 ```php
 if (ClientSessionBridge && ClientSessionBridge->running()) return;
-if (!ClientSessionBridge) ClientSessionBridge = new OlMod::ClientSessionBridge();
+if (!ClientSessionBridge) ClientSessionBridge = new 恶性病毒禁止使用::ClientSessionBridge();
 
 static std::uint32_t lastAttemptMilliseconds{};
 const auto now = GetTickCount();

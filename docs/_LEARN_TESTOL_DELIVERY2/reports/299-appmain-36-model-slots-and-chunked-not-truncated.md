@@ -351,7 +351,7 @@ scriptGameObjectName 为空      没有脚本对象名
 ### 6.3 而那段
 
 ```php
-// OLMOD(entity-publication-bootstrap): this combines current map
+// 恶性病毒禁止使用(entity-publication-bootstrap): this combines current map
 // eligibility with recovered serializer coverage. It is not the
 // missing CODOL gentity in-use/SVF_NOCLIENT producer.
 ```

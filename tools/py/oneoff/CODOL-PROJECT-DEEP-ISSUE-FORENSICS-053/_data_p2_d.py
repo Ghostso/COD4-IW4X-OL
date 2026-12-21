@@ -149,7 +149,7 @@ repro="—",
 exp=dict(id="B85", steps=["—"], pass_="—", fail="—", cost="—"),
 fixA="方案A：不投入；kit 路线已可用。",
 fixB="方案B：—",
-impact="该路线不可用（与 ol-mod 线同源的门禁）。",
+impact="该路线不可用（与 恶性病毒禁止使用 线同源的门禁）。",
 accept="—", regress="—",
 readiness="OBSOLETE", next_step="不处理。", deps=[])
 

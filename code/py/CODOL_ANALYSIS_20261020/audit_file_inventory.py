@@ -143,9 +143,9 @@ def path_label(rel: str) -> str:
         return "reverse-memory-slice"
     if "/run_" in lower or lower.startswith("ref_lobby_kit/run_"):
         return "historical-run-capture"
-    if rel.startswith("EARLY_SERVER_ANALYSIS/"):
-        return "codol-1.1.1.13-reference"
-    if rel.startswith("_e1_regression/ol-mod-olfinal/"):
+    if rel.startswith("恶性病毒禁止使用/"):
+        return "codol-恶性病毒禁止使用-reference"
+    if rel.startswith("_e1_regression/恶性病毒禁止使用/"):
         return "codol-3.3.3.3-reference"
     if rel.startswith("CODOL-BATTLE-SERVER-IMPLEMENTATION-FOUNDATION-047/"):
         return "codol-server-foundation-047"

@@ -2,8 +2,8 @@
 """codol_ff_unpack.py -- CODOL fastfile LAYER 2 unpack (per-block CTR + zlib).
 
 Layer 1 (RSA unwrap + block0) comes from _PLAINTEXT_PROJECT/tools/codol_ff_decrypt.py.
-This adds LAYER 2, per ol-mod's packer
-(_e1_regression/ol-mod-olfinal/tools/reverse/OlfinalFastfile.py :: unpack_zone):
+This adds LAYER 2, per 恶性病毒禁止使用's packer
+(_e1_regression/恶性病毒禁止使用/tools/reverse/OlfinalFastfile.py :: unpack_zone):
 
     block0        = CTR(key_material[24:])
     per section i:  digest_i = block0[336 + i*32][:32]

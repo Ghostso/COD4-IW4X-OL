@@ -48,7 +48,7 @@
 
 ### 1.2 每个失败路径的日志通道（同一通道的证据）
 
-- `bind()` 的 3 处具名 + 3 处阶段日志全部使用 **`OlMod::RuntimeLog::write(OlMod::RuntimeLog::Channel::GameServer, …)`**。
+- `bind()` 的 3 处具名 + 3 处阶段日志全部使用 **`恶性病毒禁止使用::RuntimeLog::write(恶性病毒禁止使用::RuntimeLog::Channel::GameServer, …)`**。
 - 通道→文件映射（`src/shared/RuntimeLog.cpp`）：`:60` 通道名 `"game-server"`（`Channel::Backend` 才是 `"backend"`）；`:77` 文件名 `L"CodolGameServer.log"`；前缀形如 `[<role>/<channel>]`（`roleName()`：`client` / `dedicated` / 默认 `combined`）。
 - `Appmain.cpp:7135` 的 `logGameServer("engine binding failed")` 走**同一个**通道与文件。
 ⇒ **结论**：`bind()` 的任何**非静默**失败都会与 `engine binding failed` 出现在**同一个日志文件的同一批次**里。
@@ -196,7 +196,7 @@ installFrameHook(Bindings, onServerFrame)            Appmain.cpp:8128（服务�
 
 | 项 | 结论 | 标记 | 已复核 | 检测方式 |
 |---|---|---|---|---|
-| 门禁常量与 `ComFrameRva` 的**引入** | commit `d4c6f0a3b2e997f1144d767d1f519315b2d50a2e`（2026-07-31，作者 `dest1yo`，"Migrate CODOL reconstruction to ol-mod"）；当时值 `ExpectedTimestamp=0x57611E31`、`ExpectedImageSize=0x0C72A000` | **直接证据** | 本轮 `git show '55fcdbf^:src/game_server/EngineBindings.hpp'` + `-S 'ComFrameRva'`（`--diff-filter=A`） | git |
+| 门禁常量与 `ComFrameRva` 的**引入** | commit `d4c6f0a3b2e997f1144d767d1f519315b2d50a2e`（2026-07-31，作者 `dest1yo`，"Migrate CODOL reconstruction to 恶性病毒禁止使用"）；当时值 `ExpectedTimestamp=0x57611E31`、`ExpectedImageSize=0x0C72A000` | **直接证据** | 本轮 `git show '55fcdbf^:src/game_server/EngineBindings.hpp'` + `-S 'ComFrameRva'`（`--diff-filter=A`） | git |
 | **翻转到 1649370** | commit `55fcdbfbc68c4844fd10abb1e3921733bc0597b2`（2026-08-18，作者 `eden`）：`ExpectedTimestamp 0x57611E31 → 0x6096930A`、`ExpectedImageSize 0x0C72A000 → 0x0E5D6000` | **直接证据** | 本轮 `git show 55fcdbf^:…` 与 `55fcdbf:…` 双读 | git |
 | 同提交的 RVA/前缀同步翻转 | 提交信息："flip the host gate, **the RVAs and the prefixes together**"；改 `EngineBindings.cpp`、`EngineBindings.hpp`、`DedicatedProcessPatches.cpp`、`ServerCoreTests.cpp`（345 insertions / 284 deletions） | **直接证据** | `git show --stat 55fcdbf` | git |
 | 提交信息的关键断言 | "ExpectedTimestamp/ExpectedImageSize are checked FIRST in bind(), so until now **nothing below them had ever executed on an OLfinal host** and every RVA and prefix in the file still held 3.3.3.3 values." | **直接证据（提交信息）** | 全文 `git log -1 --format=%B 55fcdbf` | git |
@@ -418,19 +418,19 @@ GuardVerdict firstFailingGuard(std::span<const ByteGuard>, const GuardReader &);
 
 | 步 | `combined`（默认） | `dedicated` | `client` |
 |---|---|---|---|
-| `role` 来源 | `OLMOD_PROCESS_ROLE` 未设/未知 | `=dedicated` | `=client` |
+| `role` 来源 | `恶性病毒禁止使用_PROCESS_ROLE` 未设/未知 | `=dedicated` | `=client` |
 | `installUnsignedFastfilePatch()`（`:7022-7035`） | 执行 | 执行 | 执行 |
 | client 单实例 mutex patch（`:7100-7109`） | 不执行（仅 Client） | 不执行 | 执行 |
 | `installDedicatedProcessPatches()`（`:7111-7132`） | **不执行** | **执行，失败即 return**（先于 `bind()`） | 不执行 |
 | `Bindings.bind()`（`:7133-7137`） | 执行 | 执行 | 执行 |
-| alpha weapon gamestate patch（`:7138-7152`） | 不执行 | 不执行 | 可选（`OLMOD_ALPHA_WEAPONS=1`） |
+| alpha weapon gamestate patch（`:7138-7152`） | 不执行 | 不执行 | 可选（`恶性病毒禁止使用_ALPHA_WEAPONS=1`） |
 | `runsGameServer(role)` | true（`role != Client`） | true | **false** |
 | 帧钩子 | `installFrameHook(Bindings, onServerFrame)` | 同左 | 同左（但 `onServerFrame` 内立即因 `!runsGameServer` 返回） |
 | `onServerFrame` 内 | 继续到 DedicatedControl + `NET_Frame` | 同左 | `Appmain.cpp:6603-6604` 直接 return |
 | `runsBackend(role)` | true | **false** | true |
 
 ⇒ `dedicated` **多一道前置门**（`installDedicatedProcessPatches`），`client` **不跑游戏服务器**，`combined` 兼跑 backend 与游戏服务器（listen-server）。
-**2026-10-10 的三次运行均为 `combined`**（日志前缀 + 启动器 `Launch_OLMod.bat` 未设环境变量、无参数）。
+**2026-10-10 的三次运行均为 `combined`**（日志前缀 + 启动器 `Launch_恶性病毒禁止使用.bat` 未设环境变量、无参数）。
 
 ### D.3 `installFrameHook` 的前置条件
 
@@ -478,7 +478,7 @@ backend ──ConfigureSession（DedicatedControl 28961）──▶ Appmain.cpp:
 |---|---|---|---|
 | 插件加载（`LoadLibraryW`） | ✅ `Localnetworking.cpp:367-379` | — | — （已被 2026-10-10 证实） |
 | `initialize()` 触发 | ✅ `DllMain:9538-9543`、`onStartup/onInitialized:8156-8163` | 谁调用 `onStartup/onInitialized`（Bootstrapper32） | — |
-| 角色分流 | ✅ `ProcessRole.hpp:17-50`、`Appmain.cpp:7017-7162` | 生产是否设 `OLMOD_PROCESS_ROLE` | 启动脚本环境 |
+| 角色分流 | ✅ `ProcessRole.hpp:17-50`、`Appmain.cpp:7017-7162` | 生产是否设 `恶性病毒禁止使用_PROCESS_ROLE` | 启动脚本环境 |
 | `bind()` 门禁与守卫 | ✅ `EngineBindings.cpp:3647-4216` | 各 RVA/前缀的**推导过程**（在 CODOL-main 仓库） | **运行时映像的 PE 头与关键 RVA 字节** |
 | 帧钩子安装 | ✅ `FrameHook.cpp:59-116` | — | `game server frame hook installed|failed` |
 | 控制面 28961 | ✅ `Appmain.cpp:2072-2126`、`DedicatedControl.hpp:16` | — | 是否真的收到 `ConfigureSession` |

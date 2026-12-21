@@ -83,7 +83,7 @@ if (!configured_ || handle.entityNum < firstDynamicEntityNum_ ||
 ### 3.1 那段
 
 ```cpp
-// OLMOD(entity-free-source-rollback): free() appends exactly one FIFO
+// 恶性病毒禁止使用(entity-free-source-rollback): free() appends exactly one FIFO
 // entry. A rollback is valid only before another pool mutation and
 // restores the complete generation-owned lifetime in O(1).
 if (!configured_ || handle.entityNum < firstDynamicEntityNum_ ||
@@ -289,7 +289,7 @@ return entity && entity->generation == handle.generation ? entity : nullptr;
 ### 6.1 那段
 
 ```cpp
-// OLMOD(temp-event-lifetime): read-only collection; actual free and
+// 恶性病毒禁止使用(temp-event-lifetime): read-only collection; actual free and
 // native mirror removal remain one outer transaction.
 std::vector<SvEntityHandle> expired;
 if (!configured_) return expired;
@@ -352,7 +352,7 @@ for (auto entityNum = firstDynamicEntityNum_; entityNum < highWaterEntityNum_; +
 ### 7.1 那段
 
 ```cpp
-// OLMOD(generation-safe-entity-pool): map/world transaction reset. The
+// 恶性病毒禁止使用(generation-safe-entity-pool): map/world transaction reset. The
 // production caller supplies CODOL's confirmed first dynamic slot 27.
 if (firstDynamicEntityNum >= EntityNumWorld) return false;
 entities_ = {};

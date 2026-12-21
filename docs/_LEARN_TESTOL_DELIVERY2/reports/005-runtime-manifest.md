@@ -1,18 +1,18 @@
-# 学习报告 005（重开）— `ol-mod-runtime-manifest.json`（28,209 B）
+# 学习报告 005（重开）— `恶性病毒禁止使用-runtime-manifest.json`（28,209 B）
 
-**学习范围**：`payload\Ayria\ol-mod-runtime-manifest.json` + `1004\MarketplaceSkus.json` 头部
+**学习范围**：`payload\Ayria\恶性病毒禁止使用-runtime-manifest.json` + `1004\MarketplaceSkus.json` 头部
 **方法**：Grep 提取全部声明路径 + 与 `MANIFEST.sha256` 逐条对照
 **性质**：全实测
-**★★★ 本报告给出"交付包 = ol-mod 运行清单的子集"的完整差集**
+**★★★ 本报告给出"交付包 = 恶性病毒禁止使用 运行清单的子集"的完整差集**
 
 ---
 
-## 一、★★★ `ol-mod-runtime-manifest.json` 的头部（逐字节）
+## 一、★★★ `恶性病毒禁止使用-runtime-manifest.json` 的头部（逐字节）
 
 ```json
 {
     "schemaVersion":  1,
-    "project":  "ol-mod",
+    "project":  "恶性病毒禁止使用",
     "titleId":  1004,
     "architecture":  "x86",
     "configuration":  "release",
@@ -40,12 +40,12 @@
 
 ```json
 {
-    "path":  "Ayria/Assets/OlMod/GameScripts/common.lua",
+    "path":  "Ayria/Assets/恶性病毒禁止使用/GameScripts/common.lua",
     "size":  2866,
     "sha256":  "A1761E1B546EDE23BD7FBA10579181ACF7145B89BBC635BBCD1DB44A26B781A2",
     "source":  "assets/game_scripts/common.lua",
     "kind":  "gameplay-script",
-    "origin":  "ol-mod authoritative gameplay source",
+    "origin":  "恶性病毒禁止使用 authoritative gameplay source",
     "role":  "dedicated map and gametype orchestration",
     "installPolicy":  "replace",
     "mutable":  false
@@ -59,7 +59,7 @@
 | `path` | **安装到游戏根的目标路径**（含 `Ayria/` 前缀） |
 | `size` | 字节数 |
 | `sha256` | 大十六进制哈希（与 `MANIFEST.sha256` **一致**，见 §4 验证） |
-| `source` | ★★ **上游 ol-mod 源路径**（`assets/...`） |
+| `source` | ★★ **上游 恶性病毒禁止使用 源路径**（`assets/...`） |
 | `kind` | 类别（`gameplay-script` / `asset` / `seed`） |
 | `origin` | ★★★ **来源说明**（见下） |
 | `role` | 用途 |
@@ -69,8 +69,8 @@
 ### ★★★ `origin` 的四种取值（实测）
 
 ```
-"ol-mod authoritative gameplay source"        ← 自研玩法脚本
-"ol-mod captured publisher-file keystream"    ← 抓取的发布文件密钥流
+"恶性病毒禁止使用 authoritative gameplay source"        ← 自研玩法脚本
+"恶性病毒禁止使用 captured publisher-file keystream"    ← 抓取的发布文件密钥流
 "ayriax3/1/Ayria/Assets/Alwaysoffline/1004 player seed"      ← 玩家种子
 "ayriax3/1/Ayria/Assets/Alwaysoffline/1004/Server"           ← 发布服务器资产
 ```
@@ -93,20 +93,20 @@
 ### A. `gameplay-script`（**7 个**，全部 `replace` / `mutable=false`）
 
 ```
-Ayria/Assets/OlMod/GameScripts/common.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/cha.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/dm.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/coop.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/zm.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/sd.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/dmz.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/td.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/zhunt.lua
-Ayria/Assets/OlMod/GameScripts/gametypes/zarena.lua
-Ayria/Assets/OlMod/GameScripts/maps/mp_crash_tropical.lua
-Ayria/Assets/OlMod/GameScripts/maps/coop_training_mp_cargoship.lua
-Ayria/Assets/OlMod/GameScripts/maps/mp_nuked.lua
-Ayria/Assets/OlMod/GameScripts/maps/zm_factory_sh.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/common.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/cha.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/dm.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/coop.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/zm.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/sd.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/dmz.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/td.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/zhunt.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/gametypes/zarena.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/maps/mp_crash_tropical.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/maps/coop_training_mp_cargoship.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/maps/mp_nuked.lua
+Ayria/Assets/恶性病毒禁止使用/GameScripts/maps/zm_factory_sh.lua
 ```
 
 ★★ **实为 **14 个** script（10 gametype + 4 map）。**
@@ -162,7 +162,7 @@ Ayria/ol_room_owner.exe
 ### E. 其他（**1 个**）
 
 ```
-Launch_OLMod.bat          ← ★★★ 见 §5
+Launch_恶性病毒禁止使用.bat          ← ★★★ 见 §5
 ```
 
 ---
@@ -210,7 +210,7 @@ MANIFEST.sha256:   99EAB1D3588386BDBA91E60273895E867B8E61FF71762BD1DAF2535A0CD4C
 | 5 | `1004/Cloud/iotd-english.jpg` | — | asset | ★ **在** |
 | 6 | `1004/Cloud/iotd-english.png.Manifest` | — | asset | ★ **在** |
 | 7 | `1004/Cloud/iotd-english.png` | — | asset | ★ **在** |
-| 8 | `Launch_OLMod.bat` | — | — | ★ **在**（`source/distribution/launcher/`） |
+| 8 | `Launch_恶性病毒禁止使用.bat` | — | — | ★ **在**（`source/distribution/launcher/`） |
 
 ★★★ **⇒ 8 个全部**存在于 `source\`，但**没有进 `payload\`**。**
 
@@ -218,7 +218,7 @@ MANIFEST.sha256:   99EAB1D3588386BDBA91E60273895E867B8E61FF71762BD1DAF2535A0CD4C
 
 **README.md:65 逐字**：
 > | 玩家存档 `Assets\Alwaysoffline\1004\<UID>\*`、**`Keystreams`**、**`Cloud\iotd-*`**、
->   **`Launch_OLMod.bat`** | 打包时已排除（`payload\` 内 0 个） |
+>   **`Launch_恶性病毒禁止使用.bat`** | 打包时已排除（`payload\` 内 0 个） |
 
 ★★★ **⇒ 排除是**有意的**，且在 README 里声明了。**
 
@@ -227,7 +227,7 @@ MANIFEST.sha256:   99EAB1D3588386BDBA91E60273895E867B8E61FF71762BD1DAF2535A0CD4C
 ① 玩家存档 1004\<UID>\*        （the.json / Publicprofile）
 ② Keystreams\                  （configs_s.keystream）
 ③ Cloud\iotd-*                 （4 个文件）
-④ Launch_OLMod.bat             （启动器）
+④ Launch_恶性病毒禁止使用.bat             （启动器）
 ```
 
 ★★ **排除理由（我的判读）**：
@@ -251,7 +251,7 @@ runtime-manifest 声明 44 个
 | **多出的 map lua** | **15** | `mp_arkaden_sh` / `mp_backlot_sh` / …（声明只有 4 个 map） |
 | 多出的 gametype lua | 2 | `conf.lua`（7,082）+ `war.lua`（7,018） |
 | `Bootstrapper64.dll` | 1 | 204,288（★ 声明里没有 64 位版） |
-| `ol-mod-runtime-manifest.json` | 1 | 自己（自指） |
+| `恶性病毒禁止使用-runtime-manifest.json` | 1 | 自己（自指） |
 | | **19** | ✓ 完全吻合 |
 
 ★★★ **⇒ `runtime-manifest` 是一份**过期的**清单；
@@ -312,13 +312,13 @@ runtime-manifest 声明 44 个
 
 | # | 项 | 值 |
 |---|---|---|
-| 1 | `ol-mod-runtime-manifest.json` | 28,209 B，44 条声明 |
+| 1 | `恶性病毒禁止使用-runtime-manifest.json` | 28,209 B，44 条声明 |
 | 2 | JSON 格式特征 | `:  `（PowerShell `ConvertTo-Json`） |
 | 3 | 字段数/条目 | **10** |
 | 4 | `kind` 取值 | `gameplay-script` / `asset` / `seed` |
 | 5 | `installPolicy` 取值 | `replace` / `if-missing` |
 | 6 | `mutable` 取值 | `false`（脚本/资产）/ `true`（种子） |
-| 7 | `origin` 来源前缀 | `ol-mod ` / `ayriax3/1/` |
+| 7 | `origin` 来源前缀 | `恶性病毒禁止使用 ` / `ayriax3/1/` |
 | 8 | ★★★ **`cha.lua` 哈希不一致** | 1,839 → **21,493** 字节 |
 | 9 | ★★★ 声明未交付 | **8 个**（README §5 逐条对应） |
 | 10 | ★★ payload 独有 | **19 个**（15 map lua + conf + war + Bootstrapper64 + 自指） |
@@ -329,10 +329,10 @@ runtime-manifest 声明 44 个
 
 ## 九、结论
 
-### 1. ★★★ "交付包 = ol-mod 运行清单**去掉四类**"（README §5 已声明）
+### 1. ★★★ "交付包 = 恶性病毒禁止使用 运行清单**去掉四类**"（README §5 已声明）
 
 ```
-去掉：玩家存档 / Keystreams / Cloud\iotd-* / Launch_OLMod.bat
+去掉：玩家存档 / Keystreams / Cloud\iotd-* / Launch_恶性病毒禁止使用.bat
 加回：15 个额外 map lua + conf.lua + war.lua + Bootstrapper64.dll
 ```
 

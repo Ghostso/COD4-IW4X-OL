@@ -11,7 +11,7 @@
 ### 1.1 ★★★ 策略 A：`cooperative-union-reconstruction`（可选实验）
 
 ```lua
--- `cooperative-union-reconstruction` is an explicit OLMOD_ZM_COOP_SPAWN_ZONES=1
+-- `cooperative-union-reconstruction` is an explicit 恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES=1
 -- experiment, not a recovered retail director rule. The native-side status
 -- query keeps the ordinary first-player path byte-for-byte in charge unless
 -- that option is enabled.
@@ -35,7 +35,7 @@ local function read_occupied_zones(observed_name)
 
 ★★★ **⇒ 关键声明（逐字）：**
 ```
-"`cooperative-union-reconstruction` is an explicit OLMOD_ZM_COOP_SPAWN_ZONES=1
+"`cooperative-union-reconstruction` is an explicit 恶性病毒禁止使用_ZM_COOP_SPAWN_ZONES=1
 experiment, **not a recovered retail director rule**."
 ```
 

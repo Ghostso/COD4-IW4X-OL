@@ -14,7 +14,7 @@
 u32 offset=0     u32 maxResults=20  bool  terminator
 ```
 
-**语义（ol-mod `InstantMessageService.cpp:25-54`，同类参考）：**
+**语义（恶性病毒禁止使用 `InstantMessageService.cpp:25-54`，同类参考）：**
 
 ```cpp
 registry.registerTask(0x06, 5, "Messaging::readQueuedMessages", ...)
@@ -27,7 +27,7 @@ task5: input.readU32(offset) || input.readU32(maximumResults) || input.readBool(
 1. 6/5 = **读排队消息**（分页：offset=0, maxResults=20, consume=true），不是事件订阅。
 2. `0x14`=20 是**最大返回条数**，不是事件数量。payload 中**不存在事件编号列表**。
 3. **055 的 BP-07（"20 个事件零推送"）基于误读，该断点不存在。**
-4. 我们当前回空 ACK 与 ol-mod 行为一致，无需修改。
+4. 我们当前回空 ACK 与 恶性病毒禁止使用 行为一致，无需修改。
 5. 房间事件推送的真实载体仍是 `11/4` 回显 + `instant_push_body(kind=11)`（BP-02），
    **不是** 6/5。重构路线 B 的事件引擎目标从"解 20 个编号"改为"解 11/4 blob + 位流 type 表"。
 

@@ -17,7 +17,7 @@
 
 ### 2.2 后果
 
-> 这驱动 ol-mod 自己的每实体存储步长**以及**它交给 `BG_UpdatePlayerDObj` 和 `BG_PlayerAnimation` 的缓冲区，**两者都通过它写入**——所以在 0x3B8 时本服务器交给引擎的缓冲区**比引擎认为自己拥有的少 152 字节**。§34b 的 playerState 短缺是同一个缺陷在另一个结构上。
+> 这驱动 恶性病毒禁止使用 自己的每实体存储步长**以及**它交给 `BG_UpdatePlayerDObj` 和 `BG_PlayerAnimation` 的缓冲区，**两者都通过它写入**——所以在 0x3B8 时本服务器交给引擎的缓冲区**比引擎认为自己拥有的少 152 字节**。§34b 的 playerState 短缺是同一个缺陷在另一个结构上。
 
 ## 三、lerp 帧偏移：三条路线都漏了，答案就在已在调用的函数里
 
@@ -50,7 +50,7 @@ SvNativeLerpFrameSize                     = 0x40
 
 这是本组最有价值的一段方法论述：
 
-> ol-mod 把混淆访问器对安装在 `characterInfo + 本偏移`，而 `SV_AreNativeLerpFrameAccessorsValid` 再解码**ol-mod 自己写在同一个地方**的东西——所以**一个错误偏移是完美自洽的，守卫会通过**。引擎 meanwhile 在 0x1C 字节更远处跑它的 lerp 帧，那里从未安装过任何访问器。§35j 精确预言了这个失效模式却找不到那个值；**答案在一个本服务器已经在调用的函数里**。
+> 恶性病毒禁止使用 把混淆访问器对安装在 `characterInfo + 本偏移`，而 `SV_AreNativeLerpFrameAccessorsValid` 再解码**恶性病毒禁止使用 自己写在同一个地方**的东西——所以**一个错误偏移是完美自洽的，守卫会通过**。引擎 meanwhile 在 0x1C 字节更远处跑它的 lerp 帧，那里从未安装过任何访问器。§35j 精确预言了这个失效模式却找不到那个值；**答案在一个本服务器已经在调用的函数里**。
 
 ### 3.3 帧内部的三个偏移，一次读取全定
 
@@ -112,7 +112,7 @@ SV_BuildClientImpactBatch(sourceEntityNum, touchEntityNums, linkedEntities)
 
 > BO1 `ClientImpacts 0x005F6810`、Ghosts `0x1401149D0`、BO2 `ClientImpacts/G_TouchEnts 0x005B06E0/0x005B05E0` 消费有界的 Pmove touch 列表，**按首次出现顺序**，通知两个实体，然后调用两个可用的 touch 处理器。
 >
-> `CODDIFF(client_impacts)`：CODOL **没有保留的服务端实现**；这个源计划解析 generation-safe 的 ol-mod 所有者，把玻璃 touch 加具体原生处理器留作 `TODO(CODOL)`。
+> `CODDIFF(client_impacts)`：CODOL **没有保留的服务端实现**；这个源计划解析 generation-safe 的 恶性病毒禁止使用 所有者，把玻璃 touch 加具体原生处理器留作 `TODO(CODOL)`。
 
 ## 五、关键结论
 

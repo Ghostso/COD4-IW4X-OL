@@ -10,7 +10,7 @@ from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
 EVIDENCE = Path(__file__).resolve().parent
-ROOT = Path("F:/桌面/ol/ol-mod-olfinal")
+ROOT = Path("F:/桌面/ol/恶性病毒禁止使用")
 D = Path("D:/BaiduNetdiskDownload/使命召唤OL")
 T2_4C = D / "_t2_4c_evidence"
 TZ = timezone(timedelta(hours=8))
@@ -154,7 +154,7 @@ checks = [
 
 deviations = [
     {"id": "DEV-1", "severity": "medium", "status": "EXPLAINED, PRE-EXISTING (not caused by T-2.5)",
-     "item": "F:/桌面/ol/ol-mod-olfinal/build/bin/release/ol_transport_lifecycle_tests.exe",
+     "item": "F:/桌面/ol/恶性病毒禁止使用/build/bin/release/ol_transport_lifecycle_tests.exe",
      "expected": art["expectedSha256"], "actual": art["sha256"], "sizeMatches": art["size"] == art["expectedSize"],
      "observedMtime": art["mtime"],
      "cause": "T-2.3 deliberately force-rebuilt this test binary at 2026-10-10 14:49:33-14:50:05 (evidence: _t2_3_evidence/reproduce_20261010_144933.log line 15: forced rebuild ol_transport_lifecycle_tests; .obj.d files dated 14:49:37)",
@@ -240,7 +240,7 @@ A("# T2_5_RUNTIME_VERIFICATION_REPORT - 真实客户端控制链与服务器运�
 A("")
 A("**日期**：2026-10-10　**执行**：Stage 1（只读预检，本轮重新实测）")
 A("")
-A("**工作树 F**：" + BT + "F:/桌面/ol/ol-mod-olfinal" + BT + "　分支 " + BT + stage["worktree"]["branch"] + BT + "　HEAD " + BT + stage["worktree"]["head"] + BT)
+A("**工作树 F**：" + BT + "F:/桌面/ol/恶性病毒禁止使用" + BT + "　分支 " + BT + stage["worktree"]["branch"] + BT + "　HEAD " + BT + stage["worktree"]["head"] + BT)
 A("")
 A("**证据目录**：" + BT + str(EVIDENCE) + BT + "（本次运行的新目录；上一轮 " + BT + "_t2_5_evidence" + BT + " 原样保留未动）")
 A("")
@@ -259,7 +259,7 @@ A("| Frida / frida-tools | " + BT + stage["environment"]["fridaVersion"] + BT + 
 A("| 分支 / HEAD | " + BT + stage["worktree"]["branch"] + BT + " / " + BT + stage["worktree"]["head"] + BT + " |")
 A("| git status -uall | **" + str(stage["worktree"]["statusEntries"]) + "** 条（" + str(stage["worktree"]["modifiedTracked"]) + " M + " + str(stage["worktree"]["untracked"]) + " ??） |")
 A("| build/stage mtime | " + BT + str(stage["worktree"]["stageMtime"]) + BT + "（未变，未部署） |")
-A("| D 历史副本 | " + BT + "_e1_regression/ol-mod-olfinal" + BT + " HEAD " + BT + stage["dcopy"]["head"] + BT + "，statusCount **" + str(stage["dcopy"]["statusEntries"]) + "**，只读查询、未写入 |")
+A("| D 历史副本 | " + BT + "_e1_regression/恶性病毒禁止使用" + BT + " HEAD " + BT + stage["dcopy"]["head"] + BT + "，statusCount **" + str(stage["dcopy"]["statusEntries"]) + "**，只读查询、未写入 |")
 A("")
 A("**T-2.3 已验收 6 文件**：" + ("**6/6 全部未变**" if stage["integrity"]["t23AllUnchanged"] else "**发生漂移**"))
 A("")

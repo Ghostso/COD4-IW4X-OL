@@ -45,7 +45,7 @@
 | 轮次 | 证据 | 内容 |
 |---|---|---|
 | CODEC-KEYFLOW-001 | 05 §3 | `REF_LOBBY_KIT/_ref/CodolLocalLobbyServer.cs` 的 `DecodeKey` 常量/置换/变换式与 2697 客户端 codec **逐字节一致**，用途一致（HmacOut/HmacIn） |
-| CODEC-KEYFLOW-001 | 06 §4 | 明确更正上轮"参考对端均无此常量、此置换"为"`ol-mod` C++/Python 无；C# 三方实现有" |
+| CODEC-KEYFLOW-001 | 06 §4 | 明确更正上轮"参考对端均无此常量、此置换"为"`恶性病毒禁止使用` C++/Python 无；C# 三方实现有" |
 | CODEC-KEYFLOW-001 | 新增 Q-108 | 以新条目记录"参考对端**确有**该 codec 的等价实现"，状态 **PROVEN** |
 
 **取代关系（建议登记，非自动生效）**

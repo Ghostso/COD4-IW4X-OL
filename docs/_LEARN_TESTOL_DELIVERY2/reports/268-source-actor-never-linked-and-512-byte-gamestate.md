@@ -112,7 +112,7 @@ for (const auto &entity : candidateView)
     {
         continue;
     }
-    // OLMOD(actor_skeletal_precedence): an admitted posed actor
+    // 恶性病毒禁止使用(actor_skeletal_precedence): an admitted posed actor
     // already received a native bone trace, including its misses.
     // A nearer broad capsule must not erase partGroup/partName or
     // turn an actual gap between posed limbs into a body hit.
@@ -154,7 +154,7 @@ actor   在普通 Pmove 碰撞视图里【缺席】（所以需要覆盖）
 ### 5.3 **第二个 `continue` 是"姿态优先"**
 
 ```php
-// OLMOD(actor_skeletal_precedence): an admitted posed actor
+// 恶性病毒禁止使用(actor_skeletal_precedence): an admitted posed actor
 // already received a native bone trace, including its misses.
 // A nearer broad capsule must not erase partGroup/partName or
 // turn an actual gap between posed limbs into a body hit.
@@ -196,7 +196,7 @@ serverDObjGetAdapter(n) == ...dobj                【引擎当前返回的 DObj 
 ## 六、**`isLinked` 的真相**（本组第三重要）
 
 ```php
-// OLMOD(locational-candidacy-diagnostics): report the words the
+// 恶性病毒禁止使用(locational-candidacy-diagnostics): report the words the
 // NATIVE trace reads, not the source mirror it was built from. The
 // capsule log in Appmain prints SvCollisionEntity::linked, which is
 // this project's own flag; CM_PointTraceToEntities instead reads
@@ -386,7 +386,7 @@ gameState.configStrings.emplace(TimescaleConfigStringIndex, "0 0 1 1");
 ### 8.6 而 `SV_PerfBaseline` 的**特殊处理**
 
 ```php
-// OLMOD_PERF_BASELINE deliberately suppresses the vision configstrings, so
+// 恶性病毒禁止使用_PERF_BASELINE deliberately suppresses the vision configstrings, so
 // SvGameStateFixtureBytes stops describing what the writer produces and this
 // stage would fail on the mode rather than on a defect -- which took the
 // dedicated down once already. The write is still exercised; only the byte
@@ -400,7 +400,7 @@ return SV_WriteGameState(writer, gameState, 0, 0) &&
 ### 8.7 三层
 
 ```text
-1. `OLMOD_PERF_BASELINE` 故意抑制 vision 配置串
+1. `恶性病毒禁止使用_PERF_BASELINE` 故意抑制 vision 配置串
 2. ⇒ `SvGameStateFixtureBytes` 不再描述写入器的输出
 3. ⇒ 这个阶段会在【模式】上失败而不是在【缺陷】上
 4. ⇒ 而它【已经让专用服挂过一次】
@@ -500,7 +500,7 @@ value.size() <= maxsize - cursize  ← 【防溢出，且无符号减法】
 11. **异常详情十四项但缺 `eflags`**。
 12. **`validateMessageBindings` 的四段**（`MSG_Init` 六项、位写四项、串写三项、gamestate 字节比较）。
 13. **512 不是 256** —— gamestate 约 277 字节，256 会让测试因空间不足而非真不匹配而失败。
-14. **`OLMOD_PERF_BASELINE` 跳过字节比较但仍执行写入** —— 因为该模式故意抑制 vision 配置串。
+14. **`恶性病毒禁止使用_PERF_BASELINE` 跳过字节比较但仍执行写入** —— 因为该模式故意抑制 vision 配置串。
 15. **`EngineMsgWriter` 的四项溢出检查顺序正确**。
 
 ## 十一、未闭合点

@@ -24,15 +24,15 @@
 
 | 实现 | 文件 | 原语来源 | 协议逻辑来源 |
 |---|---|---|---|
-| C++ | `_e1_regression/ol-mod-olfinal/src/backend/Demonware/Crypto.cpp` | Windows **BCrypt**（`BCryptOpenAlgorithmProvider`/`BCryptHashData`） | `ol-mod` 项目自述 |
+| C++ | `_e1_regression/恶性病毒禁止使用/src/backend/Demonware/Crypto.cpp` | Windows **BCrypt**（`BCryptOpenAlgorithmProvider`/`BCryptHashData`） | `恶性病毒禁止使用` 项目自述 |
 | Python | `REF_LOBBY_KIT/codol_crypto.py` | 标准库 **hashlib/hmac** | 文件头自述："依据三方 `CodolLocalLobbyServer.cs` 逐字段照抄" |
 | C# | `REF_LOBBY_KIT/_ref/CodolLocalLobbyServer.cs` | .NET `AesCryptoServiceProvider`/`HMACSHA1`（`DecodeKey` 为自写） | 三方实现（`codol_crypto.py` 的原始依据） |
 
 ### 2.2 已确认的派生关系（关键）
 
 1. `codol_crypto.py` 与 C#：Python **照抄** C#（其文件头与 `expand_key` docstring 均注明）。**同源**。
-2. C++ `ol-mod` 与 Python：两者使用**同一组 KAT**（`sessionKey="Shippo fuute, mofu-mofu!"`、`transcript=00..3F`、
-   `response_id=ea09fd53...`）。`codol_crypto.py` 的 `__main__` 自测**直接引用** `ol-mod` 的 KAT 出处
+2. C++ `恶性病毒禁止使用` 与 Python：两者使用**同一组 KAT**（`sessionKey="Shippo fuute, mofu-mofu!"`、`transcript=00..3F`、
+   `response_id=ea09fd53...`）。`codol_crypto.py` 的 `__main__` 自测**直接引用** `恶性病毒禁止使用` 的 KAT 出处
    （`DemonwareTests.cpp:2455-2478`）。**KAT 同源**。
 3. 因此 **"C++ ↔ Python ↔ C#" 的输出一致**只能证明**同一谱系内部自洽**，**不构成**独立外部验证。
    这正是上一轮 `CODOL_KEYFLOW_GOVERNANCE`/G2 判定"现有参考不满足独立性"的原因。
@@ -154,7 +154,7 @@ B_PERM  = [19,18,9,4,17,1,10,8,13,2,15,3,12,16,5,7,0,14,6,11]
 | 共享项 | 性质 | 影响 |
 |---|---|---|
 | 算法**结构描述**（transcript 组成、secret 参数序、expandKey 计数器结构、codec 变换式、20/20/16/16 分段） | 来源于项目既有报告（与 C++/Python/C# 同源的项目记录） | **规范独立性未达成** |
-| **KAT 测试向量**（`response_id`、四切片；`DemonwareTests.cpp:2455-2478`） | 与 `ol-mod` 和 `codol_crypto.py` **同一来源** | KAT 只能作为"被检验主张"，**不能**作为独立 oracle 的唯一依据 |
+| **KAT 测试向量**（`response_id`、四切片；`DemonwareTests.cpp:2455-2478`） | 与 `恶性病毒禁止使用` 和 `codol_crypto.py` **同一来源** | KAT 只能作为"被检验主张"，**不能**作为独立 oracle 的唯一依据 |
 | C# `DecodeKey` 常量（TC-11） | 与 Python 同源 | 仅作**跨 artifact 一致性**，不作独立验证 |
 
 **因此**：本任务的一致性结论 = "**独立原语 + 独立 artifact 参数**，在**共享规范**下复现了既有 KAT 与结构"。 

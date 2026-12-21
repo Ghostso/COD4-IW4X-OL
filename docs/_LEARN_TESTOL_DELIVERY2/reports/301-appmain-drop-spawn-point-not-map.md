@@ -66,7 +66,7 @@ if (factoryArrivalSpawns)
 ```text
 gameType == zm
 mapName == zm_factory_sh
-OLMOD_FACTORY_ENTRY 设置
+恶性病毒禁止使用_FACTORY_ENTRY 设置
 其值 == "1"
 ```
 
@@ -249,7 +249,7 @@ const auto team = [spawnTeam = modeSpawn.team] {
 ### 7.1 那段
 
 ```php
-// WHAT WEAPON IS EACH INDEX? OLMOD_DUMP_WEAPON_BAND=1.
+// WHAT WEAPON IS EACH INDEX? 恶性病毒禁止使用_DUMP_WEAPON_BAND=1.
 //
 // Retail BattleCity does NOT spawn you empty-handed: the footage shows bare
 // hands holding a HAMMER, which is why the hands are drawn at all -- weapon
@@ -287,7 +287,7 @@ const auto team = [spawnTeam = modeSpawn.team] {
 
 **⇒ 所以"看起来像近战"的猜测被**战利品表**推翻。**
 
-### 7.5 而 `OLMOD_DUMP_WEAPON_BAND` 的实现
+### 7.5 而 `恶性病毒禁止使用_DUMP_WEAPON_BAND` 的实现
 
 ```cpp
 if (dumpWeapons && dumpWeapons[0] == '1')
@@ -314,7 +314,7 @@ if (dumpWeapons && dumpWeapons[0] == '1')
 
 **⚠ 而这是**1700 行**的日志 —— 与 §299 的"分块不截断"不同。**
 
-**⇒ 但这是**显式开关**（`OLMOD_DUMP_WEAPON_BAND=1`）⇒ 所以用户要求。**
+**⇒ 但这是**显式开关**（`恶性病毒禁止使用_DUMP_WEAPON_BAND=1`）⇒ 所以用户要求。**
 
 **✓ 与 §299 的"分块"不矛盾（一个是默认日志，一个是显式 dump）。**
 
@@ -325,7 +325,7 @@ if (dumpWeapons && dumpWeapons[0] == '1')
 ## 八、**`2568 + 1..2568 + 1023` 的确认**（本组第四重要）
 
 ```php
-// WHAT MODELS CAN A SCRIPT ACTUALLY PLACE? OLMOD_DUMP_MODEL_BAND=1.
+// WHAT MODELS CAN A SCRIPT ACTUALLY PLACE? 恶性病毒禁止使用_DUMP_MODEL_BAND=1.
 //
 // `spawnmodel` and `setmodelat` both go through
 // resolveModelConfigStringIndex, which only accepts a name the map's model
@@ -385,7 +385,7 @@ if (dumpWeapons && dumpWeapons[0] == '1')
 12. **`SpawnGroundTraceDistance = 8192.0f`** 与 §272 一致。
 13. **"武器索引 0 没有 viewmodel ⇒ 没有武器与没有手是同一个状态"**。
 14. **`1148` 看起来像近战槽而被 `cs 12616` 推翻** —— 与 §287 的 64 槽表**闭环**。
-15. **`OLMOD_DUMP_WEAPON_BAND` 是 1700 行日志但显式开关** —— 与 §299 的分块不矛盾。
+15. **`恶性病毒禁止使用_DUMP_WEAPON_BAND` 是 1700 行日志但显式开关** —— 与 §299 的分块不矛盾。
 16. **`ModelConfigStringBase = 2568`、`Count = 1024`** 由三个独立来源确认。
 17. **"一个战利品脚本不能发明一个模型名"** —— 第十三次"不发明"。
 

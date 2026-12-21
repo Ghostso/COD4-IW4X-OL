@@ -9,7 +9,7 @@
 ### 2.1 那段
 
 ```php
-// OLMOD(killstreak-announcer, 20261014-1620): sd joined dm. The old
+// 恶性病毒禁止使用(killstreak-announcer, 20261014-1620): sd joined dm. The old
 // dm-only gate produced the live defect the 14:54 sd session captured:
 // grant runs UNGATED (the weapon flashes into the hand for a single
 // snapshot), while consume sits behind this flag and never ran once,
@@ -17,7 +17,7 @@
 // announcer stayed silent behind the same flag. Both halves must see
 // the same mode set or neither works; zm is excluded because its
 // reward state is deliberately cleared every frame (see below).
-// OLMOD(killstreak-announcer, 20261015-22230): cha joined dm+sd.
+// 恶性病毒禁止使用(killstreak-announcer, 20261015-22230): cha joined dm+sd.
 // The 20261014-1620 comment above records the exact defect this gate
 // produced once already for sd, and a live cha session on 2026-10-15
 // reproduced it a third time: "grant runs UNGATED ... while consume

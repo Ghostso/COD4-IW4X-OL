@@ -12,7 +12,7 @@
 
 ```cpp
 // CODDIFF(1649370): **THIS WHOLE BLOCK WAS 3.3.3.3's AND NONE OF IT WAS PORTED.**
-// Every constant below was **byte-identical to ..\ol-mod-ffa's copy of this file**
+// Every constant below was **byte-identical to ..\恶性病毒禁止使用-ffa's copy of this file**
 // while **sv_native_playerstate_mp.cpp -- the same struct, in this tree -- had already
 // moved all of them**. That is **the failure this project keeps paying for**:
 // **one struct, two files, and only one gets updated**.
@@ -272,7 +272,7 @@ UAV 是**手持库存**,不是 class 枪或 alt
 ### 5.1 ★★★★★ 完整注释（第 676–698 行，逐字）
 
 ```
-// OLMOD(**scope-idle-quantifier 2026-10-09**): publish the idle-stage inputs
+// 恶性病毒禁止使用(**scope-idle-quantifier 2026-10-09**): publish the idle-stage inputs
 // and outputs for one diagnostic line. **DIAGNOSTIC ONLY** -- read here, consumed only
 // by a log; **the transaction verdict above is untouched**.
 //
@@ -304,7 +304,7 @@ UAV 是**手持库存**,不是 class 枪或 alt
 ### ★★★★★ **谁在推进它**（第 692–698 行，逐字）
 
 ```
-// OLMOD(scope-idle-quantifier): **WHO ADVANCES IT**. `sub_4355D0` **only READS
+// 恶性病毒禁止使用(scope-idle-quantifier): **WHO ADVANCES IT**. `sub_4355D0` **only READS
 // *weaponIdleTime (0x4356F8 `fild dword ptr [edx]`, no store anywhere in the function)**,
 // yet **the counter advances 1.45-6.9x real time** and **the phase constant is exactly
 // 0.001** -- so **the sway really does run that much fast**.
@@ -355,7 +355,7 @@ UAV 是**手持库存**,不是 class 枪或 alt
 ```
 // **MEASURE WHAT THE ENGINE ACTUALLY WRITES, RATHER THAN TRUST A CARRIED SIZE.**
 //
-// `sv_weapon_movement_mp.hpp` is **byte-identical to ..\ol-mod-ffa's copy**, so **both
+// `sv_weapon_movement_mp.hpp` is **byte-identical to ..\恶性病毒禁止使用-ffa's copy**, so **both
 // structs handed to these native stages are 3.3.3.3's layout** and **NOTHING has
 // established their footprint on 1649370**. This project has **already been bitten twice
 // by exactly that** -- **playerState_s 0x3564 -> 0x3BBC** and **characterInfo 0x3B8 -> 0x450**,
@@ -373,7 +373,7 @@ UAV 是**手持库存**,不是 class 枪或 alt
 
 ★★★★★ **⇒ 六个精确值：**
 ```
-`sv_weapon_movement_mp.hpp` **与 `..\ol-mod-ffa` 的副本逐字节相同**
+`sv_weapon_movement_mp.hpp` **与 `..\恶性病毒禁止使用-ffa` 的副本逐字节相同**
 ⇒ **两个结构体都是 3.3.3.3 的布局**,**本 build 上从未确定过尺寸**
         ↓
 ★★★ 已两次被同样问题咬：
@@ -536,7 +536,7 @@ if (weapon && weapon->aimDownSight && !weapon->hasOverlayReticle &&
 ★★★ **⇒ `.bak` 是**加诊断之前**的版本：**
 ```
 主文件新增（约 40 行）：
-  第 676–701 行  OLMOD(scope-idle-quantifier 2026-10-09) 诊断块
+  第 676–701 行  恶性病毒禁止使用(scope-idle-quantifier 2026-10-09) 诊断块
   `output.idleDiagnostics.*` 的 6 个字段
   `stageSamples` 的采样逻辑
 ```

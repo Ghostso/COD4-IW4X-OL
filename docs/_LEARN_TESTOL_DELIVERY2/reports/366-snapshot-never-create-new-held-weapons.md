@@ -486,7 +486,7 @@ zombieBattery_[clientNum] = (uint32_t)next;
 ### 8.2 而**"battery 是服务端快照字段，不是原生 playerstate 成员"**
 
 ```php
-// OLMOD(factory_interactables): battery is a server snapshot field, not
+// 恶性病毒禁止使用(factory_interactables): battery is a server snapshot field, not
 // a native playerstate member.  Keep this exact debit/refund owner out
 // of the native overlay so it cannot alter weapons, perks, or movement.
 ```

@@ -292,7 +292,7 @@ std::array<std::optional<SvClientThinkStatus>, 18> LastLoggedClientThinkStatus{}
 struct DObjLocationalProbeState { uint32 attemptCount{}; bool completed{}; };
 DObjLocationalProbeState DObjLocationalProbe;
 
-// OLMOD(capsule-entity-collision): section 74. The counterpart of the
+// 恶性病毒禁止使用(capsule-entity-collision): section 74. The counterpart of the
 // locational probe, for the CAPSULE path. Section 73h said this question
 // needed a second player and a person at the screen; it does not, because
 // the one player already in the map IS a linked entity and a capsule
@@ -359,9 +359,9 @@ Ready
 ## 十、`installClientInputPatches` 的**五字符否定**（本组第三重要）
 
 ```php
-void installClientInputPatches(const OlMod::ProcessRole role)
+void installClientInputPatches(const 恶性病毒禁止使用::ProcessRole role)
 {
-    if (role == OlMod::ProcessRole::Dedicated) return;
+    if (role == 恶性病毒禁止使用::ProcessRole::Dedicated) return;
     if (!ClientProcessPatchAttempted)
     {
         ClientProcessPatchAttempted = true;
@@ -406,11 +406,11 @@ void installClientInputPatches(const OlMod::ProcessRole role)
 ### 10.3 而这个模式在本文件里**第五次**出现
 
 ```text
-§271  OLMOD_SNAPSHOT_HEX        strtol（非正数 ⇒ 默认 16）
-§271  OLMOD_SNAPSHOT_HEX_OBITUARY  value[0] != '0'
+§271  恶性病毒禁止使用_SNAPSHOT_HEX        strtol（非正数 ⇒ 默认 16）
+§271  恶性病毒禁止使用_SNAPSHOT_HEX_OBITUARY  value[0] != '0'
 §274  CODOL_CLIENT_EXECUTION_STATE_PATCH  五字符否定
-§272  OLMOD_BULLET_SELF_DAMAGE_PROBE       size == 1 && '1'
-§272  OLMOD_LOG_BULLET_PENETRATION          size == 1 && '1'
+§272  恶性病毒禁止使用_BULLET_SELF_DAMAGE_PROBE       size == 1 && '1'
+§272  恶性病毒禁止使用_LOG_BULLET_PENETRATION          size == 1 && '1'
 ```
 
 **⇒ 五种不同的布尔环境变量解析规则。**

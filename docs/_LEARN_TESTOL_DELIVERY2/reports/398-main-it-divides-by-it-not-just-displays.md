@@ -426,7 +426,7 @@ return clients_.queueLocalSound(clientNum, (uint16)aliasIndex);
 
 **⚠ 而"槽 62 = `wpn_kill_tank_special`"⇒ **一个具体的注册**。**
 
-**✅ 与 §352 的"`OLMOD_DMZ_PICKUP_EVENT` 是一个旋钮"**不同（这是**一个槽号**）。
+**✅ 与 §352 的"`恶性病毒禁止使用_DMZ_PICKUP_EVENT` 是一个旋钮"**不同（这是**一个槽号**）。
 
 ## 七、关键结论
 

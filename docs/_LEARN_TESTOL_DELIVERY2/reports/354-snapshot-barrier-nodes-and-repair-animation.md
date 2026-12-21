@@ -31,7 +31,7 @@ for (const auto &barrier : barriers) {
         });
         if (profile != profiles.end()) slot.profile = &*profile;
     }
-    OlMod::RuntimeLog::write(..., "ZMBARRIER profiles barrier=" + state.name + " measured=" +
+    恶性病毒禁止使用::RuntimeLog::write(..., "ZMBARRIER profiles barrier=" + state.name + " measured=" +
         count_if(state.boards, [](const auto &b) { return b.clip && b.profile; }) + "/" +
         state.boardClipHandles.size());
     zmBarriers_.emplace(std::pair{ std::min(*outside, *inside), std::max(*outside, *inside) }, std::move(state));
@@ -192,7 +192,7 @@ for (std::size_t reverse = barrier.boards.size(); reverse > 0; --reverse) {
     board.repairStartOrigin = entity->second.currentOrigin;
     board.repairStartAngles = entity->second.currentAngles;
     board.repairStartedAt = snapshot_.serverTime;
-    OlMod::RuntimeLog::write(..., "ZMBARRIER repair begin serverTime=" + ... + " barrier=" + barrier.name + " slot=" + std::to_string(slot + 1u));
+    恶性病毒禁止使用::RuntimeLog::write(..., "ZMBARRIER repair begin serverTime=" + ... + " barrier=" + barrier.name + " slot=" + std::to_string(slot + 1u));
     return true;
 }
 ```

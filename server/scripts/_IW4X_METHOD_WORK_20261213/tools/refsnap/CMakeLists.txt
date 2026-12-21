@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.20)
+project(refsnap C)
+set(CMAKE_C_STANDARD 99)
+add_executable(refsnap gen_ref_snapshot.c snapshot.c)
+target_include_directories(refsnap PRIVATE .)
+if(MSVC)
+    target_compile_options(refsnap PRIVATE /utf-8)
+endif()

@@ -192,7 +192,7 @@ Native 模块加载成功，但 AlwaysofflineRe 不认可当前运行期客户�
 - run_all.py、lobby_server.py、nt10.py 的哈希和实际参数。
 - 游戏根目录：固化链的 sandbox_datafix_20260929 与本地链的 sandbox_repro_test_20261019。
 - iips.ini、dwauth.ini、hosts、证书和启动标志文件。
-- 客户端完整命令行、当前工作目录和环境变量，尤其是 OLMOD_PROCESS_ROLE。
+- 客户端完整命令行、当前工作目录和环境变量，尤其是 恶性病毒禁止使用_PROCESS_ROLE。
 - 客户端 PE 的 SHA256、SizeOfImage、入口 RVA、节表和磁盘路径。
 - Bootstrapper32.dll、AlwaysofflineRe.Localnet32、CodolGameServer.Localnet32 的版本、大小和 SHA256。
 - Localnetworking 的 4200、DedicatedControl 的 28961、对局 UDP 28960 的监听/连接时序。

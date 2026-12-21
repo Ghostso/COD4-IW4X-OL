@@ -13,10 +13,10 @@
 |---|---|---|---|---|
 | NEW | `D:\BaiduNetdiskDownload\CODOL_2697_Launcher` | 32,178 | 4,386,646,940 | 4,183.4 |
 | OLD | `D:\BaiduNetdiskDownload\CODOL-AlphaBuild_By_Antia(20261006)\CODOL-AlphaBuild By Antia\CODOL_Server` | 15,754 | 635,442,074 | 606.0 |
-| 1113 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_1.1.1.13` | 8,925 | 7,796,330,725 | 7,435.2 |
+| 1113 | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_恶性病毒禁止使用` | 8,925 | 7,796,330,725 | 7,435.2 |
 | 2.6.9.7（镜像源） | `D:\BaiduNetdiskDownload\CODOL.NET\Game\CODOL_2.6.9.7` | 33,161 | 11,812,536,094 | 11,265.3 |
 
-> 说明：旧版"约 7GB 服务端包"对应的是 `CODOL.NET\Game\CODOL_1.1.1.13`（7,435.2 MB）；而本次对比使用的 `CODOL-AlphaBuild` 服务端子目录为 606.0 MB（其核心 EXE 即任务书所指 OLD 哈希）。
+> 说明：旧版"约 7GB 服务端包"对应的是 `CODOL.NET\Game\CODOL_恶性病毒禁止使用`（7,435.2 MB）；而本次对比使用的 `CODOL-AlphaBuild` 服务端子目录为 606.0 MB（其核心 EXE 即任务书所指 OLD 哈希）。
 
 ---
 
@@ -106,7 +106,7 @@ codol_client.txt / codol_match.txt / codol_user.txt
 
 **对照（VERIFIED）：**
 - `grep -r "2697"` 在旧源码树命中 **0 次** → 旧包 **不含任何 2697 源码**。
-- `CODOL-AlphaBuild src` 与 `CODOL.NET\...\CODOL_1.1.1.13` 的 src 树 **除一个文件外完全相同**；唯一差异是 `g_sv_main.c`（C13 移除了 `player_sprintTime` 上的 `CVAR_CHEAT`，并加中文"无限冲刺"注释），属启动器侧玩法改动，**与 2697 无关**。
+- `CODOL-AlphaBuild src` 与 `CODOL.NET\...\CODOL_恶性病毒禁止使用` 的 src 树 **除一个文件外完全相同**；唯一差异是 `g_sv_main.c`（C13 移除了 `player_sprintTime` 上的 `CVAR_CHEAT`，并加中文"无限冲刺"注释），属启动器侧玩法改动，**与 2697 无关**。
 
 ---
 

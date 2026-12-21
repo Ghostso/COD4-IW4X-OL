@@ -237,12 +237,12 @@ if (!Bindings.bind())
 
 **✓ 所以这个单点在解包后才有意义。**
 
-## 七、**`OLMOD_ALPHA_WEAPONS` 的 gamestate 补丁**
+## 七、**`恶性病毒禁止使用_ALPHA_WEAPONS` 的 gamestate 补丁**
 
 ```cpp
 if (role == Client)
 {
-    const auto *const alphaWeapons = std::getenv("OLMOD_ALPHA_WEAPONS");
+    const auto *const alphaWeapons = std::getenv("恶性病毒禁止使用_ALPHA_WEAPONS");
     if (alphaWeapons && std::string_view(alphaWeapons) == "1")
     {
         const auto alphaGamestatePatch = installClientAlphaWeaponGamestatePatch(
@@ -284,7 +284,7 @@ const auto alphaWeaponPortStatus = Bindings.installAlphaWeaponPorts();
 ## 八、`installFrameHook` 的**两条路径**
 
 ```cpp
-if (!OlMod::runsGameServer(role))
+if (!恶性病毒禁止使用::runsGameServer(role))
 {
     Installed = installFrameHook(Bindings, onServerFrame);
     if (Installed)
@@ -372,7 +372,7 @@ Server.setLoadoutProvider([](uint64 xuid, string_view selectedLoadout)
 //     · 授予：`world_.grantPlayerUav(clientNum, weapon)`（`:3788`，原子提交 + 原生 overlay）
 //     · 使用：`world_.consumePlayerUavAction(clientNum, asset)`（`:3757`，校验后消费 key4 action）
 //   唯一的"写死"点是这个 provider **固定返回 UAV**。本刀加一个**显式开关**：
-//   置 `OLMOD_AC130_TEST_GRANT=1` 时改为返回 AC130 的连杀物品（`killstreak_ac130_mp`，
+//   置 `恶性病毒禁止使用_AC130_TEST_GRANT=1` 时改为返回 AC130 的连杀物品（`killstreak_ac130_mp`，
 //   刀U 已按名解析并回读校验），于是**连杀达标后玩家拿到的就是 AC130**，
 //   从而验证"asset 可授予 + 充能/使用键链通"。
 //   ⚠ 使用时的**副作用仍是 UAV 的（开雷达）** —— AC130 的炮艇视角/炮塔/计时 HUD 未实现，

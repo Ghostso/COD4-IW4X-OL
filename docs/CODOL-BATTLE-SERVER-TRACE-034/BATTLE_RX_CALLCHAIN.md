@@ -8,7 +8,7 @@
 
 ## 1. TASK-009 RVA 列表：逐项复核结果（**关键否定结论**）
 
-**来源登记：** 这些 RVA 的唯一来源是 `_e1_regression\ol-mod-olfinal\references\client_probe\CodolNetchanTrace.py`
+**来源登记：** 这些 RVA 的唯一来源是 `_e1_regression\恶性病毒禁止使用\references\client_probe\CodolNetchanTrace.py`
 （第 140–166 行），其声明形式为 `const X = module.base.add(0x……)`，文件头注释为
 *"All RVAs below belong to the main executable"*，指向的是 **OLFinal 模块**（`out.exe`，`044c396c…`，`SizeOfImage 0x0E5D6000`），
 而**不是**本机目标镜像（`SizeOfImage 0x0E659000`）。TASK-009 将该列表整体标为 "CONFIRMED"。

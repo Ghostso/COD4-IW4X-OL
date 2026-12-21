@@ -30,7 +30,7 @@
 1. `D:\BaiduNetdiskDownload\CODOL_2697_Launcheruntime\game\server2697`：**仅供学习与协议对照参考资料**，不是项目本体。
 2. `D:\BaiduNetdiskDownload\CODOL.NET`：**仅供协议与算法参考资料**。
 3. `run_codol_001\sandbox_*`：**历史临时沙箱/对照实验副本**，严禁作为生产或唯一目标。
-4. `EARLY_SERVER_ANALYSIS`、`_e1_regression` 等：**仅作为历史逆向记录与学习资料**。
+4. `恶性病毒禁止使用`、`_e1_regression` 等：**仅作为历史逆向记录与学习资料**。
 
 ---
 

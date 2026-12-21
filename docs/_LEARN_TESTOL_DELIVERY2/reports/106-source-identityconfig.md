@@ -37,7 +37,7 @@ inline constexpr std::string_view DefaultUsername = "**SGamingSH0X**";
 ```
 ⚠ 三处必须**逐字节相同**，缺一即进不去服：
   1) 本常量（`IdentityConfig.hpp`）
-  2) 启动器 `restart_chain.ps1` 的 `OLMOD_DISPLAY_NAME` **且** `..._ENC`（'utf-8' 或 'gbk'）
+  2) 启动器 `restart_chain.ps1` 的 `恶性病毒禁止使用_DISPLAY_NAME` **且** `..._ENC`（'utf-8' 或 'gbk'）
   3) `force_display_name.py` 写进 16 字节字段的字节（编码与上面一致）
         ↓
 ★★★★★ ⇒ **这是整个项目最脆弱的一致性约束**
@@ -383,7 +383,7 @@ private:
 |---|---|---|
 | 1 | ★★★ **`DefaultUsername` 现役值** | **`"SGamingSH0X"`**（10 字节纯 ASCII） |
 | 2 | ★★★★★ **九次改名史** | `AdministraClient` → `Lifetime` → `Lifetime丷`(GBK) → `Lifetime丷`(UTF-8) → 全线 UTF-8 → `Lifetime_`(**从未部署**) → `Sunl1ght` → **`内裤再美终究装逼`(GBK,16 字节正好装满)** → **`SGamingSH0X`** |
-| 3 | ★★★★★ **三处必须逐字节相同** | ①`IdentityConfig.hpp` 常量 ②`restart_chain.ps1` 的 `OLMOD_DISPLAY_NAME` **且** `..._ENC` ③`force_display_name.py` 写入的字节 |
+| 3 | ★★★★★ **三处必须逐字节相同** | ①`IdentityConfig.hpp` 常量 ②`restart_chain.ps1` 的 `恶性病毒禁止使用_DISPLAY_NAME` **且** `..._ENC` ③`force_display_name.py` 写入的字节 |
 | 4 | ★★★★★ **`d39` 拒单原文** | `name="QWRtaW5pc3RyYUNsaWVudA=="`（**`AdministraClient`**）vs `expected="QWx3YXlzb2ZmbGluZQ=="`（**`Alwaysoffline`**） |
 | 5 | ★★★★★ **GBK vs UTF-8 的字节物证** | `丷`：**GBK `81 52`**（全名 10 字节）vs **UTF-8 `E4 B8 B7`**（11 字节）⇒ `name="TGlmZXRpbWWBUg=="` vs `expected="TGlmZXRpbWXkuLc="` |
 | 6 | ★★★★ **为什么 `DefaultUsername` 才是生效值** | 我们走 `fake_auth_tls.py` ⇒ `Auth3Protocol::authenticate` **不跑** ⇒ `identity.username` **停在编译期默认值** |

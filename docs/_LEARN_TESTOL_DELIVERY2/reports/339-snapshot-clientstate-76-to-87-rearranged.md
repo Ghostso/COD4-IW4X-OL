@@ -13,7 +13,7 @@ void writeUnaryFieldIndex(MsgWriter &message, uint32 fieldIndex, int32 &lastFiel
 {
     const auto delta = (int32)fieldIndex - lastFieldIndex;
     auto skipped = (uint32)(delta - 1);
-    // OLMOD(clientinfo-wire-adapter): MsgWriter intentionally bounds
+    // 恶性病毒禁止使用(clientinfo-wire-adapter): MsgWriter intentionally bounds
     // one bit operation to 32 bits. CODOL's unary clientInfo index can
     // span a larger unknown-field gap (for example 34 -> 46), so emit
     // the same zero run in bounded chunks without changing the wire.

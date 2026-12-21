@@ -366,7 +366,7 @@ snapshot_.serverTime = attemptedServerTime;
 // entity iteration would invalidate that iteration.
 for (const auto &damage : pendingActorPlayerDamage_) {
     const auto result = finishPlayerDamage(damage);
-    OlMod::RuntimeLog::write(..., "ZMHIT ... result=" + std::to_string((int)result));
+    恶性病毒禁止使用::RuntimeLog::write(..., "ZMHIT ... result=" + std::to_string((int)result));
 }
 pendingActorPlayerDamage_.clear();
 ```

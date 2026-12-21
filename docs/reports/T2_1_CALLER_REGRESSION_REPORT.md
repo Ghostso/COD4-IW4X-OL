@@ -1,7 +1,7 @@
 # T2_1_CALLER_REGRESSION_REPORT — 调用方回归与多 PID 聚合验收
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **本轮性质**：仅修复 G1/G2、补齐 G3 单测、重新验收。**未部署、未启动客户端、未附加 Frida 到游戏进程、未读内存。**
 **最终结论**：**有条件通过**（见 §8）。
 
@@ -39,7 +39,7 @@
 - **任一 `refused` ⇒ 4**（sticky OR）。
 - **进程终止失败 ⇒ 3 优先于 4**（任务 §四的既定优先级，**未被 4 覆盖**）。
 - `unavailable` / `tool-error` 不影响退出码，但各自打印独立 WARNING，绝不打印成功。
-- 部分成功/部分失败时，成功项打印 `Graceful stop confirmed for PID …`，失败项打印对应 WARNING，最终行 `Stopped ol-mod PID(s): …` 或 `Could not stop PID(s): …`。
+- 部分成功/部分失败时，成功项打印 `Graceful stop confirmed for PID …`，失败项打印对应 WARNING，最终行 `Stopped 恶性病毒禁止使用 PID(s): …` 或 `Could not stop PID(s): …`。
 
 **重复 PID 的防御**：`stop()` 现在以 `sorted(set(running_pids()))` 去重（`CodolGame.py:1066-1068`），避免重复项把最坏延迟 `20 s × N` 翻倍。
 
@@ -72,7 +72,7 @@ AssertionError: Lists differ: ['-qa'] != []
 
 ```
 powershell -NoProfile -ExecutionPolicy Bypass -File _t1_fix_evidence\REPRODUCE.ps1 \
-  -Repository 'F:\桌面\ol\ol-mod-olfinal' -LogDirectory _t2_1_evidence
+  -Repository 'F:\桌面\ol\恶性病毒禁止使用' -LogDirectory _t2_1_evidence
 ```
 
 | 检查 | 结果 |

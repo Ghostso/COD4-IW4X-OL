@@ -21,7 +21,7 @@
 - **实测零售**（`re/demo-re/01-container.md`，54,682 份快照）：97.4% 的快照 `serverTime` 步进 **100 ms**，规则均匀；
 - 100 ms 正好是三次主机回调。
 
-所以 `OLMOD_SV_FRAME_MS=100` 不是"更慢的服务器"，而是**零售自己的节拍，也是这台主机唯一能均匀交付的节拍**。范围 clamp 到 1..1000 ms。
+所以 `恶性病毒禁止使用_SV_FRAME_MS=100` 不是"更慢的服务器"，而是**零售自己的节拍，也是这台主机唯一能均匀交付的节拍**。范围 clamp 到 1..1000 ms。
 
 另外 `SvZombieRoundGoal = 8`：五份零售 zm demo 的 `ui_hud_round_goal` 都是 8，第 9 回合与 `ui_hud_final_round "1"` 同帧宣布 ⇒ **终局 = goal + 1**，不是 goal。3.3.3.3 项目猜的 16 是错的。
 
@@ -34,7 +34,7 @@ SV_ChargeClientThinkTime(...)
 
 注释明确：**CODOL 自己根本没有 think 预算**——`CG_PredictPlayerState 0x00464A90` 对每条待处理命令跑一次 Pmove，不做任何计数；Pmove `0x0041DCD0` 的 1000 ms clamp 和 66 ms 切片是它唯一的积压限制。
 
-本项目的预算是**自己的**，理由是"原生世界所有权只存在于 beginFrame/endFrame 之内，一个客户端的积压不能饿死后续客户端或快照发布"。因为有 `PendingUserCmdCapacity = 32`，工作量天然有界。`OLMOD_SV_THINK_BUDGET_MS` 只用于诊断 A/B。
+本项目的预算是**自己的**，理由是"原生世界所有权只存在于 beginFrame/endFrame 之内，一个客户端的积压不能饿死后续客户端或快照发布"。因为有 `PendingUserCmdCapacity = 32`，工作量天然有界。`恶性病毒禁止使用_SV_THINK_BUDGET_MS` 只用于诊断 A/B。
 
 ## 四、usercmd 容量：32，是 CODOL 自己的数
 
@@ -73,7 +73,7 @@ out.exe  sub_4737E0   and ebx,1FFh   shl ebx,0Ah   lea esi,[ebx+ecx+80154h]
 
 理由：**生命周期一进入 Playing，静默就无歧义**——游戏里没有任何合法情形会 15 s 不发包。但 gamestate 确认甚至早期 move 包都可能在地图加载完成前到达，所以连接宽限一直保留到 Playing。大图（za_island、mp_battlecity、Wetwork）确实要几十秒。
 
-可用 `OLMOD_CLIENT_TIMEOUT_MS` / `OLMOD_CONNECT_TIMEOUT_MS` 覆盖。
+可用 `恶性病毒禁止使用_CLIENT_TIMEOUT_MS` / `恶性病毒禁止使用_CONNECT_TIMEOUT_MS` 覆盖。
 
 ## 七、configstring 全表（1649370 版）
 

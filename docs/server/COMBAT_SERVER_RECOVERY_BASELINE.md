@@ -1,7 +1,7 @@
 # COMBAT_SERVER_RECOVERY_BASELINE — 纯战斗服务器研发基准
 
 **日期**：2026-10-10
-**基准工作树 F**：`F:\桌面\ol\ol-mod-olfinal`（分支 `OLfinal-live`，HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`）
+**基准工作树 F**：`F:\桌面\ol\恶性病毒禁止使用`（分支 `OLfinal-live`，HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`）
 **运行时现场**：`E:\CODOL_SANDBOX\RUN001`
 **本轮性质**：**纯只读研究**。未修改任何既有文件、未构建、未部署、未提交；未启动/附加/注入/终止任何进程（本轮开始时沙箱内 0 个 CODOL 进程，结束时仍为 0）。
 **本轮新增文件**：仅本报告与 `_combat_baseline/` 下的只读测量脚本与日志。
@@ -39,7 +39,7 @@
 
 ### 1.3 部署状态（**关键：部署件 ≠ 当前源码产物**）
 
-`E:\CODOL_SANDBOX\RUN001\ol-mod-runtime-manifest.json` 记录 44 个条目，`gameExecutable = codoMP_client_shipRetail.exe`。逐件比对构建产物与部署件：
+`E:\CODOL_SANDBOX\RUN001\恶性病毒禁止使用-runtime-manifest.json` 记录 44 个条目，`gameExecutable = codoMP_client_shipRetail.exe`。逐件比对构建产物与部署件：
 
 | 制品 | 比较 | build SHA-256（前缀） | deployed SHA-256（前缀） | 部署 mtime |
 | --- | --- | --- | --- | --- |
@@ -56,7 +56,7 @@
 | 定义者 | 目标 | 证据 |
 | --- | --- | --- |
 | T-2.3 批准的目标构建 | `codoMP_client_shipRetail.exe`，7,841,344 B，`36997674…`，插件 `6D493B82…` | `config/codol-target-build.json` |
-| 部署清单 | `gameExecutable = codoMP_client_shipRetail.exe` | `ol-mod-runtime-manifest.json` |
+| 部署清单 | `gameExecutable = codoMP_client_shipRetail.exe` | `恶性病毒禁止使用-runtime-manifest.json` |
 | **引擎绑定目录** | **`out.exe`**，`SizeOfImage=0x0E5D6000`，SHA-256 **`044c396c90a7cfa63eac32bea194bf4dfa4d1eab547d9082ae8a575eb49257f9`** | EngineBindings.hpp:438-439；ReplayEngineBindings.py:23-27 |
 
 **`out.exe` 在本机不存在**：
@@ -85,7 +85,7 @@
 | `Bootstrapper32.log` | 2 个 `.Ayria32` 插件 | `.Localnet32` 由 Localnetworking 加载，故此日志不含战斗服务器属正常 |
 
 > 这三次运行是本项目第一次拿到战斗服务器的**运行时**输出。此前记录状态是"搜索 `client frame hook installed` / `engine binding validation failed` **0 命中**"（FULL_ENCRYPTED_CLIENT_TARGET_ADJUDICATION.md:382）。
-> **注意**：这三次运行的启动方式**不是** `CodolGame.py launch`（该入口调用注入器时因参数形式不符而失败，属辅助工具问题），而是照搬出货启动器 `Launch_OLMod.bat` 的调用形式。**辅助启动器不在本基线范围内**，仅登记事实。
+> **注意**：这三次运行的启动方式**不是** `CodolGame.py launch`（该入口调用注入器时因参数形式不符而失败，属辅助工具问题），而是照搬出货启动器 `Launch_恶性病毒禁止使用.bat` 的调用形式。**辅助启动器不在本基线范围内**，仅登记事实。
 
 ---
 
@@ -157,7 +157,7 @@ E:\CODOL_SANDBOX\RUN001\
 | # | 步骤 | 位置 |
 | --- | --- | --- |
 | 1 | `DllMain(DLL_PROCESS_ATTACH)` → `initialize()` | Appmain.cpp:9538-9544 |
-| 2 | `role = OlMod::processRole()`（读 `OLMOD_PROCESS_ROLE`，未设/未知 ⇒ Combined） | Appmain.cpp:7017；ProcessRole.hpp:17-40 |
+| 2 | `role = 恶性病毒禁止使用::processRole()`（读 `恶性病毒禁止使用_PROCESS_ROLE`，未设/未知 ⇒ Combined） | Appmain.cpp:7017；ProcessRole.hpp:17-40 |
 | 3 | 角色分支：`Dedicated` 必须先 `installDedicatedProcessPatches()` 成功，否则 return | Appmain.cpp:7111-7131 |
 | 4 | **`Bindings.bind()` —— 失败即 `logGameServer("engine binding failed")` 并 return** | **Appmain.cpp:7133-7137** |
 | 5 | `installFrameHook(Bindings, onServerFrame)` | Appmain.cpp:8135-8146；FrameHook.cpp:59-113 |
@@ -293,7 +293,7 @@ onServerFrame(now)                                  Appmain.cpp:6437
 **最小必要改动（三项，互不耦合）**
 1. **门禁具名化**：把 `3647-3667` 的两项比较拆为独立判定，失败时写 `stage=host_image_timestamp effective=0x… expected=0x…` / `stage=host_image_size effective=0x… expected=0x…`。**纯日志，不改变任何判定语义。**
 2. **复合守卫首失败者具名**：把 `3744-4023` 的 `||` 链改为"逐条判定并在首个失败处记录 `name=<符号> rva=0x…`"。**判定结果（真/假）逐位不变。**
-3. **受控旁路（默认关闭）**：新增显式环境开关（建议 `OLMOD_BINDING_IMAGE_SIZE_TOLERANCE=1`），**只跳过 SizeOfImage 相等判定**；`TimeDateStamp` 与**全部 82 条前缀守卫保持强制**。未设置该变量时，行为与现状**逐位相同**。
+3. **受控旁路（默认关闭）**：新增显式环境开关（建议 `恶性病毒禁止使用_BINDING_IMAGE_SIZE_TOLERANCE=1`），**只跳过 SizeOfImage 相等判定**；`TimeDateStamp` 与**全部 82 条前缀守卫保持强制**。未设置该变量时，行为与现状**逐位相同**。
 
 **可能影响的模块**
 - 必改：`src/game_server/EngineBindings.{hpp,cpp}`。
@@ -346,7 +346,7 @@ onServerFrame(now)                                  Appmain.cpp:6437
 | U1 | 加壳映像**运行时**在 `0x0FEA20` / `0x8371A` 等 RVA 处的字节是否等于目录期望 | 文件级测量必然不符（加壳）；离线重放判定 `INSUFFICIENT_EVIDENCE` | **决定 R-A 还是 R-B**，是 P0 的核心未知 |
 | U2 | `out.exe`（`044c396c…257f9`）本体是否存在与任何地方 | 本机有界扫描 0 命中；全盘 0 来自上游审计，本轮未独立重跑全盘 | 决定 R-A 可行性 |
 | U3 | `E3823FD6…F37B` 归属（OLfinal 目标 vs 3.3.3.3 QA 客户端） | 三份文档互相矛盾，未裁定 | 影响可接受制品集合 |
-| U4 | 生产环境是否设置 `OLMOD_PROCESS_ROLE=dedicated` / `OLMOD_HOST_ADDRESS` | 只有读取方在树内，无启动脚本在范围内 | 影响对局形态（listen-server vs dedicated） |
+| U4 | 生产环境是否设置 `恶性病毒禁止使用_PROCESS_ROLE=dedicated` / `恶性病毒禁止使用_HOST_ADDRESS` | 只有读取方在树内，无启动脚本在范围内 | 影响对局形态（listen-server vs dedicated） |
 | U5 | 后端下发 `ConfigureSession` 的真实 Demonware 描述符字节（含 16 字节会话密钥） | 解析器在 net_dtls_cod.cpp:163-178，无可读实例 | 阻断 28960 监听 |
 | U6 | 沙箱 `Alwaysoffline` 的 44 项 overlay 是否与当前源码一致 | 本轮只比对了 5 个二进制，未逐项比对 overlay 资产 | 影响后端行为 |
 | U7 | Frida 为何无法注入该客户端 | 本日 1 次尝试 `ProcessNotRespondingError`（进程存活）；同机 32 位对照进程注入成功 | 影响未来"读运行时映像"手段的可行性（**T-3.0 刻意不依赖它**） |
@@ -368,7 +368,7 @@ onServerFrame(now)                                  Appmain.cpp:6437
 | 会话配置 → 监听 | `src/game_server/Appmain.cpp:2086-2111`；`sv_network_mp.cpp:20` |
 | 构建目标 | `xmake.lua:140-402` |
 | 运行时日志（本日首次） | `E:\CODOL_SANDBOX\RUN001\Ayria\Logs\{CodolGameServer,Localnetworking,Bootstrapper32,AlwaysofflineRe.Localnet32}.log` |
-| 部署清单 | `E:\CODOL_SANDBOX\RUN001\ol-mod-runtime-manifest.json`（44 项；插件 `6D493B82…`） |
+| 部署清单 | `E:\CODOL_SANDBOX\RUN001\恶性病毒禁止使用-runtime-manifest.json`（44 项；插件 `6D493B82…`） |
 | 批准的目标构建 | `config/codol-target-build.json` |
 | 制品门禁 B1–B6 | `ARTIFACT_BLOCKERS.md` |
 | 服务端进度与覆盖评级 | `CODOL_SERVER_PROGRESS_20261009.md` §3-§6 |

@@ -1,7 +1,7 @@
 # T2_4_RUNTIME_AUTHORIZATION_REQUEST — 真实 Frida 运行时验证授权申请
 
 **日期**：2026-10-10
-**工作树**：**F = `F:\桌面\ol\ol-mod-olfinal`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
+**工作树**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（HEAD `2a75bdd8872bb9f54006382a924c3006ec9affc2`，分支 `OLfinal-live`）
 **申请性质**：**授权申请 + 最小实验协议**。本阶段**未启动游戏、未附加 Frida、未读内存、未部署、未终止任何真实进程**，也未新增任何代码。
 **上游**：T-2.3 **有条件通过**（[T2_3_REGRESSION_REPORT.md](T2_3_REGRESSION_REPORT.md) §8）
 
@@ -95,7 +95,7 @@
 | 工具测试 / 调用方测试 | 34/0 · 59/1（既有 `-qa`） | ✅ |
 | `verify-target --game-dir E:\CODOL_SANDBOX\RUN001` | `ok: true`，exit 0 | ✅ |
 | `build\stage` mtime | `2026-10-09 17:01:07` | 未变，无部署 ✅ |
-| D 历史副本 | `_e1_regression\ol-mod-olfinal`：HEAD 同、`statusCount=6` | **只读、未修改** ✅ |
+| D 历史副本 | `_e1_regression\恶性病毒禁止使用`：HEAD 同、`statusCount=6` | **只读、未修改** ✅ |
 
 **验收结论链**：T-1 基线（7/7、`checks=124`）→ T-2.1（四态分类 + 三层身份 + 多 PID，有条件通过）→ T-2.2（发现 G-B1，暂不就绪）→ T-2.3（G-B1/C1/C2/C3/C4 全解决，有条件通过）。证据链完整，无断点。
 

@@ -865,12 +865,12 @@ if (result.size()!=4) return std::nullopt;
 
 **✅ ⭐⭐ **"两套编号"**。
 
-**⚠ 而"`OLMOD(factory-arrival-selection)`：保留地图顺序；多人槽位的分配是【重建的，不是恢复的**原始服务器脚本**"。**
+**⚠ 而"`恶性病毒禁止使用(factory-arrival-selection)`：保留地图顺序；多人槽位的分配是【重建的，不是恢复的**原始服务器脚本**"。**
 
 **⇒ 三层**：
 ```text
 `CODREF` ⇒ **偏移与几何【从 retail 字节**】
-`OLMOD` ⇒ **槽位分配【是重建的**】
+`恶性病毒禁止使用` ⇒ **槽位分配【是重建的**】
 ⇒ **⇒ 所以【一个【混合**的来源**
 ```
 
@@ -1159,7 +1159,7 @@ if (entity.value("script_specialopsname")) eligible = false;
 **两类来源标注**：
 ```text
 CODREF(factory-arrival)          494   "MapEnts 记录81..84 命名那四个"
-OLMOD(factory-arrival-selection) 498   "保留地图顺序；多人槽位分配是重建的"
+恶性病毒禁止使用(factory-arrival-selection) 498   "保留地图顺序；多人槽位分配是重建的"
 MEASURED, zm_factory_sh          1242  "61 of its 69 zombie_spawner"
 ```
 

@@ -116,7 +116,7 @@ std::array<bool, 0x800> ammoIndexes{};
 const auto psDomainBad = [](const char *const term, const std::string &value) {
     static std::string reported;
     auto details = std::string(term) + "=" + value;
-    if (details != reported) { reported = details; OlMod::RuntimeLog::write(..., "playerstate domain refused " + details); }
+    if (details != reported) { reported = details; 恶性病毒禁止使用::RuntimeLog::write(..., "playerstate domain refused " + details); }
     return true;
 };
 const auto psDomain = [&psDomainBad](const char *const term, const bool bad) {
@@ -473,7 +473,7 @@ elem.label > 0x7FF ||
 3. ⇒ **所以规则是凭空来的**
 ```
 
-**✅ 与 AGENTS.md 的"ol-mod 不是权威"**完全同族。**
+**✅ 与 AGENTS.md 的"恶性病毒禁止使用 不是权威"**完全同族。**
 
 **⇒ **第四次"跨 build 引用失败"。**
 

@@ -171,7 +171,7 @@ constexpr std::size_t EntityAnimationD8Offset = 0xE0;
 
 **⇒ 三层**：
 ```text
-§468  **"The extractor was calibrated by re-deriving ol-mod's EXISTING 3.3.3.3 arrays off the 3.3.3.3 image first: all 33 pairs came back exact"**
+§468  **"The extractor was calibrated by re-deriving 恶性病毒禁止使用's EXISTING 3.3.3.3 arrays off the 3.3.3.3 image first: all 33 pairs came back exact"**
 §497  **"The finder was calibrated on the 3.3.3.3 image first"**
 ⇒ **⇒ 两次【同一个**校准纪律**】（**而【两次【都【是 `33` 对**！）
 ```

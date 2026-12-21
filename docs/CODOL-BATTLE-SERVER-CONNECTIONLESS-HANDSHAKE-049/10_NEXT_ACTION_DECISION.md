@@ -64,7 +64,7 @@
 
 ### 步骤 4 — 回灌 047 工程
 - 若步骤 1–3 给出肯定链:在 `FinalCodolOpcodeDispatcher` 中**仍不**注册具体 opcode
-  (字节值 0x81/0x83/0x84/0x85 的语义未证),但更新 `ProtocolModuleReadiness.OpcodeDispatch`
+  (字节值 0x81/0x83/0x84/0x85 的语义未证),但更新 `Protoc恶性病毒禁止使用uleReadiness.OpcodeDispatch`
   的 `MinimumMissingFact` 为"字节值→opcode 名映射";
 - 若给出否定链:记录新的缓冲来源,并重排后续目标。
 
@@ -85,7 +85,7 @@
 ## 6. 050 交付判定
 
 1. 给出 `recv 缓冲 ↔ 0x7765A0 输入` 的**肯定链**或**带地址否定链**(二选一);
-2. 更新 `ProtocolModuleReadiness` 的 `OpcodeDispatch.MinimumMissingFact`;
+2. 更新 `Protoc恶性病毒禁止使用uleReadiness` 的 `OpcodeDispatch.MinimumMissingFact`;
 3. 构建 + 测试 + 历史不可变性仍全绿(65/65 基线不得回退);
 4. 若定位到缓冲传递,给出下一条最小边的**具体地址**(而不是泛泛的"找 opcode 表")。
 

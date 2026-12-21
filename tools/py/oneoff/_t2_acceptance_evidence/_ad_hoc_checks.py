@@ -1,5 +1,5 @@
 import contextlib, io, json, os, pathlib, subprocess, sys, time
-sys.path.insert(0, r'F:\桌面\ol\ol-mod-olfinal\tools\runtime')
+sys.path.insert(0, r'F:\桌面\ol\恶性病毒禁止使用\tools\runtime')
 import CodolGame
 
 results = []

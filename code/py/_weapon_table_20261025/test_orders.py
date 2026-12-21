@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Test candidate registration orders against two known engine indices.
 
-Known (ol-mod devlog, live run): m4a1tech_mp -> native asset 165,
+Known (恶性病毒禁止使用 devlog, live run): m4a1tech_mp -> native asset 165,
 fa1911ncm_mp -> 77. Difference = 88.
 """
 import csv, struct, re, os, io, sys

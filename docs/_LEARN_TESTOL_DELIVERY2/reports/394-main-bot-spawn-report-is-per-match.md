@@ -173,14 +173,14 @@ SV_PopulateRequiredConfigStrings(gameState);
 
 **⇒ **第二次确认那个时间基。**
 
-### 3.4 而**五个 OLMOD 环境变量在同一段**
+### 3.4 而**五个 恶性病毒禁止使用 环境变量在同一段**
 
 ```text
-OLMOD_FACTORY_ENTRY              ⇒ factoryEntry（zm_factory_sh + zm + "1"）
-OLMOD_ZM_RECONSTRUCTED_FEEDBACK  ⇒ zombieMode && "1"
-OLMOD_FACTORY_INTERACTABLES      ⇒ zombieMode && zm_factory_sh && "1"
-OLMOD_FACTORY_TELEPORTERS        ⇒ interactables && "1"
-OLMOD_FACTORY_BO1_TELEPORT_TRAVEL ⇒ teleporters && "1"
+恶性病毒禁止使用_FACTORY_ENTRY              ⇒ factoryEntry（zm_factory_sh + zm + "1"）
+恶性病毒禁止使用_ZM_RECONSTRUCTED_FEEDBACK  ⇒ zombieMode && "1"
+恶性病毒禁止使用_FACTORY_INTERACTABLES      ⇒ zombieMode && zm_factory_sh && "1"
+恶性病毒禁止使用_FACTORY_TELEPORTERS        ⇒ interactables && "1"
+恶性病毒禁止使用_FACTORY_BO1_TELEPORT_TRAVEL ⇒ teleporters && "1"
 ```
 
 **⇒ 五层，而**四个是链式的**：**
@@ -190,7 +190,7 @@ interactables ⇒ teleporters ⇒ bo1Travel
 ⇒ **所以一个开关依赖前一个**
 ```
 
-**✅ 与 §352 的"五个 OLMOD 全部要求特定地图+模式"**完全闭合 ✓
+**✅ 与 §352 的"五个 恶性病毒禁止使用 全部要求特定地图+模式"**完全闭合 ✓
 
 **⇒ **第二次确认那个模式。**
 
@@ -414,14 +414,14 @@ std::vector<SvZmZone> ServerCore::zmZones() const {
 
 ```php
 // BATTLE ROYALE STARTS YOU WITH NOTHING. Set here rather than at the spawn
-// because the world owns the spawn and has no gametype. OLMOD_DMZ_UNARMED=0
+// because the world owns the spawn and has no gametype. 恶性病毒禁止使用_DMZ_UNARMED=0
 // puts the class loadout back for a session without a rebuild.
 {
-    const auto *const disabled = std::getenv("OLMOD_DMZ_UNARMED");
+    const auto *const disabled = std::getenv("恶性病毒禁止使用_DMZ_UNARMED");
     const auto unarmed = gameType == "dmz" && !(disabled && disabled[0] == '0');
     world_.setUnarmedSpawns(unarmed);
     if (unarmed) {
-        OlMod::RuntimeLog::write(..., "dmz spawns UNARMED -- loadout resolved and "
+        恶性病毒禁止使用::RuntimeLog::write(..., "dmz spawns UNARMED -- loadout resolved and "
             "validated as usual, then not equipped; loot is the only way to arm");
     }
 }
@@ -433,7 +433,7 @@ std::vector<SvZmZone> ServerCore::zmZones() const {
 1. **大逃杀让你【什么都不带】开始**
 2. ⇒ **在这里设而不是在出生处**
 3. ⇒ **因为【世界拥有出生】而它【没有 gametype】**
-4. ⇒ **`OLMOD_DMZ_UNARMED=0` 把一个职业装备放回来**
+4. ⇒ **`恶性病毒禁止使用_DMZ_UNARMED=0` 把一个职业装备放回来**
 5. ⇒ **而不需要重编**
 6. ⇒ **`unarmed = gameType == "dmz" && !(disabled 是 "0")`**
 7. ⇒ **而日志说"装载解析并照常验证，然后【不装备】；战利品是唯一武装的途径"**
@@ -456,7 +456,7 @@ std::vector<SvZmZone> ServerCore::zmZones() const {
 5. **`configureGameState` 的二十一个 `gameState.*` 本地拷贝** —— **因为下面 `std::move`**（第二次"移动前拷贝"）。
 6. **⚠ `leadTakenSound_`/`leadLostSound_`/`winningFightSound_` 只在有值时设 ⇒ 一个跨地图的泄漏**（而 `headshotSound_.reset()` 显式清了）—— 一处不一致。
 7. **⭐ `matchStartServerTime = 0` **在** `SV_PopulateRequiredConfigStrings` **之前**`** —— 第二次确认那个时间基。
-8. **五个 OLMOD 环境变量，而四个是【链式】的**（`interactables ⇒ teleporters ⇒ bo1Travel`）—— 第二次确认那个模式。
+8. **五个 恶性病毒禁止使用 环境变量，而四个是【链式】的**（`interactables ⇒ teleporters ⇒ bo1Travel`）—— 第二次确认那个模式。
 9. **`gameState.scriptMenus[1..3]` 的三个名字**，而**"遗留的三槽解析器表是不同的，这只是响应名查找，不要覆盖原生菜单资产"`** —— 第二次确认 `changeclass_marines`，而**1 基索引**（第二次）。
 10. **⭐⭐ `setZmZones` 用 `zmZonesMutex_` 不是 `mutex_`** —— 因为 **`loadGameplayScript` 已经持有 `mutex_` 而脚本要读区域** ⇒ **一个两把锁的设计**。
 11. **⭐⭐ "不要混淆几何相邻与进度：两个体积可以相触而一扇关闭的门把它们分开"`** —— 第二次"几何 ≠ 拓扑"。
@@ -472,6 +472,6 @@ std::vector<SvZmZone> ServerCore::zmZones() const {
 - `LocalSoundEventParameterMaximum` 的值。
 - `SvSdTeamSoundPresentation` 的完整字段。
 - `zmZonesMutex_` 的完整用途（除 `setZmZones`/`activateZmZone`/`zmZones`）。
-- `OLMOD_DMZ_UNARMED` 之外 `dmz` 的其它开关。
+- `恶性病毒禁止使用_DMZ_UNARMED` 之外 `dmz` 的其它开关。
 - `SV_PopulateRequiredConfigStrings` 的实现。
 - `sv_main_mp.cpp` 2050 行之后未读取。

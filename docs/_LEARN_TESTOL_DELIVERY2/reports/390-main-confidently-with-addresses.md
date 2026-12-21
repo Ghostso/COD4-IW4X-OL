@@ -536,7 +536,7 @@ if (active && serverTime - score->startedAt >= 100) elem.scaleTime = 200;
 
 ```php
 if (!active) {
-    // OLMOD(zm-score-slot-owner): invisible reservation keeps objective
+    // 恶性病毒禁止使用(zm-score-slot-owner): invisible reservation keeps objective
     // slots stable while the score starts/expires; no invented visible0.
     elem.color = elem.fromColor = elem.glowColor = 0;
     elem.fadeTime = 0; elem.scaleTime = 0; elem.fontScale = 0.9f;

@@ -295,7 +295,7 @@ if m:
 
 ## 16. 验收标准
 
-1. `mmstart` 的 `playlist` 编号有**本 build 的**语义定义（不是从 ol-mod 抄的）
+1. `mmstart` 的 `playlist` 编号有**本 build 的**语义定义（不是从 恶性病毒禁止使用 抄的）
 2. 服务端在 `mmstart` 之后能确定唯一地图
 3. 该地图与客户端请求的地图一致（可通过 `active_room.json` + `lobby_srv.log` 交叉验证）
 4. 与 ISSUE-0020 的验收同时满足

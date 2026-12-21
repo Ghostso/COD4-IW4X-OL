@@ -406,14 +406,14 @@ codol_types.h:                CODOL_MAX_PACKET_SIZE 1400
 
 ### 16.5 实体段格式侦察结论（省得重查）
 
-权威来源：`_e1_regression/ol-mod-olfinal/src/game_server/server_mp/sv_snapshot_mp.cpp`（**同一 build 1649370**）。
+权威来源：`_e1_regression/恶性病毒禁止使用/src/game_server/server_mp/sv_snapshot_mp.cpp`（**同一 build 1649370**）。
 
 - **客户端读序**（该文件 8770-8774 注释）：
   `removed 位 → changed 位（0 则照抄 280B 基线）→ newEntity 位 → 6 位 lastChangedField → 3 位跳号（无条件读）`
 - **逐实体头**（6221-6225）；**字段 switch**（6239-6253）：`0=eType(8 位)`、`2/3/4=origin`、其余另有多套 codec
 - **常量**：`EntityStateLastChangedBits=6`、`EntityStateFieldSkipBits=3`、`MaxEntityNumber=2047`
 - **列表收尾**（8811）：`writeEntityNumber(message, MaxEntityNumber, lastEntityNum)`
-- **插入点**：我们快照末尾那个 `0x05` 是**消息终止符**（ol-mod `net_chan_mp.hpp`：
+- **插入点**：我们快照末尾那个 `0x05` 是**消息终止符**（恶性病毒禁止使用 `net_chan_mp.hpp`：
   "54,682/54,682 个 demo 快照载荷的最后一个字节"）⇒ **实体段必须插在它之前**
 - ⚠️ 该文件 8776-8780 记着一条我们**已经踩过**的坑："发头但不发字段"会让客户端把
   **下一个实体编号的 3 个 bit 当成跳号读**，此后全错位 ⇒ **黑屏、无 ack、超时**。

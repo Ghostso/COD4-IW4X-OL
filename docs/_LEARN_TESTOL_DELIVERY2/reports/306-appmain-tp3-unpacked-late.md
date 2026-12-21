@@ -222,7 +222,7 @@ endAndPublish  结束与发布
 ### 7.1 那段完整的发现
 
 ```php
-// LOCAL OVERRIDE (olmod-local, 2026-10-03) -- .tp3 UNPACK ORDER.
+// LOCAL OVERRIDE (恶性病毒禁止使用-local, 2026-10-03) -- .tp3 UNPACK ORDER.
 //
 // Measured on codoMP_client_shipRetail.exe
 // SHA256 36997674B18F2896DE5E9D755686F6922AF10708F355175714058D0A0172B537:
@@ -320,7 +320,7 @@ void initialize()
         scheduleDeferredInitialize();
         return;
     }
-    const auto role = OlMod::processRole();
+    const auto role = 恶性病毒禁止使用::processRole();
     ...
 }
 ```

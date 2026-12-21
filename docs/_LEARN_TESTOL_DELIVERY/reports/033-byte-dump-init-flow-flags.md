@@ -186,7 +186,7 @@ file 0x216F2C  →  RVA 0x217B2C   mov byte [0x1069702A], 0x01    ← ★（本�
 
 ### ★ 可能是哪些模式
 
-**由报告的 126 个 `OLMOD_*` 变量推测**：
+**由报告的 126 个 `恶性病毒禁止使用_*` 变量推测**：
 ```
 0 = ?  （默认/TDM）
 1 = ?
@@ -196,7 +196,7 @@ file 0x216F2C  →  RVA 0x217B2C   mov byte [0x1069702A], 0x01    ← ★（本�
 5 = ?
 ```
 
-★★ **`GetSdStatusV1`（Search & Destroy）和 `OLMOD_ZM_*`（僵尸）的存在说明至少有 SD 和 ZM。**
+★★ **`GetSdStatusV1`（Search & Destroy）和 `恶性病毒禁止使用_ZM_*`（僵尸）的存在说明至少有 SD 和 ZM。**
 
 ★ **需要读 `0x1051CA30..0x1051CAD0` 的实际字符串。**
 

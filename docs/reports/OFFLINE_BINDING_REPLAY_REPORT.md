@@ -1,7 +1,7 @@
 # OFFLINE_BINDING_REPLAY_REPORT — P1-4 离线绑定重放工具
 
 **日期**：2026-10-10
-**工作基准**：**F = `F:\桌面\ol\ol-mod-olfinal`**（唯一活动基准；D 只读冻结）
+**工作基准**：**F = `F:\桌面\ol\恶性病毒禁止使用`**（唯一活动基准；D 只读冻结）
 **本轮性质**：新增 1 个离线工具 + 1 个测试模块（均为 F 中**新未跟踪文件**）。**未启动客户端、未注入、未读进程内存、未部署、未修改任何既有源文件、未提交 Git。**
 **工具版本**：`ReplayEngineBindings` v1.0.0 · schemaVersion 1
 
@@ -272,7 +272,7 @@ F 的 `git status` 由 9 条变为 **11 条**（9 条原有 + 2 条新增未跟�
 
 ```powershell
 # 规则重放（候选 A）
-cd F:\桌面\ol\ol-mod-olfinal
+cd F:\桌面\ol\恶性病毒禁止使用
 python tools\reverse\ReplayEngineBindings.py `
   --rules-source src\game_server\EngineBindings.hpp `
   --rules-source src\game_server\EngineBindings.cpp `
@@ -283,7 +283,7 @@ python tools\reverse\ReplayEngineBindings.py `
   --out report.json --stable stable.json
 
 # 测试
-cd F:\桌面\ol\ol-mod-olfinal\tools\reverse
+cd F:\桌面\ol\恶性病毒禁止使用\tools\reverse
 python ReplayEngineBindingsTests.py
 ```
 

@@ -1,6 +1,6 @@
 # 学习报告 001（重开）— `MANIFEST` 全量清单：交付包的权威字节账
 
-**学习目标**：`F:\桌面\ol\TESTOL 完整交付版`（**整个交付包**，不是 ol-mod、不是客户端）
+**学习目标**：`F:\桌面\ol\TESTOL 完整交付版`（**整个交付包**，不是 恶性病毒禁止使用、不是客户端）
 **方法**：读包自带的 `MANIFEST.sha256` + `MANIFEST_SUMMARY.txt`（这是包对自己的字节级声明）
 **性质**：全实测
 **★ 本报告纠正了上一次学习的范围漂移**
@@ -113,10 +113,10 @@ FBCB12AD967C41B7A74ADEE095719526EEB9CE44FA97FAF360F2524796B127BF  1-构建.cmd  
 | 21 | `Bootstrapper64.dll` | 204288 | `74043429FF05C5BC` |
 | 22 | `Injector32.exe` | 126464 | `30CC97C0C2A67ED4` |
 | 23 | `ol_room_owner.exe` | 283648 | `627EF1748BDFAE44` |
-| 24 | **`ol-mod-runtime-manifest.json`** | 28209 | `1BD353E87110858F` |
+| 24 | **`恶性病毒禁止使用-runtime-manifest.json`** | 28209 | `1BD353E87110858F` |
 
-★★ **`ol-mod-runtime-manifest.json` 是 payload 的一部分** ——
-**它记录 ol-mod 的上游来源（`"project": "ol-mod"`），是**来源标注**，不是要学的内容。**
+★★ **`恶性病毒禁止使用-runtime-manifest.json` 是 payload 的一部分** ——
+**它记录 恶性病毒禁止使用 的上游来源（`"project": "恶性病毒禁止使用"`），是**来源标注**，不是要学的内容。**
 
 **`Assets\Alwaysoffline\`（14 个）**：
 
@@ -137,7 +137,7 @@ FBCB12AD967C41B7A74ADEE095719526EEB9CE44FA97FAF360F2524796B127BF  1-构建.cmd  
 | `1004\Server\tlogconfig.info` | 154 |
 | `1004\Server\whitelist_tester.info` | 93 |
 
-**`Assets\OlMod\GameScripts\`（31 个 Lua）**：
+**`Assets\恶性病毒禁止使用\GameScripts\`（31 个 Lua）**：
 
 | 目录 | 数量 | 关键 |
 |---|---|---|
@@ -280,7 +280,7 @@ source\.runtime            （未测到）
 
 ★★ **要学的核心是**清单内的 769 个**（尤其根 9 + bundle 10 + payload 55 = **74 个非 source 文件**）。**
 
-★ **`source\` 的 695 个是**上游参考**（ol-mod，GPL-3.0），只需按需查阅。**
+★ **`source\` 的 695 个是**上游参考**（恶性病毒禁止使用，GPL-3.0），只需按需查阅。**
 
 ### 2. ★★★ 三处差异已完全定案
 
@@ -296,7 +296,7 @@ source\.runtime            （未测到）
 
 ★ **`certutil -hashfile` 的校验命令（README §6）与清单格式匹配（大写）。**
 
-### 4. ★★ `ol-mod-runtime-manifest.json` 是**来源标注**，不是学习对象
+### 4. ★★ `恶性病毒禁止使用-runtime-manifest.json` 是**来源标注**，不是学习对象
 
 ★★ **它记录 payload 各文件的上游路径（`assets/game_scripts/...`），
 是为 GPL 合规与可追溯性而附的。**

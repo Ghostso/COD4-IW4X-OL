@@ -145,7 +145,7 @@ UDP -> Record decode -> complete plaintext
 
 不建议：
 - 将 2697 原生 EXE 作为最终开发主干；
-- 直接把 1.1.1.13/3.3.3.3 字段名和 offset 标成 2697。
+- 直接把 恶性病毒禁止使用/3.3.3.3 字段名和 offset 标成 2697。
 
 ## 5. MVP 不作假设
 

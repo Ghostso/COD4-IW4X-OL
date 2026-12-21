@@ -214,10 +214,10 @@ python .\run_all.py --secs 200 --out n10run.txt
 
 ---
 
-# 10. 【2026-10-03】借鉴外国团队 ol-mod，补上 `21/5` 会话对象
+# 10. 【2026-10-03】借鉴外国团队 恶性病毒禁止使用，补上 `21/5` 会话对象
 
 > 素材：`E:\handoff2\`（另一团队的共享包）
-> — `Understand Project Repository.md`（113 KB 技术报告）+ `ol-mod-olfinal.zip`（完整 C#/C++ 私服重写，GPL-3.0）
+> — `Understand Project Repository.md`（113 KB 技术报告）+ `恶性病毒禁止使用.zip`（完整 C#/C++ 私服重写，GPL-3.0）
 > — `Kernel33.dll`（客户端 TP 中和 + 自定义 `.ff` 注入器）
 > 对方进度**远超我们**（已能多人对战 + 僵尸 Factory + 完整比赛结算），但**协议底层两边完全一致**。
 
@@ -280,7 +280,7 @@ python .\run_all.py --secs 200 --out n10run.txt
 
 ## 10.5 合规提醒
 
-`ol-mod-olfinal.zip` 是 **GPL-3.0**。上面所有移植都是**按协议事实重写**（常量/字段序/门槛），
+`恶性病毒禁止使用.zip` 是 **GPL-3.0**。上面所有移植都是**按协议事实重写**（常量/字段序/门槛），
 未复制其源码或资产；若后续要直接用其 `assets/backend/1004` 或工具，需遵守 GPL 并保留出处。
 `Kernel33.dll` 会改 TenProtect 与游戏内存 —— 与我们的既有硬边界（不关/不规避 ACE、TP）冲突，**只看不用**。
 
@@ -320,7 +320,7 @@ response_id    5b670ce0ce79b012                     da24fa02fb35d6f4            
 - **transcript**：12 种组合（`hello[0/8/4:28]`、`canon` vs 我方实发 `0x81`、`auth` 全帧 / `[:-8]` / `[6:]`、含/不含 len、空、单段…）
 - **KDF 变体**：HMAC 参数序 ×2、label 序 ×2 → 合计 **5,040 组**（另一轮另试过 2,160 与 33,600 组）
 
-→ **结论：ol-mod 的 `deriveSessionKeys` 配方在我们这个 build 上输入不同**（可能 transcript 里含
+→ **结论：恶性病毒禁止使用 的 `deriveSessionKeys` 配方在我们这个 build 上输入不同**（可能 transcript 里含
 我们看不到的量，或根密钥并非票据切片，或另有一层 KDF）。
 
 ### 因此当前的处理（已写进代码，可安全共存）
@@ -384,7 +384,7 @@ python .\analyze_kdf_refs.py                          # 自动挑最新 dump 并
 `_exe_b9c.bin` 拿到了（21,334 非零字节）。`analyze_kdf_refs.py` 一击命中：
 `BDDATA`/`CLIENTCHAL` 的引用者就藏在 **0xB9C000..0xBA2000** 这段（印证了之前的推断）。
 
-### 客户端真实的 `deriveSessionKeys`（0xBA1E??–0xBA1FA?），与 ol-mod **逐条吻合**
+### 客户端真实的 `deriveSessionKeys`（0xBA1E??–0xBA1FA?），与 恶性病毒禁止使用 **逐条吻合**
 
 ```
 0xBA1EDF  push 0x10            ; size = 16
@@ -420,9 +420,9 @@ python .\analyze_kdf_refs.py                          # 自动挑最新 dump 并
 调用点：`0xBA1E96 call 0xBA0D20(&secret, [ebp-0x60], [ebp-0x38], 0x18)`
 
 → **`secret = HMAC-SHA1(key = [ebp-0x60] (20B = transcript 哈希), data = [ebp-0x38] (24B = 会话密钥))`**
-这**确认了 ol-mod 报告里写反的参数序**（代码是 `hmacSha1(data, key)`）。
+这**确认了 恶性病毒禁止使用 报告里写反的参数序**（代码是 `hmacSha1(data, key)`）。
 
-### ★ 新发现（ol-mod 报告里没有）：24B 会话密钥是 **XOR 解码**出来的
+### ★ 新发现（恶性病毒禁止使用 报告里没有）：24B 会话密钥是 **XOR 解码**出来的
 
 `[ebp-0x38]` 由 `call 0xBA0750(ecx=obj, arg=&[ebp-0x38], 0)` 取得，而它是跳板 → **`0xBA05A0`**。
 该函数内部：
@@ -445,7 +445,7 @@ python .\analyze_kdf_refs.py                          # 自动挑最新 dump 并
 - `[ebp-0x60]` 是 20 字节，由 `0xBA1E59 call 0xC73D20(..., len=0x14)` 算出 —— 典型的 SHA1(20B)；
 - 它的输入缓冲在 `[ebp-0x4F4]` / `[ebp-0x52C]` 一带，而这个函数里反复出现 `push 0x44A`(=1098)
   的缓冲初始化 → **transcript 是逐段拼进一个 ~1098B 缓冲再哈希的**；
-- 我们此前穷举过 12 种"wire 切片拼接"，全不中 —— 说明拼接方式与 ol-mod 的
+- 我们此前穷举过 12 种"wire 切片拼接"，全不中 —— 说明拼接方式与 恶性病毒禁止使用 的
   `hello[8:28] + ServerHeaderAck + clientAuth[:-8]` 不同（我们的 build 另有组装方式）。
 
 ### 下一步（唯一剩下的拼图）—— **已实现，待跑一轮**
@@ -508,13 +508,13 @@ response_id    KDF=74fa29e748cb1891                   内存=74fa29e748cb1891   
                     ↑ 与 hook 抓到的 sessionKey 逐字节相同
 ```
 
-即 **会话密钥 = `ticket[97:121]`** —— 这**正好对上 ol-mod 自己 `makeTicket()` 的布局**
+即 **会话密钥 = `ticket[97:121]`** —— 这**正好对上 恶性病毒禁止使用 自己 `makeTicket()` 的布局**
 （第 781 行：会话密钥写在票据偏移 **97..120**）。`authInfoData[0:24]` 其实只是票据开头（魔数）。
 
 ### transcript 组装仍没复现（但已不阻塞）
 
 修掉一个会话配对 bug（`lobby_rx.bin` 跨轮 append，得取**最后一次**会话；`secrets.txt` 只记最后一轮）后，
-仍试了 2,639 种拼法未命中 → transcript 的组装方式与 ol-mod 的写法确实不同（可能不是简单的帧拼接）。
+仍试了 2,639 种拼法未命中 → transcript 的组装方式与 恶性病毒禁止使用 的写法确实不同（可能不是简单的帧拼接）。
 **但因为 hook 已经把两个入参都抓到了，这一步不再是必需** —— 直接拿入参算密钥即可。
 
 ### 已落地的"脱开内存快照"
@@ -553,7 +553,7 @@ response_id    KDF=74fa29e748cb1891                   内存=74fa29e748cb1891   
 ## 11.1 先补齐了「服务端主动推送」这条基建
 
 之前只做过**任务应答**（明文 marker = `0x01`）；房间/即时消息要靠**服务端主动推送**（marker = `0x02`），
-壳完全一样。新增（都照抄 ol-mod）：
+壳完全一样。新增（都照抄 恶性病毒禁止使用）：
 
 | 函数 | 说明 |
 |---|---|
@@ -565,7 +565,7 @@ response_id    KDF=74fa29e748cb1891                   内存=74fa29e748cb1891   
 `reply_objects()` 现在返回 `(objects, 说明, pushes)`，调用方在应答之后把 `pushes` 逐条发出。
 自检：构造的推送帧能被我方解析器正确解出（`marker=0x02`、`declared=43`、`hmac=True`、body 逐字节一致）。
 
-## 11.2 `11/*` 房间服务（照抄 ol-mod `Unknown0BService`）
+## 11.2 `11/*` 房间服务（照抄 恶性病毒禁止使用 `Unknown0BService`）
 
 | task | 名称 | 处理 |
 |---|---|---|
@@ -585,13 +585,13 @@ response_id    KDF=74fa29e748cb1891                   内存=74fa29e748cb1891   
 | 14 | `sendGlobalInstantMessage` | 同上 |
 | 18 | `sendInstantMessage` | 同上 |
 
-**booking 分支**（照抄 ol-mod `InstantMessageService.cpp:124-146`）：
+**booking 分支**（照抄 恶性病毒禁止使用 `InstantMessageService.cpp:124-146`）：
 token 的 **FNV-1a 32 位 == `0xDEC30B2A`** 时，回一条**推送** `mmbook accepted`
 （`instant_push_body`，marker=2）。FNV-1a 用 `_fnv1a()` 实现了（初值 `0x811C9DC5`、质数 `0x01000193`）；
 token 为空时也放行（对应"客户端只发 `mmstart` 不带 token"的情形）。
 
 > ⚠️ 注意：我们的客户端**目前还没走到房间/booking 这一步**（`lobby_tasks.bin` 里只有 `6/5`），
-> 所以这些都是**按 ol-mod 的 spec 先把形状接上 + 全量记日志**，
+> 所以这些都是**按 恶性病毒禁止使用 的 spec 先把形状接上 + 全量记日志**，
 > 等真点到「开始游戏/加入房间」时再看客户端实际发什么。
 
 ## 11.4 自检结果
@@ -702,13 +702,13 @@ n10multi2_c2.txt:  game 退出 rc=0 t=4.0          ← 第二份客户端自己�
 第二份客户端**干净退出（rc=0）**、且从未初始化大厅对象 —— 也就是**游戏自身的单实例限制**把它挡掉了
 （我们只是不再互相杀，但游戏自己不允许跑第二份）。
 
-**ol-mod 怎么做到的**（查了他们仓库的 `Match_CODOL_Two_Clients.bat` / `tools/runtime/CodolGame.py`）：
+**恶性病毒禁止使用 怎么做到的**（查了他们仓库的 `Match_CODOL_Two_Clients.bat` / `tools/runtime/CodolGame.py`）：
 他们**根本不直接跑 `codoMP_client_shipRetail.exe`**，而是走自己的 Ayria 启动链：
 
 ```
 Injector32.exe <游戏目录> <角色> <client_instance> …     ← 他们自研的注入器
   + Bootstrapper32.dll / Localnetworking.Ayria32 / Platformwrapper.Ayria32 / Alwaysoffline.Localnet32
-  + 环境变量 OLMOD_CLIENT_INSTANCE=1/2、OLMOD_PLATFORM_USER_ID=<账号>
+  + 环境变量 恶性病毒禁止使用_CLIENT_INSTANCE=1/2、恶性病毒禁止使用_PLATFORM_USER_ID=<账号>
 ```
 即**多实例是由他们自研插件栈支撑的**（每个实例一套插件 + 一个 instance 序号 + 一个账号）。
 我们这条"hosts 劫持 + 假服务 + 内存补丁"的路线**没有这层**，所以直接跑两份 exe 会被游戏的单实例门拦下。
@@ -781,7 +781,7 @@ ECDH **P-224**（libtomcrypt DER 公钥补到 100B；头 03 02 07 00 02 01 1C）
 
 ## 13.4 【2026-10-03 深夜】房间 ready 的"频道推送回显"实验：**格式不对，一发就断**
 
-**动机**：`11/4 setRoomData` 在 ol-mod 里会把 ready 消息广播回频道；客户端可能在等这个回执才允许"开始游戏"。
+**动机**：`11/4 setRoomData` 在 恶性病毒禁止使用 里会把 ready 消息广播回频道；客户端可能在等这个回执才允许"开始游戏"。
 
 **做法**：建 `ready_push.on` 打开（默认关），在 `11/4` 时回一条 channel push
 （`channel_push_body`，marker=2）。
@@ -796,7 +796,7 @@ ECDH **P-224**（libtomcrypt DER 公钥补到 100B；头 03 02 07 00 02 01 1C）
 ```
 → **推送体格式与客户端期望不符**。已把 `ready_push.on` 删除（恢复默认关）。
 
-**下一步的修正假设**：ol-mod 的 `decodeChannelPush` / `decodeInstantPush` 很可能用的是
+**下一步的修正假设**：恶性病毒禁止使用 的 `decodeChannelPush` / `decodeInstantPush` 很可能用的是
 `useDataTypes(false)`（他们处理本地即时消息时明确关过标签）—— 也就是说 **push 的 body 应该是
 "无 tag 的裸字段"**，而我们用 `Buf` 写了 `10/0A/13` 等标签。
 下次要做这个实验时，先写一版**无 tag** 的 `channel_push_body` 再试。
@@ -807,7 +807,7 @@ ECDH **P-224**（libtomcrypt DER 公钥补到 100B；头 03 02 07 00 02 01 1C）
 ## 13.5 【2026-10-03 深夜】无 tag 版频道推送：**大幅改善，但仍不完整**
 
 按 §13.4 的假设把 `channel_push_body` 改成**无 tag**（`Buf(use_types=False)`，
-对应 ol-mod 的 `useDataTypes(false)`），再测一轮：
+对应 恶性病毒禁止使用 的 `useDataTypes(false)`），再测一轮：
 
 | 版本 | 推送帧发出后 | 结论 |
 |---|---|---|
@@ -828,7 +828,7 @@ ECDH **P-224**（libtomcrypt DER 公钥补到 100B；头 03 02 07 00 02 01 1C）
 **下一步的三条候选**（按可能性排序）：
 1. **`11/4` 之后再来的 task 我们没答**（那段 6 秒里客户端还在发包）→ 对比
    `lobby_tasks.bin` 里 `11/4` 之后紧邻的 task，看有没有我们回空的；
-2. **`216/217` 未知 service**（ol-mod 的 27 个注册里没有，最像"开局/会话开始"通道）；
+2. **`216/217` 未知 service**（恶性病毒禁止使用 的 27 个注册里没有，最像"开局/会话开始"通道）；
 3. 推送的**信封**（service/task 号）可能不是"裸 body"，而需要一个外层封装 —— 需按
    `CodolLocalBattleServer.cs` 的 `decodeChannelPush` 反推 encode 侧。
 
@@ -1036,11 +1036,11 @@ booking 推送（service=21 / senderId=1 / "localhost"，`BuildFiringRangeBookin
 也就是说 `payload[11]` 是 **blob 长度的低字节**，不是子类型（C# 自己也把注释写成
 "subtype is at pushData[13]" 与代码矛盾）。
 
-**ol-mod（第三个独立来源）用的是逐字节比较那 16 字节批次**：
+**恶性病毒禁止使用（第三个独立来源）用的是逐字节比较那 16 字节批次**：
 `Unknown0BService.cpp:96-105` 的 `CapturedReadyMessage` = 我们日志 01:09:54 那条 16B blob，
 逐字节相同 → 已把本机判据改成 `batch == ROOM_READY_BATCH`（实测命中 ✓）。
 
-### 2) `11/4` 的正确应答：**裸 ACK**（ol-mod 的逆向注释，权威）
+### 2) `11/4` 的正确应答：**裸 ACK**（恶性病毒禁止使用 的逆向注释，权威）
 
 > Task 4 — every room message the client sends, as `(u64 roomId, blob batch, u32)`.
 > NOT a heartbeat: `FUN_007e82f0` … builds this task via `FUN_00b8ec00 = FUN_00b78bc0(buf, 0x0B, 4)`,
@@ -1048,7 +1048,7 @@ booking 推送（service=21 / senderId=1 / "localhost"，`BuildFiringRangeBookin
 > **Unlike task 13 it binds no result buffer** (`FUN_00b8ec00` never calls `FUN_00b83cb0`),
 > so **a bare acknowledgement is correct for this one**.
 
-→ 我们回空 ACK 是对的。两份参考**都**额外把这条频道消息**推回**（三方 build push；ol-mod `pushSink_`）。
+→ 我们回空 ACK 是对的。两份参考**都**额外把这条频道消息**推回**（三方 build push；恶性病毒禁止使用 `pushSink_`）。
 
 ### 3) ★ 三方那份 `gameStartData` **不可用**
 
@@ -1060,15 +1060,15 @@ booking 推送（service=21 / senderId=1 / "localhost"，`BuildFiringRangeBookin
   所以这条路径**他们自己也没验证过**。
 - 我们实机试了：发了 game-start 推送后客户端**不断连但也毫无反应**（`battle_srv.log` 0 个包）。
 
-### 4) ★ ol-mod 的真架构：开局在**另一个子系统**，不在大厅
+### 4) ★ 恶性病毒禁止使用 的真架构：开局在**另一个子系统**，不在大厅
 
 `Servers.cpp:340-365`：`RoomEvent::Ready` → `sharedRoomClient_.setReady(userId, true)`；
 `submitBooking`（`mmbook/mmstart`）→ 也是 `sharedRoomClient_.setReady(...)` + `bookingDispatcher_.submit(...)`；
-而 `sharedRoomClient_.connect(identity, OlMod::DedicatedControl::configuredClientBridgePort())`
-走的是**另一个端口**。也就是说 ol-mod 把房间/预约/开局交给独立的
+而 `sharedRoomClient_.connect(identity, 恶性病毒禁止使用::DedicatedControl::configuredClientBridgePort())`
+走的是**另一个端口**。也就是说 恶性病毒禁止使用 把房间/预约/开局交给独立的
 **"共享房间客户端 + DedicatedBookingDispatcher"** 子系统处理 —— **大厅只负责转发与回显**。
 
-### 5) 意外收获：ol-mod 仓库里有**整套战斗服**
+### 5) 意外收获：恶性病毒禁止使用 仓库里有**整套战斗服**
 
 `src/game_server/`：`sv_main_mp.cpp` / `sv_gamestate_mp.cpp` / `ServerCore` /
 `DedicatedProcessPatches.cpp` / `ClientProcessPatches.cpp` / `DisconnectWitness.cpp` …
@@ -1082,7 +1082,7 @@ booking 推送（service=21 / senderId=1 / "localhost"，`BuildFiringRangeBookin
 所以"断连"极可能全是 seq 病，**不能据此判 `channel_push_body` 死刑**。
 两种信封候选：
 - (A) 三方 / 我们现用：`08 service │ 0A senderId │ 10 name 00 │ 13 08 len data` —— 本轮实测**不断连**；
-- (B) ol-mod `decodeChannelPush`：`u32(w=8/7) │ u64 senderId │ string name │ u64 channelId │ blob message │ u32 type`
+- (B) 恶性病毒禁止使用 `decodeChannelPush`：`u32(w=8/7) │ u64 senderId │ string name │ u64 channelId │ blob message │ u32 type`
   —— **字段序恰好等于客户端自己发 `11/4` 的顺序**（channelId → blob → type），结构上更自洽，**尚未测**。
 
 ### 7) 本轮结论
@@ -1090,7 +1090,7 @@ booking 推送（service=21 / senderId=1 / "localhost"，`BuildFiringRangeBookin
 **"深挖 game-start 参数"这条路的答案是：大厅没有 game-start 参数可挖。**
 两份能跑的参考里，开局都不由大厅触发。要真正"进对局"，只有两条：
 ① 走**靶场**那条已被三方验证的路（session + booking + 战斗服）；
-② 复刻 ol-mod 的**独立房间/预约子系统**（工作量大，但 ol-mod 源码齐全）。
+② 复刻 恶性病毒禁止使用 的**独立房间/预约子系统**（工作量大，但 恶性病毒禁止使用 源码齐全）。
 
 ---
 
@@ -1497,9 +1497,9 @@ python demo_parse.py <某个.demo> --bin 目录   # 导出 op=2 载荷，供后�
 → 想自己解 BSP 碰撞，**前置条件是先把 FF 解出来**（member1 做过"层一 `.ff` 全量解密"，
 明文在其 `number1/CODOLServer.zip` 的 `_cleanout\ff_layer1\`）。
 
-### 13.17.3 ★ 但更好的路：**复用引擎原生碰撞**（ol-mod 就是这么干的）
+### 13.17.3 ★ 但更好的路：**复用引擎原生碰撞**（恶性病毒禁止使用 就是这么干的）
 
-ol-mod（`E:\handoff2\ol-mod-olfinal.zip`）的 `src/game_server/` 里**已经有碰撞与命中**，
+恶性病毒禁止使用（`E:\handoff2\恶性病毒禁止使用.zip`）的 `src/game_server/` 里**已经有碰撞与命中**，
 而且关键是 —— 它们**不是重写 BSP，而是调用游戏引擎原生的 Pmove/trace**：
 
 | 文件 | 作用 |
@@ -1519,7 +1519,7 @@ ol-mod（`E:\handoff2\ol-mod-olfinal.zip`）的 `src/game_server/` 里**已经�
 
 | 路线 | 做法 | 优点 | 代价 |
 |---|---|---|---|
-| **A. 复用引擎（推荐）** | 在 nt10 注入里加一个 `trace/pmove` 导出；战斗服经 IPC 调用游戏引擎的原生函数 | 与官方逐字节一致；不用解 BSP | 要先定位客户端的 trace/Pmove 地址与结构体布局（ol-mod 源码里有线索） |
+| **A. 复用引擎（推荐）** | 在 nt10 注入里加一个 `trace/pmove` 导出；战斗服经 IPC 调用游戏引擎的原生函数 | 与官方逐字节一致；不用解 BSP | 要先定位客户端的 trace/Pmove 地址与结构体布局（恶性病毒禁止使用 源码里有线索） |
 | B. 自己解 BSP | 先解密 FF（member1 成果）→ 解析碰撞 lump（brush/plane/node）→ 自己实现 trace | 自包含、不依赖运行时 | 工作量大（解密 + BSP 解析 + 碰撞算法） |
 | C. 暂不对撞 | 保持现状（服务器位置无碰撞） | 0 成本 | 进墙/卡墙问题一直在 |
 
@@ -1527,7 +1527,7 @@ ol-mod（`E:\handoff2\ol-mod-olfinal.zip`）的 `src/game_server/` 里**已经�
 
 ## 13.18 【2026-10-04】★ 路线 A 的具体规格：客户端原生 trace 的地址与调用约定（已到手）
 
-ol-mod（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里把客户端关键函数
+恶性病毒禁止使用（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里把客户端关键函数
 的**地址 + 字节签名 + 调用约定**都写下来了。以下全部来自其源码注释，**不是猜的**。
 
 ### 13.18.1 客户端通用 trace —— `sub_46E780`（碰撞查询的正主）
@@ -1570,7 +1570,7 @@ ol-mod（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里
 | 函数 | 地址/签名 | 用途 |
 |---|---|---|
 | `PmoveSingle` | 字节签名 `55 8B EC 81 EC 64 01 00 00`（`push ebp; mov ebp,esp; sub esp,0x164`） | 原生玩家移动（贴墙/落地/坡度） |
-| 客户端 trace→实体 | VA `0x0046E6D0` | "此 build 没有服务端孪生体"（ol-mod 注释） |
+| 客户端 trace→实体 | VA `0x0046E6D0` | "此 build 没有服务端孪生体"（恶性病毒禁止使用 注释） |
 | `AngleVectors` | `55 8B EC 83 EC 10 D9 EE 53` | 角度→向量 |
 | `AnglesToQuaternion` | `55 8B EC 83 EC 34 D9 46 04` | |
 | `MatrixMultiply` | `55 8B EC 8B 4D 08 D9 01 D8` | |
@@ -1579,7 +1579,7 @@ ol-mod（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里
 | `BG_AnimParseAnimScript` | VA `0x00409040`（首指令 `0x0040905E`） | |
 | `CharacterSelectionResolve` | `CODOL_CharacterCustomization_ResolveSelectionIds` VA `0x0040CA30` | |
 
-> 关键前提已满足：**ol-mod 标注的这些地址就是 `CODDIFF(1649370)` 下核对过的**，
+> 关键前提已满足：**恶性病毒禁止使用 标注的这些地址就是 `CODDIFF(1649370)` 下核对过的**，
 > 而我们的客户端 SHA256 `3699…B537` / build **1649370** 与之同款。
 
 ### 13.18.3 落地方式（路线 A 的实施步骤）
@@ -1597,7 +1597,7 @@ ol-mod（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里
 4. **验证**：先写个最小自测 —— 注入后请求一条"从 A 到 B"的 trace，拿回 fraction/normal，
    与游戏内肉眼/已知墙体位置对比。
 
-> 备选（若注入路线受阻）：先用 ol-mod 的 `sv_collision_mp.cpp` + `NativePmoveBindings.cpp`
+> 备选（若注入路线受阻）：先用 恶性病毒禁止使用 的 `sv_collision_mp.cpp` + `NativePmoveBindings.cpp`
 > 作为算法参考，自己按同样方式实现 trace（仍然依赖引擎的 BSP，不必自己解 .ifs）。
 
 ### 13.18.4 ⚠️ 关键约束：客户端被 **TenProtect 加壳**，地址只能运行时核对
@@ -1607,16 +1607,16 @@ ol-mod（同一 build **1649370**）的 `src/game_server/EngineBindings.cpp` 里
 ```
 PE32, ImageBase = 0x400000, 大小 7.5 MB
 节区: .tp3 / .tp3 / .tp3 / .tp3 / .tp3 / .tvm0 / .tp3     ← TP3(反外挂) + TVM(腾讯虚拟机)
-按 ol-mod 签名核对: PmoveSingle RVA 0x19FD8 实测 0c 93 29 0f bd 00 00 00 57 (期望 55 8b ec 81 ec …) ✗
+按 恶性病毒禁止使用 签名核对: PmoveSingle RVA 0x19FD8 实测 0c 93 29 0f bd 00 00 00 57 (期望 55 8b ec 81 ec …) ✗
                    其余 4 个签名在 .text 里也搜不到
 ```
 → **磁盘上的 exe 是加壳后的镜像，真实代码不在里面**。推论（对实施很重要）：
-1. ol-mod 给的 RVA 仍可用，但必须**加载到真实模块基址上**（ASLR，不能假设 0x400000）；
+1. 恶性病毒禁止使用 给的 RVA 仍可用，但必须**加载到真实模块基址上**（ASLR，不能假设 0x400000）；
 2. **核对/调用都必须在游戏进程内做** —— 这正是 `nt10.py`（注入侧）的职责，
    外部进程读内存会被 TP 拦（我们的历史笔记里已经踩过这条）；
 3. 所以路线 A 的第一步不是静态核对，而是**在 nt10 里加一段"运行时核对"**：
    取 `GetModuleHandle(exe)` 基址 → 读 `base+0x6E780` 前 9 字节 → 与 `55 8B EC …` 之类特征比对
-   （若 ol-mod 给的 trace 无签名，就用"调用后行为正确"来验证）。
+   （若 恶性病毒禁止使用 给的 trace 无签名，就用"调用后行为正确"来验证）。
 4. `client_rva.py` 保留为工具（RVA↔文件偏移、签名搜索），对**未加壳**的 dll/旧版仍有价值。
 
 ---
@@ -1649,7 +1649,7 @@ lea edx,[ebx+0x20] ; bounds   @edx
 call dword [ebx+0x78]
 add esp,0x18 / mov eax,[ebx] / mov [ebx+4],eax / mov [ebx+0x70],0 / pop ebx / ret
 ```
-→ 完全符合 ol-mod 给的 `__usercall`（ecx=end, edx=bounds, 6 个栈参数, caller 清 0x18）。
+→ 完全符合 恶性病毒禁止使用 给的 `__usercall`（ecx=end, edx=bounds, 6 个栈参数, caller 清 0x18）。
 
 ### 13.19.2 探针怎么跑
 
@@ -1669,7 +1669,7 @@ add esp,0x18 / mov eax,[ebx] / mov [ebx+4],eax / mov [ebx+0x70],0 / pop ebx / re
 - ⚠️ 风险2：`contentMask`/`passEntityNum`/后两个未知参数取值我按常规给了
   `0xFFFFFFFF/-1/0/0` —— 若 6 条全是 `fraction=1`（打不到任何东西），就先调这三个参数再判失败；
 - ⚠️ 风险3：若 `base+0x6E780` 处跑的还是加壳数据，会打印"该处全 0/像乱码" —— 那说明地址对不上
-  （可能 ol-mod 的 RVA 对应的是**解壳后的重建镜像**），届时改用"按行为/签名搜索"来定位。
+  （可能 恶性病毒禁止使用 的 RVA 对应的是**解壳后的重建镜像**），届时改用"按行为/签名搜索"来定位。
 
 ### 13.19.4 第一次实跑的教训：`--trace` 没透传到 nt10
 
@@ -1707,7 +1707,7 @@ add esp,0x18 / mov eax,[ebx] / mov [ebx+4],eax / mov [ebx+0x70],0 / pop ebx / re
 2. 对照组：同一轮里 `[dump] KDF label 引用段 -> 0xB9C000 … ★ 已解壳` ——
    说明 TP3 是**按区/按页解密**，`0xB9C000`（KDF 所在）解了，`0x46E780` 没解。
 
-顺带确认 ol-mod 的常量（`EngineBindings.hpp`）：
+顺带确认 恶性病毒禁止使用 的常量（`EngineBindings.hpp`）：
 ```
 TraceRva = 0x06E780   PmoveSingleRva = 0x01CB40
 （另有 TraceRva = 0x06EA60 / 0x268220 / 0x268470 / 0x268560 → 多版本）
@@ -1724,9 +1724,9 @@ TraceRva = 0x06E780   PmoveSingleRva = 0x01CB40
 ### 13.20.3 新增：活内存签名扫描（定位真实地址）
 
 `scan_code_signatures()`：用 `VirtualQueryEx` 遍历**可执行已提交区**（上限 96 MB），
-按 ol-mod 的 6 个 9 字节签名现找函数。目的有两个：
+按 恶性病毒禁止使用 的 6 个 9 字节签名现找函数。目的有两个：
 - 判断代码区**到底解壳没有**；
-- 若 `PmoveSingle` 实测 RVA ≠ ol-mod 的 `0x1CB40`，就按差值**修正 `TraceRva`**
+- 若 `PmoveSingle` 实测 RVA ≠ 恶性病毒禁止使用 的 `0x1CB40`，就按差值**修正 `TraceRva`**
   （日志会直接给出"TraceRva 应修正为 0x…"）。
 
 ### 13.20.4 探针现状
@@ -1744,7 +1744,7 @@ TraceRva = 0x06E780   PmoveSingleRva = 0x01CB40
 
 ### 13.21.1 第三次实跑（`n10trace3.txt`）——两条硬结论
 
-**① ol-mod 的 `TraceRva = 0x6E780` 在我们客户端上完全正确。**
+**① 恶性病毒禁止使用 的 `TraceRva = 0x6E780` 在我们客户端上完全正确。**
 第 1 轮读到的还是磁盘加壳字节；**第 2 轮（t≈20s）起**变成真实函数序言：
 ```
 第 1 轮 t=0s : 49 00 11 8b 86 00 20 8b 15 80 00 00 18 08 60 41   ← 加壳态
@@ -2957,7 +2957,7 @@ z 全程恒为 -116.00   ← 没有重力、没有碰撞、没有高低楼层；
 ```
 因为客户端自己不跑 Pmove（它照着我们发的 `origin` 走），所以移动手感 = 我们的粗积分
 （恒速 190、瞬时转向、无加速度/摩擦/重力）→ **卡顿 + 延迟感**；"无碰撞"也是同一原因。
-**这正是 §13.17.4 那条路（复用引擎 Pmove/trace，ol-mod 的 `NativePmoveBindings`）要解决的。**
+**这正是 §13.17.4 那条路（复用引擎 Pmove/trace，恶性病毒禁止使用 的 `NativePmoveBindings`）要解决的。**
 
 ### 13.41.5 本轮新增：探针再读"是否愿意模拟"的字段（跑一次即可定性）
 

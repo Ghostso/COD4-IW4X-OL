@@ -47,12 +47,12 @@ angleTrajectoryDelta[3]                    全 0.0f
 
 **✅ 与 §320 的 `ET_SCRIPTMOVER` 的"轨迹类型 1 或 13"**不同 —— 那是**动态的**。**
 
-## 三、**`OLMOD_FLESH_IMPACT` 的 "清除方式是测量而不是论证"**（本组第二重要）
+## 三、**`恶性病毒禁止使用_FLESH_IMPACT` 的 "清除方式是测量而不是论证"**（本组第二重要）
 
 ### 3.1 那段
 
 ```php
-// ON BY DEFAULT NOW; OLMOD_FLESH_IMPACT=0 turns it off.
+// ON BY DEFAULT NOW; 恶性病毒禁止使用_FLESH_IMPACT=0 turns it off.
 //
 // It shipped opt-in because it REPLACES an event that already works, and
 // the first live run put it next to T-posed deaths -- which is exactly
@@ -71,7 +71,7 @@ angleTrajectoryDelta[3]                    全 0.0f
 bool fleshImpactEnabled()
 {
     static const bool enabled = [] {
-        const char *const value = std::getenv("OLMOD_FLESH_IMPACT");
+        const char *const value = std::getenv("恶性病毒禁止使用_FLESH_IMPACT");
         return !(value && value[0] == '0' && !value[1]);
     }();
     return enabled;
@@ -417,7 +417,7 @@ const auto validParameter = parameterBits == 32 ||
 ## 十、关键结论
 
 1. **`ET_GENERAL` 的 brush model 六个轨迹字段全零** —— 静态几何。
-2. **`OLMOD_FLESH_IMPACT` 默认开** —— "用测量清除而不是用论证"。
+2. **`恶性病毒禁止使用_FLESH_IMPACT` 默认开** —— "用测量清除而不是用论证"。
 3. **"T-pose 比这个分支早了数周"** —— 二分排除的实例。
 4. **"一个看起来错的撞击仍然是比没有撞击更好的证据"** —— 与 §288 **相反**（声音 vs 撞击语义不同）。
 5. **⭐ "一个从观测范围取的界会拒绝观测恰好未包含的第一个值"** —— 本文件最重要的方法论原则。

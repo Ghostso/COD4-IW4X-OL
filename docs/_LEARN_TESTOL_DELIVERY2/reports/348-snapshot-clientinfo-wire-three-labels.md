@@ -192,7 +192,7 @@ model<modelIndex> / item<characterItemId> / body<bodyModelConfigStringIndex> / f
 ### 3.8 而**为什么加 faction 而不加 team**
 
 ```php
-// OLMOD(clientinfo-faction-witness, 20261016-0450): the faction selector and
+// 恶性病毒禁止使用(clientinfo-faction-witness, 20261016-0450): the faction selector and
 // the team, ON THE LINE THAT ALREADY EXISTS AND IS ALREADY DEDUPED. A new line
 // per frame would violate this project's own hot-path rule (P5: zero logs per
 // frame); this one only prints when the digest changes, so it costs nothing
@@ -238,7 +238,7 @@ static std::array<std::size_t, MaximumGameClients> reportedWire{};
 const auto digest = std::hash<std::string>{}(wire);
 if (clientNum < reportedWire.size() && reportedWire[clientNum] != digest) {
     reportedWire[clientNum] = digest;
-    OlMod::RuntimeLog::write(..., wire);
+    恶性病毒禁止使用::RuntimeLog::write(..., wire);
 }
 ```
 

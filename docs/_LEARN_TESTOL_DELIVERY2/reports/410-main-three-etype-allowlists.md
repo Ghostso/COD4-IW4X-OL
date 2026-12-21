@@ -1,4 +1,4 @@
-# 410 · **"三条独立的 eType 白名单"** —— 第三个白名单的一条缺失会【拒收整帧】、`OLMOD_KILL_FEED` 从关到开的完整病历、连杀表的 15 行而核弹只剩注释
+# 410 · **"三条独立的 eType 白名单"** —— 第三个白名单的一条缺失会【拒收整帧】、`恶性病毒禁止使用_KILL_FEED` 从关到开的完整病历、连杀表的 15 行而核弹只剩注释
 
 ## 一、范围
 
@@ -27,7 +27,7 @@
 //
 // AND IT WORKS. Player-confirmed 2026-09-04 on the very next bench
 // run after the gate fix: *"kill feed works"*. So the default
-// follows the demonstration, as promised, and OLMOD_KILL_FEED=0
+// follows the demonstration, as promised, and 恶性病毒禁止使用_KILL_FEED=0
 // turns it off again.
 ```
 
@@ -52,7 +52,7 @@
 12. ⇒ **而它【管用**】**
 13. ⇒ **玩家在门修好后的【下一次 bench 运行】确认**：*"kill feed works"*
 14. ⇒ **所以默认【跟随着那个演示**】**
-15. ⇒ **而 `OLMOD_KILL_FEED=0` 再把它关掉**
+15. ⇒ **而 `恶性病毒禁止使用_KILL_FEED=0` 再把它关掉**
 16. ⇒ **那个机制【从来没有错**】**
 17. ⇒ **它无法看见的是【第三个白名单**】**
 18. ⇒ **而那里一个缺失的 eType 【足以删掉 obituary 搭乘的每一帧**】**
@@ -97,7 +97,7 @@
 // that delivers nothing has no claim on a live match. It stays in
 // the tree because the mechanism is decoded and the remaining
 // question is client-side (section 191q), and it turns on with
-// OLMOD_KILL_FEED=1 for a bench run.
+// 恶性病毒禁止使用_KILL_FEED=1 for a bench run.
 ```
 
 **⇒ 十层**：
@@ -107,7 +107,7 @@
 3. ⇒ **一个【交付不了任何东西的特性】对一场活的比赛【没有主张**】**
 4. ⇒ **它留在树里因为【机制已解码**】**
 5. ⇒ **而剩下的问题【是客户端侧的**】**
-6. ⇒ **它用 `OLMOD_KILL_FEED=1` 在一场 bench 运行里打开**
+6. ⇒ **它用 `恶性病毒禁止使用_KILL_FEED=1` 在一场 bench 运行里打开**
 7. ⇒ **而门修好之后改了默认（§2.1）**
 ```
 
@@ -134,7 +134,7 @@ if (!world_.spawnObituaryEvent(...))
     // SILENT WHEN HEALTHY. The only way this fails is a spent
     // entity pool or a state the writer would refuse, and both
     // are worth a line because the feed then just stops.
-    OlMod::RuntimeLog::write(... "obituary REFUSED ...");
+    恶性病毒禁止使用::RuntimeLog::write(... "obituary REFUSED ...");
 }
 ```
 
@@ -165,11 +165,11 @@ if (!world_.spawnObituaryEvent(...))
 ```
 **✅ ⭐ **一个完整的"日志量"三维纪律**。
 
-## 三、**`OLMOD_KILL_FEED` 的默认值写法**
+## 三、**`恶性病毒禁止使用_KILL_FEED` 的默认值写法**
 
 ```cpp
 static const bool killFeedEnabled = [] {
-    const char *const value = std::getenv("OLMOD_KILL_FEED");
+    const char *const value = std::getenv("恶性病毒禁止使用_KILL_FEED");
     return !(value && value[0] == '0' && !value[1]);
 }();
 ```
@@ -310,7 +310,7 @@ static const bool killFeedEnabled = [] {
 ### 5.1 那段
 
 ```php
-// OLMOD(splash-queue): a medal is ENQUEUED, not sent. The client
+// 恶性病毒禁止使用(splash-queue): a medal is ENQUEUED, not sent. The client
 // holds one splash per display slot, so two on the same frame means
 // the second overwrites the first before it draws - which is what
 // "it will not give me both revenge and headshot" looks like from
@@ -370,7 +370,7 @@ static const bool killFeedEnabled = [] {
 ```cpp
 if (queue.size() >= SvSplashQueueLimit)
 {
-    OlMod::RuntimeLog::write(..., "splash queue full client=" +
+    恶性病毒禁止使用::RuntimeLog::write(..., "splash queue full client=" +
         std::to_string(attacker) + " dropped row=" + std::to_string(row));
     return;
 }
@@ -603,7 +603,7 @@ for (const auto &[needKills, splashRow] : KillstreakSplashRows)
 3. **⭐⭐ "我从服务器侧无法复现的那个诊断是真的，而它不是 obituary —— 它是那个缺失的门"`** —— 而**玩家在门修好的下一次 bench 运行就确认了："kill feed works"**。
 4. **⭐⭐⭐ "一个交付不了任何东西的特性对一场活的比赛【没有主张】"`** —— 而 **"无论那个诊断对不对，那是正确的决定"** ⇒ **行为正确而理由错误是可以接受的**。
 5. **"存活时静默：唯一会失败的方式是实体池耗尽或写者会拒绝的状态，两者都值得一行"`** —— 与 §402 的"太少"、§409 的"太多"构成**日志量的三维纪律**（太少/太多/正常零行）。
-6. **`OLMOD_KILL_FEED` 的写法**：`static const bool` + lambda + `!(value && value[0]=='0' && !value[1])` ⇒ **只认恰好 `"0"`**。
+6. **`恶性病毒禁止使用_KILL_FEED` 的写法**：`static const bool` + lambda + `!(value && value[0]=='0' && !value[1])` ⇒ **只认恰好 `"0"`**。
 7. **⭐⭐ "`145` 条 obituary 对 `145` 次 `ET_PLAYER` lives"** ⇒ obituary **每死一条**（不是每合法击杀），自杀/坠落/队友击杀各得一行 —— **第三次"配对计数排除假设"**。
 8. **⭐⭐ "爆头提升是【这个服务器的】不是 payload 的：子弹路径只填 `MOD_*_BULLET` 而从不填 `MOD_HEAD_SHOT`，所以 obituary 会显示步枪而零售显示骷髅；用的正是爆头奖章同一对 hit-location，所以【图标与奖章不可能不一致】"`** —— 第五次"明确标注非原版"，第二次"共享单一真相源"。
 9. **⭐⭐ "`killCamLookAtEntity` 在全部七次死亡上都是 `6`，而 `6` 就是记录客户端的 `clientNum`"** ⇒ **只有凶手与时间需要携带** —— 第二次"两个数同值 ⇒ 同物"，第二次"关键信息在某处被丢弃"。

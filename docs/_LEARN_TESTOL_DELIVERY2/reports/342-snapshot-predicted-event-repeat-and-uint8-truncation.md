@@ -711,7 +711,7 @@ return &filtered;
 ### 9.8 而 `viewFxRecipients` 的**代际**
 
 ```php
-// OLMOD(factory_view_fx): recipient metadata is archived so filtering
+// 恶性病毒禁止使用(factory_view_fx): recipient metadata is archived so filtering
 // the baseline uses its own generation, never today's entity owner.
 ```
 

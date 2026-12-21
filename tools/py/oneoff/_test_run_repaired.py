@@ -10,8 +10,8 @@ for f in ["CodolGameServer.log", "Bootstrapper32.log", "Localnetworking.log"]:
 
 subprocess.run(["taskkill", "/F", "/IM", "codoMP_client_shipRetail.exe"], capture_output=True)
 
-bat = os.path.join(game_dir, "Launch_OLMod.bat")
-print("Launching Launch_OLMod.bat...")
+bat = os.path.join(game_dir, "Launch_恶性病毒禁止使用.bat")
+print("Launching Launch_恶性病毒禁止使用.bat...")
 subprocess.Popen(["cmd.exe", "/c", bat], cwd=game_dir)
 
 time.sleep(6)

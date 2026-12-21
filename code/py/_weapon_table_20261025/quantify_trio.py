@@ -11,7 +11,7 @@ cat = json.load(open(os.path.join(KIT, 'marketplace-catalog-client.json'), encod
 cat_items = {int(e['Item']) for e in cat}
 
 # 1) 三件套 itemId -> 名字（来自 MarketplaceSkus）
-mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\ol-mod-olfinal\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
+mk = json.load(open(r'D:\BaiduNetdiskDownload\使命召唤OL\_e1_regression\恶性病毒禁止使用\assets\backend\1004\MarketplaceSkus.json', encoding='utf-8'))
 PREFIX = {'pcb_': '名片背景', 'pci_': '徽章', 'pct_': '称号',
           'pcf_': '边框', 'pcn_': '名牌', 'pcai_': '动态图标',
           'pcab_': '动态背景', 'pcaf_': '动态边框', 'pca_': '其他名片'}

@@ -104,7 +104,7 @@ hex : 0a 01 00 00 00 00 00 00 00 | 13 08 1d 00 00 00 | 19 00 00 00 |
 | mmbook **B** | **0** | 同上 |
 | 服务端 `SESSION_ID` | `0x1122334455667788` | `lobby_server.py`（**硬编码**，4 会话相同） |
 | 服务端派生 `roomId` | `1432778633` (`0x55667789`) | `build_session_record`（NEXT-001 已核） |
-| 客户端 `PLAYLIST_VERSION` | `796` | `codol_crypto.py`（源自 ol-mod 源码注释） |
+| 客户端 `PLAYLIST_VERSION` | `796` | `codol_crypto.py`（源自 恶性病毒禁止使用 源码注释） |
 
 **明确不做的断言（避免违反任务限制）：**
 - ❌ 不断言 `A = PLAYLIST_VERSION`（虽数值相同）；

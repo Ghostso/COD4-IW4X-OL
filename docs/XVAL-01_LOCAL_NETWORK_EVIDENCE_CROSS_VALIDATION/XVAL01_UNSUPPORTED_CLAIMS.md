@@ -48,7 +48,7 @@
 | "客户端共享单比特读取器 = 0x1A07B0" | REFUTED（实为 `.def` 脚本字段读取器；真读取器 0x1AC670） | REV-021 |
 | "收包函数 → 环形缓冲 0x3524F0" | REFUTED（限定范围；0x3524F0 是发送序列化暂存） | E-13 |
 | "TLS 明文到应用层分派" | REFUTED（TLS 仅 1 字节就绪探测） | E-15 |
-| "优先复用 IW4x/ol-mod 实现" | REFUTED（IW4x 无服务端；ol-mod 非 IW4x） | CONFLICT-07 |
+| "优先复用 IW4x/恶性病毒禁止使用 实现" | REFUTED（IW4x 无服务端；恶性病毒禁止使用 非 IW4x） | CONFLICT-07 |
 | "0xA2E50 属 opcode 0x02 处理函数" | 未证；**禁止**直接认定 | atlas 15 §3 |
 
 ---

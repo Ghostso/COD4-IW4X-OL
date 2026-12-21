@@ -210,10 +210,10 @@ constexpr std::uint64_t botXuidBase = 0x0B07'0000'0000'0000ull;
 
 **⇒ 与 §280 的 `pinnedSession` 命名过时同族（小的技术债）。**
 
-## 六、`OLMOD_CHARACTER_ITEM` 的覆盖
+## 六、`恶性病毒禁止使用_CHARACTER_ITEM` 的覆盖
 
 ```php
-// OLMOD(character-item-override): FORCE THE CHARACTER, so the
+// 恶性病毒禁止使用(character-item-override): FORCE THE CHARACTER, so the
 // operator can enter with a chosen character without depending on
 // the in-game selector (which needs entitlements and a working
 // CharacterSelectionResolve). ONE variable, unset = byte-identical
@@ -226,7 +226,7 @@ if (const auto overrideItem = overriddenCharacterItem(); overrideItem != 0)
     characterItemId = overrideItem;
     recordItemIds.fill(0);
     recordItemIds[0] = (uint16)overrideItem;
-    logGameServer("character item override: item=" + N + " (from OLMOD_CHARACTER_ITEM or Ayria\\Logs\\olmod-character.txt; outfit record zeroed to the character default)");
+    logGameServer("character item override: item=" + N + " (from 恶性病毒禁止使用_CHARACTER_ITEM or Ayria\\Logs\\恶性病毒禁止使用-character.txt; outfit record zeroed to the character default)");
 }
 ```
 
@@ -263,13 +263,13 @@ if (const auto overrideItem = overriddenCharacterItem(); overrideItem != 0)
 ## 七、**两个覆盖漏斗的顺序**
 
 ```text
-① OLMOD_CHARACTER_ITEM 覆盖（全局，对所有成员）
-② OLMOD_BOT_CHARACTER 覆盖（只对 bot）
+① 恶性病毒禁止使用_CHARACTER_ITEM 覆盖（全局，对所有成员）
+② 恶性病毒禁止使用_BOT_CHARACTER 覆盖（只对 bot）
 ```
 
 **⇒ ② 在 ① 之后 ⇒ 所以 bot 的覆盖**优先**。**
 
-**⚠ 而 ① 的日志说 "from OLMOD_CHARACTER_ITEM or Ayria\Logs\olmod-character.txt"。**
+**⚠ 而 ① 的日志说 "from 恶性病毒禁止使用_CHARACTER_ITEM or Ayria\Logs\恶性病毒禁止使用-character.txt"。**
 
 **⇒ 所以 ① 会先作用于**所有人**（包括 bot），然后 ② 再改 bot。**
 

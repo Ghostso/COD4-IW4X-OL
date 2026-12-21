@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""严格对照: 语料 102/* 的真实字节 vs ol-mod AckOnlyServices.cpp 注释里的 (u32,u32,u8,u64) 形态。"""
+"""严格对照: 语料 102/* 的真实字节 vs 恶性病毒禁止使用 AckOnlyServices.cpp 注释里的 (u32,u32,u8,u64) 形态。"""
 import json
 CORPUS = r"D:\BaiduNetdiskDownload\使命召唤OL\_byte_papers\corpus\corpus.json"
 recs = json.load(open(CORPUS, "r", encoding="utf-8"))
@@ -21,8 +21,8 @@ for t in sorted(by_task):
     for u in uniq[:2]:
         print("   len=%d  %s" % (len(u), hexd(u[:120]) + ("..." if len(u)>120 else "")))
 
-# 与 ol-mod 注释期望逐字段比对
-print("\n=== 与 ol-mod AckOnlyServices.cpp 期望比对 ===")
+# 与 恶性病毒禁止使用 注释期望逐字段比对
+print("\n=== 与 恶性病毒禁止使用 AckOnlyServices.cpp 期望比对 ===")
 # 解析 TLV 为 (tag,val) 列表 (本服务只用 03/08/0a/00)
 def parse(p):
     out=[]; i=0
